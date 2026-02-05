@@ -1,0 +1,53 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Landing from "../../components/Landing.astro";
+
+const t = {
+  brand: "Easeful",
+  headline: "Financial clarity for life's big decisions",
+  subheadline:
+    "Understand your financial runway, cash flow and risk before you make a move.",
+  wishlist: "Wishlist",
+  join: "Join the wishlist",
+  placeholder: "you@email.com",
+  microcopy: "Early access • Privacy-first • No spam",
+
+  pill1: "No bank connections",
+  pill2: "No personal documents",
+  pill3: "No ID photos",
+  trustLine: "No complex budgets. Just honest numbers that help you decide.",
+
+  q1Title: "Can I afford to quit my job?",
+  q1Body:
+    "See how long your savings can sustain you, and what changes improve your runway.",
+  q2Title: "What if I move cities?",
+  q2Body:
+    "Compare scenarios side by side, account for rent and cost-of-living shifts, and see the true monthly impact before you commit.",
+  q3Title: "Should I start a side business?",
+  q3Body:
+    "Model extra income streams, seasonality and uncertainty, and see how your safety margin changes month by month.",
+
+  footer: "Easeful. Built with care.",
+  langLabel: "Language",
+  langEn: "Eng",
+  langHr: "Hrv",
+  alertSuccessTitle: "You're on the list 🎉",
+  alertSuccessText:
+    "Thanks for joining. We’ll email you when Easeful is ready.",
+  alertAlreadyTitle: "Already on the list",
+  alertAlreadyText: "This email is already subscribed — you're good.",
+  alertErrorTitle: "Something went wrong",
+  alertErrorFallback: "Please try again in a moment.",
+  alertNetworkTitle: "Network error",
+  alertNetworkText: "Please try again.",
+  alertOk: "OK",
+};
+
+const title = "Easeful | Financial clarity for life's big decisions";
+const description =
+  "Easeful helps you understand runway, cash flow and risk before major life decisions like quitting a job, moving cities or starting a side business.";
+---
+
+<Layout lang="en" title={title} description={description} canonicalPath="/en/">
+  <Landing lang="en" t={t} />
+</Layout>

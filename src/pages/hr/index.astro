@@ -1,0 +1,54 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Landing from "../../components/Landing.astro";
+
+const t = {
+  brand: "Easeful",
+  headline: "Financijska jasnoća za velike životne odluke",
+  subheadline:
+    "Razumij runway, mjesečni cash flow i rizik prije nego povučeš potez.",
+  wishlist: "Wishlist",
+  join: "Pridruži se listi",
+  placeholder: "ti@email.com",
+  microcopy: "Rani pristup • Privacy-first • Bez spama",
+
+  pill1: "Bez bankovnih konekcija",
+  pill2: "Bez osobnih dokumenata",
+  pill3: "Bez slika osobne",
+  trustLine:
+    "Bez kompliciranih budžeta. Samo iskreni brojevi koji pomažu donijeti odluku.",
+
+  q1Title: "Mogu li si priuštiti dati otkaz?",
+  q1Body:
+    "Saznaj koliko dugo te štednja može držati i što najviše poboljšava runway.",
+  q2Title: "Što ako se preselim u drugi grad?",
+  q2Body:
+    "Usporedi scenarije jedan uz drugi, uključi promjene najma i troškova života, i vidi stvarni mjesečni utjecaj prije odluke.",
+  q3Title: "Trebam li pokrenuti side business?",
+  q3Body:
+    "Modeliraj dodatne izvore prihoda, sezonalnost i nesigurnost, i vidi kako se mijenja safety margin iz mjeseca u mjesec.",
+
+  footer: "Easeful. Izrađeno s pažnjom.",
+  langLabel: "Jezik",
+  langEn: "Eng",
+  langHr: "Hrv",
+
+  alertSuccessTitle: "Na listi ste 🎉",
+  alertSuccessText: "Hvala na prijavi. Javimo ti se čim Easeful bude spreman.",
+  alertAlreadyTitle: "Već si na listi",
+  alertAlreadyText: "Ovaj email je već prijavljen — sve je okej.",
+  alertErrorTitle: "Nešto je pošlo po zlu",
+  alertErrorFallback: "Pokušaj ponovno za koju minutu.",
+  alertNetworkTitle: "Greška u mreži",
+  alertNetworkText: "Provjeri internet i pokušaj ponovno.",
+  alertOk: "OK",
+};
+
+const title = "Easeful | Financijska jasnoća za velike životne odluke";
+const description =
+  "Easeful pomaže razumjeti runway, cash flow i rizik prije velikih odluka poput otkaza, selidbe ili pokretanja dodatnog posla.";
+---
+
+<Layout lang="hr" title={title} description={description} canonicalPath="/hr/">
+  <Landing lang="hr" t={t} />
+</Layout>
