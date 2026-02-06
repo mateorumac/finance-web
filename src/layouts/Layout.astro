@@ -1,4 +1,4 @@
----
+﻿---
 type Props = {
   lang?: "en" | "hr";
   title?: string;
@@ -135,6 +135,8 @@ const faqJsonLd = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)}></script>
 
     <!-- Google Analytics -->
     <!-- Google Analytics -->
