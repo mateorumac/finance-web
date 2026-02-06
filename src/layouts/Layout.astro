@@ -8,8 +8,8 @@ type Props = {
 
 const {
   lang = "en",
-  title = "Easeful | Financial clarity for life's big decisions",
-  description = "Understand your financial runway, cash flow and risk — before you make a move.",
+  title = "Easeful | Financial clarity for life decisions",
+  description = "Understand your financial runway, cash flow and risk to make better life decisions.",
   canonicalPath,
 } = Astro.props;
 
@@ -23,6 +23,75 @@ const altHr = site ? new URL("/hr/", site).toString() : "/hr/";
 const ogImage = site
   ? new URL("/og-image.png", site).toString()
   : "/og-image.png";
+
+const faqEn = [
+  {
+    q: "Can I afford to quit my job?",
+    a: "Easeful helps you estimate how long your savings last, how cash flow changes after quitting, and what adjustments reduce financial risk.",
+  },
+  {
+    q: "What if I move cities?",
+    a: "Compare rent, cost of living, and income scenarios to understand the real monthly impact before relocating.",
+  },
+  {
+    q: "Should I start a side business?",
+    a: "Model additional income, seasonality, and uncertainty to see how your financial safety margin changes over time.",
+  },
+  {
+    q: "Can I afford to buy a house?",
+    a: "Understand long-term affordability, cash flow impact, and risk before committing to a mortgage.",
+  },
+  {
+    q: "Can I afford to buy a car?",
+    a: "See how buying or leasing a car affects your monthly expenses and overall financial runway.",
+  },
+  {
+    q: "How long will my savings last?",
+    a: "Calculate your financial runway based on current expenses, income, and different life scenarios.",
+  },
+];
+
+const faqHr = [
+  {
+    q: "Mogu li si priuštiti otkaz?",
+    a: "Easeful ti pomaže procijeniti koliko dugo mogu trajati tvoje ušteđevine i kako se financijska sigurnost mijenja nakon otkaza.",
+  },
+  {
+    q: "Što ako se preselim u drugi grad?",
+    a: "Usporedi troškove života, stanarine i prihode kako bi razumio stvarni mjesečni utjecaj selidbe.",
+  },
+  {
+    q: "Isplati li se pokrenuti dodatni posao?",
+    a: "Modeliraj dodatne prihode, sezonalnost i nesigurnost kako bi vidio kako se mijenja tvoja financijska sigurnost.",
+  },
+  {
+    q: "Mogu li si priuštiti kupnju stana?",
+    a: "Razumij dugoročnu financijsku održivost, mjesečne obveze i rizik prije kupnje nekretnine.",
+  },
+  {
+    q: "Mogu li si priuštiti kupnju auta?",
+    a: "Provjeri kako kupnja ili leasing auta utječe na tvoje mjesečne troškove i financijsku stabilnost.",
+  },
+  {
+    q: "Koliko dugo mi mogu trajati ušteđevine?",
+    a: "Izračunaj financijsku sigurnost na temelju trenutačnih troškova, prihoda i mogućih promjena.",
+  },
+];
+
+const faq = lang === "hr" ? faqHr : faqEn;
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
 ---
 
 <!doctype html>
@@ -66,6 +135,19 @@ const ogImage = site
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+
+    <!-- Google Analytics -->
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1K6L5BHL4Y"
+    ></script>
+    <script is:inline>
+      globalThis.dataLayer = globalThis.dataLayer || [];
+      function gtag() {
+        globalThis.dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-1K6L5BHL4Y");
+    </script>
   </head>
 
   <body>
