@@ -41,6 +41,7 @@ const { lang, t } = Astro.props;
 const year = new Date().getFullYear();
 import ukFlag from "../assets/icons/uk.png";
 import croFlag from "../assets/icons/cro.png";
+import logo from "../assets/logo.png";
 ---
 
 <main class="page">
@@ -56,11 +57,12 @@ import croFlag from "../assets/icons/cro.png";
       >
         <img
           class="brandIcon"
-          src="/src/assets/logo.png"
+          src={logo.src}
           alt={t.brand}
           width="36"
           height="36"
         />
+
         <span class="brandText">{t.brand}</span>
       </a>
 
