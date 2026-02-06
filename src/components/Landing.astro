@@ -49,7 +49,8 @@ import croFlag from "../assets/icons/cro.png";
 
     <header class="topbar">
       <a
-        class="brand"
+        class="brand reveal"
+        style="--d: 0ms;"
         href={lang === "en" ? "/en/" : "/hr/"}
         aria-label={t.brand}
       >
@@ -64,7 +65,7 @@ import croFlag from "../assets/icons/cro.png";
       </a>
 
       <div class="topRight">
-        <div class="langDD" id="langDD">
+        <div class="langDD reveal" style="--d: 70ms;" id="langDD">
           <button
             class="langBtn"
             type="button"
@@ -137,10 +138,10 @@ import croFlag from "../assets/icons/cro.png";
 
     <div class="heroInner">
       <div class="heroLeft">
-        <h1 class="headline">{t.headline}</h1>
-        <p class="subheadline">{t.subheadline}</p>
+        <h1 class="headline reveal" style="--d: 140ms;">{t.headline}</h1>
+        <p class="subheadline reveal" style="--d: 210ms;">{t.subheadline}</p>
 
-        <div class="trustInline" aria-label="Trust">
+        <div class="trustInline reveal" style="--d: 280ms;" aria-label="Trust">
           <div class="trustPills">
             <span class="pill">{t.pill1}</span>
             <span class="pill">{t.pill2}</span>
@@ -149,7 +150,7 @@ import croFlag from "../assets/icons/cro.png";
           <p class="trustLine">{t.trustLine}</p>
         </div>
 
-        <div class="ctaRow" id="wishlist">
+        <div class="ctaRow reveal" style="--d: 350ms;" id="wishlist">
           <form
             class="wishlistForm"
             id="wishlistForm"
@@ -195,17 +196,17 @@ import croFlag from "../assets/icons/cro.png";
 
       <aside class="heroRight" aria-label="Questions">
         <div class="qaGrid">
-          <article class="qaCard qaAngle1">
+          <article class="qaCard qaAngle1 reveal" style="--d: 420ms;">
             <h2 class="qaTitle">{t.q1Title}</h2>
             <p class="qaText">{t.q1Body}</p>
           </article>
 
-          <article class="qaCard qaAngle2">
+          <article class="qaCard qaAngle2 reveal" style="--d: 490ms;">
             <h2 class="qaTitle">{t.q2Title}</h2>
             <p class="qaText">{t.q2Body}</p>
           </article>
 
-          <article class="qaCard qaAngle3">
+          <article class="qaCard qaAngle3 reveal" style="--d: 560ms;">
             <h2 class="qaTitle">{t.q3Title}</h2>
             <p class="qaText">{t.q3Body}</p>
           </article>
@@ -213,7 +214,7 @@ import croFlag from "../assets/icons/cro.png";
       </aside>
     </div>
 
-    <footer class="heroFooter">
+    <footer class="heroFooter reveal" style="--d: 630ms;">
       <p class="footerText">© {year} {t.footer}</p>
     </footer>
   </section>
@@ -264,6 +265,7 @@ import croFlag from "../assets/icons/cro.png";
 
   .topbar {
     position: relative;
+    z-index: 2;
     max-width: 1320px;
     width: 100%;
     margin: 0 auto;
@@ -313,9 +315,15 @@ import croFlag from "../assets/icons/cro.png";
     position: relative;
     display: inline-flex;
     color-scheme: dark;
+    z-index: 1000;
 
     /* Single source of truth for width */
     --lang-width: 142px;
+  }
+
+  /* Keep language selector interactive even when using shared reveal animation */
+  .langDD.reveal {
+    pointer-events: auto !important;
   }
 
   .langBtn,
@@ -562,6 +570,21 @@ import croFlag from "../assets/icons/cro.png";
     gap: 46px;
     align-items: center;
     padding: 32px 0 18px;
+  }
+
+  /* Hero entrance sequence (runs once on initial load) */
+  .hero {
+    --hero-entrance-duration: 580ms;
+    --hero-entrance-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --hero-entrance-offset: 10px;
+  }
+
+  .reveal {
+    --d: 0ms;
+    opacity: 0;
+    transform: translateY(var(--hero-entrance-offset));
+    animation: heroContentIn var(--hero-entrance-duration)
+      var(--hero-entrance-ease) var(--d) both;
   }
 
   .headline {
@@ -912,6 +935,17 @@ import croFlag from "../assets/icons/cro.png";
     }
   }
 
+  @keyframes heroContentIn {
+    from {
+      opacity: 0;
+      transform: translateY(var(--hero-entrance-offset));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
   @media (max-width: 1100px) {
     .heroInner {
       grid-template-columns: 1fr;
@@ -959,6 +993,12 @@ import croFlag from "../assets/icons/cro.png";
     .ctaButton,
     .qaCard {
       transition: none !important;
+      transform: none !important;
+    }
+
+    .reveal {
+      animation: none !important;
+      opacity: 1 !important;
       transform: none !important;
     }
   }
