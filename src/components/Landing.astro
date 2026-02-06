@@ -186,13 +186,6 @@ import logo from "../assets/logo.png";
           <p class="microcopy">{t.microcopy}</p>
           <p class="formMessage" id="formMessage"></p>
 
-          <div id="alertOverlay" class="alertOverlay" hidden>
-            <div class="alertModal" role="dialog" aria-modal="true">
-              <h3 id="alertTitle"></h3>
-              <p id="alertText"></p>
-              <button id="alertClose" class="alertBtn" type="button">OK</button>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -221,6 +214,14 @@ import logo from "../assets/logo.png";
     </footer>
   </section>
 </main>
+
+<div id="alertOverlay" class="alertOverlay" hidden>
+  <div class="alertModal" role="dialog" aria-modal="true">
+    <h3 id="alertTitle"></h3>
+    <p id="alertText"></p>
+    <button id="alertClose" class="alertBtn" type="button">OK</button>
+  </div>
+</div>
 
 <style>
   .page {
@@ -852,22 +853,25 @@ import logo from "../assets/logo.png";
   }
 
   /* kad je hidden → ne postoji */
-  .alertOverlay[hidden] {
-    display: none !important;
+  :global(body.modal-open) {
+    overflow: hidden;
+    touch-action: none;
   }
 
-  /* prikazuje se samo kad nije hidden */
-  .alertOverlay:not([hidden]) {
+  .alertOverlay {
     position: fixed;
     inset: 0;
-    z-index: 9999;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: rgba(15, 15, 20, 0.55);
+    z-index: 99999;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(15, 15, 20, 0.58);
     backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .alertOverlay[hidden] {
+    display: none !important;
   }
 
   .alertModal {
@@ -1480,7 +1484,7 @@ import logo from "../assets/logo.png";
     if (textEl) textEl.textContent = text;
 
     if (overlay) overlay.hidden = false;
-    document.body.style.overflow = "hidden";
+    document.body.classList.add("modal-open");
 
     // Ensure button label is localized
     if (closeBtn) closeBtn.textContent = copy.ok;
@@ -1490,7 +1494,7 @@ import logo from "../assets/logo.png";
 
   function closeAlert() {
     if (overlay) overlay.hidden = true;
-    document.body.style.overflow = "";
+    document.body.classList.remove("modal-open");
   }
 
   closeBtn?.addEventListener("click", closeAlert);
