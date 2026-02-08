@@ -346,88 +346,51 @@ import LandingFlow from "./LandingFlow.astro";
 
   <footer class="landingPageFooter" aria-label="Site footer">
     <div class="landingPageFooterInner">
-      <div class="landingPageFooterTop">
-        <ul class="landingPageFooterTrustList" aria-label={t.footerTrustLabel}>
-          <li class="landingPageFooterTrustItem">
-            <span class="landingPageFooterIcon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                <path
-                  d="M3.5 9.5L12 4.8L20.5 9.5"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"></path>
-                <path
-                  d="M4.5 9.5H19.5M5.5 9.5V18.5M9.5 9.5V18.5M14.5 9.5V18.5M18.5 9.5V18.5M4 18.5H20"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"></path>
-                <path class="landingPageFooterSlash" d="M3.5 20.5L20.5 3.5"></path>
-              </svg>
-            </span>
-            <span>{t.pill1}</span>
-          </li>
-          <li class="landingPageFooterTrustItem">
-            <span class="landingPageFooterIcon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                <path
-                  d="M7 3.5H14.5L18 7V20.5H7V3.5Z"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"></path>
-                <path
-                  d="M14.5 3.5V7H18M9.5 11H15.5M9.5 14.5H15.5"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  opacity="0.62"></path>
-                <path class="landingPageFooterSlash" d="M3.5 20.5L20.5 3.5"></path>
-              </svg>
-            </span>
-            <span>{t.pill2}</span>
-          </li>
-          <li class="landingPageFooterTrustItem">
-            <span class="landingPageFooterIcon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                <rect
-                  x="3.5"
-                  y="6"
-                  width="17"
-                  height="12"
-                  rx="2.5"
-                  stroke="currentColor"
-                  stroke-width="1.6"></rect>
-                <circle
-                  cx="8.2"
-                  cy="12"
-                  r="1.6"
-                  fill="currentColor"
-                  opacity="0.62"></circle>
-                <path
-                  d="M12 10H17M12 14H16"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  stroke-linecap="round"
-                  opacity="0.62"></path>
-                <path class="landingPageFooterSlash" d="M3.5 20.5L20.5 3.5"></path>
-              </svg>
-            </span>
-            <span>{t.pill3}</span>
-          </li>
-        </ul>
+      <ul class="landingPageFooterTrustBar" aria-label={t.footerTrustLabel}>
+        <li class="landingPageFooterTrustItem">
+          <span class="landingPageFooterIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+              <path d="M3.5 9.5L12 4.8L20.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M4.5 9.5H19.5M5.5 9.5V18.5M9.5 9.5V18.5M14.5 9.5V18.5M18.5 9.5V18.5M4 18.5H20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path class="landingPageFooterSlash" d="M3.5 20.5L20.5 3.5"></path>
+            </svg>
+          </span>
+          <span>{t.pill1}</span>
+        </li>
+        <li class="landingPageFooterTrustItem">
+          <span class="landingPageFooterIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+              <path d="M7 3.5H14.5L18 7V20.5H7V3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M14.5 3.5V7H18M9.5 11H15.5M9.5 14.5H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.62"></path>
+              <path class="landingPageFooterSlash" d="M3.5 20.5L20.5 3.5"></path>
+            </svg>
+          </span>
+          <span>{t.pill2}</span>
+        </li>
+        <li class="landingPageFooterTrustItem">
+          <span class="landingPageFooterIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+              <rect x="3.5" y="6" width="17" height="12" rx="2.5" stroke="currentColor" stroke-width="1.6"></rect>
+              <circle cx="8.2" cy="12" r="1.6" fill="currentColor" opacity="0.62"></circle>
+              <path d="M12 10H17M12 14H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.62"></path>
+              <path class="landingPageFooterSlash" d="M3.5 20.5L20.5 3.5"></path>
+            </svg>
+          </span>
+          <span>{t.pill3}</span>
+        </li>
+      </ul>
 
-        <div class="landingPageFooterCta">
+      <div class="landingPageFooterDivider" aria-hidden="true"></div>
+
+      <div class="landingPageFooterCtaRow">
+        <div class="landingPageFooterCtaCopy">
           <p class="landingPageFooterCtaTitle">{t.footerCtaTitle}</p>
           <p class="landingPageFooterCtaText">{t.footerCtaText}</p>
-          <a class="landingPageFooterCtaButton" href="#wishlist">{t.join}</a>
         </div>
+        <a class="landingPageFooterCtaButton" href="#wishlist">{t.join}</a>
       </div>
-      <div class="landingPageFooterDivider" aria-hidden="true"></div>
+
       <div class="landingPageFooterBottom">
-        <p class="landingPageFooterMeta"></p>
         <p class="landingPageFooterCopy">&#169; 2026 {t.footer}</p>
       </div>
     </div>
@@ -463,63 +426,56 @@ import LandingFlow from "./LandingFlow.astro";
   .landingPageFooter {
     position: relative;
     z-index: 1;
-    padding: 0 20px 30px;
-  }
-
-  .landingPageFooter::before {
-    content: "";
-    position: absolute;
-    inset: 0 20px 0;
-    border-radius: 26px;
-    pointer-events: none;
-
+    padding: 0 20px 28px;
   }
 
   .landingPageFooterInner {
-    max-width: 1240px;
+    max-width: 1320px;
     margin: 0 auto;
-    padding: 18px 0 0;
     display: grid;
     gap: 0;
     position: relative;
     z-index: 1;
   }
 
-  .landingPageFooterTop {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
-    align-items: start;
-    gap: 40px;
-    padding-bottom: 38px;
-  }
-
-  .landingPageFooterTrustList {
+  /* Trust bar — horizontal row */
+  .landingPageFooterTrustBar {
     margin: 0;
-    padding: 0;
+    padding: 0 0 24px;
     list-style: none;
-    display: grid;
-    gap: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 28px;
   }
 
   .landingPageFooterTrustItem {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     font-size: 14px;
-    color: rgba(229, 231, 241, 0.84);
+    color: rgba(181, 178, 199, 0.62);
+    transition: color 260ms ease;
+  }
+
+  .landingPageFooterTrustItem:hover {
+    color: rgba(229, 231, 241, 0.86);
+  }
+
+  .landingPageFooterTrustItem:hover .landingPageFooterIcon {
+    color: rgba(229, 231, 241, 0.78);
   }
 
   .landingPageFooterIcon {
-    width: 16px;
-    height: 16px;
-    color: rgba(229, 231, 241, 0.86);
-    opacity: 0.86;
+    width: 18px;
+    height: 18px;
+    color: rgba(181, 178, 199, 0.5);
     flex: 0 0 auto;
+    transition: color 260ms ease;
   }
 
   .landingPageFooterIcon svg {
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
     display: block;
   }
 
@@ -530,18 +486,39 @@ import LandingFlow from "./LandingFlow.astro";
     fill: none;
   }
 
-  .landingPageFooterCta {
-    justify-self: end;
-    max-width: 420px;
+  /* Divider — primary color, low opacity */
+  .landingPageFooterDivider {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      rgba(139, 124, 247, 0) 0%,
+      rgba(139, 124, 247, 0.22) 20%,
+      rgba(139, 124, 247, 0.22) 80%,
+      rgba(139, 124, 247, 0) 100%
+    );
+  }
+
+  /* CTA row — left text, right button */
+  .landingPageFooterCtaRow {
     display: grid;
-    gap: 8px;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 32px;
+    padding: 28px 0;
+  }
+
+  .landingPageFooterCtaCopy {
+    display: grid;
+    gap: 4px;
   }
 
   .landingPageFooterCtaTitle {
     margin: 0;
-    font-size: 22px;
+    font-size: 24px;
     line-height: 1.2;
     letter-spacing: -0.02em;
+    font-weight: 620;
     color: var(--color-text);
   }
 
@@ -549,75 +526,47 @@ import LandingFlow from "./LandingFlow.astro";
     margin: 0;
     font-size: 14px;
     line-height: 1.58;
-    color: rgba(229, 231, 241, 0.72);
+    color: rgba(229, 231, 241, 0.6);
   }
 
   .landingPageFooterCtaButton {
-    justify-self: start;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    margin-top: 2px;
-    padding: 11px 16px;
+    padding: 15px 28px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: none;
     background: var(--color-primary);
     color: #0f0f14;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 15px;
+    font-weight: 650;
     letter-spacing: 0.01em;
-    box-shadow: 0 10px 26px rgba(7, 8, 12, 0.28);
     transition:
-      background-color 220ms ease,
-      opacity 220ms ease,
-      box-shadow 280ms ease,
-      border-color 280ms ease;
+      filter 220ms ease,
+      box-shadow 280ms ease;
   }
 
   .landingPageFooterCtaButton:hover {
-    opacity: 0.94;
-    border-color: rgba(255, 255, 255, 0.22);
-    box-shadow: 0 10px 26px rgba(7, 8, 12, 0.28);
+    filter: brightness(1.1);
+    box-shadow: 0 0 20px rgba(139, 124, 247, 0.18);
   }
 
   .landingPageFooterCtaButton.isInView {
     animation: landingPageFooterCtaGlow 1150ms cubic-bezier(0.22, 1, 0.36, 1) 1;
   }
 
-  .landingPageFooterDivider {
-    height: 1px;
-    width: min(100%, 1080px);
-    margin: 0 auto;
-    background: linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.07) 18%,
-      rgba(255, 255, 255, 0.07) 82%,
-      rgba(255, 255, 255, 0) 100%
-    );
-  }
-
+  /* Bottom — copyright right-aligned */
   .landingPageFooterBottom {
-    padding-top: 12px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: 18px;
-  }
-
-  .landingPageFooterMeta {
-    margin: 0;
-    min-height: 14px;
-    font-size: 11px;
-    color: rgba(181, 178, 199, 0.56);
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
   }
 
   .landingPageFooterCopy {
     margin: 0;
     font-size: 11px;
-    color: rgba(181, 178, 199, 0.74);
-    text-align: right;
+    color: rgba(181, 178, 199, 0.44);
+    text-align: center;
   }
 
   .heroBg {
@@ -1749,36 +1698,22 @@ import LandingFlow from "./LandingFlow.astro";
     }
 
     .landingPageFooter {
-      padding: 0 16px 28px;
+      padding: 0 16px 24px;
     }
 
-    .landingPageFooter::before {
-      inset: 0 16px 0;
+    .landingPageFooterTrustBar {
+      gap: 16px;
+      padding-bottom: 20px;
     }
 
-    .landingPageFooterInner {
-      padding-top: 30px;
-    }
-
-    .landingPageFooterTop {
+    .landingPageFooterCtaRow {
       grid-template-columns: 1fr;
-      gap: 24px;
-      padding-bottom: 28px;
+      gap: 18px;
+      padding: 22px 0;
     }
 
-    .landingPageFooterCta {
+    .landingPageFooterCtaButton {
       justify-self: start;
-      max-width: none;
-    }
-
-    .landingPageFooterBottom {
-      grid-template-columns: 1fr;
-      row-gap: 6px;
-      padding-top: 10px;
-    }
-
-    .landingPageFooterMeta {
-      display: none;
     }
 
     .landingPageFooterCopy {
@@ -2048,8 +1983,14 @@ import LandingFlow from "./LandingFlow.astro";
       line-height: 1.45;
     }
 
+    .landingPageFooterTrustBar {
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      justify-content: center;
+    }
+
     .landingPageFooterTrustItem {
-      font-size: 13px;
+      font-size: 11.5px;
     }
 
     .landingPageFooterCtaTitle {
@@ -2060,17 +2001,22 @@ import LandingFlow from "./LandingFlow.astro";
       font-size: 13px;
     }
 
+    .landingPageFooterCtaButton {
+      padding: 13px 22px;
+      font-size: 14px;
+    }
+
   }
 
   @keyframes landingPageFooterCtaGlow {
     0% {
-      box-shadow: 0 10px 26px rgba(7, 8, 12, 0.34), 0 0 0 rgba(139, 124, 247, 0);
+      box-shadow: 0 0 0 rgba(139, 124, 247, 0);
     }
     45% {
-      box-shadow: 0 14px 30px rgba(10, 11, 17, 0.4), 0 0 28px rgba(139, 124, 247, 0.24);
+      box-shadow: 0 0 24px rgba(139, 124, 247, 0.2);
     }
     100% {
-      box-shadow: 0 10px 26px rgba(7, 8, 12, 0.34), 0 0 0 rgba(139, 124, 247, 0);
+      box-shadow: 0 0 0 rgba(139, 124, 247, 0);
     }
   }
 
