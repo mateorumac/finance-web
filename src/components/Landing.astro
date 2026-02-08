@@ -20,8 +20,11 @@ type Props = {
     q2Body: string;
     q3Title: string;
     q3Body: string;
-
+    footerTrustLabel: string;
+    footerCtaTitle: string;
+    footerCtaText: string;
     footer: string;
+
     langLabel: string;
     langEn: string;
     langHr: string;
@@ -38,12 +41,20 @@ type Props = {
 };
 
 const { lang, t } = Astro.props;
-const year = new Date().getFullYear();
 import ukFlag from "../assets/icons/uk.png";
 import croFlag from "../assets/icons/cro.png";
 import deFlag from "../assets/icons/de.png";
 import logo from "../assets/logo.png";
+import LandingFlow from "./LandingFlow.astro";
 ---
+
+<div id="alertOverlay" class="alertOverlay" hidden>
+  <div class="alertModal" role="dialog" aria-modal="true">
+    <h3 id="alertTitle"></h3>
+    <p id="alertText"></p>
+    <button id="alertClose" class="alertBtn" type="button">OK</button>
+  </div>
+</div>
 
 <main class="page">
   <section class="hero" aria-label="Hero">
@@ -327,36 +338,290 @@ import logo from "../assets/logo.png";
         </div>
       </aside>
     </div>
-
-    <footer class="heroFooter reveal" style="--d: 630ms;">
-      <p class="footerText">© {year} {t.footer}</p>
-    </footer>
   </section>
-</main>
 
-<div id="alertOverlay" class="alertOverlay" hidden>
-  <div class="alertModal" role="dialog" aria-modal="true">
-    <h3 id="alertTitle"></h3>
-    <p id="alertText"></p>
-    <button id="alertClose" class="alertBtn" type="button">OK</button>
-  </div>
-</div>
+  <section class="mainContent" aria-label="Main content">
+    <LandingFlow lang={lang} />
+  </section>
+
+  <footer class="landingPageFooter" aria-label="Site footer">
+    <div class="landingPageFooterInner">
+      <div class="landingPageFooterTop">
+        <ul class="landingPageFooterTrustList" aria-label={t.footerTrustLabel}>
+          <li class="landingPageFooterTrustItem">
+            <span class="landingPageFooterIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                <path
+                  d="M3.5 9.5L12 4.8L20.5 9.5"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path>
+                <path
+                  d="M4.5 9.5H19.5M5.5 9.5V18.5M9.5 9.5V18.5M14.5 9.5V18.5M18.5 9.5V18.5M4 18.5H20"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path>
+                <path class="landingPageFooterSlash" d="M3.5 20.5L20.5 3.5"></path>
+              </svg>
+            </span>
+            <span>{t.pill1}</span>
+          </li>
+          <li class="landingPageFooterTrustItem">
+            <span class="landingPageFooterIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                <path
+                  d="M7 3.5H14.5L18 7V20.5H7V3.5Z"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"></path>
+                <path
+                  d="M14.5 3.5V7H18M9.5 11H15.5M9.5 14.5H15.5"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  opacity="0.62"></path>
+                <path class="landingPageFooterSlash" d="M3.5 20.5L20.5 3.5"></path>
+              </svg>
+            </span>
+            <span>{t.pill2}</span>
+          </li>
+          <li class="landingPageFooterTrustItem">
+            <span class="landingPageFooterIcon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                <rect
+                  x="3.5"
+                  y="6"
+                  width="17"
+                  height="12"
+                  rx="2.5"
+                  stroke="currentColor"
+                  stroke-width="1.6"></rect>
+                <circle
+                  cx="8.2"
+                  cy="12"
+                  r="1.6"
+                  fill="currentColor"
+                  opacity="0.62"></circle>
+                <path
+                  d="M12 10H17M12 14H16"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  opacity="0.62"></path>
+                <path class="landingPageFooterSlash" d="M3.5 20.5L20.5 3.5"></path>
+              </svg>
+            </span>
+            <span>{t.pill3}</span>
+          </li>
+        </ul>
+
+        <div class="landingPageFooterCta">
+          <p class="landingPageFooterCtaTitle">{t.footerCtaTitle}</p>
+          <p class="landingPageFooterCtaText">{t.footerCtaText}</p>
+          <a class="landingPageFooterCtaButton" href="#wishlist">{t.join}</a>
+        </div>
+      </div>
+      <div class="landingPageFooterDivider" aria-hidden="true"></div>
+      <div class="landingPageFooterBottom">
+        <p class="landingPageFooterMeta"></p>
+        <p class="landingPageFooterCopy">&#169; 2026 {t.footer}</p>
+      </div>
+    </div>
+  </footer>
+</main>
 
 <style>
   .page {
-    min-height: 100vh;
-    background: var(--color-background);
+    background: transparent;
     color: var(--color-text);
   }
 
   .hero {
     position: relative;
-    min-height: 100vh;
     display: grid;
-    grid-template-rows: auto 1fr auto;
-    overflow-x: hidden;
-    overflow-y: clip;
+    grid-template-rows: auto 1fr;
+    height: auto;
+    max-height: none;
+    overflow: visible;
     padding: 22px 20px 26px;
+  }
+
+  @media (min-width: 769px) {
+    .hero {
+      min-height: 100vh;
+    }
+  }
+
+  .mainContent {
+    position: relative;
+    z-index: 1;
+  }
+
+  .landingPageFooter {
+    position: relative;
+    z-index: 1;
+    padding: 0 20px 30px;
+  }
+
+  .landingPageFooter::before {
+    content: "";
+    position: absolute;
+    inset: 0 20px 0;
+    border-radius: 26px;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(11, 11, 16, 0) 0%, rgba(11, 11, 16, 0.26) 100%),
+      radial-gradient(620px 240px at 78% 0%, rgba(139, 124, 247, 0.08) 0%, transparent 75%);
+    opacity: 0.9;
+  }
+
+  .landingPageFooterInner {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 18px 0 0;
+    display: grid;
+    gap: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .landingPageFooterTop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    align-items: start;
+    gap: 40px;
+    padding-bottom: 38px;
+  }
+
+  .landingPageFooterTrustList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 10px;
+  }
+
+  .landingPageFooterTrustItem {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    color: rgba(229, 231, 241, 0.84);
+  }
+
+  .landingPageFooterIcon {
+    width: 16px;
+    height: 16px;
+    color: rgba(229, 231, 241, 0.86);
+    opacity: 0.86;
+    flex: 0 0 auto;
+  }
+
+  .landingPageFooterIcon svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+
+  .landingPageFooterSlash {
+    stroke: var(--color-primary);
+    stroke-width: 3;
+    stroke-linecap: round;
+    fill: none;
+  }
+
+  .landingPageFooterCta {
+    justify-self: end;
+    max-width: 420px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .landingPageFooterCtaTitle {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+  }
+
+  .landingPageFooterCtaText {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.58;
+    color: rgba(229, 231, 241, 0.72);
+  }
+
+  .landingPageFooterCtaButton {
+    justify-self: start;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    padding: 11px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: var(--color-primary);
+    color: #0f0f14;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    box-shadow: 0 10px 26px rgba(7, 8, 12, 0.28);
+    transition:
+      background-color 220ms ease,
+      opacity 220ms ease,
+      box-shadow 280ms ease,
+      border-color 280ms ease;
+  }
+
+  .landingPageFooterCtaButton:hover {
+    opacity: 0.94;
+    border-color: rgba(255, 255, 255, 0.22);
+    box-shadow: 0 10px 26px rgba(7, 8, 12, 0.28);
+  }
+
+  .landingPageFooterCtaButton.isInView {
+    animation: landingPageFooterCtaGlow 1150ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+  }
+
+  .landingPageFooterDivider {
+    height: 1px;
+    width: min(100%, 1080px);
+    margin: 0 auto;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.07) 18%,
+      rgba(255, 255, 255, 0.07) 82%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+
+  .landingPageFooterBottom {
+    padding-top: 12px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 18px;
+  }
+
+  .landingPageFooterMeta {
+    margin: 0;
+    min-height: 14px;
+    font-size: 11px;
+    color: rgba(181, 178, 199, 0.56);
+  }
+
+  .landingPageFooterCopy {
+    margin: 0;
+    font-size: 11px;
+    color: rgba(181, 178, 199, 0.74);
+    text-align: right;
   }
 
   .heroBg {
@@ -564,7 +829,7 @@ import logo from "../assets/logo.png";
     transform: rotate(180deg);
   }
 
-  /* Menu — EXACT same width as button */
+  /* Menu: exact same width as button */
   .langMenu {
     position: absolute;
     top: calc(100% + 10px);
@@ -613,7 +878,7 @@ import logo from "../assets/logo.png";
     pointer-events: auto;
   }
 
-  /* Options — no “pill overlap”: stable rows + fixed height */
+  /* Options: no pill overlap, stable rows + fixed height */
   .langOption {
     width: 100%;
     height: 40px;
@@ -693,11 +958,17 @@ import logo from "../assets/logo.png";
     align-items: center;
     align-self: center;
     padding: 32px 0 18px;
+    height: auto;
+    max-height: none;
+    overflow: visible;
   }
 
   .heroLeft {
     position: relative;
     align-self: center;
+    height: auto;
+    max-height: none;
+    overflow: visible;
   }
 
   /* Hero entrance sequence (runs once on initial load) */
@@ -907,6 +1178,9 @@ import logo from "../assets/logo.png";
     gap: 12px;
     justify-self: end;
     align-self: center;
+    height: auto;
+    max-height: none;
+    overflow: visible;
   }
 
   .qaProgress {
@@ -991,6 +1265,9 @@ import logo from "../assets/logo.png";
     display: grid;
     grid-template-columns: 1fr;
     gap: 14px;
+    height: auto;
+    max-height: none;
+    overflow: visible;
   }
 
   .heroCard {
@@ -1155,23 +1432,8 @@ import logo from "../assets/logo.png";
       var(--card-enter-delay) backwards;
   }
 
-  .heroFooter {
-    position: relative;
-    max-width: 1320px;
-    width: 100%;
-    margin: 0 auto;
-    padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-  }
 
-  .footerText {
-    margin: 0;
-    text-align: center;
-    font-size: 13px;
-    color: var(--color-text-muted);
-  }
-
-  /* kad je hidden → ne postoji */
+  /* hidden state: not rendered */
   :global(body.modal-open) {
     overflow: hidden;
     touch-action: none;
@@ -1406,7 +1668,7 @@ import logo from "../assets/logo.png";
   }
 
   /* ================================
-   ≤ 900px — tighten vertical rhythm
+   <= 900px: tighten vertical rhythm
 ================================ */
   @media (max-width: 900px) {
     .heroInner {
@@ -1460,7 +1722,7 @@ import logo from "../assets/logo.png";
   }
 
   /* ================================
-   ≤ 600px (tablet / large phones)
+   <= 600px (tablet / large phones)
 ================================ */
   @media (max-width: 768px) {
     .heroRight {
@@ -1488,6 +1750,43 @@ import logo from "../assets/logo.png";
     .qaGrid {
       margin-top: 4px;
       gap: 12px;
+    }
+
+    .landingPageFooter {
+      padding: 0 16px 28px;
+    }
+
+    .landingPageFooter::before {
+      inset: 0 16px 0;
+    }
+
+    .landingPageFooterInner {
+      padding-top: 30px;
+    }
+
+    .landingPageFooterTop {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding-bottom: 28px;
+    }
+
+    .landingPageFooterCta {
+      justify-self: start;
+      max-width: none;
+    }
+
+    .landingPageFooterBottom {
+      grid-template-columns: 1fr;
+      row-gap: 6px;
+      padding-top: 10px;
+    }
+
+    .landingPageFooterMeta {
+      display: none;
+    }
+
+    .landingPageFooterCopy {
+      text-align: center;
     }
   }
 
@@ -1619,8 +1918,8 @@ import logo from "../assets/logo.png";
       line-height: 1.5;
     }
 
-    .footerText {
-      font-size: 12px;
+    .landingPageFooterCtaTitle {
+      font-size: 21px;
     }
   }
 
@@ -1753,12 +2052,37 @@ import logo from "../assets/logo.png";
       line-height: 1.45;
     }
 
-    .heroFooter {
-      margin-top: 24px;
+    .landingPageFooterTrustItem {
+      font-size: 13px;
     }
 
-    .footerText {
-      font-size: 11.5px;
+    .landingPageFooterCtaTitle {
+      font-size: 19px;
+    }
+
+    .landingPageFooterCtaText {
+      font-size: 13px;
+    }
+
+  }
+
+  @keyframes landingPageFooterCtaGlow {
+    0% {
+      box-shadow: 0 10px 26px rgba(7, 8, 12, 0.34), 0 0 0 rgba(139, 124, 247, 0);
+    }
+    45% {
+      box-shadow: 0 14px 30px rgba(10, 11, 17, 0.4), 0 0 28px rgba(139, 124, 247, 0.24);
+    }
+    100% {
+      box-shadow: 0 10px 26px rgba(7, 8, 12, 0.34), 0 0 0 rgba(139, 124, 247, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .landingPageFooterCtaButton {
+      transition: none;
+      transform: none;
+      animation: none !important;
     }
   }
 </style>
@@ -2312,15 +2636,15 @@ import logo from "../assets/logo.png";
 
   // Copy (i18n) from data-attributes on the form (fallback = EN)
   const copy = {
-    successTitle: form?.dataset?.alertSuccessTitle || "You're on the list 🎉",
+    successTitle: form?.dataset?.alertSuccessTitle || "You're on the list",
     successText:
       form?.dataset?.alertSuccessText ||
-      "Thanks for joining. We’ll email you when Easeful is ready.",
+      "Thanks for joining. We'll email you when Easeful is ready.",
 
     alreadyTitle: form?.dataset?.alertAlreadyTitle || "Already on the list",
     alreadyText:
       form?.dataset?.alertAlreadyText ||
-      "This email is already subscribed — you're good.",
+      "This email is already subscribed - you're good.",
 
     errorTitle: form?.dataset?.alertErrorTitle || "Something went wrong",
     errorFallback:
@@ -2397,4 +2721,38 @@ import logo from "../assets/logo.png";
       openAlert(copy.networkTitle, copy.networkText);
     }
   });
+
+  const footerCta = document.querySelector(".landingPageFooterCtaButton");
+  footerCta?.addEventListener("click", (event) => {
+    const link = event.currentTarget;
+    if (!(link instanceof HTMLAnchorElement)) return;
+    const url = new URL(link.href, window.location.href);
+    if (url.pathname !== window.location.pathname) return;
+    event.preventDefault();
+
+    const wishlist = document.querySelector("#wishlist");
+    if (!(wishlist instanceof HTMLElement)) return;
+    wishlist.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    const input = wishlist.querySelector('input[type="email"]');
+    if (input instanceof HTMLInputElement) {
+      window.setTimeout(() => input.focus({ preventScroll: true }), 430);
+    }
+  });
+
+  if ("IntersectionObserver" in window && footerCta instanceof HTMLElement) {
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          footerCta.classList.add("isInView");
+          currentObserver.unobserve(entry.target);
+        }
+      },
+      {
+        threshold: 0.35,
+      },
+    );
+    observer.observe(footerCta);
+  }
 </script>
