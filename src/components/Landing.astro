@@ -436,7 +436,6 @@ import LandingFlow from "./LandingFlow.astro";
 
 <style>
   .page {
-    background: transparent;
     color: var(--color-text);
   }
 
@@ -473,10 +472,7 @@ import LandingFlow from "./LandingFlow.astro";
     inset: 0 20px 0;
     border-radius: 26px;
     pointer-events: none;
-    background:
-      linear-gradient(180deg, rgba(11, 11, 16, 0) 0%, rgba(11, 11, 16, 0.26) 100%),
-      radial-gradient(620px 240px at 78% 0%, rgba(139, 124, 247, 0.08) 0%, transparent 75%);
-    opacity: 0.9;
+
   }
 
   .landingPageFooterInner {
@@ -626,7 +622,7 @@ import LandingFlow from "./LandingFlow.astro";
 
   .heroBg {
     position: absolute;
-    inset: -160px -140px -160px -140px;
+    inset: -160px -140px -320px -140px;
     pointer-events: none;
     background:
       radial-gradient(

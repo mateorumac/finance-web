@@ -5,6 +5,7 @@ type Props = {
 };
 
 const { lang } = Astro.props;
+import scenarioMockup from "../assets/easefulScenarioMockup.png";
 const isHr = lang === "hr";
 
 const copy = isHr
@@ -147,15 +148,16 @@ const copy = isHr
 <section class="landingFlow" aria-label="Post-hero landing flow">
   <div class="landingFlowInner">
     <section class="landingFlowChapter landingFlowChapter2" data-flow-chapter="2">
-      <header class="landingFlowHead" data-reveal-group>
-        <h2 class="landingFlowTitle" data-reveal="item" style="--d: 0ms;">
-          {copy.chapter2Title}
-        </h2>
-        <p class="landingFlowSub" data-reveal="item" style="--d: 90ms;">{copy.chapter2Sub}</p>
-      </header>
-
       <div class="landingFlowChapter2Grid">
-        <div class="landingFlowOutcomeGrid" data-reveal-group>
+        <div class="landingFlowChapter2Left">
+          <header class="landingFlowHead" data-reveal-group>
+            <h2 class="landingFlowTitle" data-reveal="item" style="--d: 0ms;">
+              {copy.chapter2Title}
+            </h2>
+            <p class="landingFlowSub" data-reveal="item" style="--d: 90ms;">{copy.chapter2Sub}</p>
+          </header>
+
+          <div class="landingFlowOutcomeGrid" data-reveal-group>
           {copy.outcomes.map((outcome, idx) => (
             <article class="landingFlowOutcomeCard" data-reveal="item" style={`--d: ${idx * 90}ms;`}>
               <div class="landingFlowIcon" aria-hidden="true">
@@ -187,38 +189,22 @@ const copy = isHr
               <p class="landingFlowCardText">{outcome.body}</p>
             </article>
           ))}
+          </div>
         </div>
 
-        <article class="landingFlowProofCard" data-reveal-group>
-          <header class="landingFlowProofHead">
-            <p class="landingFlowProofTitle" data-reveal="item" style="--d: 30ms;">{copy.proofTitle}</p>
-            <p class="landingFlowProofText" data-reveal="item" style="--d: 110ms;">{copy.proofText}</p>
-          </header>
-
-          <div class="landingFlowProofStats" data-reveal="item" style="--d: 180ms;">
-            <div class="landingFlowProofStat">
-              <span class="landingFlowProofLabel">{copy.proofRunway}</span>
-              <strong class="landingFlowProofValue">14.2 mo</strong>
-            </div>
-            <div class="landingFlowProofStat">
-              <span class="landingFlowProofLabel">{copy.proofZone}</span>
-              <strong class="landingFlowProofValue">{copy.proofZoneValue}</strong>
-            </div>
-            <div class="landingFlowProofStat">
-              <span class="landingFlowProofLabel">{copy.proofDelta}</span>
-              <strong class="landingFlowProofValue">{copy.proofDeltaValue}</strong>
-            </div>
-          </div>
-
-          <div class="landingFlowProofBars" data-reveal="item" style="--d: 260ms;" aria-hidden="true">
-            <span class="landingFlowProofBar"></span>
-            <span class="landingFlowProofBar"></span>
-            <span class="landingFlowProofBar"></span>
-            <span class="landingFlowProofBar"></span>
-            <span class="landingFlowProofBar"></span>
-            <span class="landingFlowProofBar"></span>
-          </div>
-        </article>
+        <div class="landingFlowMockupWrap" data-reveal-group>
+          <img
+            class="landingFlowMockupImg"
+            src={scenarioMockup.src}
+            alt="Easeful scenario results mockup"
+            width={scenarioMockup.width}
+            height={scenarioMockup.height}
+            loading="lazy"
+            decoding="async"
+            data-reveal="item"
+            style="--d: 60ms;"
+          />
+        </div>
       </div>
     </section>
 
@@ -274,12 +260,12 @@ const copy = isHr
 <style>
   .landingFlow {
     position: relative;
-    padding: 54px 20px 44px;
+    padding: 14px 20px 44px;
     background: transparent;
   }
 
   .landingFlow .landingFlowInner {
-    max-width: 1240px;
+    max-width: 1320px;
     margin: 0 auto;
     display: grid;
     gap: 92px;
@@ -318,9 +304,14 @@ const copy = isHr
 
   .landingFlow .landingFlowChapter2Grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr);
-    gap: 18px;
-    align-items: stretch;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .landingFlow .landingFlowChapter2Left {
+    display: grid;
+    gap: 22px;
   }
 
   .landingFlow .landingFlowOutcomeGrid {
@@ -332,19 +323,38 @@ const copy = isHr
   .landingFlow .landingFlowOutcomeCard {
     border-radius: 18px;
     padding: 20px 18px 18px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid transparent;
     background:
       linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%),
       rgba(22, 23, 35, 0.6);
-    box-shadow: 0 18px 42px rgba(2, 3, 8, 0.3);
     display: grid;
     gap: 12px;
+    transition:
+      border-color 340ms ease,
+      background 340ms ease,
+      box-shadow 340ms ease,
+      transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .landingFlow .landingFlowOutcomeCard:hover {
+    border-color: rgba(139, 124, 247, 0.28);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 100%),
+      rgba(24, 25, 40, 0.82);
+    box-shadow: 0 0 18px rgba(139, 124, 247, 0.08);
+    transform: translateY(-3px);
+  }
+
+  .landingFlow .landingFlowOutcomeCard:hover .landingFlowIcon {
+    color: var(--color-primary);
   }
 
   .landingFlow .landingFlowIcon {
     width: 22px;
     height: 22px;
     color: rgba(229, 231, 241, 0.86);
+    transition: color 340ms ease;
   }
 
   .landingFlow .landingFlowIcon svg {
@@ -368,91 +378,21 @@ const copy = isHr
     color: rgba(229, 231, 241, 0.78);
   }
 
-  .landingFlow .landingFlowProofCard {
-    border-radius: 20px;
-    padding: 24px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background:
-      radial-gradient(520px 280px at 84% 12%, rgba(167, 139, 250, 0.16) 0%, transparent 72%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%),
-      rgba(21, 22, 33, 0.68);
-    box-shadow: 0 24px 56px rgba(2, 3, 8, 0.34);
+  .landingFlow .landingFlowMockupWrap {
+    align-self: center;
+    overflow: hidden;
+    max-height: 620px;
     display: grid;
-    gap: 20px;
+    place-items: center;
   }
 
-  .landingFlow .landingFlowProofHead {
-    display: grid;
-    gap: 8px;
+  .landingFlow .landingFlowMockupImg {
+    width: auto;
+    max-width: 100%;
+    max-height: 620px;
+    display: block;
+    object-fit: contain;
   }
-
-  .landingFlow .landingFlowProofTitle {
-    margin: 0;
-    font-size: 13px;
-    letter-spacing: 0.11em;
-    text-transform: uppercase;
-    color: rgba(181, 178, 199, 0.78);
-  }
-
-  .landingFlow .landingFlowProofText {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.62;
-    color: rgba(229, 231, 241, 0.78);
-  }
-
-  .landingFlow .landingFlowProofStats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .landingFlow .landingFlowProofStat {
-    border-radius: 14px;
-    padding: 13px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    background: rgba(15, 15, 23, 0.56);
-    display: grid;
-    gap: 5px;
-  }
-
-  .landingFlow .landingFlowProofLabel {
-    font-size: 11px;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: rgba(181, 178, 199, 0.72);
-  }
-
-  .landingFlow .landingFlowProofValue {
-    font-size: 17px;
-    line-height: 1.24;
-    color: var(--color-text);
-    font-weight: 620;
-  }
-
-  .landingFlow .landingFlowProofBars {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 8px;
-    align-items: end;
-    min-height: 108px;
-    border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    padding: 14px;
-    background: rgba(14, 15, 24, 0.58);
-  }
-
-  .landingFlow .landingFlowProofBar {
-    border-radius: 999px;
-    background: linear-gradient(180deg, rgba(167, 139, 250, 0.64) 0%, rgba(139, 124, 247, 0.24) 100%);
-  }
-
-  .landingFlow .landingFlowProofBar:nth-child(1) { height: 25%; }
-  .landingFlow .landingFlowProofBar:nth-child(2) { height: 38%; }
-  .landingFlow .landingFlowProofBar:nth-child(3) { height: 54%; }
-  .landingFlow .landingFlowProofBar:nth-child(4) { height: 68%; }
-  .landingFlow .landingFlowProofBar:nth-child(5) { height: 58%; }
-  .landingFlow .landingFlowProofBar:nth-child(6) { height: 76%; }
 
   .landingFlow .landingFlowPersonaLayout {
     display: grid;
@@ -508,7 +448,6 @@ const copy = isHr
   .landingFlow .landingFlowPersonaChip[aria-selected="true"] {
     border-color: rgba(167, 139, 250, 0.26);
     color: rgba(242, 244, 250, 0.96);
-    box-shadow: 0 10px 22px rgba(2, 3, 8, 0.28);
     transform: translate3d(0, -1px, 0);
   }
 
@@ -522,7 +461,6 @@ const copy = isHr
       radial-gradient(460px 260px at 80% 8%, rgba(167, 139, 250, 0.14) 0%, transparent 72%),
       linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%),
       rgba(20, 22, 34, 0.72);
-    box-shadow: 0 20px 46px rgba(2, 3, 8, 0.32);
     display: grid;
     gap: 12px;
     align-items: start;
@@ -615,6 +553,10 @@ const copy = isHr
   @media (max-width: 1080px) {
     .landingFlow .landingFlowChapter2Grid {
       grid-template-columns: 1fr;
+    }
+
+    .landingFlow .landingFlowMockupWrap {
+      max-width: 380px;
     }
 
     .landingFlow .landingFlowPersonaLayout {
