@@ -145,14 +145,81 @@ import logo from "../assets/logo.png";
 
         <div class="trustInline reveal" style="--d: 280ms;" aria-label="Trust">
           <div class="trustPills">
-            <span class="pill">{t.pill1}</span>
-            <span class="pill">{t.pill2}</span>
-            <span class="pill">{t.pill3}</span>
+            <span class="pill">
+              <span class="pillIcon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                  <path
+                    d="M3.5 9.5L12 4.8L20.5 9.5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                  <path
+                    d="M4.5 9.5H19.5M5.5 9.5V18.5M9.5 9.5V18.5M14.5 9.5V18.5M18.5 9.5V18.5M4 18.5H20"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                  <path class="pillSlash" d="M3.5 20.5L20.5 3.5"></path>
+                </svg>
+              </span>
+              {t.pill1}
+            </span>
+            <span class="pill">
+              <span class="pillIcon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                  <path
+                    d="M7 3.5H14.5L18 7V20.5H7V3.5Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                  <path
+                    d="M14.5 3.5V7H18M9.5 11H15.5M9.5 14.5H15.5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    opacity="0.62"
+                  ></path>
+                  <path class="pillSlash" d="M3.5 20.5L20.5 3.5"></path>
+                </svg>
+              </span>
+              {t.pill2}
+            </span>
+            <span class="pill">
+              <span class="pillIcon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                  <rect
+                    x="3.5"
+                    y="6"
+                    width="17"
+                    height="12"
+                    rx="2.5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                  ></rect>
+                  <circle cx="8.2" cy="12" r="1.6" fill="currentColor" opacity="0.62"></circle>
+                  <path
+                    d="M12 10H17M12 14H16"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    opacity="0.62"
+                  ></path>
+                  <path class="pillSlash" d="M3.5 20.5L20.5 3.5"></path>
+                </svg>
+              </span>
+              {t.pill3}
+            </span>
           </div>
-          <p class="trustLine">{t.trustLine}</p>
         </div>
 
         <div class="ctaRow reveal" style="--d: 350ms;" id="wishlist">
+          <p class="trustLine">{t.trustLine}</p>
           <form
             class="wishlistForm"
             id="wishlistForm"
@@ -646,9 +713,12 @@ import logo from "../assets/logo.png";
   }
 
   .pill {
-    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 13px;
     color: var(--color-text-secondary);
-    padding: 8px 12px;
+    padding: 9px 14px;
+    white-space: nowrap;
     border-radius: 9999px;
     border: 1px solid rgba(255, 255, 255, 0.06);
     background:
@@ -665,6 +735,30 @@ import logo from "../assets/logo.png";
       box-shadow 620ms cubic-bezier(0.16, 1, 0.3, 1),
       color 620ms cubic-bezier(0.16, 1, 0.3, 1);
     will-change: transform;
+  }
+
+  .pillIcon {
+    display: inline-flex;
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    opacity: 0.85;
+    flex: 0 0 auto;
+  }
+
+  .pillIcon svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    overflow: visible;
+  }
+
+  .pillSlash {
+    stroke: var(--color-primary);
+    stroke-width: 3;
+    stroke-linecap: round;
+    fill: none;
+    filter: drop-shadow(0 0 6px rgba(139, 124, 247, 0.35));
   }
 
   .pill:hover {
@@ -1216,8 +1310,8 @@ import logo from "../assets/logo.png";
     }
 
     .pill {
-      font-size: 11px;
-      padding: 8px 12px;
+      font-size: 12px;
+      padding: 8px 13px;
     }
   }
 
@@ -1307,8 +1401,8 @@ import logo from "../assets/logo.png";
     }
 
     .pill {
-      padding: 9px 16px;
-      font-size: 12.5px;
+      padding: 10px 17px;
+      font-size: 13.5px;
     }
 
     .ctaRow {
@@ -1433,8 +1527,8 @@ import logo from "../assets/logo.png";
     }
 
     .pill {
-      padding: 7px 12px;
-      font-size: 12px;
+      padding: 8px 13px;
+      font-size: 13px;
     }
 
     .trustLine {
@@ -1565,8 +1659,8 @@ import logo from "../assets/logo.png";
     }
 
     .pill {
-      padding: 6px 10px;
-      font-size: 11px;
+      padding: 7px 11px;
+      font-size: 12px;
     }
 
     .trustLine {
@@ -1762,9 +1856,8 @@ import logo from "../assets/logo.png";
   const dotMotion = {
     lerpFactor: 0.12,
   };
-  const progressLineRange = {
-    endCapPx: 8,
-  };
+  const DOT_RADIUS_PX = 4;
+  const END_PAD_PX = 3;
   let dotCurrentY = 0;
   let dotTargetY = 0;
   let dotReady = false;
@@ -1797,44 +1890,48 @@ import logo from "../assets/logo.png";
       !(qaProgressLine instanceof HTMLElement) ||
       heroCards.length === 0
     ) {
-      return false;
+      return null;
     }
 
     const firstCard = heroCards[0];
     const lastCard = heroCards[maxIndex];
-    if (!(firstCard instanceof HTMLElement) || !(lastCard instanceof HTMLElement)) return false;
+    if (!(firstCard instanceof HTMLElement) || !(lastCard instanceof HTMLElement)) return null;
 
     const progressRect = qaProgress.getBoundingClientRect();
-    if (progressRect.height <= 0) return false;
+    if (progressRect.height <= 0) return null;
 
     const firstRect = firstCard.getBoundingClientRect();
     const lastRect = lastCard.getBoundingClientRect();
-    const firstCenterY = firstRect.top + firstRect.height / 2 - progressRect.top;
-    const lastCenterY = lastRect.top + lastRect.height / 2 - progressRect.top;
-    const minCenterY = Math.min(firstCenterY, lastCenterY);
-    const maxCenterY = Math.max(firstCenterY, lastCenterY);
+    const c1 = firstRect.top + firstRect.height / 2 - progressRect.top;
+    const c3 = lastRect.top + lastRect.height / 2 - progressRect.top;
+    const minC = Math.min(c1, c3);
+    const maxC = Math.max(c1, c3);
 
-    const lineStart = clamp(minCenterY - progressLineRange.endCapPx, 0, progressRect.height);
-    const lineEnd = clamp(maxCenterY + progressLineRange.endCapPx, 0, progressRect.height);
-    const lineHeight = Math.max(1, lineEnd - lineStart);
+    const minAllowed = END_PAD_PX + DOT_RADIUS_PX;
+    const maxAllowed = Math.max(minAllowed, progressRect.height - (END_PAD_PX + DOT_RADIUS_PX));
+    const dotMin = clamp(minC, minAllowed, maxAllowed);
+    const dotMax = clamp(maxC, minAllowed, maxAllowed);
+    const lineTop = Math.min(dotMin, dotMax);
+    const lineHeight = Math.max(0, Math.abs(dotMax - dotMin));
 
-    qaProgressLine.style.top = `${lineStart.toFixed(2)}px`;
+    qaProgressLine.style.top = `${lineTop.toFixed(2)}px`;
     qaProgressLine.style.height = `${lineHeight.toFixed(2)}px`;
     qaProgressLine.style.bottom = "auto";
-    return true;
+    return { progressRect, dotMin: lineTop, dotMax: lineTop + lineHeight, lineTop, lineHeight };
   }
 
   function setProgressDotTargetFromActiveCard() {
     if (!(qaProgressLine instanceof HTMLElement) || !(qaProgressDot instanceof HTMLElement)) return;
-    if (!setProgressLineRangeFromCardCenters()) return;
+    const travel = setProgressLineRangeFromCardCenters();
+    if (!travel) return;
     const activeCard = heroCards[activeIndex];
     if (!(activeCard instanceof HTMLElement)) return;
 
     const r = activeCard.getBoundingClientRect();
-    const cardCenterY = r.top + r.height / 2;
-    const lineRect = qaProgressLine.getBoundingClientRect();
-    dotTargetY = clamp(cardCenterY - lineRect.top, 0, lineRect.height);
-    qaProgressDot.style.top = qaProgressLine.style.top || "0px";
+    const cardCenterY = r.top + r.height / 2 - travel.progressRect.top;
+    const dotCenterY = clamp(cardCenterY, travel.dotMin, travel.dotMax);
+    dotTargetY = dotCenterY - travel.lineTop;
+    qaProgressDot.style.top = `${travel.lineTop.toFixed(2)}px`;
 
     if (!dotReady) {
       dotCurrentY = dotTargetY;
