@@ -6,143 +6,212 @@ type Props = {
 
 const { lang } = Astro.props;
 import scenarioMockup from "../assets/easefulScenarioMockup.png";
-const isHr = lang === "hr";
 
-const copy = isHr
-  ? {
-      chapter2Title: "Sto stvarno dobijes",
-      chapter2Sub:
-        "Jasan pregled koji pretvara neizvjesnost u konkretan sljedeci potez.",
-      outcomes: [
-        {
-          title: "Runway",
-          body: "Koliko mjeseci tvoj plan moze izdrzati bez panicnih rezova.",
-        },
-        {
-          title: "Cash Flow",
-          body: "Tocan mjesecni plus ili minus nakon svake odluke koju razmatras.",
-        },
-        {
-          title: "Risk Zone",
-          body: "Trenutak kada ulazis u zutu ili crvenu zonu financijskog rizika.",
-        },
-        {
-          title: "Scenario Compare",
-          body: "Usporedba scenarija prije nego sto se obvezes na jednu opciju.",
-        },
-      ],
-      proofTitle: "Visual Proof",
-      proofText: "Kompaktan prikaz brojki koje najvise utjecu na sljedecu odluku.",
-      proofRunway: "Runway",
-      proofZone: "Zona",
-      proofZoneValue: "Zuta za 4 mj.",
-      proofDelta: "Mjesecna razlika",
-      proofDeltaValue: "+ EUR 320",
-      chapter3Title: "Za koga je ovo",
-      chapter3Sub:
-        "Za ljude koji donose velike odluke i zele mirniji, realan plan.",
-      personas: [
-        {
-          chip: "Selidba",
-          title: "City mover",
-          pain: "Bojim se da ce novi troskovi nakon par mjeseci srusiti plan.",
-          benefit:
-            "Prije odluke vidis realan mjesecni efekt i gdje je sigurna granica.",
-          bullets: ["Usporedba gradova", "Realan mjesecni utjecaj"],
-        },
-        {
-          chip: "Side business",
-          title: "Side-business builder",
-          pain: "Ne mogu procijeniti kako nestabilni prihodi mijenjaju sigurnost.",
-          benefit:
-            "Modeliras sezonalnost i odmah vidis kako se safety margin mijenja.",
-          bullets: ["Scenariji prihoda", "Sezonalnost kroz vrijeme"],
-        },
-        {
-          chip: "Velika odluka",
-          title: "Big life decision maker",
-          pain: "Imam vise opcija, ali nijedna nema cistu financijsku sliku.",
-          benefit:
-            "Jedan fokusiran panel daje jasnu usporedbu i konkretan sljedeci korak.",
-          bullets: ["Jedan fokusirani pogled", "Odmah vidljiv trade-off"],
-        },
-        {
-          chip: "Smanji rizik",
-          title: "Risk reducer",
-          pain: "Ne zelim doci do tocke kada je kasno za korekciju plana.",
-          benefit:
-            "Rano vidis kada ulazis u rizicnu zonu i sto prvo prilagoditi.",
-          bullets: ["Rani signal rizika", "Jasan prioritet korekcije"],
-        },
-      ],
-    }
-  : {
-      chapter2Title: "What you actually get",
-      chapter2Sub:
-        "A clear operating view that turns uncertainty into your next concrete step.",
-      outcomes: [
-        {
-          title: "Runway",
-          body: "How many months your plan can sustain without panic cuts.",
-        },
-        {
-          title: "Cash Flow",
-          body: "Your exact monthly surplus or gap after each decision you test.",
-        },
-        {
-          title: "Risk Zone",
-          body: "The point where your safety margin shifts into yellow or red.",
-        },
-        {
-          title: "Scenario Compare",
-          body: "Side-by-side scenario outcomes before you commit to one path.",
-        },
-      ],
-      proofTitle: "Visual Proof",
-      proofText: "A compact readout of the numbers that actually shape your next move.",
-      proofRunway: "Runway",
-      proofZone: "Zone",
-      proofZoneValue: "Yellow in 4 mo",
-      proofDelta: "Monthly delta",
-      proofDeltaValue: "+ EUR 320",
-      chapter3Title: "Who this is for",
-      chapter3Sub:
-        "For people making decisions with real consequences who want a calmer plan.",
-      personas: [
-        {
-          chip: "City mover",
-          title: "City mover",
-          pain: "I worry the new cost base will break my plan after a few months.",
-          benefit:
-            "Before committing, you see the real monthly impact and your safe boundary.",
-          bullets: ["City-to-city compare", "True monthly impact"],
-        },
-        {
-          chip: "Side-business",
-          title: "Side-business builder",
-          pain: "I cannot estimate how unstable income changes my safety margin.",
-          benefit:
-            "Model seasonality and see how your margin shifts over time.",
-          bullets: ["Income scenario model", "Seasonality timeline"],
-        },
-        {
-          chip: "Big decision",
-          title: "Big life decision maker",
-          pain: "I have options, but none has a clean financial picture.",
-          benefit:
-            "One focused panel gives a clear compare and a concrete next step.",
-          bullets: ["Single focused view", "Immediate trade-off clarity"],
-        },
-        {
-          chip: "Risk reducer",
-          title: "Risk reducer",
-          pain: "I do not want to discover risk when it is already too late.",
-          benefit:
-            "See early warning points and know what to adjust first.",
-          bullets: ["Early risk signal", "Clear adjustment priority"],
-        },
-      ],
-    };
+const copies = {
+  hr: {
+    chapter2Title: "Što stvarno dobiješ",
+    chapter2Sub:
+      "Aplikacija za planiranje odluka koja pokazuje kako se tvoji izbori odražavaju kroz vrijeme prije nego što se obvežeš.",
+    outcomes: [
+      {
+        title: "Runway",
+        body: "Koliko dugo tvoj trenutni plan drži, mjesec po mjesec.",
+      },
+      {
+        title: "Cash Flow",
+        body: "Kako svaka odluka mijenja tvoju mjesečnu bilancu.",
+      },
+      {
+        title: "Risk Zone",
+        body: "Jasni signali kad tvoj plan prelazi iz sigurnog u rizično.",
+      },
+      {
+        title: "Scenario Compare",
+        body: "Usporedi scenarije jedan uz drugi prije nego odabereš put.",
+      },
+    ],
+    proofTitle: "Visual Proof",
+    proofText: "Kompaktan prikaz brojki koje najviše utječu na sljedeću odluku.",
+    proofRunway: "Runway",
+    proofZone: "Zona",
+    proofZoneValue: "Žuta za 4 mj.",
+    proofDelta: "Mjesečna razlika",
+    proofDeltaValue: "+ EUR 320",
+    chapter3Title: "Za koga je ovo",
+    chapter3Sub:
+      "Za ljude koji donose odluke sa stvarnim posljedicama i žele mirniji plan.",
+    personas: [
+      {
+        chip: "Selidba",
+        title: "City mover",
+        pain: "Bojim se da će novi troškovi nakon par mjeseci srušiti plan.",
+        benefit:
+          "Prije odluke vidiš realan mjesečni efekt i gdje je sigurna granica.",
+        bullets: ["Usporedba gradova", "Realan mjesečni utjecaj"],
+      },
+      {
+        chip: "Side business",
+        title: "Side-business builder",
+        pain: "Ne mogu procijeniti kako nestabilni prihodi mijenjaju sigurnost.",
+        benefit:
+          "Modeliraš sezonalnost i odmah vidiš kako se safety margin mijenja.",
+        bullets: ["Scenariji prihoda", "Sezonalnost kroz vrijeme"],
+      },
+      {
+        chip: "Velika odluka",
+        title: "Big life decision maker",
+        pain: "Imam više opcija, ali nijedna nema čistu financijsku sliku.",
+        benefit:
+          "Jedan fokusiran panel daje jasnu usporedbu i konkretan sljedeći korak.",
+        bullets: ["Jedan fokusirani pogled", "Odmah vidljiv trade-off"],
+      },
+      {
+        chip: "Smanji rizik",
+        title: "Risk reducer",
+        pain: "Ne želim doći do točke kada je kasno za korekciju plana.",
+        benefit:
+          "Rano vidiš kada ulaziš u rizičnu zonu i što prvo prilagoditi.",
+        bullets: ["Rani signal rizika", "Jasan prioritet korekcije"],
+      },
+    ],
+  },
+  de: {
+    chapter2Title: "Was du wirklich bekommst",
+    chapter2Sub:
+      "Eine Planungs-App, die zeigt, wie sich deine Entscheidungen im Zeitverlauf auswirken, bevor du dich festlegst.",
+    outcomes: [
+      {
+        title: "Runway",
+        body: "Wie lange dein aktueller Plan Monat für Monat trägt.",
+      },
+      {
+        title: "Cash Flow",
+        body: "Wie jede Entscheidung deine monatliche Bilanz verändert.",
+      },
+      {
+        title: "Risk Zone",
+        body: "Klare Signale, wenn dein Plan von sicher zu riskant wechselt.",
+      },
+      {
+        title: "Scenario Compare",
+        body: "Vergleiche Szenarien nebeneinander, bevor du einen Weg wählst.",
+      },
+    ],
+    proofTitle: "Visual Proof",
+    proofText: "Eine kompakte Übersicht der Zahlen, die deine nächste Entscheidung formen.",
+    proofRunway: "Runway",
+    proofZone: "Zone",
+    proofZoneValue: "Gelb in 4 Mo.",
+    proofDelta: "Monatliche Differenz",
+    proofDeltaValue: "+ EUR 320",
+    chapter3Title: "Für wen ist das",
+    chapter3Sub:
+      "Für Menschen, die Entscheidungen mit echten Konsequenzen treffen und einen ruhigeren Plan wollen.",
+    personas: [
+      {
+        chip: "Umzug",
+        title: "City mover",
+        pain: "Ich befürchte, dass die neuen Kosten meinen Plan nach ein paar Monaten sprengen.",
+        benefit:
+          "Vor der Entscheidung siehst du die echte monatliche Auswirkung und deine sichere Grenze.",
+        bullets: ["Städtevergleich", "Echter monatlicher Einfluss"],
+      },
+      {
+        chip: "Nebenbusiness",
+        title: "Side-business builder",
+        pain: "Ich kann nicht einschätzen, wie instabile Einnahmen meinen Sicherheitspuffer verändern.",
+        benefit:
+          "Modelliere Saisonalität und sieh sofort, wie sich dein Puffer verändert.",
+        bullets: ["Einnahmen-Szenarien", "Saisonalität im Zeitverlauf"],
+      },
+      {
+        chip: "Große Entscheidung",
+        title: "Big life decision maker",
+        pain: "Ich habe mehrere Optionen, aber keine hat ein klares Finanzbild.",
+        benefit:
+          "Ein fokussiertes Panel gibt einen klaren Vergleich und den konkreten nächsten Schritt.",
+        bullets: ["Ein fokussierter Blick", "Sofort sichtbarer Trade-off"],
+      },
+      {
+        chip: "Risiko senken",
+        title: "Risk reducer",
+        pain: "Ich möchte nicht erst dann Risiko entdecken, wenn es schon zu spät ist.",
+        benefit:
+          "Sieh Frühwarnsignale und wisse, was du zuerst anpassen solltest.",
+        bullets: ["Frühes Risikosignal", "Klare Anpassungspriorität"],
+      },
+    ],
+  },
+  en: {
+    chapter2Title: "What you actually get",
+    chapter2Sub:
+      "A decision-planning app that shows how your choices play out over time before you commit.",
+    outcomes: [
+      {
+        title: "Runway",
+        body: "How long your current plan holds month by month.",
+      },
+      {
+        title: "Cash Flow",
+        body: "How each decision changes your monthly balance.",
+      },
+      {
+        title: "Risk Zone",
+        body: "Clear signals when your plan moves from safe to risky.",
+      },
+      {
+        title: "Scenario Compare",
+        body: "Compare scenarios side by side before choosing a path.",
+      },
+    ],
+    proofTitle: "Visual Proof",
+    proofText: "A compact readout of the numbers that actually shape your next move.",
+    proofRunway: "Runway",
+    proofZone: "Zone",
+    proofZoneValue: "Yellow in 4 mo",
+    proofDelta: "Monthly delta",
+    proofDeltaValue: "+ EUR 320",
+    chapter3Title: "Who this is for",
+    chapter3Sub:
+      "For people making decisions with real consequences who want a calmer plan.",
+    personas: [
+      {
+        chip: "City mover",
+        title: "City mover",
+        pain: "I worry the new cost base will break my plan after a few months.",
+        benefit:
+          "Before committing, you see the real monthly impact and your safe boundary.",
+        bullets: ["City-to-city compare", "True monthly impact"],
+      },
+      {
+        chip: "Side-business",
+        title: "Side-business builder",
+        pain: "I cannot estimate how unstable income changes my safety margin.",
+        benefit:
+          "Model seasonality and see how your margin shifts over time.",
+        bullets: ["Income scenario model", "Seasonality timeline"],
+      },
+      {
+        chip: "Big decision",
+        title: "Big life decision maker",
+        pain: "I have options, but none has a clean financial picture.",
+        benefit:
+          "One focused panel gives a clear compare and a concrete next step.",
+        bullets: ["Single focused view", "Immediate trade-off clarity"],
+      },
+      {
+        chip: "Risk reducer",
+        title: "Risk reducer",
+        pain: "I do not want to discover risk when it is already too late.",
+        benefit:
+          "See early warning points and know what to adjust first.",
+        bullets: ["Early risk signal", "Clear adjustment priority"],
+      },
+    ],
+  },
+};
+
+const copy = copies[lang] || copies.en;
 ---
 
 <section class="landingFlow" aria-label="Post-hero landing flow">
