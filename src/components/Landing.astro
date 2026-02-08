@@ -58,8 +58,6 @@ import LandingFlow from "./LandingFlow.astro";
 
 <main class="page">
   <section class="hero" aria-label="Hero">
-    <div class="heroBg" aria-hidden="true"></div>
-
     <header class="topbar">
       <a
         class="brand reveal"
@@ -399,11 +397,72 @@ import LandingFlow from "./LandingFlow.astro";
 
 <style>
   .page {
+    position: relative;
     color: var(--color-text);
+  }
+
+  .page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      /* Hero zone — toned-down top-left */
+      radial-gradient(
+        860px 480px at 16% 1.5%,
+        rgba(139, 124, 247, 0.16) 0%,
+        rgba(139, 124, 247, 0.05) 48%,
+        transparent 76%
+      ),
+      /* Hero zone — toned-down top-right */
+      radial-gradient(
+        720px 460px at 84% 3%,
+        rgba(167, 139, 250, 0.12) 0%,
+        rgba(167, 139, 250, 0.04) 48%,
+        transparent 76%
+      ),
+      /* Mid-page left accent — near "What you actually get" */
+      radial-gradient(
+        700px 500px at 12% 32%,
+        rgba(139, 124, 247, 0.07) 0%,
+        transparent 72%
+      ),
+      /* Mid-page right accent — near mockup area */
+      radial-gradient(
+        600px 440px at 78% 38%,
+        rgba(167, 139, 250, 0.055) 0%,
+        transparent 70%
+      ),
+      /* Center transition — between sections */
+      radial-gradient(
+        900px 520px at 50% 52%,
+        rgba(139, 124, 247, 0.045) 0%,
+        transparent 68%
+      ),
+      /* Lower-left — near "Who this is for" */
+      radial-gradient(
+        640px 420px at 22% 68%,
+        rgba(167, 139, 250, 0.05) 0%,
+        transparent 70%
+      ),
+      /* Lower-right subtle fill */
+      radial-gradient(
+        560px 380px at 74% 74%,
+        rgba(139, 124, 247, 0.04) 0%,
+        transparent 68%
+      ),
+      /* Footer zone — centered, very soft */
+      radial-gradient(
+        800px 400px at 50% 92%,
+        rgba(139, 124, 247, 0.05) 0%,
+        transparent 72%
+      );
   }
 
   .hero {
     position: relative;
+    z-index: 1;
     display: grid;
     grid-template-rows: auto 1fr;
     height: auto;
@@ -559,7 +618,6 @@ import LandingFlow from "./LandingFlow.astro";
   /* Bottom — copyright right-aligned */
   .landingPageFooterBottom {
     padding-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.04);
   }
 
   .landingPageFooterCopy {
@@ -569,31 +627,6 @@ import LandingFlow from "./LandingFlow.astro";
     text-align: center;
   }
 
-  .heroBg {
-    position: absolute;
-    inset: -160px -140px -320px -140px;
-    pointer-events: none;
-    background:
-      radial-gradient(
-        980px 560px at 18% -8%,
-        rgba(139, 124, 247, 0.32) 0%,
-        rgba(139, 124, 247, 0.1) 46%,
-        transparent 74%
-      ),
-      radial-gradient(
-        820px 560px at 82% 10%,
-        rgba(167, 139, 250, 0.22) 0%,
-        rgba(167, 139, 250, 0.07) 46%,
-        transparent 74%
-      ),
-      radial-gradient(
-        980px 720px at 50% 118%,
-        rgba(139, 124, 247, 0.1) 0%,
-        transparent 68%
-      );
-    filter: none;
-    opacity: 0.92;
-  }
 
   .topbar {
     position: relative;
@@ -1702,18 +1735,33 @@ import LandingFlow from "./LandingFlow.astro";
     }
 
     .landingPageFooterTrustBar {
-      gap: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
       padding-bottom: 20px;
+    }
+
+    .landingPageFooterTrustItem {
+      flex-direction: column;
+      gap: 6px;
+      text-align: center;
+      justify-self: center;
+    }
+
+    .landingPageFooterTrustItem span:not(.landingPageFooterIcon) {
+      max-width: 10ch;
     }
 
     .landingPageFooterCtaRow {
       grid-template-columns: 1fr;
       gap: 18px;
       padding: 22px 0;
+      justify-items: center;
+      text-align: center;
     }
 
     .landingPageFooterCtaButton {
-      justify-self: start;
+      justify-self: center;
     }
 
     .landingPageFooterCopy {
