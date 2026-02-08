@@ -1,6 +1,6 @@
 ﻿---
 type Props = {
-  lang?: "en" | "hr";
+  lang?: "en" | "hr" | "de";
   title?: string;
   description?: string;
   canonicalPath?: string;
@@ -19,6 +19,7 @@ const canonicalUrl =
 
 const altEn = site ? new URL("/en/", site).toString() : "/en/";
 const altHr = site ? new URL("/hr/", site).toString() : "/hr/";
+const altDe = site ? new URL("/de/", site).toString() : "/de/";
 
 const ogImage = site
   ? new URL("/og-image.png", site).toString()
@@ -78,7 +79,34 @@ const faqHr = [
   },
 ];
 
-const faq = lang === "hr" ? faqHr : faqEn;
+const faqDe = [
+  {
+    q: "Kann ich es mir leisten, meinen Job zu kündigen?",
+    a: "Easeful hilft dir einzuschätzen, wie lange deine Ersparnisse reichen, wie sich dein Cashflow nach einer Kündigung verändert und welche Anpassungen finanzielles Risiko senken.",
+  },
+  {
+    q: "Was, wenn ich in eine andere Stadt ziehe?",
+    a: "Vergleiche Miete, Lebenshaltungskosten und Einkommensszenarien, um die tatsächliche monatliche Auswirkung vor dem Umzug zu verstehen.",
+  },
+  {
+    q: "Sollte ich ein Nebenbusiness starten?",
+    a: "Modelliere zusätzliche Einnahmen, Saisonalität und Unsicherheit, um zu sehen, wie sich dein finanzieller Sicherheitspuffer im Zeitverlauf verändert.",
+  },
+  {
+    q: "Kann ich mir den Kauf einer Wohnung leisten?",
+    a: "Verstehe langfristige Bezahlbarkeit, Cashflow-Auswirkungen und Risiko, bevor du dich auf eine Finanzierung festlegst.",
+  },
+  {
+    q: "Kann ich mir ein Auto leisten?",
+    a: "Sieh, wie Kauf oder Leasing eines Autos deine monatlichen Ausgaben und deinen finanziellen Runway beeinflusst.",
+  },
+  {
+    q: "Wie lange reichen meine Ersparnisse?",
+    a: "Berechne deinen finanziellen Runway anhand aktueller Ausgaben, Einnahmen und verschiedener Lebensszenarien.",
+  },
+];
+
+const faq = lang === "hr" ? faqHr : lang === "de" ? faqDe : faqEn;
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -121,6 +149,7 @@ const faqJsonLd = {
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <link rel="alternate" hreflang="en" href={altEn} />
     <link rel="alternate" hreflang="hr" href={altHr} />
+    <link rel="alternate" hreflang="de" href={altDe} />
     <link rel="alternate" hreflang="x-default" href={altEn} />
 
     <meta property="og:title" content={title} />

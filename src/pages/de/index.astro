@@ -1,0 +1,57 @@
+﻿---
+import Layout from "../../layouts/Layout.astro";
+import Landing from "../../components/Landing.astro";
+
+const t = {
+  brand: "Easeful",
+  headline: "Kannst du dir große Entscheidungen im Leben leisten?",
+  subheadline:
+    "Sieh, wie lange dein Geld reicht, wie sich deine monatliche Realität verändert und wo Risiko beginnt.",
+
+  wishlist: "Warteliste",
+  join: "Zur Warteliste",
+  placeholder: "du@email.com",
+  microcopy: "Früher Zugang • Datenschutz zuerst • Kein Spam",
+
+  pill1: "Keine Bankverbindungen",
+  pill2: "Keine persönlichen Dokumente",
+  pill3: "Keine Ausweisfotos",
+  trustLine:
+    "Hier verfolgst du keine Ausgaben. Du erkundest Szenarien und siehst ihre tatsächliche Wirkung im Zeitverlauf.",
+
+  q1Title: "Kann ich es mir leisten, meinen Job zu kündigen?",
+  q1Body:
+    "Sieh, wie lange deine Ersparnisse dich tragen und welche Veränderungen deinen Runway verbessern.",
+  q2Title: "Was, wenn ich in eine andere Stadt ziehe?",
+  q2Body:
+    "Vergleiche Szenarien nebeneinander, berücksichtige Miete und Lebenshaltungskosten und sieh die echte monatliche Auswirkung, bevor du dich entscheidest.",
+  q3Title: "Sollte ich ein Nebenbusiness starten?",
+  q3Body:
+    "Modelliere zusätzliche Einnahmen, Saisonalität und Unsicherheit und sieh, wie sich dein Sicherheitspuffer Monat für Monat verändert.",
+
+  footer: "Easeful. Mit Sorgfalt entwickelt.",
+  langLabel: "Sprache",
+  langEn: "Eng",
+  langHr: "Hrv",
+  alertSuccessTitle: "Du bist auf der Liste 🎉",
+  alertSuccessText:
+    "Danke für deine Anmeldung. Wir schicken dir eine E-Mail, sobald Easeful bereit ist.",
+  alertAlreadyTitle: "Bereits auf der Liste",
+  alertAlreadyText: "Diese E-Mail ist bereits eingetragen — alles gut.",
+  alertErrorTitle: "Etwas ist schiefgelaufen",
+  alertErrorFallback: "Bitte versuche es in einem Moment erneut.",
+  alertNetworkTitle: "Netzwerkfehler",
+  alertNetworkText: "Bitte versuche es erneut.",
+  alertOk: "OK",
+};
+
+const title =
+  "Kann ich meinen Job kündigen oder umziehen? Finanzielle Klarheit für Lebensentscheidungen – Easeful";
+
+const description =
+  "Easeful hilft dir, finanziellen Runway, Cashflow und Risiko vor großen Lebensentscheidungen wie Kündigung, Umzug oder dem Start eines Nebenbusiness zu verstehen.";
+---
+
+<Layout lang="de" title={title} description={description} canonicalPath="/de/">
+  <Landing lang="de" t={t} />
+</Layout>
