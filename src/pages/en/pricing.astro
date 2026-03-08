@@ -3,7 +3,8 @@ import Layout from "../../layouts/Layout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import PricingCards from "../../components/PricingCards.astro";
-import scenariosMockup from "../../assets/easefulScenariosScreenMockup.png";
+import scenariosMockup from "../../assets/mockups/easeful-compare.webp";
+import snapshotMockup from "../../assets/mockups/easeful-pdf-export.webp";
 
 const title = "Pricing – Easeful";
 const description =
@@ -103,7 +104,7 @@ const upgradeReasons = [
     <!-- ── Why people upgrade ── -->
     <section class="whyUpgrade reveal" aria-label="Why people upgrade to Pro">
       <div class="sectionInner">
-        <p class="whyUpgradeEyebrow">Why people upgrade</p>
+        <p class="whyUpgradeEyebrow">Why upgrade</p>
         <div class="whyUpgradeGrid">
           {upgradeReasons.map((reason) => (
             <div class="whyUpgradeItem">
@@ -228,26 +229,56 @@ const upgradeReasons = [
     </section>
 
     <!-- ── Product preview ── -->
-    <section class="preview reveal" aria-label="Product preview">
+    <section class="preview" aria-label="Product preview">
       <div class="sectionInner">
-        <div class="previewInner">
-          <p class="previewEyebrow">See it in action</p>
-          <h2 class="previewTitle">Every option, visible at once</h2>
-          <p class="previewSub">
-            Compare multiple financial scenarios side by side before you decide.
-            Pro gives you the full picture.
-          </p>
-          <div class="previewFrame">
-            <img
-              class="previewImg"
-              src={scenariosMockup.src}
-              alt="Easeful scenarios screen showing side-by-side financial comparison"
-              width={scenariosMockup.width}
-              height={scenariosMockup.height}
-              loading="lazy"
-              decoding="async"
-            />
+        <div class="previewContent">
+
+          <!-- Block 1: Compare scenarios — text left, mockup right -->
+          <div class="previewBlock reveal">
+            <div class="previewBlockText">
+              <p class="previewEyebrow">See it in action</p>
+              <h2 class="previewBlockTitle">Every option, visible at once</h2>
+              <p class="previewBlockSub">
+                Compare multiple financial scenarios side by side before you
+                decide. Pro gives you the full picture.
+              </p>
+            </div>
+            <div class="previewBlockMedia">
+              <img
+                class="previewBlockImg"
+                src={scenariosMockup.src}
+                alt="Easeful scenarios screen showing side-by-side financial comparison"
+                width={scenariosMockup.width}
+                height={scenariosMockup.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
           </div>
+
+          <!-- Block 2: PDF export — image left, text right -->
+          <div class="previewBlock previewBlock--reverse reveal">
+            <div class="previewBlockText">
+              <p class="previewEyebrow">PDF export</p>
+              <h2 class="previewBlockTitle">Take your plan anywhere</h2>
+              <p class="previewBlockSub">
+                Export any snapshot as a clean PDF. Share it with a partner,
+                advisor, or keep it for reference whenever you need it.
+              </p>
+            </div>
+            <div class="previewBlockMedia">
+              <img
+                class="previewBlockImg"
+                src={snapshotMockup.src}
+                alt="Easeful snapshot export preview"
+                width={snapshotMockup.width}
+                height={snapshotMockup.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -268,11 +299,16 @@ const upgradeReasons = [
           <a class="btn btn--primary btn--lg" href="/en/billing/checkout">Start with Pro</a>
           <a class="btn btn--ghost" href="/en/">Try free first</a>
         </div>
-        <p class="finalCtaMicro">Start free · Upgrade anytime · Cancel anytime · Secure checkout by Stripe</p>
+        <p class="finalCtaMicro">Start free · Upgrade anytime · Cancel anytime</p>
       </div>
     </section>
 
-    <SiteFooter />
+    <SiteFooter
+      footerCtaTitle="Ready to upgrade?"
+      footerCtaText="Unlimited scenarios, PDF export, and side-by-side comparison."
+      ctaLabel="Get Pro"
+      ctaHref="/en/billing/checkout"
+    />
 
   </main>
 </Layout>
@@ -503,6 +539,8 @@ const upgradeReasons = [
     padding: 32px 28px;
     display: flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
     gap: 10px;
     transition: background 220ms ease;
   }
@@ -772,11 +810,28 @@ const upgradeReasons = [
     padding: 0 0 80px;
   }
 
-  .previewInner {
+  .previewContent {
     display: flex;
     flex-direction: column;
+    gap: 72px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .previewBlock {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
     align-items: center;
-    text-align: center;
+  }
+
+  .previewBlock--reverse .previewBlockMedia {
+    order: -1;
+  }
+
+  .previewBlockText {
+    display: flex;
+    flex-direction: column;
   }
 
   .previewEyebrow {
@@ -789,8 +844,8 @@ const upgradeReasons = [
     margin: 0 0 16px;
   }
 
-  .previewTitle {
-    font-size: clamp(1.5rem, 3vw, 2rem);
+  .previewBlockTitle {
+    font-size: clamp(1.375rem, 2.5vw, 1.875rem);
     font-weight: 600;
     letter-spacing: -0.025em;
     color: var(--color-text);
@@ -798,23 +853,19 @@ const upgradeReasons = [
     line-height: 1.2;
   }
 
-  .previewSub {
+  .previewBlockSub {
     font-size: 1rem;
     color: var(--color-text-secondary);
     line-height: 1.65;
-    max-width: 420px;
-    margin: 0 0 40px;
+    margin: 0;
   }
 
-  .previewFrame {
-    width: 100%;
-    max-width: 560px;
+  .previewBlockMedia {
     border-radius: var(--radius-lg);
     overflow: hidden;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
   }
 
-  .previewImg {
+  .previewBlockImg {
     display: block;
     width: 100%;
     height: auto;
@@ -827,7 +878,6 @@ const upgradeReasons = [
     z-index: 1;
     text-align: center;
     padding: 100px 20px 120px;
-    overflow: hidden;
   }
 
   .finalCtaBg {
@@ -927,6 +977,12 @@ const upgradeReasons = [
     .trustGrid { grid-template-columns: repeat(2, 1fr); }
     .faqList { grid-template-columns: 1fr; }
     .finalCtaActions { flex-direction: column; align-items: center; }
+    .previewContent { gap: 48px; }
+    .previewBlock {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .previewBlock--reverse .previewBlockMedia { order: 0; }
   }
 
   @media (max-width: 480px) {
@@ -937,7 +993,7 @@ const upgradeReasons = [
 <script>
   // ── Reveal on scroll ──────────────────────────────────────────────────────
   const revealEls = document.querySelectorAll(
-    ".whyUpgrade.reveal, .comparison.reveal, .trust.reveal, .faq .reveal, .preview.reveal, .finalCta.reveal"
+    ".whyUpgrade.reveal, .comparison.reveal, .trust.reveal, .faq .reveal, .previewBlock.reveal, .finalCta.reveal"
   );
 
   if (revealEls.length > 0) {

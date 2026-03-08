@@ -9,6 +9,7 @@ type Props = {
   ctaLabel?: string;
   ctaHref?: string;
   copyright?: string;
+  showCta?: boolean;
 };
 
 const {
@@ -21,6 +22,7 @@ const {
   ctaLabel = "Notify me",
   ctaHref = "#wishlist",
   copyright = "Easeful. Built with care.",
+  showCta = true,
 } = Astro.props;
 ---
 
@@ -60,15 +62,19 @@ const {
       </li>
     </ul>
 
-    <div class="siteFooterDivider footerReveal" style="--d: 100ms;" aria-hidden="true"></div>
+    {showCta && (
+      <>
+        <div class="siteFooterDivider footerReveal" style="--d: 100ms;" aria-hidden="true"></div>
 
-    <div class="siteFooterCtaRow footerReveal" style="--d: 200ms;">
-      <div class="siteFooterCtaCopy">
-        <p class="siteFooterCtaTitle">{footerCtaTitle}</p>
-        <p class="siteFooterCtaText">{footerCtaText}</p>
-      </div>
-      <a class="siteFooterCtaButton" href={ctaHref}>{ctaLabel}</a>
-    </div>
+        <div class="siteFooterCtaRow footerReveal" style="--d: 200ms;">
+          <div class="siteFooterCtaCopy">
+            <p class="siteFooterCtaTitle">{footerCtaTitle}</p>
+            <p class="siteFooterCtaText">{footerCtaText}</p>
+          </div>
+          <a class="siteFooterCtaButton" href={ctaHref}>{ctaLabel}</a>
+        </div>
+      </>
+    )}
 
     <div class="siteFooterBottom">
       <p class="siteFooterCopy">&#169; 2026 {copyright}</p>

@@ -2,7 +2,22 @@
 // Pricing cards — English only. Used on /en/pricing and the landing page.
 ---
 
-<section class="cards" aria-label="Pricing plans" data-pricing-cards>
+<section class="cards" aria-label="Pricing plans" data-pricing-cards data-billing="annual">
+
+  <!-- Billing toggle -->
+  <div class="billingToggleWrap">
+    <div class="billingToggle" role="group" aria-label="Billing period" data-billing-toggle>
+      <div class="billingSlider" aria-hidden="true"></div>
+      <button class="billingBtn" data-plan="monthly" type="button" aria-pressed="false">
+        Monthly
+      </button>
+      <button class="billingBtn" data-plan="annual" type="button" aria-pressed="true">
+        Annual
+        <span class="billingBtnBadge">Save 20%</span>
+      </button>
+    </div>
+  </div>
+
   <div class="cardsGrid">
 
     <!-- Free -->
@@ -51,9 +66,23 @@
       <div class="proBadge">Most value</div>
       <div class="cardHeader">
         <span class="planName">Pro</span>
-        <div class="planPrice">
-          <span class="priceAmount">$9</span>
-          <span class="pricePer">/ month</span>
+        <div class="priceBlockWrap">
+          <!-- Annual price (default) -->
+          <div class="priceBlock" data-annual>
+            <div class="planPrice">
+              <span class="priceAmount">79,99 €</span>
+              <span class="pricePer">/ year</span>
+              <span class="priceSave">Save 16 €</span>
+            </div>
+            <p class="priceEquiv">≈ 6,67 € / month billed annually</p>
+          </div>
+          <!-- Monthly price -->
+          <div class="priceBlock" data-monthly>
+            <div class="planPrice">
+              <span class="priceAmount">7,99 €</span>
+              <span class="pricePer">/ month</span>
+            </div>
+          </div>
         </div>
         <p class="planDesc">For anyone making serious financial decisions.</p>
       </div>
@@ -81,26 +110,37 @@
       </ul>
       <div class="proExtras">
         <div class="proExtra">
-          <span class="proExtraIcon" aria-hidden="true">⚡</span>
+          <span class="proExtraIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+              <path d="M5 14.5V12a7 7 0 0 1 14 0v2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <rect x="3.5" y="14" width="3" height="5" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="17.5" y="14" width="3" height="5" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </span>
           Priority support
         </div>
         <div class="proExtra">
-          <span class="proExtraIcon" aria-hidden="true">✦</span>
-          Early access to premium tools
+          <span class="proExtraIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+              <path d="M12 2.5l2.4 7.2h7.6l-6.2 4.5 2.4 7.2L12 17l-6.2 4.4 2.4-7.2L2 9.7h7.6L12 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          Early access to new features
         </div>
         <div class="proExtra">
-          <span class="proExtraIcon" aria-hidden="true">◈</span>
-          Future advanced features
+          <span class="proExtraIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" focusable="false">
+              <path d="M12 3.5L21 8.5L12 13.5L3 8.5L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M3 13.5L12 18.5L21 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          Future advanced tools
         </div>
       </div>
       <div class="cardFooter">
         <a class="btn btn--primary" href="/en/billing/checkout">Upgrade to Pro</a>
         <div class="trustMicro">
-          <span class="trustDot" aria-hidden="true"></span>
           Cancel anytime
-          <span class="trustSep" aria-hidden="true">·</span>
-          <span class="trustDot" aria-hidden="true"></span>
-          Secure checkout by Stripe
         </div>
       </div>
     </div>
@@ -198,6 +238,104 @@
     line-height: 1.5;
   }
 
+  /* ── Billing toggle ── */
+  .billingToggleWrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+
+  /* No outer pill — just a position context for the sliding pill */
+  .billingToggle {
+    position: relative;
+    display: inline-flex;
+    gap: 0;
+  }
+
+  /* The single sliding purple pill */
+  .billingSlider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+    box-shadow: 0 0 18px rgba(139, 124, 247, 0.3);
+    transition: left 240ms cubic-bezier(0.2, 0.8, 0.2, 1), width 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .billingBtn {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    background: none;
+    border: none;
+    border-radius: var(--radius-full);
+    padding: 8px 20px;
+    cursor: pointer;
+    transition: color 200ms ease;
+    white-space: nowrap;
+  }
+
+  /* Active text on top of the purple pill */
+  .billingBtn--active {
+    color: #fff;
+  }
+
+  .billingBtnBadge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--color-primary);
+    background: rgba(139, 124, 247, 0.12);
+    border-radius: var(--radius-full);
+    padding: 2px 8px;
+    transition: color 200ms ease, background 200ms ease;
+  }
+
+  /* Badge adapts to sit on the purple pill when Annual is active */
+  .billingBtn--active .billingBtnBadge {
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  /* ── Pro dual-price blocks ── */
+  .priceBlockWrap {
+    margin-bottom: 10px;
+  }
+
+  /* planPrice inside priceBlockWrap: no margin — priceEquiv provides gap, wrapper provides bottom */
+  .priceBlockWrap .planPrice {
+    margin-bottom: 0;
+  }
+
+  .priceEquiv {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    margin: 3px 0 0;
+    line-height: 1.4;
+  }
+
+  .priceSave {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--color-primary);
+    background: rgba(139, 124, 247, 0.12);
+    border-radius: var(--radius-full);
+    padding: 3px 10px;
+    margin-left: 8px;
+  }
+
   /* ── Feature list ── */
   .featureList {
     list-style: none;
@@ -205,7 +343,7 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 16px;
   }
 
   .featureItem {
@@ -262,10 +400,19 @@
   }
 
   .proExtraIcon {
-    font-size: 0.75rem;
-    opacity: 0.8;
-    width: 18px;
-    text-align: center;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.85;
+  }
+
+  .proExtraIcon svg {
+    width: 16px;
+    height: 16px;
+    display: block;
   }
 
   /* ── Card footer ── */
@@ -394,4 +541,88 @@
     );
     revealEls.forEach((el) => observer.observe(el));
   }
+
+  // Billing toggle with sliding pill
+  const section = document.querySelector("[data-pricing-cards]");
+  const slider = section?.querySelector<HTMLElement>(".billingSlider");
+  const toggleBtns = section
+    ? Array.from(section.querySelectorAll<HTMLButtonElement>("[data-billing-toggle] [data-plan]"))
+    : [];
+
+  // Hide the monthly block on load — annual is default
+  const monthlyBlock = section?.querySelector<HTMLElement>(".priceBlock[data-monthly]");
+  if (monthlyBlock) monthlyBlock.style.display = "none";
+
+  function moveSlider(activeBtn: HTMLButtonElement) {
+    if (!slider) return;
+    slider.style.left = activeBtn.offsetLeft + "px";
+    slider.style.width = activeBtn.offsetWidth + "px";
+  }
+
+  // Position slider on load without transition
+  const initialActive = toggleBtns.find((b) => b.getAttribute("aria-pressed") === "true");
+  if (initialActive && slider) {
+    slider.style.transition = "none";
+    moveSlider(initialActive);
+    requestAnimationFrame(() => { slider.style.transition = ""; });
+  }
+
+  const FADE = 180;
+
+  function switchPrice(newPlan: string) {
+    if (!section) return;
+    const currentPlan = section.getAttribute("data-billing") || "annual";
+    if (currentPlan === newPlan) return;
+
+    const oldBlock = section.querySelector<HTMLElement>(`.priceBlock[data-${currentPlan}]`);
+    const newBlock = section.querySelector<HTMLElement>(`.priceBlock[data-${newPlan}]`);
+    if (!oldBlock || !newBlock) return;
+
+    // Fade out the visible block
+    oldBlock.style.transition = `opacity ${FADE}ms ease, transform ${FADE}ms ease`;
+    oldBlock.style.opacity = "0";
+    oldBlock.style.transform = newPlan === "annual" ? "translateY(4px)" : "translateY(-4px)";
+
+    setTimeout(() => {
+      // Swap: hide old, reveal new at opacity 0
+      oldBlock.style.display = "none";
+      oldBlock.style.transition = "";
+      oldBlock.style.opacity = "";
+      oldBlock.style.transform = "";
+
+      newBlock.style.display = "block";
+      newBlock.style.transition = "none";
+      newBlock.style.opacity = "0";
+      newBlock.style.transform = newPlan === "annual" ? "translateY(-4px)" : "translateY(4px)";
+      section.setAttribute("data-billing", newPlan);
+
+      // Force layout, then animate in
+      newBlock.getBoundingClientRect();
+      newBlock.style.transition = `opacity ${FADE}ms ease, transform ${FADE}ms ease`;
+      newBlock.style.opacity = "";
+      newBlock.style.transform = "";
+
+      setTimeout(() => { newBlock.style.transition = ""; }, FADE);
+    }, FADE);
+  }
+
+  toggleBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const plan = btn.getAttribute("data-plan");
+      if (!plan || !section) return;
+
+      // Update button states immediately
+      toggleBtns.forEach((b) => {
+        const isActive = b === btn;
+        b.classList.toggle("billingBtn--active", isActive);
+        b.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+
+      // Slide the pill immediately
+      moveSlider(btn);
+
+      // Crossfade the price display
+      switchPrice(plan);
+    });
+  });
 </script>
