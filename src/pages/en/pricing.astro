@@ -1,0 +1,989 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import logo from "../../assets/logo.png";
+
+const title = "Pricing – Easeful";
+const description =
+  "Simple, transparent pricing. Start free and upgrade to Pro for unlimited financial planning scenarios, PDF export, and side-by-side comparison.";
+
+const features = [
+  { label: "Snapshots",              free: "1",          pro: "Unlimited" },
+  { label: "Scenarios per snapshot", free: "3",          pro: "Unlimited" },
+  { label: "PDF export",             free: false,        pro: true        },
+  { label: "Scenario comparison",    free: false,        pro: true        },
+  { label: "History access",         free: true,         pro: true        },
+];
+
+const faqs = [
+  {
+    q: "How does billing work?",
+    a: "Easeful Pro is a monthly subscription billed through Stripe. You are charged once per billing cycle with no hidden fees.",
+  },
+  {
+    q: "Can I cancel anytime?",
+    a: "Yes. You can cancel your subscription at any time from your account settings. There are no cancellation fees.",
+  },
+  {
+    q: "What happens after cancellation?",
+    a: "Your Pro access continues until the end of the current billing period. After that your account moves to the Free plan.",
+  },
+  {
+    q: "Will I keep access until the end of the billing period?",
+    a: "Yes. Cancelling stops future charges but does not end your current paid period early.",
+  },
+  {
+    q: "Where can I manage my subscription?",
+    a: "You can manage your plan, update payment details, and view invoices directly from the billing section in your account settings.",
+  },
+];
+---
+
+<Layout
+  lang="en"
+  title={title}
+  description={description}
+  canonicalPath="/en/pricing/"
+>
+  <main class="page">
+
+    <!-- ── Topbar ── -->
+    <header class="topbar">
+      <a class="brand" href="/en/" aria-label="Easeful home">
+        <img class="brandIcon" src={logo.src} alt="Easeful" width="32" height="32" />
+        <span class="brandText">Easeful</span>
+      </a>
+      <a class="navLink" href="/en/">← Back to home</a>
+    </header>
+
+    <!-- ── Hero ── -->
+    <section class="hero" aria-label="Pricing hero">
+      <div class="heroBg" aria-hidden="true">
+        <div class="heroBgGlow heroBgGlow--1"></div>
+        <div class="heroBgGlow heroBgGlow--2"></div>
+      </div>
+      <div class="heroContent reveal">
+        <div class="heroBadge">Pricing</div>
+        <h1 class="heroHeadline">Choose the plan that<br />fits your decisions</h1>
+        <p class="heroSub">
+          Easeful helps you plan financial decisions with clarity — from whether
+          you can quit your job to whether a move makes sense. Start free and
+          upgrade when you need more.
+        </p>
+        <a class="btn btn--primary" href="/en/billing/checkout">Get Pro</a>
+      </div>
+    </section>
+
+    <!-- ── Pricing cards ── -->
+    <section class="cards" aria-label="Pricing plans">
+      <div class="cardsGrid">
+
+        <!-- Free -->
+        <div class="card reveal" style="--d: 0ms;">
+          <div class="cardHeader">
+            <span class="planName">Free</span>
+            <div class="planPrice">
+              <span class="priceAmount">$0</span>
+              <span class="pricePer">forever</span>
+            </div>
+            <p class="planDesc">Get started and explore what Easeful can do.</p>
+          </div>
+          <ul class="featureList" aria-label="Free plan features">
+            <li class="featureItem featureItem--included">
+              <span class="featureCheck" aria-hidden="true"></span>
+              1 snapshot
+            </li>
+            <li class="featureItem featureItem--included">
+              <span class="featureCheck" aria-hidden="true"></span>
+              Up to 3 scenarios per snapshot
+            </li>
+            <li class="featureItem featureItem--included">
+              <span class="featureCheck" aria-hidden="true"></span>
+              Basic decision planning
+            </li>
+            <li class="featureItem featureItem--included">
+              <span class="featureCheck" aria-hidden="true"></span>
+              History access
+            </li>
+            <li class="featureItem featureItem--excluded">
+              <span class="featureX" aria-hidden="true"></span>
+              PDF export
+            </li>
+            <li class="featureItem featureItem--excluded">
+              <span class="featureX" aria-hidden="true"></span>
+              Side-by-side scenario comparison
+            </li>
+          </ul>
+          <div class="cardFooter">
+            <a class="btn btn--ghost" href="/en/">Start free</a>
+          </div>
+        </div>
+
+        <!-- Pro -->
+        <div class="card card--pro reveal" style="--d: 100ms;" aria-label="Pro plan — recommended">
+          <div class="proBadge">Most value</div>
+          <div class="cardHeader">
+            <span class="planName">Pro</span>
+            <div class="planPrice">
+              <span class="priceAmount">$9</span>
+              <span class="pricePer">/ month</span>
+            </div>
+            <p class="planDesc">For anyone making serious financial decisions.</p>
+          </div>
+          <ul class="featureList" aria-label="Pro plan features">
+            <li class="featureItem featureItem--included">
+              <span class="featureCheck" aria-hidden="true"></span>
+              Unlimited snapshots
+            </li>
+            <li class="featureItem featureItem--included">
+              <span class="featureCheck" aria-hidden="true"></span>
+              Unlimited scenarios
+            </li>
+            <li class="featureItem featureItem--included">
+              <span class="featureCheck" aria-hidden="true"></span>
+              PDF export
+            </li>
+            <li class="featureItem featureItem--included">
+              <span class="featureCheck" aria-hidden="true"></span>
+              Side-by-side scenario comparison
+            </li>
+            <li class="featureItem featureItem--included">
+              <span class="featureCheck" aria-hidden="true"></span>
+              History access
+            </li>
+          </ul>
+          <div class="proExtras">
+            <div class="proExtra">
+              <span class="proExtraIcon" aria-hidden="true">⚡</span>
+              Priority support
+            </div>
+            <div class="proExtra">
+              <span class="proExtraIcon" aria-hidden="true">✦</span>
+              Early access to premium tools
+            </div>
+            <div class="proExtra">
+              <span class="proExtraIcon" aria-hidden="true">◈</span>
+              Future advanced features
+            </div>
+          </div>
+          <div class="cardFooter">
+            <a class="btn btn--primary" href="/en/billing/checkout">Upgrade to Pro</a>
+            <div class="trustMicro">
+              <span class="trustDot" aria-hidden="true"></span>
+              Cancel anytime
+              <span class="trustSep" aria-hidden="true">·</span>
+              <span class="trustDot" aria-hidden="true"></span>
+              Secure checkout by Stripe
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── Feature comparison ── -->
+    <section class="comparison reveal" aria-label="Feature comparison">
+      <h2 class="sectionTitle">Compare plans</h2>
+      <div class="tableWrap">
+        <table class="compTable">
+          <thead>
+            <tr>
+              <th class="colFeature" scope="col">Feature</th>
+              <th class="colPlan" scope="col">Free</th>
+              <th class="colPlan colPlan--pro" scope="col">Pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            {features.map((row) => (
+              <tr>
+                <td class="cellFeature">{row.label}</td>
+                <td class="cellVal">
+                  {typeof row.free === "boolean" ? (
+                    row.free
+                      ? <span class="checkIcon" aria-label="Yes">✓</span>
+                      : <span class="crossIcon" aria-label="No">✕</span>
+                  ) : (
+                    <span>{row.free}</span>
+                  )}
+                </td>
+                <td class="cellVal cellVal--pro">
+                  {typeof row.pro === "boolean" ? (
+                    row.pro
+                      ? <span class="checkIcon" aria-label="Yes">✓</span>
+                      : <span class="crossIcon" aria-label="No">✕</span>
+                  ) : (
+                    <span>{row.pro}</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── Trust section ── -->
+    <section class="trust reveal" aria-label="Trust indicators">
+      <div class="trustGrid">
+        <div class="trustItem">
+          <span class="trustIcon" aria-hidden="true">🔒</span>
+          <span class="trustLabel">Secure checkout</span>
+          <span class="trustCaption">Payments processed by Stripe</span>
+        </div>
+        <div class="trustItem">
+          <span class="trustIcon" aria-hidden="true">↩</span>
+          <span class="trustLabel">Cancel anytime</span>
+          <span class="trustCaption">No lock-in, no cancellation fees</span>
+        </div>
+        <div class="trustItem">
+          <span class="trustIcon" aria-hidden="true">⊘</span>
+          <span class="trustLabel">No ads</span>
+          <span class="trustCaption">We never sell your data</span>
+        </div>
+        <div class="trustItem">
+          <span class="trustIcon" aria-hidden="true">⛓‍💥</span>
+          <span class="trustLabel">No bank connection required</span>
+          <span class="trustCaption">You enter only what you choose to share</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ── -->
+    <section class="faq" aria-label="Billing FAQ">
+      <h2 class="sectionTitle reveal">Billing FAQ</h2>
+      <div class="faqList">
+        {faqs.map((item, i) => (
+          <details class="faqItem reveal" style={`--d: ${i * 60}ms;`}>
+            <summary class="faqQ">{item.q}</summary>
+            <p class="faqA">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <!-- ── Final CTA ── -->
+    <section class="finalCta reveal" aria-label="Upgrade CTA">
+      <div class="finalCtaBg" aria-hidden="true"></div>
+      <h2 class="finalCtaTitle">Make your next big decision<br />with real clarity</h2>
+      <p class="finalCtaSub">
+        Upgrade to Pro and get unlimited scenarios, PDF export, and side-by-side
+        comparison — everything you need to move forward with confidence.
+      </p>
+      <a class="btn btn--primary btn--lg" href="/en/billing/checkout">Start with Pro</a>
+      <p class="finalCtaMicro">Cancel anytime · Secure checkout by Stripe</p>
+    </section>
+
+    <!-- ── Footer ── -->
+    <footer class="footer">
+      <span>Easeful. Built with care.</span>
+      <a href="/en/" class="footerLink">Home</a>
+    </footer>
+
+  </main>
+</Layout>
+
+<style>
+  /* ── Layout ── */
+  .page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* ── Topbar ── */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 32px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--color-text);
+  }
+
+  .brandIcon {
+    border-radius: 8px;
+  }
+
+  .brandText {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .navLink {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color 200ms ease;
+  }
+
+  .navLink:hover {
+    color: var(--color-text-secondary);
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 80px 24px 100px;
+    overflow: hidden;
+  }
+
+  .heroBg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .heroBgGlow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+  }
+
+  .heroBgGlow--1 {
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(139, 124, 247, 0.3), transparent 70%);
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .heroBgGlow--2 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(ellipse, rgba(167, 139, 250, 0.15), transparent 70%);
+    bottom: 0;
+    right: 20%;
+  }
+
+  .heroContent {
+    position: relative;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .heroBadge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    background: rgba(139, 124, 247, 0.1);
+    border: 1px solid rgba(139, 124, 247, 0.25);
+    border-radius: var(--radius-full);
+    padding: 4px 14px;
+    margin-bottom: 24px;
+  }
+
+  .heroHeadline {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+    margin: 0 0 20px;
+  }
+
+  .heroSub {
+    font-size: 1.0625rem;
+    color: var(--color-text-secondary);
+    line-height: 1.65;
+    margin: 0 auto 36px;
+    max-width: 480px;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--radius-full);
+    padding: 13px 28px;
+    transition: opacity 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+    cursor: pointer;
+    border: none;
+    white-space: nowrap;
+  }
+
+  .btn--primary {
+    background: var(--color-primary);
+    color: #fff;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .btn--primary:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 0 32px rgba(139, 124, 247, 0.3);
+  }
+
+  .btn--ghost {
+    background: var(--color-surface-elevated);
+    color: var(--color-text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .btn--ghost:hover {
+    color: var(--color-text);
+    border-color: rgba(255, 255, 255, 0.14);
+    transform: translateY(-1px);
+  }
+
+  .btn--lg {
+    font-size: 1rem;
+    padding: 15px 36px;
+  }
+
+  /* ── Cards ── */
+  .cards {
+    padding: 0 24px 80px;
+  }
+
+  .cardsGrid {
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .card {
+    background: var(--color-surface);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .card--pro {
+    background: var(--color-surface-elevated);
+    border-color: rgba(139, 124, 247, 0.3);
+    box-shadow: var(--shadow-glow), 0 0 0 1px rgba(139, 124, 247, 0.1);
+  }
+
+  .proBadge {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--color-primary);
+    border-radius: var(--radius-full);
+    padding: 4px 14px;
+    white-space: nowrap;
+  }
+
+  .cardHeader {
+    margin-bottom: 28px;
+  }
+
+  .planName {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    display: block;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.75rem;
+  }
+
+  .planPrice {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .priceAmount {
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    color: var(--color-text);
+  }
+
+  .pricePer {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .planDesc {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* ── Feature list ── */
+  .featureList {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .featureItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .featureItem--included {
+    color: var(--color-text);
+  }
+
+  .featureItem--excluded {
+    color: var(--color-text-muted);
+  }
+
+  .featureCheck,
+  .featureX {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+  }
+
+  .featureCheck::after {
+    content: "✓";
+    color: var(--color-primary);
+  }
+
+  .featureX::after {
+    content: "✕";
+    color: var(--color-text-muted);
+    opacity: 0.5;
+  }
+
+  /* ── Pro extras ── */
+  .proExtras {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 20px;
+    margin-bottom: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .proExtra {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--color-accent);
+  }
+
+  .proExtraIcon {
+    font-size: 0.75rem;
+    opacity: 0.8;
+    width: 18px;
+    text-align: center;
+  }
+
+  /* ── Card footer ── */
+  .cardFooter {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cardFooter .btn {
+    width: 100%;
+  }
+
+  .trustMicro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
+  .trustDot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-text-muted);
+    opacity: 0.5;
+    display: inline-block;
+  }
+
+  .trustSep {
+    opacity: 0.4;
+  }
+
+  /* ── Comparison table ── */
+  .comparison {
+    padding: 0 24px 80px;
+  }
+
+  .sectionTitle {
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    margin: 0 0 40px;
+  }
+
+  .tableWrap {
+    max-width: 700px;
+    margin: 0 auto;
+    overflow-x: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .compTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  .compTable thead {
+    background: var(--color-surface);
+  }
+
+  .compTable th {
+    padding: 16px 20px;
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .colFeature {
+    text-align: left;
+    width: 55%;
+  }
+
+  .colPlan {
+    text-align: center;
+    width: 22.5%;
+  }
+
+  .colPlan--pro {
+    color: var(--color-accent) !important;
+  }
+
+  .compTable tbody tr {
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    transition: background 200ms ease;
+  }
+
+  .compTable tbody tr:hover {
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .cellFeature {
+    padding: 14px 20px;
+    color: var(--color-text-secondary);
+    text-align: left;
+  }
+
+  .cellVal {
+    padding: 14px 20px;
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cellVal--pro {
+    color: var(--color-text);
+  }
+
+  .checkIcon {
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .crossIcon {
+    color: var(--color-text-muted);
+    opacity: 0.4;
+  }
+
+  /* ── Trust section ── */
+  .trust {
+    padding: 0 24px 80px;
+  }
+
+  .trustGrid {
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .trustItem {
+    background: var(--color-surface);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .trustIcon {
+    font-size: 1.375rem;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .trustLabel {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .trustCaption {
+    font-size: 0.775rem;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+  }
+
+  /* ── FAQ ── */
+  .faq {
+    padding: 0 24px 80px;
+  }
+
+  .faqList {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .faqItem {
+    background: var(--color-surface);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: border-color 200ms ease;
+  }
+
+  .faqItem[open] {
+    border-color: rgba(139, 124, 247, 0.2);
+  }
+
+  .faqQ {
+    list-style: none;
+    padding: 18px 20px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    transition: color 200ms ease;
+    user-select: none;
+  }
+
+  .faqQ::-webkit-details-marker {
+    display: none;
+  }
+
+  .faqQ::after {
+    content: "+";
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+    transition: transform 200ms ease, color 200ms ease;
+  }
+
+  .faqItem[open] .faqQ::after {
+    transform: rotate(45deg);
+    color: var(--color-accent);
+  }
+
+  .faqQ:hover {
+    color: var(--color-text);
+  }
+
+  .faqA {
+    padding: 0 20px 18px;
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    line-height: 1.65;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    padding-top: 14px;
+  }
+
+  /* ── Final CTA ── */
+  .finalCta {
+    position: relative;
+    text-align: center;
+    padding: 80px 24px 100px;
+    overflow: hidden;
+  }
+
+  .finalCtaBg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(139, 124, 247, 0.12), transparent);
+    pointer-events: none;
+  }
+
+  .finalCtaTitle {
+    position: relative;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+    margin: 0 0 20px;
+    line-height: 1.2;
+  }
+
+  .finalCtaSub {
+    position: relative;
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    line-height: 1.65;
+    max-width: 480px;
+    margin: 0 auto 36px;
+  }
+
+  .finalCtaMicro {
+    position: relative;
+    margin: 14px 0 0;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: auto;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+
+  .footerLink {
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color 200ms ease;
+  }
+
+  .footerLink:hover {
+    color: var(--color-text-secondary);
+  }
+
+  /* ── Reveal animation ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 600ms ease calc(var(--d, 0ms)),
+      transform 600ms ease calc(var(--d, 0ms));
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .topbar {
+      padding: 16px 20px;
+    }
+
+    .hero {
+      padding: 48px 20px 64px;
+    }
+
+    .cardsGrid {
+      grid-template-columns: 1fr;
+      max-width: 420px;
+    }
+
+    .trustGrid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .finalCta {
+      padding: 60px 20px 80px;
+    }
+
+    .footer {
+      padding: 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .trustGrid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  // Scroll-triggered reveal — same pattern as Landing.astro
+  const revealEls = document.querySelectorAll(".reveal");
+
+  if (revealEls.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    revealEls.forEach((el) => observer.observe(el));
+  }
+</script>

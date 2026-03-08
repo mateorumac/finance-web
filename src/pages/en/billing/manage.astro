@@ -1,0 +1,98 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+
+// ── TODO: Auth check ──────────────────────────────────────────────────────────
+// Verify the user is authenticated before proceeding.
+// If not authenticated, redirect to the login page.
+//
+// Example (Supabase):
+//   const session = await getSession(Astro.request);
+//   if (!session) return Astro.redirect("/en/login?next=/en/billing/manage");
+// ─────────────────────────────────────────────────────────────────────────────
+
+// ── TODO: Fetch Stripe Customer Portal session ────────────────────────────────
+// Call your backend to create a Stripe Billing Portal session for this user.
+//
+// Example:
+//   const res = await fetch("/api/billing/create-portal-session", {
+//     method: "POST",
+//     headers: { Authorization: `Bearer ${session.access_token}` },
+//   });
+//   const { url } = await res.json();
+// ─────────────────────────────────────────────────────────────────────────────
+
+// ── TODO: Redirect to Stripe Customer Portal ──────────────────────────────────
+// Redirect the user to the portal URL returned above.
+//
+// Example:
+//   if (url) return Astro.redirect(url);
+//   // Otherwise fall through to show the loading UI or an error state.
+// ─────────────────────────────────────────────────────────────────────────────
+---
+
+<Layout
+  lang="en"
+  title="Manage subscription – Easeful"
+  description="Redirecting you to subscription management."
+  canonicalPath="/en/billing/manage/"
+>
+  <main class="page">
+    <div class="container">
+      <div class="spinner" aria-hidden="true">
+        <div class="spinnerRing"></div>
+      </div>
+      <p class="heading">Preparing subscription management...</p>
+      <p class="sub">You'll be redirected shortly.</p>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-background);
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    padding: 24px;
+  }
+
+  .spinner {
+    width: 40px;
+    height: 40px;
+  }
+
+  .spinnerRing {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid rgba(139, 124, 247, 0.15);
+    border-top-color: var(--color-primary);
+    animation: spin 800ms linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .heading {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  .sub {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+</style>
