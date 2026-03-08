@@ -72,10 +72,9 @@ const upgradeReasons = [
 >
   <main class="page">
 
-    <SiteHeader lang="en" activePage="pricing" showLangSwitcher />
-
     <!-- ── Hero ── -->
     <section class="hero" aria-label="Pricing hero">
+      <SiteHeader lang="en" activePage="pricing" showLangSwitcher />
       <div class="heroBg" aria-hidden="true">
         <div class="heroBgGlow heroBgGlow--1"></div>
         <div class="heroBgGlow heroBgGlow--2"></div>
@@ -89,7 +88,7 @@ const upgradeReasons = [
           you can quit your job to whether a move makes sense. Start free and
           upgrade when you need more.
         </p>
-        <a class="btn btn--primary" href="/en/billing/checkout">Get Pro</a>
+        <span class="btn btn--primary heroCtaGhost" aria-hidden="true" tabindex="-1">Get Pro</span>
       </div>
       <!-- glow that bleeds down into pricing cards -->
       <div class="heroBleed" aria-hidden="true"></div>
@@ -234,7 +233,7 @@ const upgradeReasons = [
         <div class="previewContent">
 
           <!-- Block 1: Compare scenarios — text left, mockup right -->
-          <div class="previewBlock reveal">
+          <div class="previewBlock previewBlock--narrow reveal">
             <div class="previewBlockText">
               <p class="previewEyebrow">See it in action</p>
               <h2 class="previewBlockTitle">Every option, visible at once</h2>
@@ -256,7 +255,7 @@ const upgradeReasons = [
             </div>
           </div>
 
-          <!-- Block 2: PDF export — image left, text right -->
+          <!-- Block 2: PDF export — image left, text right (alternating) -->
           <div class="previewBlock previewBlock--reverse reveal">
             <div class="previewBlockText">
               <p class="previewEyebrow">PDF export</p>
@@ -321,6 +320,34 @@ const upgradeReasons = [
     position: relative;
   }
 
+  /* ── Global background orbs (same technique as landing page) ── */
+  .page::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      /* Mid-page left — near comparison + trust */
+      radial-gradient(
+        700px 520px at 18% 42%,
+        rgba(139, 124, 247, 0.09) 0%,
+        transparent 70%
+      ),
+      /* Mid-page right — near feature preview */
+      radial-gradient(
+        660px 500px at 82% 58%,
+        rgba(167, 139, 250, 0.08) 0%,
+        transparent 68%
+      ),
+      /* Center — between FAQ and CTA */
+      radial-gradient(
+        900px 520px at 50% 76%,
+        rgba(139, 124, 247, 0.07) 0%,
+        transparent 68%
+      );
+  }
+
   /* ── Shared inner container ── */
   .sectionInner {
     max-width: 1320px;
@@ -334,7 +361,7 @@ const upgradeReasons = [
     position: relative;
     z-index: 1;
     text-align: center;
-    padding: 80px 20px 40px;
+    padding: 22px 20px 26px;
     overflow: visible;
     animation: heroIn 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
@@ -388,6 +415,7 @@ const upgradeReasons = [
     z-index: 1;
     max-width: 620px;
     margin: 0 auto;
+    padding-top: 48px;
   }
 
   .heroBadge {
@@ -419,6 +447,13 @@ const upgradeReasons = [
     line-height: 1.65;
     margin: 0 auto 36px;
     max-width: 480px;
+  }
+
+  /* Invisible hero button spacer — preserves layout without showing the CTA */
+  .heroCtaGhost {
+    visibility: hidden;
+    pointer-events: none;
+    user-select: none;
   }
 
   /* hero-to-cards bleed glow */
@@ -602,7 +637,7 @@ const upgradeReasons = [
   }
 
   .compTable th {
-    padding: 16px 24px;
+    padding: 20px 28px;
     font-weight: 600;
     font-size: 0.75rem;
     letter-spacing: 0.05em;
@@ -633,14 +668,14 @@ const upgradeReasons = [
   }
 
   .cellFeature {
-    padding: 15px 24px;
+    padding: 20px 28px;
     color: var(--color-text-secondary);
     text-align: left;
     font-size: 0.875rem;
   }
 
   .cellVal {
-    padding: 15px 24px;
+    padding: 20px 28px;
     text-align: center;
     color: var(--color-text-secondary);
     font-variant-numeric: tabular-nums;
@@ -813,20 +848,31 @@ const upgradeReasons = [
   .previewContent {
     display: flex;
     flex-direction: column;
-    gap: 72px;
-    max-width: 860px;
-    margin: 0 auto;
+    gap: 80px;
   }
 
   .previewBlock {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 48px;
+    gap: 72px;
     align-items: center;
   }
 
   .previewBlock--reverse .previewBlockMedia {
     order: -1;
+  }
+
+  /* Phone mockup block: constrain to original width */
+  .previewBlock--narrow {
+    max-width: 860px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* PDF block: image left (order:-1 lands in col 1), text right — col 1 must be the wide one */
+  .previewBlock--reverse {
+    grid-template-columns: 1.5fr 1fr;
   }
 
   .previewBlockText {
@@ -972,7 +1018,7 @@ const upgradeReasons = [
   }
 
   @media (max-width: 768px) {
-    .hero { padding: 48px 20px 32px; }
+    .hero { padding: 16px 20px 20px; }
     .finalCta { padding: 72px 20px 88px; }
     .trustGrid { grid-template-columns: repeat(2, 1fr); }
     .faqList { grid-template-columns: 1fr; }
@@ -980,7 +1026,7 @@ const upgradeReasons = [
     .previewContent { gap: 48px; }
     .previewBlock {
       grid-template-columns: 1fr;
-      gap: 28px;
+      gap: 24px;
     }
     .previewBlock--reverse .previewBlockMedia { order: 0; }
   }
