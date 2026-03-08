@@ -10,12 +10,27 @@ const title = "Pricing – Easeful";
 const description =
   "Simple, transparent pricing. Start free and upgrade to Pro for unlimited financial planning scenarios, PDF export, and side-by-side comparison.";
 
-const features = [
-  { label: "Snapshots",              free: "1",   pro: "Unlimited" },
-  { label: "Scenarios per snapshot", free: "3",   pro: "Unlimited" },
-  { label: "History access",         free: true,  pro: true        },
-  { label: "PDF export",             free: false, pro: true        },
-  { label: "Scenario comparison",    free: false, pro: true        },
+const featureGroups = [
+  {
+    category: "Planning",
+    rows: [
+      { label: "Snapshots",              free: "1",   pro: "Unlimited" },
+      { label: "Scenarios per snapshot", free: "3",   pro: "Unlimited" },
+      { label: "Scenario comparison",    free: false, pro: true        },
+    ],
+  },
+  {
+    category: "Export",
+    rows: [
+      { label: "PDF export",             free: false, pro: true        },
+    ],
+  },
+  {
+    category: "Tracking",
+    rows: [
+      { label: "History access",         free: true,  pro: true        },
+    ],
+  },
 ];
 
 const faqs = [
@@ -132,28 +147,35 @@ const upgradeReasons = [
               </tr>
             </thead>
             <tbody>
-              {features.map((row) => (
-                <tr>
-                  <td class="cellFeature">{row.label}</td>
-                  <td class="cellVal">
-                    {typeof row.free === "boolean" ? (
-                      row.free
-                        ? <span class="checkMark" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                        : <span class="crossMark" aria-label="No"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-                    ) : (
-                      <span class="cellText">{row.free}</span>
-                    )}
-                  </td>
-                  <td class="cellVal cellVal--pro">
-                    {typeof row.pro === "boolean" ? (
-                      row.pro
-                        ? <span class="checkMark" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                        : <span class="crossMark" aria-label="No"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-                    ) : (
-                      <span class="cellText cellText--pro">{row.pro}</span>
-                    )}
-                  </td>
-                </tr>
+              {featureGroups.map((group) => (
+                <>
+                  <tr class="catRow">
+                    <td class="catLabel" colspan="3">{group.category}</td>
+                  </tr>
+                  {group.rows.map((row) => (
+                    <tr>
+                      <td class="cellFeature">{row.label}</td>
+                      <td class="cellVal">
+                        {typeof row.free === "boolean" ? (
+                          row.free
+                            ? <span class="checkMark" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            : <span class="crossMark" aria-label="No"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                        ) : (
+                          <span class="cellText">{row.free}</span>
+                        )}
+                      </td>
+                      <td class="cellVal cellVal--pro">
+                        {typeof row.pro === "boolean" ? (
+                          row.pro
+                            ? <span class="checkMark" aria-label="Yes"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            : <span class="crossMark" aria-label="No"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                        ) : (
+                          <span class="cellText cellText--pro">{row.pro}</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </>
               ))}
             </tbody>
           </table>
@@ -161,51 +183,42 @@ const upgradeReasons = [
       </div>
     </section>
 
-    <!-- ── Trust section ── -->
-    <section class="trust reveal" aria-label="Trust indicators">
-      <div class="sectionInner">
-        <div class="trustGrid">
-          <div class="trustItem">
-            <div class="trustIconWrap" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                <rect x="5" y="11" width="14" height="10" rx="2"/>
-                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
-              </svg>
-            </div>
-            <span class="trustLabel">Secure checkout</span>
-            <span class="trustCaption">Payments processed by Stripe</span>
-          </div>
-          <div class="trustItem">
-            <div class="trustIconWrap" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                <path d="M9 14L5 10l4-4"/>
-                <path d="M5 10h9a5 5 0 0 1 0 10H9"/>
-              </svg>
-            </div>
-            <span class="trustLabel">Cancel anytime</span>
-            <span class="trustCaption">No lock-in, no cancellation fees</span>
-          </div>
-          <div class="trustItem">
-            <div class="trustIconWrap" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                <circle cx="12" cy="12" r="9"/>
-                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
-              </svg>
-            </div>
-            <span class="trustLabel">No ads</span>
-            <span class="trustCaption">We never sell your data</span>
-          </div>
-          <div class="trustItem">
-            <div class="trustIconWrap" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                <path d="M3.5 9.5L12 4.8L20.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M4.5 9.5H19.5M5.5 9.5V18.5M9.5 9.5V18.5M14.5 9.5V18.5M18.5 9.5V18.5M4 18.5H20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M3.5 20.5L20.5 3.5" stroke="var(--color-primary)" stroke-width="2.5" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <span class="trustLabel">No bank connection required</span>
-            <span class="trustCaption">You enter only what you choose to share</span>
-          </div>
+    <!-- ── Trust banner ── -->
+    <section class="trustBanner" aria-label="Trust indicators">
+      <div class="trustBannerBg" aria-hidden="true">
+        <div class="trustBannerOrb trustBannerOrb--1"></div>
+        <div class="trustBannerOrb trustBannerOrb--2"></div>
+      </div>
+      <div class="trustTrack">
+        <div class="trustTrackInner" aria-hidden="true">
+
+          <div class="tItem"><div class="tIconWrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="tText"><span class="tTitle">Secure checkout</span><span class="tCaption">Payments processed by Stripe</span></div></div>
+          <span class="tSep"></span>
+          <div class="tItem"><div class="tIconWrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 14L5 10l4-4"/><path d="M5 10h9a5 5 0 0 1 0 10H9"/></svg></div><div class="tText"><span class="tTitle">Cancel anytime</span><span class="tCaption">No lock-in, no fees</span></div></div>
+          <span class="tSep"></span>
+          <div class="tItem"><div class="tIconWrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div><div class="tText"><span class="tTitle">No ads</span><span class="tCaption">We never sell your data</span></div></div>
+          <span class="tSep"></span>
+          <div class="tItem"><div class="tIconWrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.5 9.5L12 4.8L20.5 9.5"/><path d="M4.5 9.5H19.5M5.5 9.5V18.5M9.5 9.5V18.5M14.5 9.5V18.5M18.5 9.5V18.5M4 18.5H20"/><path d="M3.5 20.5L20.5 3.5" stroke-width="2.2"/></svg></div><div class="tText"><span class="tTitle">No bank connection</span><span class="tCaption">Enter only what you choose to share</span></div></div>
+          <span class="tSep"></span>
+          <div class="tItem"><div class="tIconWrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9" opacity="0.55"/><line x1="9" y1="14" x2="15" y2="20"/><line x1="15" y1="14" x2="9" y2="20"/></svg></div><div class="tText"><span class="tTitle">No documents required</span><span class="tCaption">No IDs, no forms, no uploads</span></div></div>
+          <span class="tSep"></span>
+          <div class="tItem"><div class="tIconWrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="tText"><span class="tTitle">Privacy-first design</span><span class="tCaption">Your data stays yours, always</span></div></div>
+          <span class="tSep"></span>
+
+          <!-- Duplicate set for seamless loop -->
+          <div class="tItem"><div class="tIconWrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="tText"><span class="tTitle">Secure checkout</span><span class="tCaption">Payments processed by Stripe</span></div></div>
+          <span class="tSep"></span>
+          <div class="tItem"><div class="tIconWrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 14L5 10l4-4"/><path d="M5 10h9a5 5 0 0 1 0 10H9"/></svg></div><div class="tText"><span class="tTitle">Cancel anytime</span><span class="tCaption">No lock-in, no fees</span></div></div>
+          <span class="tSep"></span>
+          <div class="tItem"><div class="tIconWrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div><div class="tText"><span class="tTitle">No ads</span><span class="tCaption">We never sell your data</span></div></div>
+          <span class="tSep"></span>
+          <div class="tItem"><div class="tIconWrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.5 9.5L12 4.8L20.5 9.5"/><path d="M4.5 9.5H19.5M5.5 9.5V18.5M9.5 9.5V18.5M14.5 9.5V18.5M18.5 9.5V18.5M4 18.5H20"/><path d="M3.5 20.5L20.5 3.5" stroke-width="2.2"/></svg></div><div class="tText"><span class="tTitle">No bank connection</span><span class="tCaption">Enter only what you choose to share</span></div></div>
+          <span class="tSep"></span>
+          <div class="tItem"><div class="tIconWrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9" opacity="0.55"/><line x1="9" y1="14" x2="15" y2="20"/><line x1="15" y1="14" x2="9" y2="20"/></svg></div><div class="tText"><span class="tTitle">No documents required</span><span class="tCaption">No IDs, no forms, no uploads</span></div></div>
+          <span class="tSep"></span>
+          <div class="tItem"><div class="tIconWrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="tText"><span class="tTitle">Privacy-first design</span><span class="tCaption">Your data stays yours, always</span></div></div>
+          <span class="tSep"></span>
+
         </div>
       </div>
     </section>
@@ -215,14 +228,26 @@ const upgradeReasons = [
       <div class="sectionInner">
         <h2 class="sectionTitle reveal">Billing FAQ</h2>
         <div class="faqList">
-          {faqs.map((item, i) => (
-            <details class="faqItem reveal" style={`--d: ${i * 50}ms;`}>
-              <summary class="faqQ">{item.q}</summary>
-              <div class="faqBody">
-                <p class="faqA">{item.a}</p>
-              </div>
-            </details>
-          ))}
+          <div class="faqCol">
+            {faqs.slice(0, 3).map((item, i) => (
+              <details class="faqItem reveal" style={`--d: ${i * 50}ms;`}>
+                <summary class="faqQ">{item.q}</summary>
+                <div class="faqBody">
+                  <p class="faqA">{item.a}</p>
+                </div>
+              </details>
+            ))}
+          </div>
+          <div class="faqCol">
+            {faqs.slice(3).map((item, i) => (
+              <details class="faqItem reveal" style={`--d: ${(i + 3) * 50}ms;`}>
+                <summary class="faqQ">{item.q}</summary>
+                <div class="faqBody">
+                  <p class="faqA">{item.a}</p>
+                </div>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -618,12 +643,12 @@ const upgradeReasons = [
   }
 
   .tableWrap {
-    max-width: 680px;
+    max-width: 720px;
     margin: 0 auto;
     overflow-x: auto;
     border-radius: var(--radius-lg);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    box-shadow: 0 1px 40px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 4px 60px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(139, 124, 247, 0.06);
   }
 
   .compTable {
@@ -633,16 +658,17 @@ const upgradeReasons = [
   }
 
   .compTable thead {
-    background: var(--color-surface);
+    background: var(--color-surface-elevated);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   }
 
   .compTable th {
-    padding: 20px 28px;
+    padding: 18px 32px;
     font-weight: 600;
-    font-size: 0.75rem;
-    letter-spacing: 0.05em;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-text-muted);
+    color: var(--color-text-secondary);
   }
 
   .colFeature { text-align: left; width: 55%; }
@@ -668,14 +694,14 @@ const upgradeReasons = [
   }
 
   .cellFeature {
-    padding: 20px 28px;
+    padding: 22px 32px;
     color: var(--color-text-secondary);
     text-align: left;
     font-size: 0.875rem;
   }
 
   .cellVal {
-    padding: 20px 28px;
+    padding: 22px 32px;
     text-align: center;
     color: var(--color-text-secondary);
     font-variant-numeric: tabular-nums;
@@ -712,68 +738,165 @@ const upgradeReasons = [
     opacity: 0.35;
   }
 
-  /* ── Trust section ── */
-  .trust {
-    padding: 0 0 80px;
+  .catRow {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
   }
 
-  .trustGrid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
+  .catRow:first-child {
+    border-top: none;
   }
 
-  .trustItem {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 10px;
-    padding: 20px 16px;
+  .catLabel {
+    padding: 16px 32px 8px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    opacity: 0.75;
   }
 
-  .trustIconWrap {
-    width: 36px;
-    height: 36px;
+  /* ── Trust banner ── */
+  .trustBanner {
+    position: relative;
+    overflow: hidden;
+    margin: 0 0 100px;
+    border-top: 1px solid rgba(139, 124, 247, 0.1);
+    border-bottom: 1px solid rgba(139, 124, 247, 0.1);
+    background:
+      radial-gradient(ellipse at 15% 50%, rgba(139, 124, 247, 0.1), transparent 55%),
+      radial-gradient(ellipse at 85% 50%, rgba(167, 139, 250, 0.07), transparent 55%),
+      rgba(20, 20, 32, 0.5);
+  }
+
+  .trustBannerBg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .trustBannerOrb {
+    position: absolute;
     border-radius: 50%;
-    background: rgba(139, 124, 247, 0.08);
+    filter: blur(50px);
+  }
+
+  .trustBannerOrb--1 {
+    width: 500px;
+    height: 220px;
+    background: radial-gradient(ellipse, rgba(139, 124, 247, 0.18), transparent 70%);
+    top: 50%;
+    left: 5%;
+    transform: translateY(-50%);
+  }
+
+  .trustBannerOrb--2 {
+    width: 420px;
+    height: 180px;
+    background: radial-gradient(ellipse, rgba(167, 139, 250, 0.13), transparent 70%);
+    top: 50%;
+    right: 8%;
+    transform: translateY(-50%);
+  }
+
+  .trustTrack {
+    position: relative;
+    z-index: 1;
+    padding: 32px 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  }
+
+  .trustTrackInner {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: trustScroll 55s linear infinite;
+    will-change: transform;
+  }
+
+  @keyframes trustScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  .tItem {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 44px;
+    white-space: nowrap;
+  }
+
+  .tSep {
+    display: block;
+    width: 1px;
+    height: 34px;
+    background: linear-gradient(to bottom, transparent, rgba(139, 124, 247, 0.28) 30%, rgba(139, 124, 247, 0.28) 70%, transparent);
+    flex-shrink: 0;
+  }
+
+  .tIconWrap {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(139, 124, 247, 0.1);
+    border: 1px solid rgba(139, 124, 247, 0.2);
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--color-accent);
-    margin-bottom: 2px;
     flex-shrink: 0;
   }
 
-  .trustIconWrap svg {
-    width: 17px;
-    height: 17px;
+  .tIconWrap svg {
+    width: 19px;
+    height: 19px;
     display: block;
   }
 
-  .trustLabel {
+  .tText {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .tTitle {
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--color-text);
     line-height: 1.3;
   }
 
-  .trustCaption {
-    font-size: 0.775rem;
+  .tCaption {
+    font-size: 0.75rem;
     color: var(--color-text-muted);
-    line-height: 1.45;
+    line-height: 1.4;
+  }
+
+  /* Pause scroll on hover */
+  .trustBanner:hover .trustTrackInner {
+    animation-play-state: paused;
   }
 
   /* ── FAQ ── */
   .faq {
-    padding: 0 0 80px;
+    padding: 0 0 100px;
   }
 
   .faqList {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 16px;
     align-items: start;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .faqCol {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
 
   .faqItem {
@@ -826,6 +949,11 @@ const upgradeReasons = [
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='rgba(139,124,247,0.85)' stroke-width='2' stroke-linecap='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
   }
 
+  /* While closing: start rotating icon back to + immediately */
+  .faqItem[data-closing] .faqQ::after {
+    transform: none;
+  }
+
   /* height-based open/close — driven entirely by JS */
   .faqBody {
     overflow: hidden;
@@ -872,7 +1000,7 @@ const upgradeReasons = [
 
   /* PDF block: image left (order:-1 lands in col 1), text right — col 1 must be the wide one */
   .previewBlock--reverse {
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: 1.2fr 1fr;
   }
 
   .previewBlockText {
@@ -1010,6 +1138,7 @@ const upgradeReasons = [
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
     .hero { animation: none; }
+    .trustTrackInner { animation: none; }
   }
 
   /* ── Responsive ── */
@@ -1020,8 +1149,7 @@ const upgradeReasons = [
   @media (max-width: 768px) {
     .hero { padding: 16px 20px 20px; }
     .finalCta { padding: 72px 20px 88px; }
-    .trustGrid { grid-template-columns: repeat(2, 1fr); }
-    .faqList { grid-template-columns: 1fr; }
+    .faqList { grid-template-columns: 1fr; gap: 8px; }
     .finalCtaActions { flex-direction: column; align-items: center; }
     .previewContent { gap: 48px; }
     .previewBlock {
@@ -1031,15 +1159,12 @@ const upgradeReasons = [
     .previewBlock--reverse .previewBlockMedia { order: 0; }
   }
 
-  @media (max-width: 480px) {
-    .trustGrid { grid-template-columns: 1fr; }
-  }
 </style>
 
 <script>
   // ── Reveal on scroll ──────────────────────────────────────────────────────
   const revealEls = document.querySelectorAll(
-    ".whyUpgrade.reveal, .comparison.reveal, .trust.reveal, .faq .reveal, .previewBlock.reveal, .finalCta.reveal"
+    ".whyUpgrade.reveal, .comparison.reveal, .faq .reveal, .previewBlock.reveal, .finalCta.reveal"
   );
 
   if (revealEls.length > 0) {
@@ -1073,6 +1198,7 @@ const upgradeReasons = [
 
       if (details.open) {
         // ── Closing ──────────────────────────────────────────
+        details.setAttribute("data-closing", ""); // icon starts rotating back immediately
         const startH = body.scrollHeight;
         body.style.height = startH + "px";
         // Force layout so the browser registers the starting height
@@ -1085,6 +1211,7 @@ const upgradeReasons = [
           () => {
             body.style.cssText = "";          // clear all inline styles
             details.removeAttribute("open");
+            details.removeAttribute("data-closing");
           },
           { once: true }
         );
