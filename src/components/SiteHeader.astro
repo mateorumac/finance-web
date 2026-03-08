@@ -1,0 +1,614 @@
+---
+type Props = {
+  lang?: "en" | "hr" | "de";
+  activePage?: string;
+  showLangSwitcher?: boolean;
+  t?: {
+    brand?: string;
+    langLabel?: string;
+  };
+};
+
+const {
+  lang = "en",
+  activePage,
+  showLangSwitcher = false,
+  t,
+} = Astro.props;
+
+import logo from "../assets/logo.png";
+import ukFlag from "../assets/icons/uk.png";
+import croFlag from "../assets/icons/cro.png";
+import deFlag from "../assets/icons/de.png";
+
+const brandName = t?.brand ?? "Easeful";
+const langLabel = t?.langLabel ?? "Language";
+const homeHref = lang === "hr" ? "/hr/" : lang === "de" ? "/de/" : "/en/";
+
+const currentFlag =
+  lang === "hr" ? croFlag.src : lang === "de" ? deFlag.src : ukFlag.src;
+const currentFlagAlt =
+  lang === "hr"
+    ? "Croatia flag"
+    : lang === "de"
+      ? "Germany flag"
+      : "United Kingdom flag";
+const currentLangLabel =
+  lang === "hr" ? "Hrvatski" : lang === "de" ? "Deutsch" : "English";
+---
+
+<header class="siteHeader">
+  <a class="brand" href={homeHref} aria-label={brandName}>
+    <img
+      class="brandIcon"
+      src={logo.src}
+      alt={brandName}
+      width="36"
+      height="36"
+    />
+    <span class="brandText">{brandName}</span>
+  </a>
+
+  <div class="headerRight">
+    <nav class="headerNav" aria-label="Site navigation">
+      <a
+        class:list={[
+          "headerNavLink",
+          { "headerNavLink--active": activePage === "pricing" },
+        ]}
+        href="/en/pricing"
+      >Pricing</a>
+    </nav>
+
+    {showLangSwitcher && (
+      <div class="langDD" id="langDD">
+        <button
+          class="langBtn"
+          type="button"
+          id="langBtn"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+        >
+          <span class="langBtnInner">
+            <img
+              class="langFlag"
+              src={currentFlag}
+              alt={currentFlagAlt}
+              width="18"
+              height="18"
+              loading="eager"
+            />
+            <span class="langLabel">{currentLangLabel}</span>
+          </span>
+          <span class="langChevron" aria-hidden="true"></span>
+        </button>
+
+        <div
+          class="langMenu"
+          id="langMenu"
+          role="listbox"
+          aria-label={langLabel}
+        >
+          <button
+            class="langOption"
+            type="button"
+            role="option"
+            data-lang="en"
+            aria-selected={lang === "en" ? "true" : "false"}
+          >
+            <img
+              class="langFlag"
+              src={ukFlag.src}
+              alt="United Kingdom flag"
+              width="18"
+              height="18"
+              loading="lazy"
+            />
+            <span>English</span>
+          </button>
+
+          <button
+            class="langOption"
+            type="button"
+            role="option"
+            data-lang="hr"
+            aria-selected={lang === "hr" ? "true" : "false"}
+          >
+            <img
+              class="langFlag"
+              src={croFlag.src}
+              alt="Croatia flag"
+              width="18"
+              height="18"
+              loading="lazy"
+            />
+            <span>Hrvatski</span>
+          </button>
+
+          <button
+            class="langOption"
+            type="button"
+            role="option"
+            data-lang="de"
+            aria-selected={lang === "de" ? "true" : "false"}
+          >
+            <img
+              class="langFlag"
+              src={deFlag.src}
+              alt="Germany flag"
+              width="18"
+              height="18"
+              loading="lazy"
+            />
+            <span>Deutsch</span>
+          </button>
+        </div>
+      </div>
+    )}
+  </div>
+</header>
+
+<style>
+  .siteHeader {
+    position: relative;
+    z-index: 2;
+    max-width: 1320px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 2px;
+    animation: headerFadeIn 400ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+  }
+
+  @keyframes headerFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .brand:hover {
+    opacity: 0.95;
+  }
+
+  .brandIcon {
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .brandText {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+    position: relative;
+    top: -1px;
+  }
+
+  /* ── Nav ── */
+  .headerRight {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .headerNav {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .headerNavLink {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: var(--radius-full);
+    transition: color 200ms ease, background 200ms ease;
+  }
+
+  .headerNavLink:hover {
+    color: var(--color-text-secondary);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .headerNavLink--active {
+    color: var(--color-accent);
+    background: rgba(139, 124, 247, 0.08);
+  }
+
+  .headerNavLink--active:hover {
+    color: var(--color-accent);
+    background: rgba(139, 124, 247, 0.12);
+  }
+
+  /* ── Language dropdown ── */
+  .langDD {
+    position: relative;
+    display: inline-flex;
+    color-scheme: dark;
+    z-index: 1000;
+    --lang-width: 142px;
+  }
+
+  .langBtn,
+  .langOption {
+    -webkit-appearance: none;
+    appearance: none;
+    border: 0;
+    outline: none;
+    background: transparent;
+  }
+
+  .langBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    height: 40px;
+    width: var(--lang-width);
+    padding: 0 12px;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background:
+      radial-gradient(
+        150px 75px at 80% 18%,
+        rgba(167, 139, 250, 0.16) 0%,
+        transparent 70%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.05) 0%,
+        rgba(255, 255, 255, 0) 100%
+      ),
+      rgba(22, 22, 31, 0.24);
+    backdrop-filter: none;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    cursor: pointer;
+    transition:
+      border-color 560ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 560ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 560ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: box-shadow;
+  }
+
+  .langBtn:hover {
+    border-color: rgba(139, 124, 247, 0.18);
+    box-shadow:
+      0 16px 44px rgba(0, 0, 0, 0.26),
+      var(--shadow-glow);
+    filter: brightness(1.02);
+  }
+
+  .langBtn:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--color-background),
+      0 0 0 4px rgba(139, 124, 247, 0.35),
+      0 16px 44px rgba(0, 0, 0, 0.26);
+  }
+
+  .langBtnInner {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    overflow: hidden;
+    padding-left: 4px;
+  }
+
+  .langFlag {
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.26);
+    flex: 0 0 auto;
+  }
+
+  .langLabel {
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    color: var(--color-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .langChevron {
+    width: 18px;
+    height: 18px;
+    opacity: 0.9;
+    background: currentColor;
+    color: var(--color-text-secondary);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M7 10l5 5l5-5z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M7 10l5 5l5-5z'/%3E%3C/svg%3E");
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    transition: transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .langDD.isOpen .langChevron {
+    transform: rotate(180deg);
+  }
+
+  .langMenu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: var(--lang-width);
+    padding: 8px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background:
+      radial-gradient(
+        220px 140px at 22% 10%,
+        rgba(139, 124, 247, 0.18) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        220px 140px at 90% 20%,
+        rgba(167, 139, 250, 0.12) 0%,
+        transparent 70%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.05) 0%,
+        rgba(255, 255, 255, 0) 100%
+      ),
+      rgba(22, 22, 31, 0.86);
+    backdrop-filter: none;
+    box-shadow: 0 26px 80px rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition:
+      opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .langDD.isOpen .langMenu {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .langOption {
+    width: 100%;
+    height: 40px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    transition:
+      background 420ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 420ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    box-sizing: border-box;
+  }
+
+  .langOption span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .langOption:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.08);
+    filter: brightness(1.02);
+  }
+
+  .langOption[aria-selected="true"] {
+    background: rgba(139, 124, 247, 0.12);
+    border-color: rgba(139, 124, 247, 0.22);
+  }
+
+  .langBtn,
+  .langOption {
+    transform: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .langBtn,
+    .langMenu,
+    .langOption,
+    .langChevron {
+      transition: none !important;
+    }
+    .langMenu {
+      transform: none !important;
+    }
+    .siteHeader {
+      animation: none;
+    }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .brandText {
+      font-size: 24px;
+    }
+
+    .brandIcon {
+      width: 30px;
+      height: 30px;
+    }
+
+    .headerRight {
+      gap: 8px;
+    }
+
+    .langDD {
+      --lang-width: 132px;
+    }
+
+    .langBtn {
+      height: 36px;
+      padding: 0 9px;
+    }
+
+    .langBtnInner {
+      padding-left: 5px;
+    }
+
+    .langLabel {
+      font-size: 13px;
+    }
+
+    .langOption {
+      height: 36px;
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .brandIcon {
+      width: 26px;
+      height: 26px;
+    }
+
+    .brandText {
+      font-size: 20px;
+    }
+
+    .headerRight {
+      gap: 6px;
+    }
+
+    .langDD {
+      --lang-width: 124px;
+    }
+
+    .langBtn {
+      height: 34px;
+      padding: 0 8px;
+    }
+
+    .langFlag {
+      width: 16px;
+      height: 16px;
+    }
+
+    .langLabel {
+      font-size: 12px;
+    }
+
+    .langOption {
+      height: 34px;
+      padding: 0 8px;
+      font-size: 12px;
+    }
+  }
+</style>
+
+<script>
+  const dd = document.getElementById("langDD");
+  const btn = document.getElementById("langBtn");
+  const menu = document.getElementById("langMenu");
+  const options = menu ? Array.from(menu.querySelectorAll(".langOption")) : [];
+
+  function openMenu() {
+    if (!dd || !btn) return;
+    dd.classList.add("isOpen");
+    btn.setAttribute("aria-expanded", "true");
+  }
+
+  function closeMenu() {
+    if (!dd || !btn) return;
+    dd.classList.remove("isOpen");
+    btn.setAttribute("aria-expanded", "false");
+  }
+
+  function toggleMenu() {
+    if (!dd) return;
+    dd.classList.contains("isOpen") ? closeMenu() : openMenu();
+  }
+
+  function navigateTo(lang: string) {
+    const next = lang === "hr" ? "/hr/" : lang === "de" ? "/de/" : "/en/";
+    const url = new URL(window.location.href);
+    window.location.href = next + (url.search || "") + (url.hash || "");
+  }
+
+  btn?.addEventListener("click", (e) => {
+    e.preventDefault();
+    toggleMenu();
+  });
+
+  btn?.addEventListener("keydown", (e: KeyboardEvent) => {
+    if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openMenu();
+      (options[0] as HTMLElement | undefined)?.focus();
+    }
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeMenu();
+    }
+  });
+
+  options.forEach((opt, idx) => {
+    opt.addEventListener("click", () => {
+      const lang = opt.getAttribute("data-lang");
+      if (lang) navigateTo(lang);
+    });
+
+    opt.addEventListener("keydown", (e) => {
+      const ke = e as KeyboardEvent;
+      if (ke.key === "Escape") {
+        ke.preventDefault();
+        closeMenu();
+        (btn as HTMLElement | null)?.focus();
+      }
+      if (ke.key === "ArrowDown") {
+        ke.preventDefault();
+        (options[Math.min(idx + 1, options.length - 1)] as HTMLElement | undefined)?.focus();
+      }
+      if (ke.key === "ArrowUp") {
+        ke.preventDefault();
+        if (idx === 0) (btn as HTMLElement | null)?.focus();
+        else (options[idx - 1] as HTMLElement | undefined)?.focus();
+      }
+      if (ke.key === "Enter" || ke.key === " ") {
+        ke.preventDefault();
+        const lang = opt.getAttribute("data-lang");
+        if (lang) navigateTo(lang);
+      }
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!dd) return;
+    if (!(e.target instanceof Node)) return;
+    if (!dd.contains(e.target)) closeMenu();
+  });
+
+  document.addEventListener("keydown", (e: KeyboardEvent) => {
+    if (e.key === "Escape") closeMenu();
+  });
+</script>

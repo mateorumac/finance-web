@@ -1,0 +1,382 @@
+---
+type Props = {
+  pill1?: string;
+  pill2?: string;
+  pill3?: string;
+  footerTrustLabel?: string;
+  footerCtaTitle?: string;
+  footerCtaText?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  copyright?: string;
+};
+
+const {
+  pill1 = "No bank connections",
+  pill2 = "No personal documents",
+  pill3 = "No ID photos",
+  footerTrustLabel = "Privacy commitments",
+  footerCtaTitle = "Want clearer decisions?",
+  footerCtaText = "Start with clarity.",
+  ctaLabel = "Notify me",
+  ctaHref = "#wishlist",
+  copyright = "Easeful. Built with care.",
+} = Astro.props;
+---
+
+<footer class="siteFooter" aria-label="Site footer" data-footer-reveal>
+  <div class="siteFooterInner">
+    <ul class="siteFooterTrustBar footerReveal" style="--d: 0ms;" aria-label={footerTrustLabel}>
+      <li class="siteFooterTrustItem">
+        <span class="siteFooterIcon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" focusable="false">
+            <path d="M3.5 9.5L12 4.8L20.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M4.5 9.5H19.5M5.5 9.5V18.5M9.5 9.5V18.5M14.5 9.5V18.5M18.5 9.5V18.5M4 18.5H20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path class="siteFooterSlash" d="M3.5 20.5L20.5 3.5"></path>
+          </svg>
+        </span>
+        <span>{pill1}</span>
+      </li>
+      <li class="siteFooterTrustItem">
+        <span class="siteFooterIcon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" focusable="false">
+            <path d="M7 3.5H14.5L18 7V20.5H7V3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M14.5 3.5V7H18M9.5 11H15.5M9.5 14.5H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.62"></path>
+            <path class="siteFooterSlash" d="M3.5 20.5L20.5 3.5"></path>
+          </svg>
+        </span>
+        <span>{pill2}</span>
+      </li>
+      <li class="siteFooterTrustItem">
+        <span class="siteFooterIcon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" focusable="false">
+            <rect x="3.5" y="6" width="17" height="12" rx="2.5" stroke="currentColor" stroke-width="1.6"></rect>
+            <circle cx="8.2" cy="12" r="1.6" fill="currentColor" opacity="0.62"></circle>
+            <path d="M12 10H17M12 14H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.62"></path>
+            <path class="siteFooterSlash" d="M3.5 20.5L20.5 3.5"></path>
+          </svg>
+        </span>
+        <span>{pill3}</span>
+      </li>
+    </ul>
+
+    <div class="siteFooterDivider footerReveal" style="--d: 100ms;" aria-hidden="true"></div>
+
+    <div class="siteFooterCtaRow footerReveal" style="--d: 200ms;">
+      <div class="siteFooterCtaCopy">
+        <p class="siteFooterCtaTitle">{footerCtaTitle}</p>
+        <p class="siteFooterCtaText">{footerCtaText}</p>
+      </div>
+      <a class="siteFooterCtaButton" href={ctaHref}>{ctaLabel}</a>
+    </div>
+
+    <div class="siteFooterBottom">
+      <p class="siteFooterCopy">&#169; 2026 {copyright}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .siteFooter {
+    position: relative;
+    z-index: 1;
+    padding: 0 20px 28px;
+  }
+
+  .siteFooterInner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    gap: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Trust bar */
+  .siteFooterTrustBar {
+    margin: 0;
+    padding: 0 0 24px;
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .siteFooterTrustItem {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: rgba(181, 178, 199, 0.62);
+    transition: color 260ms ease;
+  }
+
+  .siteFooterTrustItem:hover {
+    color: rgba(229, 231, 241, 0.86);
+  }
+
+  .siteFooterTrustItem:hover .siteFooterIcon {
+    color: rgba(229, 231, 241, 0.78);
+  }
+
+  .siteFooterIcon {
+    width: 18px;
+    height: 18px;
+    color: rgba(181, 178, 199, 0.5);
+    flex: 0 0 auto;
+    transition: color 260ms ease;
+  }
+
+  .siteFooterIcon svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+  }
+
+  .siteFooterSlash {
+    stroke: var(--color-primary);
+    stroke-width: 3;
+    stroke-linecap: round;
+    fill: none;
+  }
+
+  /* Divider */
+  .siteFooterDivider {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      rgba(139, 124, 247, 0) 0%,
+      rgba(139, 124, 247, 0.22) 20%,
+      rgba(139, 124, 247, 0.22) 80%,
+      rgba(139, 124, 247, 0) 100%
+    );
+  }
+
+  /* CTA row */
+  .siteFooterCtaRow {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 32px;
+    padding: 28px 0;
+  }
+
+  .siteFooterCtaCopy {
+    display: grid;
+    gap: 4px;
+  }
+
+  .siteFooterCtaTitle {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 620;
+    color: var(--color-text);
+  }
+
+  .siteFooterCtaText {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.58;
+    color: rgba(229, 231, 241, 0.6);
+  }
+
+  .siteFooterCtaButton {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 28px;
+    border-radius: 999px;
+    border: none;
+    background: var(--color-primary);
+    color: #0f0f14;
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    transition:
+      filter 220ms ease,
+      box-shadow 280ms ease;
+  }
+
+  .siteFooterCtaButton:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 20px rgba(139, 124, 247, 0.18);
+  }
+
+  .siteFooterCtaButton.isInView {
+    animation: siteFooterCtaGlow 1150ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+  }
+
+  /* Bottom copyright */
+  .siteFooterBottom {
+    padding-top: 20px;
+  }
+
+  .siteFooterCopy {
+    margin: 0;
+    font-size: 11px;
+    color: rgba(181, 178, 199, 0.44);
+    text-align: center;
+  }
+
+  /* Reveal animations */
+  .footerReveal {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    filter: blur(2px);
+    transition:
+      opacity 620ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 620ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      filter 620ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: var(--d, 0ms);
+  }
+
+  .siteFooter.isFooterInView .footerReveal {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footerReveal {
+      transition: none !important;
+      transform: none !important;
+      filter: none !important;
+      opacity: 1 !important;
+    }
+    .siteFooterCtaButton {
+      transition: none;
+      animation: none !important;
+    }
+  }
+
+  @keyframes siteFooterCtaGlow {
+    0% { box-shadow: 0 0 0 rgba(139, 124, 247, 0); }
+    45% { box-shadow: 0 0 24px rgba(139, 124, 247, 0.2); }
+    100% { box-shadow: 0 0 0 rgba(139, 124, 247, 0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .siteFooterCtaTitle {
+      font-size: 21px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .siteFooter {
+      padding: 0 16px 24px;
+    }
+
+    .siteFooterTrustBar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-bottom: 20px;
+    }
+
+    .siteFooterTrustItem {
+      flex-direction: column;
+      gap: 6px;
+      text-align: center;
+      justify-self: center;
+    }
+
+    .siteFooterTrustItem span:not(.siteFooterIcon) {
+      max-width: 10ch;
+    }
+
+    .siteFooterCtaRow {
+      grid-template-columns: 1fr;
+      gap: 18px;
+      padding: 22px 0;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .siteFooterCtaButton {
+      justify-self: center;
+    }
+
+    .siteFooterCopy {
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .siteFooterTrustBar {
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      justify-content: center;
+    }
+
+    .siteFooterTrustItem {
+      font-size: 11.5px;
+    }
+
+    .siteFooterCtaTitle {
+      font-size: 19px;
+    }
+
+    .siteFooterCtaText {
+      font-size: 13px;
+    }
+
+    .siteFooterCtaButton {
+      padding: 13px 22px;
+      font-size: 14px;
+    }
+  }
+</style>
+
+<script>
+  const footerCta = document.querySelector(".siteFooterCtaButton");
+  footerCta?.addEventListener("click", (event) => {
+    const link = event.currentTarget;
+    if (!(link instanceof HTMLAnchorElement)) return;
+    const url = new URL(link.href, window.location.href);
+    if (url.pathname !== window.location.pathname) return;
+    event.preventDefault();
+
+    const wishlist = document.querySelector("#wishlist");
+    if (!(wishlist instanceof HTMLElement)) return;
+    wishlist.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    const input = wishlist.querySelector('input[type="email"]');
+    if (input instanceof HTMLInputElement) {
+      window.setTimeout(() => input.focus({ preventScroll: true }), 430);
+    }
+  });
+
+  if ("IntersectionObserver" in window && footerCta instanceof HTMLElement) {
+    const ctaObserver = new IntersectionObserver(
+      (entries, obs) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          footerCta.classList.add("isInView");
+          obs.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.35 },
+    );
+    ctaObserver.observe(footerCta);
+  }
+
+  const footerEl = document.querySelector("[data-footer-reveal]");
+  if ("IntersectionObserver" in window && footerEl instanceof HTMLElement) {
+    const footerRevealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          footerEl.classList.add("isFooterInView");
+          obs.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.15 },
+    );
+    footerRevealObserver.observe(footerEl);
+  }
+</script>

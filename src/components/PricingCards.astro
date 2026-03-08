@@ -1,0 +1,398 @@
+---
+// Pricing cards — English only. Used on /en/pricing and the landing page.
+---
+
+<section class="cards" aria-label="Pricing plans" data-pricing-cards>
+  <div class="cardsGrid">
+
+    <!-- Free -->
+    <div class="card reveal" style="--d: 0ms;">
+      <div class="cardHeader">
+        <span class="planName">Free</span>
+        <div class="planPrice">
+          <span class="priceAmount">$0</span>
+          <span class="pricePer">forever</span>
+        </div>
+        <p class="planDesc">Get started and explore what Easeful can do.</p>
+      </div>
+      <ul class="featureList" aria-label="Free plan features">
+        <li class="featureItem featureItem--included">
+          <span class="featureCheck" aria-hidden="true"></span>
+          1 snapshot
+        </li>
+        <li class="featureItem featureItem--included">
+          <span class="featureCheck" aria-hidden="true"></span>
+          Up to 3 scenarios per snapshot
+        </li>
+        <li class="featureItem featureItem--included">
+          <span class="featureCheck" aria-hidden="true"></span>
+          Basic decision planning
+        </li>
+        <li class="featureItem featureItem--included">
+          <span class="featureCheck" aria-hidden="true"></span>
+          History access
+        </li>
+        <li class="featureItem featureItem--excluded">
+          <span class="featureX" aria-hidden="true"></span>
+          PDF export
+        </li>
+        <li class="featureItem featureItem--excluded">
+          <span class="featureX" aria-hidden="true"></span>
+          Side-by-side scenario comparison
+        </li>
+      </ul>
+      <div class="cardFooter">
+        <a class="btn btn--ghost" href="/en/">Start free</a>
+      </div>
+    </div>
+
+    <!-- Pro -->
+    <div class="card card--pro reveal" style="--d: 100ms;" aria-label="Pro plan — recommended">
+      <div class="proBadge">Most value</div>
+      <div class="cardHeader">
+        <span class="planName">Pro</span>
+        <div class="planPrice">
+          <span class="priceAmount">$9</span>
+          <span class="pricePer">/ month</span>
+        </div>
+        <p class="planDesc">For anyone making serious financial decisions.</p>
+      </div>
+      <ul class="featureList" aria-label="Pro plan features">
+        <li class="featureItem featureItem--included">
+          <span class="featureCheck" aria-hidden="true"></span>
+          Unlimited snapshots
+        </li>
+        <li class="featureItem featureItem--included">
+          <span class="featureCheck" aria-hidden="true"></span>
+          Unlimited scenarios
+        </li>
+        <li class="featureItem featureItem--included">
+          <span class="featureCheck" aria-hidden="true"></span>
+          PDF export
+        </li>
+        <li class="featureItem featureItem--included">
+          <span class="featureCheck" aria-hidden="true"></span>
+          Side-by-side scenario comparison
+        </li>
+        <li class="featureItem featureItem--included">
+          <span class="featureCheck" aria-hidden="true"></span>
+          History access
+        </li>
+      </ul>
+      <div class="proExtras">
+        <div class="proExtra">
+          <span class="proExtraIcon" aria-hidden="true">⚡</span>
+          Priority support
+        </div>
+        <div class="proExtra">
+          <span class="proExtraIcon" aria-hidden="true">✦</span>
+          Early access to premium tools
+        </div>
+        <div class="proExtra">
+          <span class="proExtraIcon" aria-hidden="true">◈</span>
+          Future advanced features
+        </div>
+      </div>
+      <div class="cardFooter">
+        <a class="btn btn--primary" href="/en/billing/checkout">Upgrade to Pro</a>
+        <div class="trustMicro">
+          <span class="trustDot" aria-hidden="true"></span>
+          Cancel anytime
+          <span class="trustSep" aria-hidden="true">·</span>
+          <span class="trustDot" aria-hidden="true"></span>
+          Secure checkout by Stripe
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* ── Grid ── */
+  .cards {
+    padding: 0 24px 80px;
+  }
+
+  .cardsGrid {
+    max-width: 800px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: var(--color-surface);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .card--pro {
+    background: var(--color-surface-elevated);
+    border-color: rgba(139, 124, 247, 0.3);
+    box-shadow: var(--shadow-glow), 0 0 0 1px rgba(139, 124, 247, 0.1);
+  }
+
+  .proBadge {
+    position: absolute;
+    top: -13px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--color-primary);
+    border-radius: var(--radius-full);
+    padding: 4px 14px;
+    white-space: nowrap;
+  }
+
+  /* ── Card header ── */
+  .cardHeader {
+    margin-bottom: 28px;
+  }
+
+  .planName {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-secondary);
+  }
+
+  .planPrice {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .priceAmount {
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    color: var(--color-text);
+  }
+
+  .pricePer {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .planDesc {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* ── Feature list ── */
+  .featureList {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .featureItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .featureItem--included { color: var(--color-text); }
+  .featureItem--excluded { color: var(--color-text-muted); }
+
+  .featureCheck,
+  .featureX {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+  }
+
+  .featureCheck::after {
+    content: "✓";
+    color: var(--color-primary);
+  }
+
+  .featureX::after {
+    content: "✕";
+    color: var(--color-text-muted);
+    opacity: 0.5;
+  }
+
+  /* ── Pro extras ── */
+  .proExtras {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 20px;
+    margin-bottom: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .proExtra {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--color-accent);
+  }
+
+  .proExtraIcon {
+    font-size: 0.75rem;
+    opacity: 0.8;
+    width: 18px;
+    text-align: center;
+  }
+
+  /* ── Card footer ── */
+  .cardFooter {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cardFooter .btn {
+    width: 100%;
+  }
+
+  .trustMicro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
+  .trustDot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-text-muted);
+    opacity: 0.5;
+    display: inline-block;
+  }
+
+  .trustSep { opacity: 0.4; }
+
+  /* ── Buttons (local copy) ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--radius-full);
+    padding: 13px 28px;
+    transition: opacity 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .btn--primary {
+    background: var(--color-primary);
+    color: #fff;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .btn--primary:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: 0 0 32px rgba(139, 124, 247, 0.3);
+  }
+
+  .btn--ghost {
+    background: var(--color-surface-elevated);
+    color: var(--color-text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .btn--ghost:hover {
+    color: var(--color-text);
+    border-color: rgba(255, 255, 255, 0.14);
+    transform: translateY(-1px);
+  }
+
+  /* ── Reveal animation ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 600ms ease calc(var(--d, 0ms)),
+      transform 600ms ease calc(var(--d, 0ms));
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 640px) {
+    .cardsGrid {
+      grid-template-columns: 1fr;
+      max-width: 420px;
+    }
+
+    .cards {
+      padding-bottom: 56px;
+    }
+  }
+</style>
+
+<script>
+  // Scoped reveal: only observe cards inside this component instance
+  const root = document.querySelector("[data-pricing-cards]");
+  const revealEls = root ? root.querySelectorAll(".reveal") : [];
+
+  if (revealEls.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+  }
+</script>
