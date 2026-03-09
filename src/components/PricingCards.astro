@@ -13,7 +13,7 @@
       </button>
       <button class="billingBtn billingBtn--active" data-plan="annual" type="button" aria-pressed="true">
         Annual
-        <span class="billingBtnBadge">Save 20%</span>
+        <span class="billingBtnBadge">Save 27%</span>
       </button>
     </div>
   </div>
@@ -70,11 +70,11 @@
           <!-- Annual price (default) -->
           <div class="priceBlock" data-annual>
             <div class="planPrice">
-              <span class="priceAmount">79,99 €</span>
+              <span class="priceAmount">69,99 €</span>
               <span class="pricePer">/ year</span>
-              <span class="priceSave">Save 16 €</span>
+              <span class="priceSave">Save 26 €</span>
             </div>
-            <p class="priceEquiv">≈ 6,67 € / month billed annually</p>
+            <p class="priceEquiv">≈ 5,83 € / month billed annually</p>
           </div>
           <!-- Monthly price -->
           <div class="priceBlock" data-monthly>
@@ -523,6 +523,21 @@
 
     .cards {
       padding-bottom: 56px;
+    }
+
+    /* Wrap the Save pill to its own line so price + /year stay together */
+    .planPrice {
+      flex-wrap: wrap;
+      align-items: baseline;
+    }
+
+    .priceSave {
+      flex-basis: auto;
+      width: fit-content;
+      margin-left: 0;
+      margin-top: 6px;
+      /* push to its own line by breaking after pricePer */
+      order: 3;
     }
   }
 </style>

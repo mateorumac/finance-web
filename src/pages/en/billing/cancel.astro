@@ -113,4 +113,19 @@ import Layout from "../../../layouts/Layout.astro";
     font-size: 0.8125rem;
     color: var(--color-text-muted);
   }
+
+  @media (max-width: 600px) {
+    .container { padding: 20px 16px; gap: 14px; }
+    .heading { font-size: 1.25rem; }
+    .sub { font-size: 0.875rem; }
+  }
+
+  @media (max-width: 400px) {
+    .container { padding: 16px 12px; gap: 12px; }
+    .heading { font-size: 1.125rem; }
+    .btn {
+      width: 100%;
+      padding: 13px 20px;
+    }
+  }
 </style>

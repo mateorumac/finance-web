@@ -99,4 +99,13 @@ import Layout from "../../../layouts/Layout.astro";
     font-size: 0.875rem;
     color: var(--color-text-muted);
   }
+
+  @media (max-width: 600px) {
+    .container { padding: 20px 16px; }
+  }
+
+  @media (max-width: 400px) {
+    .container { padding: 16px 12px; max-width: 100%; }
+    .heading { font-size: 0.9375rem; }
+  }
 </style>

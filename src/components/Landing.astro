@@ -224,9 +224,57 @@ import SiteFooter from "./SiteFooter.astro";
   <section class="landingPricing" aria-label="Pricing">
     <div class="landingPricingInner">
       <h2 class="landingPricingTitle">Simple, transparent pricing</h2>
-      <p class="landingPricingDesc">Start free. Upgrade when you need more.</p>
+      <p class="landingPricingDesc">Start free and explore your scenarios. Upgrade when you need unlimited planning.</p>
       <PricingCards />
       <a class="landingPricingMore" href="/en/pricing">See full pricing details →</a>
+    </div>
+  </section>
+
+  <!-- ── Product FAQ ── -->
+  <section class="lpFaq" aria-label="Frequently asked questions">
+    <div class="lpFaqInner">
+      <div class="lpFaqHeader">
+        <h2 class="lpFaqTitle">Questions people often ask</h2>
+        <p class="lpFaqSub">Understanding how Easeful works before you start.</p>
+      </div>
+      <div class="lpFaqGrid">
+        <div class="lpFaqCol">
+          <details class="lpFaqItem">
+            <summary class="lpFaqQ">What does Easeful actually do?</summary>
+            <div class="lpFaqBody"><p class="lpFaqA">Easeful helps you understand how long your financial plan can realistically hold. Instead of tracking spending, it lets you model decisions and see their impact over time.</p></div>
+          </details>
+          <details class="lpFaqItem">
+            <summary class="lpFaqQ">Is this a budgeting app?</summary>
+            <div class="lpFaqBody"><p class="lpFaqA">No. Easeful is not about tracking every expense. It focuses on modeling financial decisions and understanding their long-term impact.</p></div>
+          </details>
+          <details class="lpFaqItem">
+            <summary class="lpFaqQ">Do I need to connect my bank account?</summary>
+            <div class="lpFaqBody"><p class="lpFaqA">No. Easeful is privacy-first. You enter only the numbers you want to model.</p></div>
+          </details>
+          <details class="lpFaqItem">
+            <summary class="lpFaqQ">What is a snapshot?</summary>
+            <div class="lpFaqBody"><p class="lpFaqA">A snapshot represents your current financial situation: savings, income, and expenses. From there you can explore different scenarios.</p></div>
+          </details>
+        </div>
+        <div class="lpFaqCol">
+          <details class="lpFaqItem">
+            <summary class="lpFaqQ">What is a scenario?</summary>
+            <div class="lpFaqBody"><p class="lpFaqA">A scenario models a decision, such as changing jobs, moving cities, or starting a side income.</p></div>
+          </details>
+          <details class="lpFaqItem">
+            <summary class="lpFaqQ">Who is Easeful for?</summary>
+            <div class="lpFaqBody"><p class="lpFaqA">Anyone facing an important financial decision and wanting more clarity before acting.</p></div>
+          </details>
+          <details class="lpFaqItem">
+            <summary class="lpFaqQ">Is my data stored anywhere?</summary>
+            <div class="lpFaqBody"><p class="lpFaqA">Easeful is designed with privacy in mind. You control the information you enter.</p></div>
+          </details>
+          <details class="lpFaqItem">
+            <summary class="lpFaqQ">Can I try everything before upgrading?</summary>
+            <div class="lpFaqBody"><p class="lpFaqA">Yes. You can start with the free plan and upgrade only if you need unlimited scenarios and advanced features.</p></div>
+          </details>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1348,6 +1396,7 @@ import SiteFooter from "./SiteFooter.astro";
 
   .landingPricingMore {
     margin-top: 8px;
+    margin-bottom: 80px;
     font-size: 0.875rem;
     color: var(--color-text-muted);
     text-decoration: none;
@@ -1356,6 +1405,121 @@ import SiteFooter from "./SiteFooter.astro";
 
   .landingPricingMore:hover {
     color: var(--color-accent);
+  }
+
+  /* ── Product FAQ ── */
+  .lpFaq {
+    padding: 0 20px 100px;
+  }
+
+  .lpFaqInner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .lpFaqHeader {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .lpFaqTitle {
+    font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    margin: 0 0 12px;
+  }
+
+  .lpFaqSub {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  .lpFaqGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+    align-items: start;
+  }
+
+  .lpFaqCol {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .lpFaqItem {
+    background: var(--color-surface);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .lpFaqItem[open] {
+    border-color: rgba(139, 124, 247, 0.22);
+    box-shadow: 0 0 0 1px rgba(139, 124, 247, 0.06) inset;
+  }
+
+  .lpFaqQ {
+    list-style: none;
+    padding: 18px 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    line-height: 1.4;
+    transition: color 200ms ease;
+    user-select: none;
+  }
+
+  .lpFaqQ::-webkit-details-marker { display: none; }
+
+  .lpFaqQ::after {
+    content: "";
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='rgba(139,124,247,0.5)' stroke-width='2' stroke-linecap='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: transform 300ms ease;
+  }
+
+  .lpFaqItem[open] .lpFaqQ {
+    color: var(--color-text);
+  }
+
+  .lpFaqItem[open] .lpFaqQ::after {
+    transform: rotate(45deg);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='rgba(139,124,247,0.85)' stroke-width='2' stroke-linecap='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+  }
+
+  .lpFaqItem[data-closing] .lpFaqQ::after {
+    transform: none;
+  }
+
+  .lpFaqBody {
+    overflow: hidden;
+  }
+
+  .lpFaqA {
+    padding: 0 20px 18px;
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 768px) {
+    .lpFaqGrid { grid-template-columns: 1fr; }
+    .lpFaq { padding-bottom: 72px; }
+    .landingPricingMore { margin-bottom: 56px; }
   }
 </style>
 
@@ -1797,6 +1961,53 @@ import SiteFooter from "./SiteFooter.astro";
     qaProgressLine instanceof HTMLElement
   ) {
     tickProgressDot();
+  }
+
+  // =========================
+  // Product FAQ accordion
+  // =========================
+  {
+    const FAQ_DURATION = "320ms";
+    const FAQ_EASING = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+
+    document.querySelectorAll(".lpFaqItem").forEach((details) => {
+      const summary = details.querySelector("summary");
+      const body = details.querySelector(".lpFaqBody");
+      if (!summary || !body) return;
+
+      summary.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        if (details.open) {
+          // Closing
+          details.setAttribute("data-closing", "");
+          const startH = body.scrollHeight;
+          body.style.height = startH + "px";
+          body.getBoundingClientRect();
+          body.style.transition = `height ${FAQ_DURATION} ${FAQ_EASING}, opacity ${FAQ_DURATION} ease`;
+          body.style.height = "0px";
+          body.style.opacity = "0";
+          body.addEventListener("transitionend", () => {
+            body.style.cssText = "";
+            details.removeAttribute("open");
+            details.removeAttribute("data-closing");
+          }, { once: true });
+        } else {
+          // Opening
+          details.setAttribute("open", "");
+          const targetH = body.scrollHeight;
+          body.style.height = "0px";
+          body.style.opacity = "0";
+          body.getBoundingClientRect();
+          body.style.transition = `height ${FAQ_DURATION} ${FAQ_EASING}, opacity ${FAQ_DURATION} ease`;
+          body.style.height = targetH + "px";
+          body.style.opacity = "1";
+          body.addEventListener("transitionend", () => {
+            body.style.cssText = "";
+          }, { once: true });
+        }
+      });
+    });
   }
 
   // =========================

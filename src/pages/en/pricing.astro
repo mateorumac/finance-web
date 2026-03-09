@@ -20,15 +20,15 @@ const featureGroups = [
     ],
   },
   {
-    category: "Export",
-    rows: [
-      { label: "PDF export",             free: false, pro: true        },
-    ],
-  },
-  {
     category: "Tracking",
     rows: [
       { label: "History access",         free: true,  pro: true        },
+    ],
+  },
+  {
+    category: "Export",
+    rows: [
+      { label: "PDF export",             free: false, pro: true        },
     ],
   },
 ];
@@ -440,7 +440,7 @@ const upgradeReasons = [
     z-index: 1;
     max-width: 620px;
     margin: 0 auto;
-    padding-top: 48px;
+    padding-top: 72px;
   }
 
   .heroBadge {
@@ -761,41 +761,54 @@ const upgradeReasons = [
     position: relative;
     overflow: hidden;
     margin: 0 0 100px;
-    border-top: 1px solid rgba(139, 124, 247, 0.1);
-    border-bottom: 1px solid rgba(139, 124, 247, 0.1);
+    border-top: 1px solid rgba(139, 124, 247, 0.12);
+    border-bottom: 1px solid rgba(139, 124, 247, 0.12);
+    /* layered atmospheric depth */
     background:
-      radial-gradient(ellipse at 15% 50%, rgba(139, 124, 247, 0.1), transparent 55%),
-      radial-gradient(ellipse at 85% 50%, rgba(167, 139, 250, 0.07), transparent 55%),
-      rgba(20, 20, 32, 0.5);
+      radial-gradient(ellipse 70% 100% at 50% 50%, rgba(139, 124, 247, 0.09), transparent 70%),
+      radial-gradient(ellipse 40% 100% at 25% 50%, rgba(139, 124, 247, 0.07), transparent 65%),
+      rgba(18, 18, 28, 0.6);
+  }
+
+  /* subtle noise texture overlay */
+  .trustBanner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 0;
   }
 
   .trustBannerBg {
     position: absolute;
     inset: 0;
     pointer-events: none;
+    z-index: 0;
   }
 
   .trustBannerOrb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(50px);
+    filter: blur(60px);
   }
 
   .trustBannerOrb--1 {
-    width: 500px;
-    height: 220px;
-    background: radial-gradient(ellipse, rgba(139, 124, 247, 0.18), transparent 70%);
+    width: 600px;
+    height: 240px;
+    background: radial-gradient(ellipse, rgba(139, 124, 247, 0.16), transparent 70%);
     top: 50%;
-    left: 5%;
-    transform: translateY(-50%);
+    left: 50%;
+    transform: translate(-50%, -50%);
   }
 
   .trustBannerOrb--2 {
-    width: 420px;
-    height: 180px;
-    background: radial-gradient(ellipse, rgba(167, 139, 250, 0.13), transparent 70%);
+    width: 380px;
+    height: 160px;
+    background: radial-gradient(ellipse, rgba(167, 139, 250, 0.1), transparent 70%);
     top: 50%;
-    right: 8%;
+    left: 28%;
     transform: translateY(-50%);
   }
 
@@ -803,8 +816,9 @@ const upgradeReasons = [
     position: relative;
     z-index: 1;
     padding: 32px 0;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    /* wider, softer fade edges for seamless feel */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
   }
 
   .trustTrackInner {
@@ -826,27 +840,57 @@ const upgradeReasons = [
     gap: 14px;
     padding: 0 44px;
     white-space: nowrap;
+    transition: transform 180ms ease;
   }
 
+  .tItem:hover {
+    transform: translateY(-2px);
+  }
+
+  .tItem:hover .tIconWrap {
+    box-shadow:
+      0 0 0 1px rgba(139, 124, 247, 0.35),
+      0 0 12px rgba(139, 124, 247, 0.28),
+      0 0 24px rgba(139, 124, 247, 0.14);
+    transform: scale(1.05);
+  }
+
+  /* glow divider */
   .tSep {
     display: block;
     width: 1px;
     height: 34px;
-    background: linear-gradient(to bottom, transparent, rgba(139, 124, 247, 0.28) 30%, rgba(139, 124, 247, 0.28) 70%, transparent);
     flex-shrink: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(139, 124, 247, 0.12) 20%,
+      rgba(167, 139, 250, 0.32) 50%,
+      rgba(139, 124, 247, 0.12) 80%,
+      transparent 100%
+    );
+    box-shadow: 0 0 6px rgba(139, 124, 247, 0.2);
   }
 
+  /* badge icon */
   .tIconWrap {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: rgba(139, 124, 247, 0.1);
-    border: 1px solid rgba(139, 124, 247, 0.2);
+    background:
+      radial-gradient(circle at 40% 35%, rgba(167, 139, 250, 0.22), rgba(139, 124, 247, 0.08) 60%, transparent 80%),
+      rgba(139, 124, 247, 0.09);
+    border: 1px solid rgba(167, 139, 250, 0.22);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 0 0 1px rgba(139, 124, 247, 0.08),
+      0 0 10px rgba(139, 124, 247, 0.12);
     display: flex;
     align-items: center;
     justify-content: center;
     color: var(--color-accent);
     flex-shrink: 0;
+    transition: box-shadow 180ms ease, transform 180ms ease;
   }
 
   .tIconWrap svg {
@@ -863,15 +907,16 @@ const upgradeReasons = [
 
   .tTitle {
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--color-text);
     line-height: 1.3;
   }
 
   .tCaption {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     color: var(--color-text-muted);
     line-height: 1.4;
+    opacity: 0.8;
   }
 
   /* Pause scroll on hover */
@@ -1006,6 +1051,10 @@ const upgradeReasons = [
   .previewBlockText {
     display: flex;
     flex-direction: column;
+  }
+
+  .previewBlock--reverse .previewBlockSub {
+    max-width: 340px;
   }
 
   .previewEyebrow {
@@ -1146,6 +1195,24 @@ const upgradeReasons = [
     .whyUpgradeGrid { grid-template-columns: 1fr; gap: 1px; }
   }
 
+  @media (max-width: 900px) {
+    .heroContent { padding-top: 60px; }
+    .heroSub { font-size: 1rem; }
+    .whyUpgrade { padding-bottom: 64px; }
+    .whyUpgradeItem { padding: 24px 20px; }
+    .comparison { padding-bottom: 64px; }
+    .compTable th { padding: 14px 20px; }
+    .cellFeature { padding: 18px 20px; }
+    .cellVal { padding: 18px 20px; }
+    .catLabel { padding: 14px 20px 8px; }
+    .trustBanner { margin-bottom: 80px; }
+    .faq { padding-bottom: 80px; }
+    .preview { padding-bottom: 64px; }
+    .previewContent { gap: 64px; }
+    .previewBlock { gap: 48px; }
+    .finalCta { padding: 80px 20px 96px; }
+  }
+
   @media (max-width: 768px) {
     .hero { padding: 16px 20px 20px; }
     .finalCta { padding: 72px 20px 88px; }
@@ -1157,6 +1224,85 @@ const upgradeReasons = [
       gap: 24px;
     }
     .previewBlock--reverse .previewBlockMedia { order: 0; }
+    .previewBlockText {
+      text-align: center;
+      align-items: center;
+    }
+    .previewBlock--reverse .previewBlockText {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .heroContent { padding-top: 48px; }
+    .heroHeadline { letter-spacing: -0.02em; }
+    .heroSub { font-size: 0.9375rem; margin-bottom: 28px; }
+    .heroBadge { font-size: 0.6875rem; padding: 4px 12px; }
+
+    .whyUpgrade { padding-bottom: 56px; }
+    .whyUpgradeItem { padding: 20px 16px; }
+
+    .comparison { padding-bottom: 56px; }
+    .tableWrap {
+      -webkit-overflow-scrolling: touch;
+    }
+    .compTable { min-width: 420px; }
+    .compTable th { padding: 12px 16px; font-size: 0.65rem; }
+    .cellFeature { padding: 16px 16px; font-size: 0.8125rem; }
+    .cellVal { padding: 16px 16px; }
+    .catLabel { padding: 12px 16px 6px; }
+
+    .trustBanner { margin-bottom: 64px; }
+    .tItem { padding: 0 28px; gap: 10px; }
+    .tIconWrap { width: 32px; height: 32px; flex-shrink: 0; }
+    .tIconWrap svg { width: 16px; height: 16px; }
+    .tTitle { font-size: 0.8125rem; }
+    .tCaption { font-size: 0.6875rem; }
+
+    .faq { padding-bottom: 72px; }
+    .faqQ { font-size: 0.875rem; padding: 16px 16px; }
+    .faqA { padding: 12px 16px 16px; font-size: 0.8125rem; }
+
+    .preview { padding-bottom: 56px; }
+    .previewContent { gap: 40px; }
+
+    .sectionTitle { margin-bottom: 36px; }
+
+    .finalCta { padding: 64px 20px 80px; }
+    .finalCtaSub { font-size: 1rem; }
+    .finalCtaActions .btn { width: 100%; max-width: 320px; }
+  }
+
+  @media (max-width: 400px) {
+    .hero { padding: 12px 16px 16px; }
+    .heroContent { padding-top: 40px; }
+    .heroHeadline { font-size: clamp(1.625rem, 8vw, 2rem); }
+    .heroSub { font-size: 0.875rem; }
+    .heroBadge { padding: 3px 10px; }
+
+    .sectionInner { padding: 0 16px; }
+
+    .whyUpgrade { padding-bottom: 48px; }
+    .whyUpgradeItem { padding: 18px 14px; }
+    .whyUpgradeBody { font-size: 0.8125rem; }
+
+    .comparison { padding-bottom: 48px; }
+    .compTable th { padding: 10px 12px; }
+    .cellFeature { padding: 14px 12px; font-size: 0.8rem; }
+    .cellVal { padding: 14px 12px; }
+    .catLabel { padding: 10px 12px 6px; }
+
+    .faq { padding-bottom: 56px; }
+    .faqQ { padding: 14px 14px; font-size: 0.8125rem; }
+    .faqA { padding: 10px 14px 14px; }
+
+    .trustBanner { margin-bottom: 48px; }
+
+    .finalCta { padding: 52px 16px 68px; }
+    .finalCtaTitle { font-size: clamp(1.5rem, 7vw, 1.875rem); }
+    .finalCtaSub { font-size: 0.9375rem; }
+    .finalCtaActions .btn { width: 100%; }
+    .finalCtaMicro { font-size: 0.75rem; }
   }
 
 </style>
