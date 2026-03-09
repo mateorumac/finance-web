@@ -5,7 +5,7 @@ import SiteFooter from "../../components/SiteFooter.astro";
 import scenariosMockup from "../../assets/mockups/easeful-compare.webp";
 import snapshotMockup from "../../assets/mockups/easeful-pdf-export.webp";
 
-const title = "Preise – Easeful";
+const title = "Preise - Easeful";
 const description =
   "Einfache, transparente Preise. Starte kostenlos und upgrade auf Pro für unbegrenzte Finanzplanungs-Szenarien, PDF-Export und Nebeneinander-Vergleich.";
 
@@ -1893,6 +1893,41 @@ const upgradeReasons = [
 
       moveSlider(btn);
       switchPrice(plan);
+    });
+  });
+
+  // ── Conversion analytics ──────────────────────────────────────────────────
+  declare function gtag(...args: unknown[]): void;
+
+  const _lang = document.documentElement.lang || "de";
+
+  // 1. Page view
+  gtag("event", "pricing_page_view", { page: "pricing", language: _lang });
+
+  // 2. Billing toggle
+  toggleBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      gtag("event", "pricing_toggle_click", { billing_cycle: btn.dataset.plan });
+    });
+  });
+
+  // 3. Pro upgrade clicks
+  document.querySelectorAll<HTMLAnchorElement>('a[href*="billing/checkout"]').forEach((el) => {
+    el.addEventListener("click", () => {
+      const cycle = section?.dataset.billing || "annual";
+      gtag("event", "pricing_upgrade_click", {
+        plan: "pro",
+        billing_cycle: cycle,
+        price: cycle === "annual" ? "69,99 €" : "7,99 €",
+        source: "pricing_page",
+      });
+    });
+  });
+
+  // 4. Free plan clicks
+  document.querySelectorAll<HTMLAnchorElement>(".btn--ghost").forEach((el) => {
+    el.addEventListener("click", () => {
+      gtag("event", "pricing_free_click", { plan: "free", source: "pricing_page" });
     });
   });
 </script>
