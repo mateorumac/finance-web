@@ -99,12 +99,12 @@ import Layout from "../../../layouts/Layout.astro";
     border-radius: var(--radius-full);
     padding: 13px 28px;
     box-shadow: var(--shadow-glow);
-    transition: opacity 200ms ease, transform 200ms ease;
+    transition: filter 200ms ease, box-shadow 200ms ease;
   }
 
   .btn:hover {
-    opacity: 0.9;
-    transform: translateY(-1px);
+    filter: brightness(1.08);
+    box-shadow: 0 0 32px rgba(139, 124, 247, 0.35);
   }
 
   /* ── Note ── */
