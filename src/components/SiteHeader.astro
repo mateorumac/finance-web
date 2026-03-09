@@ -56,8 +56,8 @@ const currentLangLabel =
           "headerNavLink",
           { "headerNavLink--active": activePage === "pricing" },
         ]}
-        href="/en/pricing"
-      >Pricing</a>
+        href={`/${lang}/pricing`}
+      >{lang === "hr" ? "Cijene" : lang === "de" ? "Preise" : "Pricing"}</a>
     </nav>
 
     {showLangSwitcher && (
@@ -550,9 +550,11 @@ const currentLangLabel =
   }
 
   function navigateTo(lang: string) {
-    const next = lang === "hr" ? "/hr/" : lang === "de" ? "/de/" : "/en/";
     const url = new URL(window.location.href);
-    window.location.href = next + (url.search || "") + (url.hash || "");
+    // Strip the current language prefix, keep the rest of the path
+    const stripped = url.pathname.replace(/^\/(en|hr|de)(\/|$)/, "/");
+    const newPath = "/" + lang + (stripped === "/" ? "/" : stripped);
+    window.location.href = newPath + (url.search || "") + (url.hash || "");
   }
 
   btn?.addEventListener("click", (e) => {
