@@ -1,0 +1,435 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+
+const title = "Pravila privatnosti - Easeful";
+const description = "Kako Easeful prikuplja, koristi i štiti vaše osobne podatke. Zadnje ažuriranje: ožujak 2026.";
+const lastUpdated = "10. ožujka 2026.";
+---
+
+<Layout lang="hr" title={title} description={description} canonicalPath="/hr/privacy/">
+  <SiteHeader lang="hr" showLangSwitcher />
+
+  <main class="legalPage">
+    <div class="legalHero">
+      <div class="legalHeroInner">
+        <p class="legalEyebrow">Pravno</p>
+        <h1 class="legalTitle">Pravila privatnosti</h1>
+        <p class="legalMeta">Zadnje ažuriranje: {lastUpdated}</p>
+      </div>
+    </div>
+
+    <div class="legalBody">
+      <div class="legalContent">
+
+        <section class="legalSection">
+          <h2>1. Uvod</h2>
+          <p>
+            Ova Pravila privatnosti objašnjavaju kako Easeful („mi", „nas" ili „naš") prikuplja,
+            koristi i štiti osobne podatke kada posjetite <strong>tryeaseful.com</strong> ili
+            koristite Easeful web aplikaciju.
+          </p>
+          <p>
+            Easeful vodi Mateo Rumac, fizička osoba sa sjedištem u Puli, Hrvatska, Republika
+            Hrvatska, koji djeluje kao voditelj obrade podataka u smislu primjenjivih zakona o
+            zaštiti podataka. Korištenjem Easefula prihvaćate prakse opisane u ovim Pravilima.
+          </p>
+          <p>
+            Za sva pitanja možete nas kontaktirati na
+            <a href="mailto:support@tryeaseful.com">support@tryeaseful.com</a>.
+          </p>
+        </section>
+
+        <section class="legalSection">
+          <h2>2. Podaci koje prikupljamo</h2>
+          <p>Prikupljamo samo podatke potrebne za pružanje usluge.</p>
+
+          <h3>Podaci o računu</h3>
+          <p>
+            Kada izradite račun, pohranjujemo vašu adresu e-pošte i podatke za autentifikaciju.
+            Ako se prijavite putem Googlea, autentifikacijom upravlja Supabase Auth putem OAuth
+            toka koji pruža Google. Ne pohranjujemo vašu Google lozinku. Ako se odlučite prijaviti
+            putem Googlea, možemo primiti osnovne podatke profila, poput vaše adrese e-pošte od
+            Googlea, radi izrade ili autentifikacije vašeg računa.
+          </p>
+
+          <h3>Financijski unosi</h3>
+          <p>
+            Easeful vam omogućuje unos financijskih podataka — poput prihoda, troškova, uštedina
+            i dugova — radi modeliranja kako bi odluke mogle utjecati na vaše financije kroz
+            određeno vrijeme. Ti se podaci pohranjuju na vašem računu kako bi vaši scenariji bili
+            dostupni između sesija. Ne provjeravamo, ne uspoređujemo niti dijelimo te podatke s
+            trećim stranama u svrhe koje nisu vezane za pružanje usluge.
+          </p>
+
+          <h3>Postavke aplikacije</h3>
+          <p>
+            Pohranjujemo vaš odabrani jezik aplikacije i valutu kako bi aplikacija radila
+            dosljedno između sesija.
+          </p>
+
+          <h3>Što ne prikupljamo</h3>
+          <p>
+            Easeful se <strong>ne</strong> povezuje s vašim bankovnim računima, ne čita financijske
+            transakcije, ne traži pristup financijskim institucijama niti prikuplja identifikacijske
+            dokumente izdane od strane vlasti. Jedini financijski podaci koje pohranjujemo su oni
+            koje ručno unesete.
+          </p>
+        </section>
+
+        <section class="legalSection">
+          <h2>3. Kako koristimo vaše podatke</h2>
+          <p>Prikupljene podatke koristimo za:</p>
+          <ul>
+            <li>Izradu i upravljanje vašim računom</li>
+            <li>Pružanje funkcija financijskog modeliranja aplikacije</li>
+            <li>Obradu pretplatničkih plaćanja putem Stripea</li>
+            <li>Slanje transakcijskih e-poruka vezanih uz vaš račun ili pretplatu (npr. potvrde naplate)</li>
+            <li>Razumijevanje načina korištenja proizvoda radi njegova poboljšanja</li>
+          </ul>
+          <p>
+            Vaše podatke ne koristimo za oglašavanje. Ne prodajemo, ne iznajmljujemo niti dijelimo
+            vaše osobne podatke s trećim stranama u njihove marketinške svrhe.
+          </p>
+          <p>
+            Easeful ne koristi osobne podatke za automatizirano donošenje odluka koje ima pravne
+            ili slično značajne učinke.
+          </p>
+        </section>
+
+        <section class="legalSection">
+          <h2>4. Analitika</h2>
+          <p>
+            Easeful koristi Google Analytics 4 radi razumijevanja načina interakcije korisnika s
+            web stranicom. Google Analytics 4 automatski anonimizira IP adrese. Analitički podaci
+            koriste se isključivo radi poboljšanja proizvoda i ne koriste se za oglašavanje niti
+            se dijele s trećim stranama izvan standardne usluge Google Analyticsa.
+          </p>
+          <p>
+            Google Analytics može postaviti kolačiće u vašem pregledniku. Možete se isključiti iz
+            praćenja putem Google Analyticsa korištenjem
+            <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">dodatka za isključivanje iz Google Analyticsa</a>.
+          </p>
+        </section>
+
+        <section class="legalSection">
+          <h2>5. Kolačići</h2>
+          <p>
+            Easeful koristi kolačiće u sljedeće svrhe:
+          </p>
+          <ul>
+            <li><strong>Funkcionalnost stranice</strong> — kolačići potrebni za autentifikaciju i upravljanje sesijama</li>
+            <li><strong>Analitika</strong> — kolačići koje postavlja Google Analytics 4 za mjerenje korištenja</li>
+          </ul>
+          <p>
+            Neobvezni kolačići, poput analitičkih, aktiviraju se samo nakon što potvrdite pristanak
+            putem obavijesti o kolačićima. Obavijest o kolačićima prikazat će se pri prvom posjetu
+            stranici. Pristanak za neobvezne kolačiće možete povući u bilo kojem trenutku brisanjem
+            kolačića preglednika ili promjenom postavki preglednika.
+          </p>
+        </section>
+
+        <section class="legalSection">
+          <h2>6. Pružatelji usluga trećih strana</h2>
+          <p>
+            Za rad Easefula koristimo sljedeće usluge trećih strana. Svaki od njih djeluje kao
+            izvršitelj obrade podataka i ugovorno je obvezan obrađivati podatke isključivo prema
+            uputama:
+          </p>
+          <ul>
+            <li>
+              <strong>Supabase</strong> — hosting baze podataka i autentifikacija. Podaci korisničkog
+              računa i financijski unosi pohranjuju se na Supabaseovoj infrastrukturi.
+            </li>
+            <li>
+              <strong>Cloudflare</strong> — hosting sučelja i isporuka sadržaja. Cloudflare može
+              obrađivati IP adrese u sklopu posluživanja aplikacije.
+            </li>
+            <li>
+              <strong>Stripe</strong> — obrada plaćanja. Kada se pretplatite, Stripe upravlja svim
+              podacima o plaćanju. Easeful nema pristup vašim potpunim podacima o platnoj kartici
+              niti ih pohranjuje. Stripeova pravila privatnosti primjenjuju se na podatke o plaćanju.
+            </li>
+            <li>
+              <strong>Google Analytics</strong> — analitika korištenja web stranice, kako je opisano u Odjeljku 4.
+            </li>
+          </ul>
+          <p>
+            Ne dijelimo osobne podatke ni s kakvim drugim trećim stranama.
+          </p>
+        </section>
+
+        <section class="legalSection">
+          <h2>7. Čuvanje podataka i brisanje računa</h2>
+          <p>
+            Osobne podatke čuvamo samo onoliko dugo koliko je potrebno za pružanje usluge i
+            održavanje vašeg računa. Čuvamo vaše podatke o računu dok je vaš račun aktivan.
+            Neaktivni računi mogu biti obrisani nakon duljeg razdoblja neaktivnosti, a u tom ćete
+            slučaju biti unaprijed obaviješteni gdje je to moguće. Ako obrišete svoj račun, svi
+            povezani osobni podaci — uključujući vašu adresu e-pošte, financijske unose i postavke
+            aplikacije — trajno se uklanjaju iz naših aktivnih sustava.
+          </p>
+          <p>
+            Račun možete obrisati u bilo kojem trenutku u postavkama aplikacije.
+            Brisanje je nepovratno.
+          </p>
+          <p>
+            Stripe može samostalno čuvati evidencije naplate sukladno vlastitim pravilima o čuvanju
+            podataka i primjenjivim financijskim propisima.
+          </p>
+        </section>
+
+        <section class="legalSection">
+          <h2>8. Vaša prava prema GDPR-u</h2>
+          <p>
+            Ako se nalazite u Europskoj uniji ili Europskom gospodarskom prostoru, imate sljedeća
+            prava prema Općoj uredbi o zaštiti podataka (GDPR):
+          </p>
+          <ul>
+            <li><strong>Pravo pristupa</strong> — možete zatražiti primjerak osobnih podataka koje čuvamo o vama</li>
+            <li><strong>Pravo na ispravak</strong> — možete zatražiti ispravljanje netočnih podataka</li>
+            <li><strong>Pravo na brisanje</strong> — možete zatražiti brisanje vaših osobnih podataka</li>
+            <li><strong>Pravo na ograničenje obrade</strong> — možete zatražiti ograničenje načina na koji obrađujemo vaše podatke</li>
+            <li><strong>Pravo na prenosivost podataka</strong> — možete zatražiti vaše podatke u strukturiranom, strojno čitljivom obliku</li>
+            <li><strong>Pravo na prigovor</strong> — možete prigovoriti obradi koja se temelji na legitimnim interesima</li>
+            <li><strong>Pravo na povlačenje pristanka</strong> — gdje se obrada temelji na pristanku, možete ga povući u bilo kojem trenutku</li>
+          </ul>
+          <p>
+            Za ostvarivanje bilo kojeg od ovih prava kontaktirajte nas na
+            <a href="mailto:support@tryeaseful.com">support@tryeaseful.com</a>.
+            Odgovorit ćemo u roku od 30 dana.
+          </p>
+          <p>
+            Imate i pravo podnijeti pritužbu Agenciji za zaštitu osobnih podataka (AZOP) ili
+            nadzornom tijelu u svojoj državi boravišta.
+          </p>
+        </section>
+
+        <section class="legalSection">
+          <h2>9. Pravna osnova za obradu</h2>
+          <p>Vaše osobne podatke obrađujemo na sljedećim pravnim osnovama:</p>
+          <ul>
+            <li><strong>Izvršenje ugovora</strong> — obrada neophodna za pružanje usluge za koju ste se registrirali</li>
+            <li><strong>Legitimni interesi</strong> — analitika korištena za poboljšanje usluge, gdje ti interesi ne prevladavaju nad vašim pravima</li>
+            <li><strong>Pristanak</strong> — za neobvezne kolačiće, gdje ste dali pristanak putem obavijesti o kolačićima</li>
+          </ul>
+        </section>
+
+        <section class="legalSection">
+          <h2>10. Sigurnost podataka</h2>
+          <p>
+            Poduzimamo razumne tehničke i organizacijske mjere za zaštitu vaših osobnih podataka
+            od neovlaštenog pristupa, gubitka ili otkrivanja. Te mjere uključuju šifriranu
+            komunikaciju podataka (HTTPS), kontrole pristupa našoj bazi podataka i korištenje
+            renomiranih pružatelja infrastrukture.
+          </p>
+          <p>
+            Nijedna metoda prijenosa putem interneta nije potpuno sigurna. Dok se trudimo zaštititi
+            vaše podatke, ne možemo jamčiti apsolutnu sigurnost.
+          </p>
+        </section>
+
+        <section class="legalSection">
+          <h2>11. Međunarodni prijenosi podataka</h2>
+          <p>
+            Easeful posluje iz Hrvatske. Naši pružatelji infrastrukture (Supabase, Cloudflare,
+            Stripe i Google) mogu obrađivati podatke u državama izvan Europskog gospodarskog
+            prostora. Gdje do takvih prijenosa dođe, provode se uz odgovarajuće zaštitne mjere,
+            poput standardnih ugovornih klauzula koje je odobrila Europska komisija.
+          </p>
+        </section>
+
+        <section class="legalSection">
+          <h2>12. Izmjene ove politike</h2>
+          <p>
+            Ova Pravila privatnosti možemo s vremena na vrijeme ažurirati. Kada napravimo bitne
+            izmjene, ažurirat ćemo datum „Zadnjeg ažuriranja" na vrhu ove stranice. Nastavak
+            korištenja Easefula nakon takvih izmjena smatra se prihvaćanjem ažuriranih Pravila.
+          </p>
+        </section>
+
+        <section class="legalSection">
+          <h2>13. Kontakt</h2>
+          <p>
+            Za sva pitanja, zahtjeve ili nedoumice u vezi s ovim Pravilima privatnosti ili vašim
+            osobnim podacima:
+          </p>
+          <address>
+            Mateo Rumac<br />
+            Pula, Hrvatska<br />
+            <a href="mailto:support@tryeaseful.com">support@tryeaseful.com</a>
+          </address>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <SiteFooter showCta={false} />
+</Layout>
+
+<style>
+  .legalPage {
+    min-height: 100vh;
+    padding-top: 80px;
+  }
+
+  /* ── Hero ── */
+  .legalHero {
+    padding: 64px 20px 48px;
+    text-align: center;
+    position: relative;
+  }
+
+  .legalHero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 700px 300px at 50% 0%,
+      rgba(139, 124, 247, 0.08) 0%,
+      transparent 70%
+    );
+    pointer-events: none;
+  }
+
+  .legalHeroInner {
+    position: relative;
+    max-width: 640px;
+    margin: 0 auto;
+    display: grid;
+    gap: 12px;
+  }
+
+  .legalEyebrow {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  .legalTitle {
+    margin: 0;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--color-text);
+  }
+
+  .legalMeta {
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-text-muted);
+  }
+
+  /* ── Body ── */
+  .legalBody {
+    padding: 0 20px 80px;
+  }
+
+  .legalContent {
+    max-width: 840px;
+    margin: 0 auto;
+    display: grid;
+    gap: 0;
+  }
+
+  /* ── Sections ── */
+  .legalSection {
+    padding: 36px 0;
+    border-bottom: 1px solid rgba(139, 124, 247, 0.08);
+  }
+
+  .legalSection:last-child {
+    border-bottom: none;
+  }
+
+  .legalSection h2 {
+    margin: 0 0 16px;
+    font-size: 20px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+  }
+
+  .legalSection h3 {
+    margin: 24px 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .legalSection p {
+    margin: 0 0 14px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+  }
+
+  .legalSection p:last-child {
+    margin-bottom: 0;
+  }
+
+  .legalSection ul {
+    margin: 0 0 14px;
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .legalSection ul:last-child {
+    margin-bottom: 0;
+  }
+
+  .legalSection li {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+  }
+
+  .legalSection address {
+    font-style: normal;
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+  }
+
+  .legalSection a {
+    color: var(--color-accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(167, 139, 250, 0.3);
+    transition: border-color 200ms ease, color 200ms ease;
+  }
+
+  .legalSection a:hover {
+    color: var(--color-text);
+    border-bottom-color: rgba(167, 139, 250, 0.7);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .legalPage {
+      padding-top: 68px;
+    }
+
+    .legalHero {
+      padding: 48px 16px 36px;
+    }
+
+    .legalBody {
+      padding: 0 16px 64px;
+    }
+
+    .legalSection {
+      padding: 28px 0;
+    }
+
+    .legalSection h2 {
+      font-size: 18px;
+    }
+  }
+</style>
