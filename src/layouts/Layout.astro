@@ -1,4 +1,6 @@
 ﻿---
+import CookieConsent from "../components/CookieConsent.astro";
+
 type Props = {
   lang?: "en" | "hr" | "de";
   title?: string;
@@ -165,24 +167,27 @@ const faqJsonLd = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)}></script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)}></script>
 
-    <!-- Google Analytics -->
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1K6L5BHL4Y"
-    ></script>
+    <!-- Premium cross-page hash navigation: jump instantly to position, then fade in -->
     <script is:inline>
-      globalThis.dataLayer = globalThis.dataLayer || [];
-      function gtag() {
-        globalThis.dataLayer.push(arguments);
+      if (window.location.hash === '#features') {
+        document.documentElement.classList.add('instant-hash-nav');
+        window.addEventListener('load', function () {
+          requestAnimationFrame(function () {
+            document.documentElement.classList.remove('instant-hash-nav');
+            document.body.style.transition = 'opacity 400ms ease';
+            document.body.style.opacity = '1';
+          });
+        }, { once: true });
       }
-      gtag("js", new Date());
-      gtag("config", "G-1K6L5BHL4Y");
     </script>
+
   </head>
 
   <body>
     <slot />
+    <CookieConsent lang={lang} />
   </body>
 </html>
 
@@ -216,6 +221,19 @@ const faqJsonLd = {
     box-sizing: border-box;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Instant jump to hash anchor — body fades in after positioning */
+  html.instant-hash-nav {
+    scroll-behavior: auto !important;
+  }
+
+  html.instant-hash-nav body {
+    opacity: 0;
+  }
+
   html,
   body {
     margin: 0;
@@ -230,5 +248,11 @@ const faqJsonLd = {
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 </style>
