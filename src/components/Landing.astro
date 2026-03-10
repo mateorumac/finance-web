@@ -1250,13 +1250,18 @@ import SiteFooter from "./SiteFooter.astro";
       margin-bottom: 10px;
     }
 
+    .heroRight {
+      justify-self: center;
+    }
+
     .qaGrid {
       margin-top: 2px;
       gap: 12px;
     }
 
     .qaCard {
-      padding: 18px 18px 18px 26px;
+      padding: 18px 20px;
+      text-align: center;
     }
 
     .qaTitle {
@@ -1341,13 +1346,18 @@ import SiteFooter from "./SiteFooter.astro";
       margin-bottom: 10px;
     }
 
+    .heroRight {
+      justify-self: center;
+    }
+
     .qaGrid {
       margin-top: 2px;
       gap: 10px;
     }
 
     .qaCard {
-      padding: 16px 16px 16px 24px;
+      padding: 16px 18px;
+      text-align: center;
     }
 
     .qaTitle {
@@ -1367,6 +1377,7 @@ import SiteFooter from "./SiteFooter.astro";
   .landingPricing {
     position: relative;
     z-index: 1;
+    padding-top: 100px;
   }
 
   .landingPricingInner {
@@ -1379,16 +1390,18 @@ import SiteFooter from "./SiteFooter.astro";
   }
 
   .landingPricingTitle {
-    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-size: clamp(32px, 4.3vw, 50px);
     font-weight: 600;
-    letter-spacing: -0.02em;
+    line-height: 1.07;
+    letter-spacing: -0.03em;
     color: var(--color-text);
-    margin: 0 0 12px;
+    margin: 0 0 16px;
     text-align: center;
   }
 
   .landingPricingDesc {
-    font-size: 1rem;
+    font-size: 17px;
+    line-height: 1.72;
     color: var(--color-text-secondary);
     margin: 0 0 40px;
     text-align: center;
@@ -1409,7 +1422,7 @@ import SiteFooter from "./SiteFooter.astro";
 
   /* ── Product FAQ ── */
   .lpFaq {
-    padding: 0 20px 100px;
+    padding: 100px 20px 100px;
   }
 
   .lpFaqInner {
@@ -1423,15 +1436,17 @@ import SiteFooter from "./SiteFooter.astro";
   }
 
   .lpFaqTitle {
-    font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+    font-size: clamp(32px, 4.3vw, 50px);
     font-weight: 600;
-    letter-spacing: -0.02em;
+    line-height: 1.07;
+    letter-spacing: -0.03em;
     color: var(--color-text);
-    margin: 0 0 12px;
+    margin: 0 0 16px;
   }
 
   .lpFaqSub {
-    font-size: 1rem;
+    font-size: 17px;
+    line-height: 1.72;
     color: var(--color-text-secondary);
     margin: 0;
   }
@@ -1516,10 +1531,22 @@ import SiteFooter from "./SiteFooter.astro";
     line-height: 1.7;
   }
 
+  @media (max-width: 900px) {
+    .landingPricing { padding-top: 60px; }
+    .lpFaq { padding-top: 60px; }
+  }
+
   @media (max-width: 768px) {
-    .lpFaqGrid { grid-template-columns: 1fr; }
-    .lpFaq { padding-bottom: 72px; }
-    .landingPricingMore { margin-bottom: 56px; }
+    .lpFaqGrid { grid-template-columns: 1fr; gap: 8px; }
+    /* ch3 bottom padding (10px) + flow bottom (0) + this = ~66px — matches the 76px reference */
+    .landingPricing { padding-top: 56px; }
+    /* pricingMore (0) + inner padding (20px) + this = 56px — matches the reference */
+    .landingPricingMore { margin-bottom: 0; }
+    .lpFaq { padding-top: 36px; padding-bottom: 56px; }
+  }
+
+  @media (max-width: 600px) {
+    .lpFaqSub { max-width: 280px; margin-left: auto; margin-right: auto; }
   }
 </style>
 

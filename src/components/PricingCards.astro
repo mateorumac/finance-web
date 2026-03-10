@@ -535,9 +535,23 @@
       flex-basis: auto;
       width: fit-content;
       margin-left: 0;
-      margin-top: 6px;
-      /* push to its own line by breaking after pricePer */
+      margin-top: 8px;
       order: 3;
+    }
+
+    .priceEquiv {
+      margin-top: 8px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .cards {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+
+    .cardsGrid {
+      max-width: 100%;
     }
   }
 </style>

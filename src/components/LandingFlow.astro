@@ -599,6 +599,12 @@ const copy = copies[lang] || copies.en;
   }
 
   @media (max-width: 768px) {
+    /* Match top/bottom gaps to the other section transitions (~56px) */
+    .landingFlow {
+      padding-top: 56px;
+      padding-bottom: 0;
+    }
+
     .landingFlow .landingFlowMoments {
       grid-template-columns: 1fr;
     }
@@ -614,6 +620,42 @@ const copy = copies[lang] || copies.en;
 
     .landingFlow .landingFlowMoment:last-child {
       border-bottom: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    /* Section headers: center heading + subtitle */
+    .landingFlow .landingFlowHead {
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    /* Chapter 2 — outcome cards: center icon + text */
+    .landingFlow .landingFlowOutcomeGrid {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .landingFlow .landingFlowOutcomeCard {
+      text-align: center;
+    }
+
+    .landingFlow .landingFlowIcon {
+      margin: 0 auto;
+    }
+
+    /* Chapter 3 — moments: center icon + text */
+    .landingFlow .landingFlowMoment {
+      text-align: center;
+      justify-items: center;
+    }
+
+    .landingFlow .landingFlowMomentIcon {
+      margin: 0 auto;
+    }
+
+    .landingFlow .landingFlowMomentBody {
+      max-width: none;
     }
   }
 
