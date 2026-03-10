@@ -96,10 +96,10 @@ const faq = faqItems[lang];
   </div>
 </div>
 
+<SiteHeader lang={lang} t={t} showLangSwitcher />
+
 <main class="page">
   <section class="hero" aria-label="Hero">
-    <SiteHeader lang={lang} t={t} showLangSwitcher />
-
     <div class="heroInner">
       <div class="heroLeft">
         <h1 class="headline reveal" style="--d: 140ms;">{t.headline}</h1>
@@ -381,11 +381,11 @@ const faq = faqItems[lang];
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: 1fr;
     height: auto;
     max-height: none;
     overflow: visible;
-    padding: 22px 20px 26px;
+    padding: 80px 20px 26px;
   }
 
   @media (min-width: 769px) {
@@ -1049,7 +1049,7 @@ const faq = faqItems[lang];
 
   @media (max-width: 560px) {
     .hero {
-      padding: 18px 16px 22px;
+      padding: 68px 16px 22px;
     }
 
     .wishlistForm {

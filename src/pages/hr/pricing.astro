@@ -84,11 +84,12 @@ const upgradeReasons = [
   description={description}
   canonicalPath="/hr/pricing/"
 >
+  <SiteHeader lang="hr" activePage="pricing" showLangSwitcher />
+
   <main class="page">
 
     <!-- ── Hero ── -->
     <section class="hero" aria-label="Pricing hero">
-      <SiteHeader lang="hr" activePage="pricing" showLangSwitcher />
       <div class="heroBg" aria-hidden="true">
         <div class="heroBgGlow heroBgGlow--1"></div>
         <div class="heroBgGlow heroBgGlow--2"></div>
@@ -530,7 +531,7 @@ const upgradeReasons = [
     position: relative;
     z-index: 1;
     text-align: center;
-    padding: 22px 20px 26px;
+    padding: 80px 20px 26px;
     overflow: visible;
     animation: heroIn 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
@@ -1651,7 +1652,7 @@ const upgradeReasons = [
   }
 
   @media (max-width: 768px) {
-    .hero { padding: 16px 20px 20px; }
+    .hero { padding: 68px 20px 20px; }
     .finalCta { padding: 72px 20px 88px; }
     .faqList { grid-template-columns: 1fr; gap: 8px; }
     .finalCtaActions { flex-direction: column; align-items: center; }
@@ -1712,7 +1713,7 @@ const upgradeReasons = [
   }
 
   @media (max-width: 400px) {
-    .hero { padding: 12px 16px 16px; }
+    .hero { padding: 62px 16px 16px; }
     .heroContent { padding-top: 40px; }
     .heroHeadline { font-size: clamp(1.625rem, 8vw, 2rem); }
     .heroSub { font-size: 0.875rem; }
