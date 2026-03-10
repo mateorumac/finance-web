@@ -1,19 +1,88 @@
 ---
-// Pricing cards — English only. Used on /en/pricing and the landing page.
+type Props = { lang?: "en" | "hr" | "de" };
+const { lang = "en" } = Astro.props;
+
+const pc = {
+  en: {
+    toggleLabel: "Billing period",
+    monthly: "Monthly", annual: "Annual", savePct: "Save 27%",
+    freeName: "Free", freePer: "forever",
+    freeDesc: "Get started and explore what Easeful can do.",
+    f1: "1 snapshot", f2: "Up to 3 scenarios per snapshot",
+    f3: "Basic decision planning", f4: "History access",
+    f5: "PDF export", f6: "Side-by-side scenario comparison",
+    startFree: "Start free",
+    badge: "Most value",
+    perYear: "/ year", save: "Save 26 €",
+    equiv: "≈ 5,83 € / month billed annually",
+    perMonth: "/ month",
+    proDesc: "For anyone making serious financial decisions.",
+    p1: "Unlimited snapshots", p2: "Unlimited scenarios",
+    p3: "History access", p4: "PDF export",
+    p5: "Side-by-side scenario comparison",
+    e1: "Priority support", e2: "Early access to new features",
+    e3: "Future advanced tools",
+    upgrade: "Upgrade to Pro", cancel: "Cancel anytime",
+  },
+  hr: {
+    toggleLabel: "Razdoblje naplate",
+    monthly: "Mjesečno", annual: "Godišnje", savePct: "Uštedi 27%",
+    freeName: "Free", freePer: "zauvijek",
+    freeDesc: "Počni besplatno i istraži što Easeful može.",
+    f1: "1 snimak", f2: "Do 3 scenarija po snimku",
+    f3: "Osnovno planiranje odluka", f4: "Pristup povijesti",
+    f5: "PDF izvoz", f6: "Usporedba scenarija jedan uz drugi",
+    startFree: "Počni besplatno",
+    badge: "Najbolja vrijednost",
+    perYear: "/ god.", save: "Uštedi 26 €",
+    equiv: "≈ 5,83 € / mj. naplaćeno godišnje",
+    perMonth: "/ mj.",
+    proDesc: "Za sve koji donose ozbiljne financijske odluke.",
+    p1: "Neograničeni snimci", p2: "Neograničeni scenariji",
+    p3: "Pristup povijesti", p4: "PDF izvoz",
+    p5: "Usporedba scenarija jedan uz drugi",
+    e1: "Prioritetna podrška", e2: "Rani pristup novim funkcijama",
+    e3: "Napredni alati u budućnosti",
+    upgrade: "Nadogradi na Pro", cancel: "Otkaži bilo kada",
+  },
+  de: {
+    toggleLabel: "Abrechnungszeitraum",
+    monthly: "Monatlich", annual: "Jährlich", savePct: "27% sparen",
+    freeName: "Free", freePer: "für immer",
+    freeDesc: "Starte kostenlos und erkunde, was Easeful kann.",
+    f1: "1 Snapshot", f2: "Bis zu 3 Szenarien pro Snapshot",
+    f3: "Grundlegende Entscheidungsplanung", f4: "Zugriff auf Verlauf",
+    f5: "PDF-Export", f6: "Szenariovergleich nebeneinander",
+    startFree: "Kostenlos starten",
+    badge: "Bestes Angebot",
+    perYear: "/ Jahr", save: "26 € sparen",
+    equiv: "≈ 5,83 € / Monat, jährlich abgerechnet",
+    perMonth: "/ Monat",
+    proDesc: "Für alle, die ernsthafte Finanzentscheidungen treffen.",
+    p1: "Unbegrenzte Snapshots", p2: "Unbegrenzte Szenarien",
+    p3: "Zugriff auf Verlauf", p4: "PDF-Export",
+    p5: "Szenariovergleich nebeneinander",
+    e1: "Prioritätssupport", e2: "Früher Zugang zu neuen Funktionen",
+    e3: "Zukünftige erweiterte Tools",
+    upgrade: "Auf Pro upgraden", cancel: "Jederzeit kündbar",
+  },
+} as const;
+
+const s = pc[lang];
 ---
 
 <section class="cards" aria-label="Pricing plans" data-pricing-cards data-billing="annual">
 
   <!-- Billing toggle -->
   <div class="billingToggleWrap">
-    <div class="billingToggle" role="group" aria-label="Billing period" data-billing-toggle>
+    <div class="billingToggle" role="group" aria-label={s.toggleLabel} data-billing-toggle>
       <div class="billingSlider" aria-hidden="true"></div>
       <button class="billingBtn" data-plan="monthly" type="button" aria-pressed="false">
-        Monthly
+        {s.monthly}
       </button>
       <button class="billingBtn billingBtn--active" data-plan="annual" type="button" aria-pressed="true">
-        Annual
-        <span class="billingBtnBadge">Save 27%</span>
+        {s.annual}
+        <span class="billingBtnBadge">{s.savePct}</span>
       </button>
     </div>
   </div>
@@ -23,47 +92,47 @@
     <!-- Free -->
     <div class="card reveal" style="--d: 0ms;">
       <div class="cardHeader">
-        <span class="planName">Free</span>
+        <span class="planName">{s.freeName}</span>
         <div class="planPrice">
           <span class="priceAmount">$0</span>
-          <span class="pricePer">forever</span>
+          <span class="pricePer">{s.freePer}</span>
         </div>
-        <p class="planDesc">Get started and explore what Easeful can do.</p>
+        <p class="planDesc">{s.freeDesc}</p>
       </div>
       <ul class="featureList" aria-label="Free plan features">
         <li class="featureItem featureItem--included">
           <span class="featureCheck" aria-hidden="true"></span>
-          1 snapshot
+          {s.f1}
         </li>
         <li class="featureItem featureItem--included">
           <span class="featureCheck" aria-hidden="true"></span>
-          Up to 3 scenarios per snapshot
+          {s.f2}
         </li>
         <li class="featureItem featureItem--included">
           <span class="featureCheck" aria-hidden="true"></span>
-          Basic decision planning
+          {s.f3}
         </li>
         <li class="featureItem featureItem--included">
           <span class="featureCheck" aria-hidden="true"></span>
-          History access
+          {s.f4}
         </li>
         <li class="featureItem featureItem--excluded">
           <span class="featureX" aria-hidden="true"></span>
-          PDF export
+          {s.f5}
         </li>
         <li class="featureItem featureItem--excluded">
           <span class="featureX" aria-hidden="true"></span>
-          Side-by-side scenario comparison
+          {s.f6}
         </li>
       </ul>
       <div class="cardFooter">
-        <a class="btn btn--ghost" href="/en/">Start free</a>
+        <a class="btn btn--ghost" href={`/${lang}/`}>{s.startFree}</a>
       </div>
     </div>
 
     <!-- Pro -->
     <div class="card card--pro reveal" style="--d: 100ms;" aria-label="Pro plan — recommended">
-      <div class="proBadge">Most value</div>
+      <div class="proBadge">{s.badge}</div>
       <div class="cardHeader">
         <span class="planName">Pro</span>
         <div class="priceBlockWrap">
@@ -71,41 +140,41 @@
           <div class="priceBlock" data-annual>
             <div class="planPrice">
               <span class="priceAmount">69,99 €</span>
-              <span class="pricePer">/ year</span>
-              <span class="priceSave">Save 26 €</span>
+              <span class="pricePer">{s.perYear}</span>
+              <span class="priceSave">{s.save}</span>
             </div>
-            <p class="priceEquiv">≈ 5,83 € / month billed annually</p>
+            <p class="priceEquiv">{s.equiv}</p>
           </div>
           <!-- Monthly price -->
           <div class="priceBlock" data-monthly>
             <div class="planPrice">
               <span class="priceAmount">7,99 €</span>
-              <span class="pricePer">/ month</span>
+              <span class="pricePer">{s.perMonth}</span>
             </div>
           </div>
         </div>
-        <p class="planDesc">For anyone making serious financial decisions.</p>
+        <p class="planDesc">{s.proDesc}</p>
       </div>
       <ul class="featureList" aria-label="Pro plan features">
         <li class="featureItem featureItem--included">
           <span class="featureCheck" aria-hidden="true"></span>
-          Unlimited snapshots
+          {s.p1}
         </li>
         <li class="featureItem featureItem--included">
           <span class="featureCheck" aria-hidden="true"></span>
-          Unlimited scenarios
+          {s.p2}
         </li>
         <li class="featureItem featureItem--included">
           <span class="featureCheck" aria-hidden="true"></span>
-          History access
+          {s.p3}
         </li>
         <li class="featureItem featureItem--included">
           <span class="featureCheck" aria-hidden="true"></span>
-          PDF export
+          {s.p4}
         </li>
         <li class="featureItem featureItem--included">
           <span class="featureCheck" aria-hidden="true"></span>
-          Side-by-side scenario comparison
+          {s.p5}
         </li>
       </ul>
       <div class="proExtras">
@@ -117,7 +186,7 @@
               <rect x="17.5" y="14" width="3" height="5" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
             </svg>
           </span>
-          Priority support
+          {s.e1}
         </div>
         <div class="proExtra">
           <span class="proExtraIcon" aria-hidden="true">
@@ -125,7 +194,7 @@
               <path d="M12 2.5l2.4 7.2h7.6l-6.2 4.5 2.4 7.2L12 17l-6.2 4.4 2.4-7.2L2 9.7h7.6L12 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
             </svg>
           </span>
-          Early access to new features
+          {s.e2}
         </div>
         <div class="proExtra">
           <span class="proExtraIcon" aria-hidden="true">
@@ -134,13 +203,13 @@
               <path d="M3 13.5L12 18.5L21 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </span>
-          Future advanced tools
+          {s.e3}
         </div>
       </div>
       <div class="cardFooter">
-        <a class="btn btn--primary" href="/en/billing/checkout">Upgrade to Pro</a>
+        <a class="btn btn--primary" href={`/${lang}/billing/checkout`}>{s.upgrade}</a>
         <div class="trustMicro">
-          Cancel anytime
+          {s.cancel}
         </div>
       </div>
     </div>
