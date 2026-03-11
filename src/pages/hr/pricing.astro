@@ -57,6 +57,14 @@ const faqs = [
     q: "Moram li povezati bankovni račun?",
     a: "Ne. Easeful nikada ne traži bankovne podatke ni pristup za čitanje. Unosiš samo brojeve koje odabereš, ništa više.",
   },
+  {
+    q: "Postoji li politika povrata sredstava?",
+    a: "Da. Ako nisi zadovoljan, možeš zatražiti puni povrat unutar 7 dana od prve naplate — bez pitanja. Nakon 7 dana, plaćanja su nepovratna, ali možeš otkazati u bilo koje doba kako bi zaustavio buduće naplate. Za zahtjev za povrat, pošalji e-mail na support@tryeaseful.com.",
+  },
+  {
+    q: "Koje načine plaćanja podržavate?",
+    a: "Plaćanja se obrađuju sigurno putem Stripea. Podržane su većina glavnih kreditnih i debitnih kartica, ovisno o tvojoj regiji. Easeful ne pohranjuje tvoje potpune podatke o kartici.",
+  },
 ];
 
 const upgradeReasons = [
@@ -261,12 +269,12 @@ const upgradeReasons = [
     </div>
 
     <!-- ── Why people upgrade ── -->
-    <section class="whyUpgrade reveal" aria-label="Zašto nadograditi na Pro">
+    <section class="whyUpgrade" aria-label="Zašto nadograditi na Pro">
       <div class="sectionInner">
-        <p class="whyUpgradeEyebrow">Zašto nadograditi</p>
+        <p class="whyUpgradeEyebrow reveal" style="--d: 0ms;">Zašto nadograditi</p>
         <div class="whyUpgradeGrid">
-          {upgradeReasons.map((reason) => (
-            <div class="whyUpgradeItem">
+          {upgradeReasons.map((reason, i) => (
+            <div class="whyUpgradeItem reveal" style={`--d: ${80 + i * 110}ms;`}>
               <div class="whyUpgradeIcon" aria-hidden="true" set:html={reason.svg} />
               <h3 class="whyUpgradeTitle">{reason.title}</h3>
               <p class="whyUpgradeBody">{reason.body}</p>
@@ -374,7 +382,7 @@ const upgradeReasons = [
         <h2 class="sectionTitle reveal">Često postavljana pitanja</h2>
         <div class="faqList">
           <div class="faqCol">
-            {faqs.slice(0, 3).map((item, i) => (
+            {faqs.slice(0, 4).map((item, i) => (
               <details class="faqItem reveal" style={`--d: ${i * 50}ms;`}>
                 <summary class="faqQ">{item.q}</summary>
                 <div class="faqBody">
@@ -384,8 +392,8 @@ const upgradeReasons = [
             ))}
           </div>
           <div class="faqCol">
-            {faqs.slice(3).map((item, i) => (
-              <details class="faqItem reveal" style={`--d: ${(i + 3) * 50}ms;`}>
+            {faqs.slice(4).map((item, i) => (
+              <details class="faqItem reveal" style={`--d: ${(i + 4) * 50}ms;`}>
                 <summary class="faqQ">{item.q}</summary>
                 <div class="faqBody">
                   <p class="faqA">{item.a}</p>
@@ -453,22 +461,22 @@ const upgradeReasons = [
     </section>
 
     <!-- ── Final CTA ── -->
-    <section class="finalCta reveal" aria-label="Poziv na nadogradnju">
+    <section class="finalCta" aria-label="Poziv na nadogradnju">
       <div class="finalCtaBg" aria-hidden="true">
         <div class="finalCtaGlow finalCtaGlow--1"></div>
         <div class="finalCtaGlow finalCtaGlow--2"></div>
       </div>
       <div class="finalCtaInner">
-        <h2 class="finalCtaTitle">Donesi svoju sljedeću veliku odluku<br />s pravom jasnoćom</h2>
-        <p class="finalCtaSub">
+        <h2 class="finalCtaTitle reveal" style="--d: 0ms;">Donesi svoju sljedeću veliku odluku<br />s pravom jasnoćom</h2>
+        <p class="finalCtaSub reveal" style="--d: 120ms;">
           Nadogradi na Pro i dobij neograničene scenarije, PDF izvoz i usporedbu
           jednim pogledom, sve što trebaš za siguran napredak.
         </p>
-        <div class="finalCtaActions">
+        <div class="finalCtaActions reveal" style="--d: 240ms;">
           <a class="btn btn--primary btn--lg" href="/hr/billing/checkout">Počni s Pro</a>
           <a class="btn btn--ghost" href="/hr/">Probaj besplatno</a>
         </div>
-        <p class="finalCtaMicro">Počni besplatno · Nadogradi kad hoćeš · Otkaži kad hoćeš</p>
+        <p class="finalCtaMicro reveal" style="--d: 360ms;">Počni besplatno · Nadogradi kad hoćeš · Otkaži kad hoćeš</p>
       </div>
     </section>
 
@@ -533,7 +541,6 @@ const upgradeReasons = [
     text-align: center;
     padding: 80px 20px 26px;
     overflow: visible;
-    animation: heroIn 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 
   @keyframes heroIn {
@@ -600,6 +607,7 @@ const upgradeReasons = [
     border-radius: var(--radius-full);
     padding: 4px 14px;
     margin-bottom: 24px;
+    animation: heroIn 560ms cubic-bezier(0.2, 0.8, 0.2, 1) 60ms both;
   }
 
   .heroHeadline {
@@ -609,6 +617,7 @@ const upgradeReasons = [
     letter-spacing: -0.03em;
     color: var(--color-text);
     margin: 0 0 20px;
+    animation: heroIn 600ms cubic-bezier(0.2, 0.8, 0.2, 1) 170ms both;
   }
 
   .heroSub {
@@ -617,6 +626,7 @@ const upgradeReasons = [
     line-height: 1.65;
     margin: 0 auto 36px;
     max-width: 480px;
+    animation: heroIn 600ms cubic-bezier(0.2, 0.8, 0.2, 1) 290ms both;
   }
 
   /* Invisible hero button spacer — preserves layout without showing the CTA */
@@ -624,6 +634,7 @@ const upgradeReasons = [
     visibility: hidden;
     pointer-events: none;
     user-select: none;
+    animation: heroIn 560ms cubic-bezier(0.2, 0.8, 0.2, 1) 390ms both;
   }
 
   /* hero-to-cards bleed glow */
@@ -1624,7 +1635,7 @@ const upgradeReasons = [
 
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
-    .hero { animation: none; }
+    .heroBadge, .heroHeadline, .heroSub, .heroCtaGhost { animation: none; }
     .trustTrackInner { animation: none; }
   }
 
@@ -1749,7 +1760,7 @@ const upgradeReasons = [
 <script>
   // ── Reveal on scroll ──────────────────────────────────────────────────────
   const revealEls = document.querySelectorAll(
-    "[data-pricing-cards] .reveal, .whyUpgrade.reveal, .comparison.reveal, .faq .reveal, .previewBlock.reveal, .finalCta.reveal"
+    "[data-pricing-cards] .reveal, .whyUpgrade .reveal, .comparison.reveal, .faq .reveal, .previewBlock.reveal, .finalCta .reveal"
   );
 
   if (revealEls.length > 0) {

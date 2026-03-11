@@ -57,6 +57,14 @@ const faqs = [
     q: "Muss ich mein Bankkonto verbinden?",
     a: "Nein. Easeful fragt niemals nach Bankzugangsdaten oder Lesezugriff. Du gibst nur die Zahlen ein, die du teilen möchtest, nicht mehr.",
   },
+  {
+    q: "Gibt es eine Rückerstattungsrichtlinie?",
+    a: "Ja. Wenn du nicht zufrieden bist, kannst du innerhalb von 7 Tagen nach deiner ersten Abbuchung eine vollständige Rückerstattung beantragen — ohne Fragen. Nach 7 Tagen sind Zahlungen nicht erstattungsfähig, aber du kannst jederzeit kündigen, um zukünftige Abbuchungen zu stoppen. Für eine Rückerstattung schreib an support@tryeaseful.com.",
+  },
+  {
+    q: "Welche Zahlungsmethoden werden unterstützt?",
+    a: "Zahlungen werden sicher über Stripe abgewickelt. Die meisten gängigen Kredit- und Debitkarten werden je nach Region unterstützt. Easeful speichert deine vollständigen Kartendaten nicht.",
+  },
 ];
 
 const upgradeReasons = [
@@ -261,12 +269,12 @@ const upgradeReasons = [
     </div>
 
     <!-- ── Why people upgrade ── -->
-    <section class="whyUpgrade reveal" aria-label="Warum auf Pro upgraden">
+    <section class="whyUpgrade" aria-label="Warum auf Pro upgraden">
       <div class="sectionInner">
-        <p class="whyUpgradeEyebrow">Warum upgraden</p>
+        <p class="whyUpgradeEyebrow reveal" style="--d: 0ms;">Warum upgraden</p>
         <div class="whyUpgradeGrid">
-          {upgradeReasons.map((reason) => (
-            <div class="whyUpgradeItem">
+          {upgradeReasons.map((reason, i) => (
+            <div class="whyUpgradeItem reveal" style={`--d: ${80 + i * 110}ms;`}>
               <div class="whyUpgradeIcon" aria-hidden="true" set:html={reason.svg} />
               <h3 class="whyUpgradeTitle">{reason.title}</h3>
               <p class="whyUpgradeBody">{reason.body}</p>
@@ -374,7 +382,7 @@ const upgradeReasons = [
         <h2 class="sectionTitle reveal">Häufig gestellte Fragen</h2>
         <div class="faqList">
           <div class="faqCol">
-            {faqs.slice(0, 3).map((item, i) => (
+            {faqs.slice(0, 4).map((item, i) => (
               <details class="faqItem reveal" style={`--d: ${i * 50}ms;`}>
                 <summary class="faqQ">{item.q}</summary>
                 <div class="faqBody">
@@ -384,8 +392,8 @@ const upgradeReasons = [
             ))}
           </div>
           <div class="faqCol">
-            {faqs.slice(3).map((item, i) => (
-              <details class="faqItem reveal" style={`--d: ${(i + 3) * 50}ms;`}>
+            {faqs.slice(4).map((item, i) => (
+              <details class="faqItem reveal" style={`--d: ${(i + 4) * 50}ms;`}>
                 <summary class="faqQ">{item.q}</summary>
                 <div class="faqBody">
                   <p class="faqA">{item.a}</p>
@@ -454,23 +462,23 @@ const upgradeReasons = [
     </section>
 
     <!-- ── Final CTA ── -->
-    <section class="finalCta reveal" aria-label="Upgrade CTA">
+    <section class="finalCta" aria-label="Upgrade CTA">
       <div class="finalCtaBg" aria-hidden="true">
         <div class="finalCtaGlow finalCtaGlow--1"></div>
         <div class="finalCtaGlow finalCtaGlow--2"></div>
       </div>
       <div class="finalCtaInner">
-        <h2 class="finalCtaTitle">Triff deine nächste große Entscheidung<br />mit echter Klarheit</h2>
-        <p class="finalCtaSub">
+        <h2 class="finalCtaTitle reveal" style="--d: 0ms;">Triff deine nächste große Entscheidung<br />mit echter Klarheit</h2>
+        <p class="finalCtaSub reveal" style="--d: 120ms;">
           Upgrade auf Pro und erhalte unbegrenzte Szenarien, PDF-Export und
           Nebeneinander-Vergleich, alles was du brauchst, um sicher
           voranzugehen.
         </p>
-        <div class="finalCtaActions">
+        <div class="finalCtaActions reveal" style="--d: 240ms;">
           <a class="btn btn--primary btn--lg" href="/de/billing/checkout">Mit Pro starten</a>
           <a class="btn btn--ghost" href="/de/">Erst kostenlos testen</a>
         </div>
-        <p class="finalCtaMicro">Kostenlos starten · Jederzeit upgraden · Jederzeit kündigen</p>
+        <p class="finalCtaMicro reveal" style="--d: 360ms;">Kostenlos starten · Jederzeit upgraden · Jederzeit kündigen</p>
       </div>
     </section>
 
@@ -535,7 +543,6 @@ const upgradeReasons = [
     text-align: center;
     padding: 80px 20px 26px;
     overflow: visible;
-    animation: heroIn 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 
   @keyframes heroIn {
@@ -602,6 +609,7 @@ const upgradeReasons = [
     border-radius: var(--radius-full);
     padding: 4px 14px;
     margin-bottom: 24px;
+    animation: heroIn 560ms cubic-bezier(0.2, 0.8, 0.2, 1) 60ms both;
   }
 
   .heroHeadline {
@@ -611,6 +619,7 @@ const upgradeReasons = [
     letter-spacing: -0.03em;
     color: var(--color-text);
     margin: 0 0 20px;
+    animation: heroIn 600ms cubic-bezier(0.2, 0.8, 0.2, 1) 170ms both;
   }
 
   .heroSub {
@@ -619,6 +628,7 @@ const upgradeReasons = [
     line-height: 1.65;
     margin: 0 auto 36px;
     max-width: 480px;
+    animation: heroIn 600ms cubic-bezier(0.2, 0.8, 0.2, 1) 290ms both;
   }
 
   /* Invisible hero button spacer — preserves layout without showing the CTA */
@@ -626,6 +636,7 @@ const upgradeReasons = [
     visibility: hidden;
     pointer-events: none;
     user-select: none;
+    animation: heroIn 560ms cubic-bezier(0.2, 0.8, 0.2, 1) 390ms both;
   }
 
   /* hero-to-cards bleed glow */
@@ -1626,7 +1637,7 @@ const upgradeReasons = [
 
   @media (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; transition: none; }
-    .hero { animation: none; }
+    .heroBadge, .heroHeadline, .heroSub, .heroCtaGhost { animation: none; }
     .trustTrackInner { animation: none; }
   }
 
@@ -1751,7 +1762,7 @@ const upgradeReasons = [
 <script>
   // ── Reveal on scroll ──────────────────────────────────────────────────────
   const revealEls = document.querySelectorAll(
-    "[data-pricing-cards] .reveal, .whyUpgrade.reveal, .comparison.reveal, .faq .reveal, .previewBlock.reveal, .finalCta.reveal"
+    "[data-pricing-cards] .reveal, .whyUpgrade .reveal, .comparison.reveal, .faq .reveal, .previewBlock.reveal, .finalCta .reveal"
   );
 
   if (revealEls.length > 0) {

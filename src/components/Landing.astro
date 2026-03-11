@@ -263,9 +263,9 @@ const faq = faqItems[lang];
   </section>
 
   <section class="landingPricing" aria-label="Pricing">
-    <div class="landingPricingInner">
-      <h2 class="landingPricingTitle">{t.landingPricingTitle}</h2>
-      <p class="landingPricingDesc">{t.landingPricingDesc}</p>
+    <div class="landingPricingInner" data-sr-group>
+      <h2 class="landingPricingTitle" data-sr="item" style="--d: 0ms;">{t.landingPricingTitle}</h2>
+      <p class="landingPricingDesc" data-sr="item" style="--d: 80ms;">{t.landingPricingDesc}</p>
       <PricingCards lang={lang} />
       <a class="landingPricingMore" href={`/${lang}/pricing`}>{t.landingPricingMore}</a>
     </div>
@@ -274,22 +274,22 @@ const faq = faqItems[lang];
   <!-- ── Product FAQ ── -->
   <section class="lpFaq" aria-label="Frequently asked questions">
     <div class="lpFaqInner">
-      <div class="lpFaqHeader">
-        <h2 class="lpFaqTitle">{t.lpFaqTitle}</h2>
-        <p class="lpFaqSub">{t.lpFaqSub}</p>
+      <div class="lpFaqHeader" data-sr-group>
+        <h2 class="lpFaqTitle" data-sr="item" style="--d: 0ms;">{t.lpFaqTitle}</h2>
+        <p class="lpFaqSub" data-sr="item" style="--d: 80ms;">{t.lpFaqSub}</p>
       </div>
       <div class="lpFaqGrid">
-        <div class="lpFaqCol">
-          {faq.slice(0, 4).map(({ q, a }) => (
-            <details class="lpFaqItem">
+        <div class="lpFaqCol" data-sr-group>
+          {faq.slice(0, 4).map(({ q, a }, i) => (
+            <details class="lpFaqItem" data-sr="item" style={`--d: ${i * 65}ms;`}>
               <summary class="lpFaqQ">{q}</summary>
               <div class="lpFaqBody"><p class="lpFaqA">{a}</p></div>
             </details>
           ))}
         </div>
-        <div class="lpFaqCol">
-          {faq.slice(4, 8).map(({ q, a }) => (
-            <details class="lpFaqItem">
+        <div class="lpFaqCol" data-sr-group>
+          {faq.slice(4, 8).map(({ q, a }, i) => (
+            <details class="lpFaqItem" data-sr="item" style={`--d: ${i * 65}ms;`}>
               <summary class="lpFaqQ">{q}</summary>
               <div class="lpFaqBody"><p class="lpFaqA">{a}</p></div>
             </details>
@@ -1569,6 +1569,33 @@ const faq = faqItems[lang];
   @media (max-width: 600px) {
     .lpFaqSub { max-width: 280px; margin-left: auto; margin-right: auto; }
   }
+
+  /* ── Scroll reveal (pricing header + FAQ) ── */
+  [data-sr="item"] {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    filter: blur(2px);
+    transition:
+      opacity 620ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 620ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      filter 620ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: var(--d, 0ms);
+  }
+
+  .srInView [data-sr="item"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-sr="item"] {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      transition: none !important;
+    }
+  }
 </style>
 
 <script type="module">
@@ -2162,5 +2189,21 @@ const faq = faqItems[lang];
       openAlert(copy.networkTitle, copy.networkText);
     }
   });
+
+  // ── Scroll reveal: FAQ + pricing header ────────────────────────────────────
+  const srGroups = Array.from(document.querySelectorAll("[data-sr-group]"));
+  if (srGroups.length > 0) {
+    const srObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          if (entry.target instanceof HTMLElement) entry.target.classList.add("srInView");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -6% 0px" },
+    );
+    srGroups.forEach((g) => srObserver.observe(g));
+  }
 
 </script>

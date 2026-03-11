@@ -6,6 +6,9 @@ type Props = {
 
 const { lang } = Astro.props;
 import scenarioMockup from "../assets/mockups/easeful-landing.webp";
+import hiwSnapshotMockup from "../assets/mockups/easeful-snapshot.webp";
+import hiwScenariosMockup from "../assets/mockups/easeful-scenarios.webp";
+import hiwHistoryMockup from "../assets/mockups/easeful-history.webp";
 
 const copies = {
   hr: {
@@ -66,6 +69,28 @@ const copies = {
     body: "Pogledaj koliko si blizu riziku prije nego što se okolnosti promijene.",
   },
 ],
+    hiwTitle: "Kako funkcionira",
+    hiwIntro: "Easeful te vodi kroz razumijevanje tvojih financija i istraživanje odluka, kroz jednostavan tijek rada koji se temelji na snimkama i scenarijima.",
+    hiwSteps: [
+      {
+        num: "01",
+        title: "Čarobnjak snimke",
+        body: "Počni izgradnjom jasne slike o tome gdje financijski stojite.",
+        bullets: ["Tvoji mjesečni prihodi i rashodi", "Postojeći dugovi i uštedjevine", "Stvara realan temelj za tvoje financije"],
+      },
+      {
+        num: "02",
+        title: "Planiranje scenarija",
+        body: "Istraži kako bi neka odluka promijenila tvoju financijsku sliku prije nego se odlučiš.",
+        bullets: ["Promjena posla ili prilagodba prihoda", "Selidba ili promjena troškova", "Dodavanje dodatnog prihoda ili većeg troška"],
+      },
+      {
+        num: "03",
+        title: "Povijest",
+        body: "Svaka snimka i svaki scenarij su pohranjeni. Mijenjaj aktivnu snimku, preimenuj ili obriši ono što ti više ne treba.",
+        bullets: ["Promijeni aktivnu snimku u bilo koje vrijeme", "Preimenuj ili obriši snimke i scenarije", "Otvori bilo koji prošli rezultat odmah"],
+      },
+    ],
   },
   de: {
     chapter2Title: "Keine Budget-App. Ein Tool für klare Entscheidungen.",
@@ -125,6 +150,28 @@ const copies = {
     body: "Sieh, wie nah du am Risiko bist, bevor sich die Umstände ändern.",
   },
 ],
+    hiwTitle: "So funktioniert es",
+    hiwIntro: "Easeful gibt dir einen klaren Überblick über deine finanzielle Situation und lässt dich Entscheidungen erkunden, bevor du sie triffst, mit einem einfachen Ablauf aus Snapshots und Szenarien.",
+    hiwSteps: [
+      {
+        num: "01",
+        title: "Snapshot-Assistent",
+        body: "Starte damit, ein klares Bild deiner aktuellen finanziellen Lage zu erstellen.",
+        bullets: ["Deine monatlichen Einnahmen und Ausgaben", "Bestehende Schulden und Ersparnisse", "Erstellt eine realistische Grundlage für deine Finanzen"],
+      },
+      {
+        num: "02",
+        title: "Szenario-Planung",
+        body: "Erkunde, wie eine Entscheidung dein finanzielles Bild verändern würde, bevor du sie triffst.",
+        bullets: ["Jobwechsel oder Einkommensanpassung", "Umzug oder Ausgabenänderung", "Nebeneinkommen oder größere Kosten hinzufügen"],
+      },
+      {
+        num: "03",
+        title: "Verlauf",
+        body: "Jeder Snapshot und jedes Szenario wird gespeichert. Wechsle den aktiven Snapshot, benenne um oder lösche, was du nicht mehr brauchst.",
+        bullets: ["Aktiven Snapshot jederzeit wechseln", "Snapshots und Szenarien umbenennen oder löschen", "Jedes frühere Ergebnis sofort wieder öffnen"],
+      },
+    ],
   },
   en: {
     chapter2Title: "Not a budget app. A decision tool.",
@@ -182,6 +229,28 @@ const copies = {
       {
         headline: "Checking if you are actually safe",
         body: "See how close you are to risk before circumstances change.",
+      },
+    ],
+    hiwTitle: "How it works",
+    hiwIntro: "Easeful guides you through understanding your finances and exploring decisions, using a simple flow built around snapshots and scenarios.",
+    hiwSteps: [
+      {
+        num: "01",
+        title: "Snapshot Wizard",
+        body: "Start by building a clear picture of where you stand financially.",
+        bullets: ["Your monthly income and expenses", "Existing debts and savings", "Creates a realistic baseline for your finances"],
+      },
+      {
+        num: "02",
+        title: "Scenario Planning",
+        body: "Explore how a decision would change your financial picture before committing.",
+        bullets: ["Switching jobs or adjusting income", "Moving cities or changing expenses", "Adding side income or a major cost"],
+      },
+      {
+        num: "03",
+        title: "History",
+        body: "Every snapshot and scenario is saved. Switch the active snapshot, rename things, or remove what you no longer need.",
+        bullets: ["Switch the active snapshot at any time", "Rename or delete snapshots and scenarios", "Reopen any past result instantly"],
       },
     ],
   },
@@ -249,6 +318,77 @@ const copy = copies[lang] || copies.en;
             data-reveal="item"
             style="--d: 60ms;"
           />
+        </div>
+      </div>
+    </section>
+
+    <section class="hiwChapter" data-flow-chapter="hiw">
+      <div class="hiwSticky" data-reveal-group>
+        <div class="hiwGrid">
+
+          <!-- LEFT: phone + dots -->
+          <div class="hiwPhoneCol" data-reveal="item" style="--d: 60ms;">
+            <div class="hiwPhoneFrame">
+              <img
+                class="hiwScreen"
+                data-hiw-screen="0"
+                src={hiwSnapshotMockup.src}
+                alt={copy.hiwSteps[0].title}
+                width={hiwSnapshotMockup.width}
+                height={hiwSnapshotMockup.height}
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="hiwScreen"
+                data-hiw-screen="1"
+                src={hiwScenariosMockup.src}
+                alt={copy.hiwSteps[1].title}
+                width={hiwScenariosMockup.width}
+                height={hiwScenariosMockup.height}
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="hiwScreen"
+                data-hiw-screen="2"
+                src={hiwHistoryMockup.src}
+                alt={copy.hiwSteps[2].title}
+                width={hiwHistoryMockup.width}
+                height={hiwHistoryMockup.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="hiwDots" aria-hidden="true">
+              <span class="hiwDot" data-hiw-dot="0"></span>
+              <span class="hiwDot" data-hiw-dot="1"></span>
+              <span class="hiwDot" data-hiw-dot="2"></span>
+            </div>
+          </div>
+
+          <!-- RIGHT: content panels — only one visible at a time -->
+          <div class="hiwContentCol">
+            <!-- Panel 0: section intro (shown on first reach) -->
+            <div class="hiwPanel" data-hiw-panel="0">
+              <h2 class="hiwPanelTitle" data-reveal="item" style="--d: 0ms;">{copy.hiwTitle}</h2>
+              <p class="hiwPanelIntro" data-reveal="item" style="--d: 120ms;">{copy.hiwIntro}</p>
+            </div>
+            <!-- Panels 1–3: one per step -->
+            {copy.hiwSteps.map((step, idx) => (
+              <div class="hiwPanel" data-hiw-panel={idx + 1}>
+                <span class="hiwStepNum">{step.num}</span>
+                <h3 class="hiwStepTitle">{step.title}</h3>
+                <p class="hiwStepBody">{step.body}</p>
+                <ul class="hiwStepList">
+                  {step.bullets.map((b) => (
+                    <li class="hiwStepBullet">{b}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
         </div>
       </div>
     </section>
@@ -672,9 +812,319 @@ const copy = copies[lang] || copies.en;
       opacity: 1 !important;
     }
   }
+
+  /* ── How It Works ──────────────────────────────────────────────────────── */
+
+  /* hiwChapter: normal flow, height driven by hiwSticky */
+  .hiwChapter {
+    padding: 0;
+    position: relative;
+  }
+
+  /* Full-viewport panel that the JS scroll-lock will keep in view */
+  .hiwSticky {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+    box-sizing: border-box;
+  }
+
+  .hiwGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: 32px 64px;
+    align-items: center;
+    width: 100%;
+  }
+
+  /* ── Phone column ──────────────────────────────────────────────────────── */
+  .hiwPhoneCol {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .hiwPhoneFrame {
+    position: relative;
+    width: 100%;
+    max-width: 330px;
+    filter: drop-shadow(0 12px 44px rgba(139, 124, 247, 0.10));
+  }
+
+  /* ── Screen transitions: enter + exit ── */
+  @keyframes hiwScreenIn {
+    0%   { opacity: 0; transform: translateY(18px) scale(0.97); filter: blur(2px); }
+    55%  { opacity: 0.88; transform: translateY(-2px) scale(1.004); filter: blur(0); }
+    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  }
+
+  @keyframes hiwScreenOut {
+    0%   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    100% { opacity: 0; transform: translateY(-18px) scale(0.97); filter: blur(2px); }
+  }
+
+  .hiwScreen {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hiwScreen:not(:first-child) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: top;
+  }
+
+  /* CSS fallback: first screen visible before JS */
+  .hiwScreen { opacity: 0; }
+  .hiwScreen:first-child { opacity: 1; }
+
+  /* After JS init: exit = fade; enter = full keyframe entrance */
+  .hiwPhoneFrame.isReady .hiwScreen { opacity: 0; }
+  .hiwPhoneFrame.isReady .hiwScreen.isActive {
+    animation: hiwScreenIn 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    opacity: 1;
+  }
+  .hiwPhoneFrame.isReady .hiwScreen.isExiting {
+    animation: hiwScreenOut 280ms cubic-bezier(0.4, 0, 1, 1) both;
+    opacity: 0;
+  }
+
+  /* ── Progress dots ─────────────────────────────────────────────────────── */
+  @keyframes hiwDotPop {
+    0%   { transform: scaleY(1); }
+    40%  { transform: scaleY(1.22); }
+    100% { transform: scaleY(1.14); }
+  }
+
+  .hiwDots {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .hiwDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: rgba(139, 124, 247, 0.35);
+    opacity: 0.4;
+    transition:
+      width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      background 300ms ease,
+      opacity 200ms ease;
+  }
+
+  .hiwDot.isActive {
+    width: 22px;
+    background: var(--color-primary);
+    opacity: 1;
+    animation: hiwDotPop 180ms ease-out forwards;
+  }
+
+  /* ── Content column: panels stacked, one visible at a time ── */
+  .hiwContentCol {
+    display: grid;
+  }
+
+  @keyframes hiwPanelOut {
+    0%   { opacity: 1; transform: translateY(0); filter: blur(0); }
+    100% { opacity: 0; transform: translateY(-22px); filter: blur(3px); }
+  }
+
+  @keyframes hiwPanelIn {
+    0%   { opacity: 0; transform: translateY(26px); filter: blur(3px); }
+    58%  { opacity: 0.92; transform: translateY(-3px); filter: blur(0); }
+    100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+
+  .hiwPanel {
+    grid-row: 1;
+    grid-column: 1;
+    opacity: 0;
+    pointer-events: none;
+    will-change: opacity, transform, filter;
+  }
+
+  .hiwPanel.isExiting {
+    animation: hiwPanelOut 260ms cubic-bezier(0.4, 0, 1, 1) both;
+    pointer-events: none;
+  }
+
+  .hiwPanel.isActive {
+    opacity: 1;
+    pointer-events: auto;
+    animation: hiwPanelIn 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Panel 0: no keyframe — children animate in via hiwIntroRevealed */
+  .hiwPanel[data-hiw-panel="0"].isActive {
+    animation: none;
+  }
+
+  /* CSS fallback: show panel 0 before JS takes over — scoped so JS can override it */
+  .hiwChapter:not(.jsReady) .hiwPanel:first-child { opacity: 1; }
+
+  /* Phone col + panel 0 children use the site-wide data-reveal system for entrance */
+
+  /* ── Intro panel ────────────────────────────────────────────────────────── */
+  .hiwPanelTitle {
+    margin: 0 0 16px;
+    font-size: clamp(32px, 4.3vw, 50px);
+    font-weight: 700;
+    line-height: 1.07;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+  }
+
+  .hiwPanelIntro {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.72;
+    color: var(--color-text-secondary);
+    max-width: 52ch;
+  }
+
+  /* ── Step panels (1–3) ─────────────────────────────────────────────────── */
+  .hiwStepNum {
+    display: block;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    opacity: 0.75;
+    margin-bottom: 16px;
+  }
+
+  .hiwStepTitle {
+    margin: 0 0 14px;
+    font-size: clamp(32px, 4.3vw, 50px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.07;
+    color: var(--color-text);
+  }
+
+  .hiwStepBody {
+    margin: 0 0 20px;
+    font-size: 17px;
+    line-height: 1.72;
+    color: var(--color-text-secondary);
+  }
+
+  .hiwStepList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .hiwStepBullet {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 1.56;
+    color: rgba(229, 231, 241, 0.68);
+  }
+
+  .hiwStepBullet::before {
+    content: "";
+    flex-shrink: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: 9999px;
+    background: var(--color-primary);
+    opacity: 0.65;
+    margin-top: 7px;
+  }
+
+  /* ── Responsive ────────────────────────────────────────────────────────── */
+  @media (max-width: 1080px) {
+    /* Disable JS scroll-lock walkthrough on tablet/mobile — show linear layout */
+    .hiwChapter { padding: 0; }
+
+    .hiwSticky {
+      min-height: auto;
+      padding: 60px 0;
+    }
+
+    .hiwGrid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .hiwPhoneFrame {
+      max-width: 260px;
+    }
+
+    /* Show all panels stacked vertically */
+    .hiwContentCol {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .hiwPanel {
+      grid-row: auto;
+      grid-column: auto;
+      opacity: 1 !important;
+      animation: none !important;
+      pointer-events: auto;
+      transform: none !important;
+    }
+
+    .hiwDot { display: none; }
+    .hiwDots { display: none; }
+  }
+
+  @media (max-width: 900px) {
+    .hiwSticky { padding: 40px 0 60px; }
+  }
+
+  @media (max-width: 600px) {
+    .hiwPhoneFrame { max-width: 230px; }
+    .hiwPanelTitle { text-align: center; }
+    .hiwPanelIntro { text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hiwScreen, .hiwDot, .hiwPanel {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    .hiwPhoneFrame.isReady .hiwScreen.isActive,
+    .hiwPhoneFrame.isReady .hiwScreen.isExiting {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+
+    .hiwPhoneFrame.isReady .hiwScreen.isExiting { opacity: 0 !important; }
+
+    .hiwPanel.isActive, .hiwPanel.isExiting {
+      animation: none !important;
+      opacity: 1 !important;
+    }
+
+    .hiwPanel.isExiting { opacity: 0 !important; }
+  }
 </style>
 
-<script type="module">
+<script is:inline>
   const flowRoot = document.querySelector(".landingFlow");
   if (flowRoot instanceof HTMLElement) {
     const chapterTwo = flowRoot.querySelector('[data-flow-chapter="2"]');
@@ -737,5 +1187,192 @@ const copy = copies[lang] || copies.en;
     }
 
   }
+
+  // ── How It Works scroll-lock walkthrough ─────────────────────────────────
+  (function () {
+    var chapter = document.querySelector(".hiwChapter");
+    if (!(chapter instanceof HTMLElement)) return;
+
+    var panels  = Array.from(chapter.querySelectorAll("[data-hiw-panel]"));
+    var screens = Array.from(chapter.querySelectorAll("[data-hiw-screen]"));
+    var dots    = Array.from(chapter.querySelectorAll("[data-hiw-dot]"));
+    var frame   = chapter.querySelector(".hiwPhoneFrame");
+
+    // panel 0 = intro → screen 0; 1 → screen 0; 2 → screen 1; 3 → screen 2
+    var SCREEN_FOR_PANEL = [0, 0, 1, 2];
+    var DOT_FOR_PANEL    = [-1, 0, 1, 2];
+    var PANEL_COUNT      = panels.length; // 4
+
+    var current       = 0;
+    var locked        = false;
+    var wheelBuf      = 0;
+    var WHEEL_STEP    = 80;   // accumulated deltaY to advance one panel
+    var NAV_H         = 0;    // snap section top flush with viewport top → phone centered
+    // Directional re-lock guards: prevent immediately re-locking after exiting
+    var noRelockDown  = false; // set after exiting by scrolling DOWN (past last step)
+    var noRelockUp    = false; // set after exiting by scrolling UP  (before intro)
+
+    // Hand JS control — marks chapter so CSS :first-child fallback is suppressed
+    if (frame) frame.classList.add("isReady");
+    chapter.classList.add("jsReady");
+    setPanel(0);
+
+    function setPanel(idx) {
+      var prev = current;
+      current = Math.max(0, Math.min(PANEL_COUNT - 1, idx));
+
+      if (prev !== current) {
+        // Exit animation: outgoing panel
+        var exitPanel = panels[prev];
+        if (exitPanel) {
+          exitPanel.classList.add("isExiting");
+          (function (ep) { setTimeout(function () { ep.classList.remove("isExiting"); }, 320); }(exitPanel));
+        }
+        // Exit animation: outgoing screen (only when screen changes)
+        var prevSi = SCREEN_FOR_PANEL[prev] !== undefined ? SCREEN_FOR_PANEL[prev] : 0;
+        var nextSi = SCREEN_FOR_PANEL[current] !== undefined ? SCREEN_FOR_PANEL[current] : 0;
+        if (prevSi !== nextSi) {
+          var exitScreen = screens[prevSi];
+          if (exitScreen) {
+            exitScreen.classList.add("isExiting");
+            (function (es) { setTimeout(function () { es.classList.remove("isExiting"); }, 320); }(exitScreen));
+          }
+        }
+      }
+
+      panels.forEach(function (p, i) {
+        if (i === current) p.classList.remove("isExiting"); // clear any lingering exit state
+        p.classList.toggle("isActive", i === current);
+      });
+      var si = SCREEN_FOR_PANEL[current] !== undefined ? SCREEN_FOR_PANEL[current] : 0;
+      screens.forEach(function (s, i) {
+        if (i === si) s.classList.remove("isExiting");
+        s.classList.toggle("isActive", i === si);
+      });
+      var di = DOT_FOR_PANEL[current];
+      dots.forEach(function (d, i) { d.classList.toggle("isActive", i === di); });
+    }
+
+    // Snap so the phone frame is vertically centered in the viewport, then lock
+    function lock(startPanel) {
+      if (locked) return;
+      if (window.innerWidth < 1080) return; // linear layout on mobile
+      var snapTo;
+      if (frame) {
+        // Walk offsetParents for transform-independent document position
+        var docTop = 0, el = frame;
+        while (el) { docTop += el.offsetTop; el = el.offsetParent; }
+        snapTo = docTop + frame.offsetHeight / 2 - window.innerHeight / 2;
+      } else {
+        var rect = chapter.getBoundingClientRect();
+        snapTo = window.scrollY + rect.top - NAV_H;
+      }
+      window.scrollTo({ top: Math.max(0, snapTo), behavior: "instant" });
+      setPanel(typeof startPanel === "number" ? startPanel : 0);
+      locked   = true;
+      wheelBuf = 0;
+    }
+
+    // Release going forward (scrolled down past last step).
+    // Blocks re-lock from top until section has fully passed upward.
+    function unlockForward() {
+      locked        = false;
+      wheelBuf      = 0;
+      noRelockDown  = true;
+    }
+
+    // Release going backward (scrolled up past intro).
+    // Blocks re-lock from bottom until section has fully moved below viewport.
+    function unlockBackward() {
+      locked       = false;
+      wheelBuf     = 0;
+      noRelockUp   = true;
+    }
+
+    function handleStep(dir) {
+      if (dir > 0) {
+        if (current < PANEL_COUNT - 1) {
+          setPanel(current + 1);
+          // Stay locked at last step — next down-scroll releases
+        } else {
+          unlockForward();
+        }
+      } else {
+        if (current > 0) {
+          setPanel(current - 1);
+        } else {
+          unlockBackward();
+        }
+      }
+    }
+
+    // ── Wheel ──────────────────────────────────────────────────────────────
+    window.addEventListener("wheel", function (e) {
+      if (!locked) return;
+      e.preventDefault();
+      wheelBuf += e.deltaY;
+      if (Math.abs(wheelBuf) < WHEEL_STEP) return;
+      var dir = wheelBuf > 0 ? 1 : -1;
+      wheelBuf = 0;
+      handleStep(dir);
+    }, { passive: false });
+
+    // ── Touch ──────────────────────────────────────────────────────────────
+    var touchY = 0;
+    window.addEventListener("touchstart", function (e) {
+      if (locked) touchY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener("touchmove", function (e) {
+      if (locked) e.preventDefault();
+    }, { passive: false });
+
+    window.addEventListener("touchend", function (e) {
+      if (!locked) return;
+      var dy = touchY - e.changedTouches[0].clientY;
+      if (Math.abs(dy) >= 30) handleStep(dy > 0 ? 1 : -1);
+    }, { passive: true });
+
+    // ── Keyboard ───────────────────────────────────────────────────────────
+    window.addEventListener("keydown", function (e) {
+      if (!locked) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+        e.preventDefault(); handleStep(1);
+      } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+        e.preventDefault(); handleStep(-1);
+      }
+    });
+
+    // ── Scroll: detect when to engage the lock ─────────────────────────────
+    var prevScrollY = window.scrollY;
+    window.addEventListener("scroll", function () {
+      if (locked) { prevScrollY = window.scrollY; return; }
+      if (window.innerWidth < 1080) { prevScrollY = window.scrollY; return; }
+
+      var rect          = chapter.getBoundingClientRect();
+      var scrollingDown = window.scrollY >= prevScrollY;
+      prevScrollY       = window.scrollY;
+
+      // Clear guards once the section has genuinely left in the unlocked direction
+      if (noRelockDown && rect.top < -(chapter.offsetHeight * 0.8)) noRelockDown = false;
+      if (noRelockUp   && rect.top >  window.innerHeight * 0.6)     noRelockUp   = false;
+
+      // Scrolling down: engage when section top crosses NAV_H
+      if (!noRelockDown && scrollingDown && rect.top <= NAV_H && rect.top > -chapter.offsetHeight * 0.5) {
+        lock(0);
+      }
+      // Scrolling up: re-engage at last panel when section re-enters from below
+      else if (!noRelockUp && !scrollingDown && rect.bottom >= window.innerHeight - 10 && rect.bottom <= window.innerHeight + chapter.offsetHeight * 0.4) {
+        lock(PANEL_COUNT - 1);
+      }
+    }, { passive: true });
+
+    // Check initial position (e.g. page loaded mid-scroll or via anchor)
+    (function () {
+      if (window.innerWidth < 1080) return;
+      var rect = chapter.getBoundingClientRect();
+      if (rect.top <= NAV_H && rect.top > -chapter.offsetHeight) lock(0);
+    }());
+  }());
 </script>
 

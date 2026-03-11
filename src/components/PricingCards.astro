@@ -74,7 +74,7 @@ const s = pc[lang];
 <section class="cards" aria-label="Pricing plans" data-pricing-cards data-billing="annual">
 
   <!-- Billing toggle -->
-  <div class="billingToggleWrap">
+  <div class="billingToggleWrap reveal" style="--d: 0ms;">
     <div class="billingToggle" role="group" aria-label={s.toggleLabel} data-billing-toggle>
       <div class="billingSlider" aria-hidden="true"></div>
       <button class="billingBtn" data-plan="monthly" type="button" aria-pressed="false">
@@ -90,7 +90,7 @@ const s = pc[lang];
   <div class="cardsGrid">
 
     <!-- Free -->
-    <div class="card reveal" style="--d: 0ms;">
+    <div class="card reveal" style="--d: 80ms;">
       <div class="cardHeader">
         <span class="planName">{s.freeName}</span>
         <div class="planPrice">
@@ -131,7 +131,7 @@ const s = pc[lang];
     </div>
 
     <!-- Pro -->
-    <div class="card card--pro reveal" style="--d: 100ms;" aria-label="Pro plan — recommended">
+    <div class="card card--pro reveal" style="--d: 180ms;" aria-label="Pro plan — recommended">
       <div class="proBadge">{s.badge}</div>
       <div class="cardHeader">
         <span class="planName">Pro</span>
