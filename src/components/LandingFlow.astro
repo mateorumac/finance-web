@@ -87,7 +87,7 @@ const copies = {
       {
         num: "03",
         title: "Povijest",
-        body: "Svaka snimka i svaki scenarij su pohranjeni. Mijenjaj aktivnu snimku, preimenuj ili obriši ono što ti više ne treba.",
+        body: "Svaka snimka i svaki scenarij su pohranjeni. Mijenjaj aktivnu snimku, preimenuj snimke ili scenarije, ili obriši ono što ti više ne treba.",
         bullets: ["Promijeni aktivnu snimku u bilo koje vrijeme", "Preimenuj ili obriši snimke i scenarije", "Otvori bilo koji prošli rezultat odmah"],
       },
     ],
@@ -168,7 +168,7 @@ const copies = {
       {
         num: "03",
         title: "Verlauf",
-        body: "Jeder Snapshot und jedes Szenario wird gespeichert. Wechsle den aktiven Snapshot, benenne um oder lösche, was du nicht mehr brauchst.",
+        body: "Jeder Snapshot und jedes Szenario wird gespeichert. Wechsle den aktiven Snapshot, benenne Snapshots oder Szenarien um, oder lösche, was du nicht mehr brauchst.",
         bullets: ["Aktiven Snapshot jederzeit wechseln", "Snapshots und Szenarien umbenennen oder löschen", "Jedes frühere Ergebnis sofort wieder öffnen"],
       },
     ],
@@ -249,7 +249,7 @@ const copies = {
       {
         num: "03",
         title: "History",
-        body: "Every snapshot and scenario is saved. Switch the active snapshot, rename things, or remove what you no longer need.",
+        body: "Every snapshot and scenario is saved. Switch the active snapshot, rename snapshots or scenarios, or remove what you no longer need.",
         bullets: ["Switch the active snapshot at any time", "Rename or delete snapshots and scenarios", "Reopen any past result instantly"],
       },
     ],
@@ -377,8 +377,10 @@ const copy = copies[lang] || copies.en;
             <!-- Panels 1–3: one per step -->
             {copy.hiwSteps.map((step, idx) => (
               <div class="hiwPanel" data-hiw-panel={idx + 1}>
-                <span class="hiwStepNum">{step.num}</span>
-                <h3 class="hiwStepTitle">{step.title}</h3>
+                <div class="hiwStepTitleRow">
+                  <h3 class="hiwStepTitle">{step.title}</h3>
+                  <span class="hiwStepNum">{step.num}</span>
+                </div>
                 <p class="hiwStepBody">{step.body}</p>
                 <ul class="hiwStepList">
                   {step.bullets.map((b) => (
@@ -995,19 +997,26 @@ const copy = copies[lang] || copies.en;
   }
 
   /* ── Step panels (1–3) ─────────────────────────────────────────────────── */
+  .hiwStepTitleRow {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
   .hiwStepNum {
     display: block;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: 650;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--color-primary);
     opacity: 0.75;
-    margin-bottom: 16px;
+    flex-shrink: 0;
   }
 
   .hiwStepTitle {
-    margin: 0 0 14px;
+    margin: 0;
     font-size: clamp(32px, 4.3vw, 50px);
     font-weight: 700;
     letter-spacing: -0.03em;
@@ -1028,15 +1037,15 @@ const copy = copies[lang] || copies.en;
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 12px;
   }
 
   .hiwStepBullet {
     display: flex;
     align-items: flex-start;
     gap: 10px;
-    font-size: 14px;
-    line-height: 1.56;
+    font-size: 16px;
+    line-height: 1.58;
     color: rgba(229, 231, 241, 0.68);
   }
 
@@ -1048,7 +1057,7 @@ const copy = copies[lang] || copies.en;
     border-radius: 9999px;
     background: var(--color-primary);
     opacity: 0.65;
-    margin-top: 7px;
+    margin-top: 9px;
   }
 
   /* ── Responsive ────────────────────────────────────────────────────────── */
@@ -1344,25 +1353,37 @@ const copy = copies[lang] || copies.en;
     });
 
     // ── Scroll: detect when to engage the lock ─────────────────────────────
+    // Precompute the scroll position where the phone centre = viewport centre.
+    // Triggering from both directions against this same value means the snap
+    // is always near-zero — no more asymmetric lurch when entering from below.
+    var snapScrollY = (function () {
+      if (!frame) {
+        var r = chapter.getBoundingClientRect();
+        return Math.max(0, window.scrollY + r.top);
+      }
+      var docTop = 0, el = frame;
+      while (el) { docTop += el.offsetTop; el = el.offsetParent; }
+      return Math.max(0, docTop + frame.offsetHeight / 2 - window.innerHeight / 2);
+    }());
+    var LOCK_ZONE = 32; // px either side of snapScrollY where the trigger fires
+
     var prevScrollY = window.scrollY;
     window.addEventListener("scroll", function () {
       if (locked) { prevScrollY = window.scrollY; return; }
       if (window.innerWidth < 1080) { prevScrollY = window.scrollY; return; }
 
-      var rect          = chapter.getBoundingClientRect();
       var scrollingDown = window.scrollY >= prevScrollY;
       prevScrollY       = window.scrollY;
 
-      // Clear guards once the section has genuinely left in the unlocked direction
-      if (noRelockDown && rect.top < -(chapter.offsetHeight * 0.8)) noRelockDown = false;
-      if (noRelockUp   && rect.top >  window.innerHeight * 0.6)     noRelockUp   = false;
+      // Clear directional guards once the section has genuinely left the zone
+      if (noRelockDown && window.scrollY > snapScrollY + chapter.offsetHeight * 0.8) noRelockDown = false;
+      if (noRelockUp   && window.scrollY < snapScrollY - window.innerHeight * 0.6)   noRelockUp   = false;
 
-      // Scrolling down: engage when section top crosses NAV_H
-      if (!noRelockDown && scrollingDown && rect.top <= NAV_H && rect.top > -chapter.offsetHeight * 0.5) {
+      var dist = window.scrollY - snapScrollY;
+
+      if (!noRelockDown && scrollingDown  && dist >= -LOCK_ZONE && dist < chapter.offsetHeight * 0.5) {
         lock(0);
-      }
-      // Scrolling up: re-engage at last panel when section re-enters from below
-      else if (!noRelockUp && !scrollingDown && rect.bottom >= window.innerHeight - 10 && rect.bottom <= window.innerHeight + chapter.offsetHeight * 0.4) {
+      } else if (!noRelockUp && !scrollingDown && dist <= LOCK_ZONE && dist > -chapter.offsetHeight * 0.5) {
         lock(PANEL_COUNT - 1);
       }
     }, { passive: true });
@@ -1370,8 +1391,8 @@ const copy = copies[lang] || copies.en;
     // Check initial position (e.g. page loaded mid-scroll or via anchor)
     (function () {
       if (window.innerWidth < 1080) return;
-      var rect = chapter.getBoundingClientRect();
-      if (rect.top <= NAV_H && rect.top > -chapter.offsetHeight) lock(0);
+      var dist = window.scrollY - snapScrollY;
+      if (dist >= -LOCK_ZONE && dist < chapter.offsetHeight) lock(0);
     }());
   }());
 </script>

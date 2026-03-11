@@ -384,12 +384,23 @@ const s = pc[lang];
 
   /* ── Pro dual-price blocks ── */
   .priceBlockWrap {
+    position: relative;
     margin-bottom: 10px;
   }
 
   /* planPrice inside priceBlockWrap: no margin — priceEquiv provides gap, wrapper provides bottom */
   .priceBlockWrap .planPrice {
     margin-bottom: 0;
+  }
+
+  /* Monthly block sits on top of annual so both can crossfade simultaneously */
+  .priceBlock[data-monthly] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
   }
 
   .priceEquiv {
@@ -652,10 +663,6 @@ const s = pc[lang];
     ? Array.from(section.querySelectorAll<HTMLButtonElement>("[data-billing-toggle] [data-plan]"))
     : [];
 
-  // Hide the monthly block on load — annual is default
-  const monthlyBlock = section?.querySelector<HTMLElement>(".priceBlock[data-monthly]");
-  if (monthlyBlock) monthlyBlock.style.display = "none";
-
   function moveSlider(activeBtn: HTMLButtonElement) {
     if (!slider) return;
     slider.style.left = activeBtn.offsetLeft + "px";
@@ -670,10 +677,11 @@ const s = pc[lang];
     requestAnimationFrame(() => { slider.style.transition = ""; });
   }
 
-  const FADE = 180;
+  const DUR = 220;
+  const wrap = section?.querySelector<HTMLElement>(".priceBlockWrap");
 
   function switchPrice(newPlan: string) {
-    if (!section) return;
+    if (!section || !wrap) return;
     const currentPlan = section.getAttribute("data-billing") || "annual";
     if (currentPlan === newPlan) return;
 
@@ -681,32 +689,50 @@ const s = pc[lang];
     const newBlock = section.querySelector<HTMLElement>(`.priceBlock[data-${newPlan}]`);
     if (!oldBlock || !newBlock) return;
 
-    // Fade out the visible block
-    oldBlock.style.transition = `opacity ${FADE}ms ease, transform ${FADE}ms ease`;
+    // Heights: annual block is in normal flow and drives wrap height naturally.
+    // Monthly block is position:absolute so offsetHeight still reads correctly.
+    const oldH = wrap.offsetHeight;
+    const newH = newBlock.offsetHeight;
+
+    // Pin wrap height, then animate to new height simultaneously with crossfade
+    wrap.style.transition = "none";
+    wrap.style.overflow = "hidden";
+    wrap.style.height = oldH + "px";
+    wrap.getBoundingClientRect(); // force reflow
+    wrap.style.transition = `height ${DUR}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+    wrap.style.height = newH + "px";
+
+    // Prime the incoming block off-screen before starting its transition
+    newBlock.style.transition = "none";
+    newBlock.style.opacity = "0";
+    newBlock.style.transform = newPlan === "annual" ? "translateY(-7px)" : "translateY(7px)";
+    newBlock.getBoundingClientRect(); // flush
+
+    // Crossfade both blocks simultaneously
+    const ease = `${DUR}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+    oldBlock.style.transition = `opacity ${ease}, transform ${ease}`;
+    newBlock.style.transition = `opacity ${ease}, transform ${ease}`;
+
     oldBlock.style.opacity = "0";
-    oldBlock.style.transform = newPlan === "annual" ? "translateY(4px)" : "translateY(-4px)";
+    oldBlock.style.transform = newPlan === "annual" ? "translateY(7px)" : "translateY(-7px)";
+    newBlock.style.opacity = "1";
+    newBlock.style.transform = "translateY(0)";
+    newBlock.style.pointerEvents = "auto";
+    oldBlock.style.pointerEvents = "none";
+
+    section.setAttribute("data-billing", newPlan);
 
     setTimeout(() => {
-      // Swap: hide old, reveal new at opacity 0
-      oldBlock.style.display = "none";
       oldBlock.style.transition = "";
-      oldBlock.style.opacity = "";
+      newBlock.style.transition = "";
       oldBlock.style.transform = "";
-
-      newBlock.style.display = "block";
-      newBlock.style.transition = "none";
-      newBlock.style.opacity = "0";
-      newBlock.style.transform = newPlan === "annual" ? "translateY(-4px)" : "translateY(4px)";
-      section.setAttribute("data-billing", newPlan);
-
-      // Force layout, then animate in
-      newBlock.getBoundingClientRect();
-      newBlock.style.transition = `opacity ${FADE}ms ease, transform ${FADE}ms ease`;
-      newBlock.style.opacity = "";
-      newBlock.style.transform = "";
-
-      setTimeout(() => { newBlock.style.transition = ""; }, FADE);
-    }, FADE);
+      wrap.style.transition = "";
+      // Annual drives natural height — release explicit sizing so layout stays fluid
+      if (newPlan === "annual") {
+        wrap.style.height = "";
+        wrap.style.overflow = "";
+      }
+    }, DUR + 20);
   }
 
   toggleBtns.forEach((btn) => {
