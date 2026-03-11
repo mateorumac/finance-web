@@ -10,12 +10,7 @@ type Props = {
   };
 };
 
-const {
-  lang = "en",
-  activePage,
-  showLangSwitcher = false,
-  t,
-} = Astro.props;
+const { lang = "en", activePage, showLangSwitcher = false, t } = Astro.props;
 
 import logo from "../assets/logo.png";
 import ukFlag from "../assets/icons/uk.png";
@@ -34,8 +29,7 @@ const currentFlagAlt =
     : lang === "de"
       ? "Germany flag"
       : "United Kingdom flag";
-const currentLangLabel =
-  lang === "hr" ? "HR" : lang === "de" ? "DE" : "EN";
+const currentLangLabel = lang === "hr" ? "HR" : lang === "de" ? "DE" : "EN";
 
 const pricingLabel =
   lang === "hr" ? "Cijene" : lang === "de" ? "Preise" : "Pricing";
@@ -66,66 +60,105 @@ const signupHref = "https://app.tryeaseful.com";
     <!-- Desktop right: nav + lang switcher -->
     <div class="headerRight">
       <nav class="headerNav" aria-label="Site navigation">
-        <a
-          class="headerNavLink"
-          href={featuresHref}
-          data-scroll-to="features"
-        >{featuresLabel}</a>
+        <a class="headerNavLink" href={featuresHref} data-scroll-to="features"
+          >{featuresLabel}</a
+        >
         <a
           class:list={[
             "headerNavLink",
             { "headerNavLink--active": activePage === "pricing" },
           ]}
-          href={`/${lang}/pricing`}
-        >{pricingLabel}</a>
+          href={`/${lang}/pricing`}>{pricingLabel}</a
+        >
       </nav>
 
       <a class="headerCtaButton" href={signupHref}>{signupLabel}</a>
 
-      {showLangSwitcher && (
-        <div class="langDD" id="langDD">
-          <button
-            class="langBtn"
-            type="button"
-            id="langBtn"
-            aria-haspopup="listbox"
-            aria-expanded="false"
-          >
-            <span class="langBtnInner">
-              <img
-                class="langFlag"
-                src={currentFlag}
-                alt={currentFlagAlt}
-                width="18"
-                height="18"
-                loading="eager"
-              />
-              <span class="langLabel">{currentLangLabel}</span>
-            </span>
-            <span class="langChevron" aria-hidden="true"></span>
-          </button>
+      {
+        showLangSwitcher && (
+          <div class="langDD" id="langDD">
+            <button
+              class="langBtn"
+              type="button"
+              id="langBtn"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+            >
+              <span class="langBtnInner">
+                <img
+                  class="langFlag"
+                  src={currentFlag}
+                  alt={currentFlagAlt}
+                  width="18"
+                  height="18"
+                  loading="eager"
+                />
+                <span class="langLabel">{currentLangLabel}</span>
+              </span>
+              <span class="langChevron" aria-hidden="true" />
+            </button>
 
-          <div
-            class="langMenu"
-            id="langMenu"
-            role="listbox"
-            aria-label={langLabel}
-          >
-            <button class="langOption" type="button" role="option" data-lang="en" aria-selected={lang === "en" ? "true" : "false"}>
-              <img class="langFlag" src={ukFlag.src} alt="United Kingdom flag" width="18" height="18" loading="lazy" />
-              <span>EN</span>
-            </button>
-            <button class="langOption" type="button" role="option" data-lang="hr" aria-selected={lang === "hr" ? "true" : "false"}>
-              <img class="langFlag" src={croFlag.src} alt="Croatia flag" width="18" height="18" loading="lazy" />
-              <span>HR</span>
-            </button>
-            <button class="langOption" type="button" role="option" data-lang="de" aria-selected={lang === "de" ? "true" : "false"}>
-              <img class="langFlag" src={deFlag.src} alt="Germany flag" width="18" height="18" loading="lazy" />
-              <span>DE</span>
-            </button>
+            <div
+              class="langMenu"
+              id="langMenu"
+              role="listbox"
+              aria-label={langLabel}
+            >
+              <button
+                class="langOption"
+                type="button"
+                role="option"
+                data-lang="en"
+                aria-selected={lang === "en" ? "true" : "false"}
+              >
+                <img
+                  class="langFlag"
+                  src={ukFlag.src}
+                  alt="United Kingdom flag"
+                  width="18"
+                  height="18"
+                  loading="lazy"
+                />
+                <span>EN</span>
+              </button>
+              <button
+                class="langOption"
+                type="button"
+                role="option"
+                data-lang="hr"
+                aria-selected={lang === "hr" ? "true" : "false"}
+              >
+                <img
+                  class="langFlag"
+                  src={croFlag.src}
+                  alt="Croatia flag"
+                  width="18"
+                  height="18"
+                  loading="lazy"
+                />
+                <span>HR</span>
+              </button>
+              <button
+                class="langOption"
+                type="button"
+                role="option"
+                data-lang="de"
+                aria-selected={lang === "de" ? "true" : "false"}
+              >
+                <img
+                  class="langFlag"
+                  src={deFlag.src}
+                  alt="Germany flag"
+                  width="18"
+                  height="18"
+                  loading="lazy"
+                />
+                <span>DE</span>
+              </button>
+            </div>
           </div>
-        </div>
-      )}
+        )
+      }
     </div>
 
     <!-- Mobile hamburger (hidden on desktop) -->
@@ -159,76 +192,142 @@ const signupHref = "https://app.tryeaseful.com";
   <div class="drawerBody">
     <!-- Nav links -->
     <div class="drawerNavSection">
-      <p class="drawerNavLabel">{lang === "hr" ? "Navigacija" : lang === "de" ? "Navigation" : "Navigation"}</p>
-    <nav class="drawerNav" aria-label="Mobile site navigation">
-      <a
-        class="drawerNavLink"
-        href={featuresHref}
-        data-scroll-to="features"
-        id="mobileNavFeatures"
-      >
-        <span class="drawerNavLinkText">{featuresLabel}</span>
-        <svg class="drawerNavArrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-      <a
-        class:list={[
-          "drawerNavLink",
-          { "drawerNavLink--active": activePage === "pricing" },
-        ]}
-        href={`/${lang}/pricing`}
-        id="mobileNavPricing"
-      >
-        <span class="drawerNavLinkText">{pricingLabel}</span>
-        <svg class="drawerNavArrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-    </nav>
-    <a class="drawerActionLink" href={signupHref}>{signupLabel}</a>
+      <p class="drawerNavLabel">
+        {
+          lang === "hr"
+            ? "Navigacija"
+            : lang === "de"
+              ? "Navigation"
+              : "Navigation"
+        }
+      </p>
+      <nav class="drawerNav" aria-label="Mobile site navigation">
+        <a
+          class="drawerNavLink"
+          href={featuresHref}
+          data-scroll-to="features"
+          id="mobileNavFeatures"
+        >
+          <span class="drawerNavLinkText">{featuresLabel}</span>
+          <svg
+            class="drawerNavArrow"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 4l4 4-4 4"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </a>
+        <a
+          class:list={[
+            "drawerNavLink",
+            { "drawerNavLink--active": activePage === "pricing" },
+          ]}
+          href={`/${lang}/pricing`}
+          id="mobileNavPricing"
+        >
+          <span class="drawerNavLinkText">{pricingLabel}</span>
+          <svg
+            class="drawerNavArrow"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 4l4 4-4 4"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </nav>
+      <a class="drawerActionLink" href={signupHref}>{signupLabel}</a>
     </div>
 
     <!-- Language switcher -->
-    {showLangSwitcher && (
-      <div class="drawerLangSection">
-        <p class="drawerLangLabel">{langLabel}</p>
-        <div class="drawerLangGrid">
+    {
+      showLangSwitcher && (
+        <div class="drawerLangSection">
+          <p class="drawerLangLabel">{langLabel}</p>
+          <div class="drawerLangGrid">
             <button
-              class:list={["drawerLangOpt", { "drawerLangOpt--active": lang === "en" }]}
+              class:list={[
+                "drawerLangOpt",
+                { "drawerLangOpt--active": lang === "en" },
+              ]}
               type="button"
-            data-mobile-lang="en"
-            aria-pressed={lang === "en" ? "true" : "false"}
+              data-mobile-lang="en"
+              aria-pressed={lang === "en" ? "true" : "false"}
             >
-              <img class="drawerLangFlag" src={ukFlag.src} alt="United Kingdom flag" width="20" height="20" loading="lazy" />
+              <img
+                class="drawerLangFlag"
+                src={ukFlag.src}
+                alt="United Kingdom flag"
+                width="20"
+                height="20"
+                loading="lazy"
+              />
               <span class="drawerLangName">EN</span>
-              {lang === "en" && <span class="drawerLangCheck" aria-hidden="true"></span>}
+              {lang === "en" && (
+                <span class="drawerLangCheck" aria-hidden="true" />
+              )}
             </button>
 
-          <button
-            class:list={["drawerLangOpt", { "drawerLangOpt--active": lang === "hr" }]}
-            type="button"
-            data-mobile-lang="hr"
-            aria-pressed={lang === "hr" ? "true" : "false"}
+            <button
+              class:list={[
+                "drawerLangOpt",
+                { "drawerLangOpt--active": lang === "hr" },
+              ]}
+              type="button"
+              data-mobile-lang="hr"
+              aria-pressed={lang === "hr" ? "true" : "false"}
             >
-              <img class="drawerLangFlag" src={croFlag.src} alt="Croatia flag" width="20" height="20" loading="lazy" />
+              <img
+                class="drawerLangFlag"
+                src={croFlag.src}
+                alt="Croatia flag"
+                width="20"
+                height="20"
+                loading="lazy"
+              />
               <span class="drawerLangName">HR</span>
-              {lang === "hr" && <span class="drawerLangCheck" aria-hidden="true"></span>}
+              {lang === "hr" && (
+                <span class="drawerLangCheck" aria-hidden="true" />
+              )}
             </button>
 
-          <button
-            class:list={["drawerLangOpt", { "drawerLangOpt--active": lang === "de" }]}
-            type="button"
-            data-mobile-lang="de"
-            aria-pressed={lang === "de" ? "true" : "false"}
+            <button
+              class:list={[
+                "drawerLangOpt",
+                { "drawerLangOpt--active": lang === "de" },
+              ]}
+              type="button"
+              data-mobile-lang="de"
+              aria-pressed={lang === "de" ? "true" : "false"}
             >
-              <img class="drawerLangFlag" src={deFlag.src} alt="Germany flag" width="20" height="20" loading="lazy" />
+              <img
+                class="drawerLangFlag"
+                src={deFlag.src}
+                alt="Germany flag"
+                width="20"
+                height="20"
+                loading="lazy"
+              />
               <span class="drawerLangName">DE</span>
-              {lang === "de" && <span class="drawerLangCheck" aria-hidden="true"></span>}
+              {lang === "de" && (
+                <span class="drawerLangCheck" aria-hidden="true" />
+              )}
             </button>
+          </div>
         </div>
-      </div>
-    )}
+      )
+    }
   </div>
 </div>
 
@@ -276,8 +375,12 @@ const signupHref = "https://app.tryeaseful.com";
   }
 
   @keyframes headerFadeIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 
   /* ── Brand ─────────────────────────────────────────────────────────────── */
@@ -289,9 +392,9 @@ const signupHref = "https://app.tryeaseful.com";
     transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .brand:hover { opacity: 0.95; }
-
-  .brandIcon { border-radius: 12px; box-shadow: var(--shadow-sm); }
+  .brand:hover {
+    opacity: 0.95;
+  }
 
   .brandText {
     font-size: 26px;
@@ -322,7 +425,9 @@ const signupHref = "https://app.tryeaseful.com";
     text-decoration: none;
     padding: 6px 12px;
     border-radius: var(--radius-full);
-    transition: color 200ms ease, background 200ms ease;
+    transition:
+      color 200ms ease,
+      background 200ms ease;
   }
 
   .headerNavLink:hover {
@@ -348,8 +453,12 @@ const signupHref = "https://app.tryeaseful.com";
     min-height: 40px;
     padding: 0 18px;
     border-radius: 999px;
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
-    color: #0f0f14;
+    background: linear-gradient(
+      135deg,
+      var(--color-primary) 0%,
+      var(--color-accent) 100%
+    );
+    color: #fff;
     font-size: 14px;
     font-weight: 650;
     letter-spacing: -0.01em;
@@ -397,8 +506,16 @@ const signupHref = "https://app.tryeaseful.com";
     border-radius: 9999px;
     border: 1px solid rgba(255, 255, 255, 0.1);
     background:
-      radial-gradient(150px 75px at 80% 18%, rgba(167, 139, 250, 0.16) 0%, transparent 70%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%),
+      radial-gradient(
+        150px 75px at 80% 18%,
+        rgba(167, 139, 250, 0.16) 0%,
+        transparent 70%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.05) 0%,
+        rgba(255, 255, 255, 0) 100%
+      ),
       rgba(22, 22, 31, 0.24);
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
     cursor: pointer;
@@ -411,7 +528,9 @@ const signupHref = "https://app.tryeaseful.com";
 
   .langBtn:hover {
     border-color: rgba(139, 124, 247, 0.18);
-    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.26), var(--shadow-glow);
+    box-shadow:
+      0 16px 44px rgba(0, 0, 0, 0.26),
+      var(--shadow-glow);
     filter: brightness(1.02);
   }
 
@@ -467,7 +586,9 @@ const signupHref = "https://app.tryeaseful.com";
     transition: transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .langDD.isOpen .langChevron { transform: rotate(180deg); }
+  .langDD.isOpen .langChevron {
+    transform: rotate(180deg);
+  }
 
   .langMenu {
     position: absolute;
@@ -478,9 +599,21 @@ const signupHref = "https://app.tryeaseful.com";
     border-radius: 18px;
     border: 1px solid rgba(255, 255, 255, 0.1);
     background:
-      radial-gradient(220px 140px at 22% 10%, rgba(139, 124, 247, 0.18) 0%, transparent 70%),
-      radial-gradient(220px 140px at 90% 20%, rgba(167, 139, 250, 0.12) 0%, transparent 70%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%),
+      radial-gradient(
+        220px 140px at 22% 10%,
+        rgba(139, 124, 247, 0.18) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        220px 140px at 90% 20%,
+        rgba(167, 139, 250, 0.12) 0%,
+        transparent 70%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.05) 0%,
+        rgba(255, 255, 255, 0) 100%
+      ),
       rgba(22, 22, 31, 0.86);
     box-shadow: 0 26px 80px rgba(0, 0, 0, 0.5);
     z-index: 999;
@@ -586,9 +719,16 @@ const signupHref = "https://app.tryeaseful.com";
   }
 
   /* Hamburger → X */
-  .mobileMenuBtn.isOpen .hLine--top { transform: translateY(7px) rotate(45deg); }
-  .mobileMenuBtn.isOpen .hLine--mid { opacity: 0; transform: scaleX(0); }
-  .mobileMenuBtn.isOpen .hLine--bot { transform: translateY(-7px) rotate(-45deg); }
+  .mobileMenuBtn.isOpen .hLine--top {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .mobileMenuBtn.isOpen .hLine--mid {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .mobileMenuBtn.isOpen .hLine--bot {
+    transform: translateY(-7px) rotate(-45deg);
+  }
 
   /* ── Mobile overlay ─────────────────────────────────────────────────────── */
   .mobileOverlay {
@@ -688,7 +828,11 @@ const signupHref = "https://app.tryeaseful.com";
     min-height: 48px;
     padding: 0 18px;
     border-radius: 16px;
-    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    background: linear-gradient(
+      135deg,
+      var(--color-primary) 0%,
+      var(--color-accent) 100%
+    );
     color: #0f0f14;
     font-size: 15px;
     font-weight: 650;
@@ -766,7 +910,9 @@ const signupHref = "https://app.tryeaseful.com";
     flex-shrink: 0;
     opacity: 0.3;
     color: currentColor;
-    transition: opacity 220ms ease, transform 220ms ease;
+    transition:
+      opacity 220ms ease,
+      transform 220ms ease;
   }
 
   .drawerNavLink--active .drawerNavArrow {
@@ -898,11 +1044,20 @@ const signupHref = "https://app.tryeaseful.com";
     .mobileDrawer {
       transition: none !important;
     }
-    .langBtn, .langMenu, .langOption, .langChevron, .headerCtaButton, .drawerActionLink {
+    .langBtn,
+    .langMenu,
+    .langOption,
+    .langChevron,
+    .headerCtaButton,
+    .drawerActionLink {
       transition: none !important;
     }
-    .langMenu { transform: none !important; }
-    .siteHeader { animation: none; }
+    .langMenu {
+      transform: none !important;
+    }
+    .siteHeader {
+      animation: none;
+    }
   }
 
   /* ── Desktop: hide mobile elements ─────────────────────────────────────── */
@@ -981,19 +1136,24 @@ const signupHref = "https://app.tryeaseful.com";
   // Cross-page navigation with #features hash: handled natively by scroll-behavior: smooth on html.
 
   // Same-page: intercept Features link clicks and smooth-scroll instead of navigating
-  document.querySelectorAll<HTMLElement>('[data-scroll-to="features"]').forEach((link) => {
-    link.addEventListener("click", (e) => {
-      const target = document.getElementById("features");
-      if (!target) return; // Not on the homepage — let the href navigate normally
-      e.preventDefault();
-      // If triggered from the mobile drawer, wait for the drawer slide-out to finish
-      const inDrawer = link.closest(".mobileDrawer") !== null;
-      setTimeout(() => {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-        history.pushState(null, "", "#features");
-      }, inDrawer ? 420 : 0);
+  document
+    .querySelectorAll<HTMLElement>('[data-scroll-to="features"]')
+    .forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const target = document.getElementById("features");
+        if (!target) return; // Not on the homepage — let the href navigate normally
+        e.preventDefault();
+        // If triggered from the mobile drawer, wait for the drawer slide-out to finish
+        const inDrawer = link.closest(".mobileDrawer") !== null;
+        setTimeout(
+          () => {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+            history.pushState(null, "", "#features");
+          },
+          inDrawer ? 420 : 0,
+        );
+      });
     });
-  });
 
   // ── Desktop language dropdown ──────────────────────────────────────────────
   const dd = document.getElementById("langDD");
@@ -1025,7 +1185,10 @@ const signupHref = "https://app.tryeaseful.com";
     window.location.href = newPath + (url.search || "") + (url.hash || "");
   }
 
-  btn?.addEventListener("click", (e) => { e.preventDefault(); toggleMenu(); });
+  btn?.addEventListener("click", (e) => {
+    e.preventDefault();
+    toggleMenu();
+  });
 
   btn?.addEventListener("keydown", (e: KeyboardEvent) => {
     if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
@@ -1033,7 +1196,10 @@ const signupHref = "https://app.tryeaseful.com";
       openMenu();
       (options[0] as HTMLElement | undefined)?.focus();
     }
-    if (e.key === "Escape") { e.preventDefault(); closeMenu(); }
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeMenu();
+    }
   });
 
   options.forEach((opt, idx) => {
@@ -1045,12 +1211,17 @@ const signupHref = "https://app.tryeaseful.com";
     opt.addEventListener("keydown", (e) => {
       const ke = e as KeyboardEvent;
       if (ke.key === "Escape") {
-        ke.preventDefault(); closeMenu();
+        ke.preventDefault();
+        closeMenu();
         (btn as HTMLElement | null)?.focus();
       }
       if (ke.key === "ArrowDown") {
         ke.preventDefault();
-        (options[Math.min(idx + 1, options.length - 1)] as HTMLElement | undefined)?.focus();
+        (
+          options[Math.min(idx + 1, options.length - 1)] as
+            | HTMLElement
+            | undefined
+        )?.focus();
       }
       if (ke.key === "ArrowUp") {
         ke.preventDefault();
@@ -1072,9 +1243,15 @@ const signupHref = "https://app.tryeaseful.com";
   });
 
   // ── Mobile drawer ──────────────────────────────────────────────────────────
-  const mobileMenuBtn = document.getElementById("mobileMenuBtn") as HTMLElement | null;
-  const mobileDrawer = document.getElementById("mobileDrawer") as HTMLElement | null;
-  const mobileOverlay = document.getElementById("mobileOverlay") as HTMLElement | null;
+  const mobileMenuBtn = document.getElementById(
+    "mobileMenuBtn",
+  ) as HTMLElement | null;
+  const mobileDrawer = document.getElementById(
+    "mobileDrawer",
+  ) as HTMLElement | null;
+  const mobileOverlay = document.getElementById(
+    "mobileOverlay",
+  ) as HTMLElement | null;
 
   let drawerOpen = false;
 
@@ -1108,9 +1285,11 @@ const signupHref = "https://app.tryeaseful.com";
 
   mobileOverlay?.addEventListener("click", closeDrawer);
 
-  mobileDrawer?.querySelectorAll(".drawerNavLink, .drawerActionLink").forEach((link) => {
-    link.addEventListener("click", closeDrawer);
-  });
+  mobileDrawer
+    ?.querySelectorAll(".drawerNavLink, .drawerActionLink")
+    .forEach((link) => {
+      link.addEventListener("click", closeDrawer);
+    });
 
   mobileDrawer?.querySelectorAll("[data-mobile-lang]").forEach((opt) => {
     opt.addEventListener("click", () => {
@@ -1124,14 +1303,20 @@ const signupHref = "https://app.tryeaseful.com";
 
   document.addEventListener("keydown", (e: KeyboardEvent) => {
     if (e.key === "Escape") {
-      if (drawerOpen) { closeDrawer(); mobileMenuBtn?.focus(); }
-      else closeMenu();
+      if (drawerOpen) {
+        closeDrawer();
+        mobileMenuBtn?.focus();
+      } else closeMenu();
     }
   });
 
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 768 && drawerOpen) closeDrawer();
-  }, { passive: true });
+  window.addEventListener(
+    "resize",
+    () => {
+      if (window.innerWidth > 768 && drawerOpen) closeDrawer();
+    },
+    { passive: true },
+  );
 
   // ── Auto-hide navbar on scroll ─────────────────────────────────────────────
   const wrap = document.querySelector<HTMLElement>(".siteHeaderWrap");
@@ -1143,7 +1328,10 @@ const signupHref = "https://app.tryeaseful.com";
       const y = window.scrollY;
       const delta = y - prevY;
       if (y <= 0) {
-        wrap!.classList.remove("siteHeaderWrap--hidden", "siteHeaderWrap--scrolled");
+        wrap!.classList.remove(
+          "siteHeaderWrap--hidden",
+          "siteHeaderWrap--scrolled",
+        );
       } else if (delta > 8 && y > 80) {
         wrap!.classList.add("siteHeaderWrap--hidden");
       } else if (delta < -4) {
@@ -1154,11 +1342,15 @@ const signupHref = "https://app.tryeaseful.com";
       ticking = false;
     }
 
-    window.addEventListener("scroll", () => {
-      if (!ticking) {
-        requestAnimationFrame(updateNav);
-        ticking = true;
-      }
-    }, { passive: true });
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(updateNav);
+          ticking = true;
+        }
+      },
+      { passive: true },
+    );
   }
 </script>

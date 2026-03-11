@@ -45,34 +45,106 @@ import SiteFooter from "./SiteFooter.astro";
 
 const faqItems = {
   en: [
-    { q: "What does Easeful actually help me understand?", a: "Easeful helps you see how a financial decision might play out over time. Enter a few key numbers, explore a change in your life, and see how it affects your finances month by month." },
-    { q: "Is Easeful a budgeting app?", a: "No. Easeful does not track spending or connect to your bank account. It helps you explore decisions and understand their long term financial impact." },
-    { q: "How accurate are the projections?", a: "The projections reflect the numbers you enter. Easeful is not a prediction tool. It helps you understand the direction and scale of different decisions." },
-    { q: "What is a snapshot?", a: "A snapshot is the starting point of your plan. You enter a simple picture of your finances today including income, expenses, and savings." },
-    { q: "What is a scenario?", a: "A scenario models a decision you want to explore. For example changing jobs, moving cities, or adding a side income." },
-    { q: "Do I need to connect my bank account?", a: "No. Easeful is fully manual. You enter only the numbers you want to model and keep full control over your data." },
-    { q: "How long does it take to set up my first snapshot?", a: "Most people can set it up in under five minutes. You only need a rough idea of your income, expenses, and savings." },
-    { q: "Can I try Easeful before upgrading?", a: "Yes. The free plan includes one snapshot and up to three scenarios. That is enough to explore how Easeful works before upgrading." },
+    {
+      q: "What does Easeful actually help me understand?",
+      a: "Easeful helps you see how a financial decision might play out over time. Enter a few key numbers, explore a change in your life, and see how it affects your finances month by month.",
+    },
+    {
+      q: "Is Easeful a budgeting app?",
+      a: "No. Easeful does not track spending or connect to your bank account. It helps you explore decisions and understand their long term financial impact.",
+    },
+    {
+      q: "How accurate are the projections?",
+      a: "The projections reflect the numbers you enter. Easeful is not a prediction tool. It helps you understand the direction and scale of different decisions.",
+    },
+    {
+      q: "What is a snapshot?",
+      a: "A snapshot is the starting point of your plan. You enter a simple picture of your finances today including income, expenses, and savings.",
+    },
+    {
+      q: "What is a scenario?",
+      a: "A scenario models a decision you want to explore. For example changing jobs, moving cities, or adding a side income.",
+    },
+    {
+      q: "Do I need to connect my bank account?",
+      a: "No. Easeful is fully manual. You enter only the numbers you want to model and keep full control over your data.",
+    },
+    {
+      q: "How long does it take to set up my first snapshot?",
+      a: "Most people can set it up in under five minutes. You only need a rough idea of your income, expenses, and savings.",
+    },
+    {
+      q: "Can I try Easeful before upgrading?",
+      a: "Yes. The free plan includes one snapshot and up to three scenarios. That is enough to explore how Easeful works before upgrading.",
+    },
   ],
   hr: [
-    { q: "Što mi Easeful zapravo pomaže shvatiti?", a: "Easeful ti pomaže vidjeti kako bi financijska odluka mogla izgledati kroz vrijeme. Unesi nekoliko ključnih brojeva, istraži promjenu u svom životu i vidi kako utječe na tvoje financije iz mjeseca u mjesec." },
-    { q: "Je li Easeful aplikacija za budžetiranje?", a: "Ne. Easeful ne prati potrošnju niti se spaja na tvoj bankovni račun. Pomaže ti istraživati odluke i razumjeti njihov dugoročni financijski utjecaj." },
-    { q: "Koliko su točne projekcije?", a: "Projekcije odražavaju brojeve koje uneseš. Easeful nije alat za predviđanje. Pomaže ti razumjeti smjer i razmjer različitih odluka." },
-    { q: "Što je snimak?", a: "Snimak je polazna točka tvog plana. Uneseš jednostavnu sliku svojih financija danas, uključujući prihode, rashode i štednju." },
-    { q: "Što je scenarij?", a: "Scenarij prikazuje odluku koju želiš istražiti. Na primjer promjena posla, selidba u drugi grad ili dodavanje sporednog prihoda." },
-    { q: "Trebam li spojiti bankovni račun?", a: "Ne. Easeful ne koristi bankovne integracije niti prati transakcije. Unosiš samo brojeve koje želiš modelirati i zadržavaš potpunu kontrolu nad svojim podacima." },
-    { q: "Koliko dugo traje postavljanje prvog snimka?", a: "Većina korisnika može ga postaviti za manje od pet minuta. Dovoljna je okvirna predodžba o prihodima, rashodima i štednji." },
-    { q: "Mogu li isprobati Easeful prije nadogradnje plana?", a: "Da. Besplatni plan uključuje jedan snimak i do tri scenarija. To je dovoljno da istražiš kako Easeful funkcionira prije nego što se odlučiš na nadogradnju." },
+    {
+      q: "Što mi Easeful zapravo pomaže shvatiti?",
+      a: "Easeful ti pomaže vidjeti kako bi financijska odluka mogla izgledati kroz vrijeme. Unesi nekoliko ključnih brojeva, istraži promjenu u svom životu i vidi kako utječe na tvoje financije iz mjeseca u mjesec.",
+    },
+    {
+      q: "Je li Easeful aplikacija za budžetiranje?",
+      a: "Ne. Easeful ne prati potrošnju niti se spaja na tvoj bankovni račun. Pomaže ti istraživati odluke i razumjeti njihov dugoročni financijski utjecaj.",
+    },
+    {
+      q: "Koliko su točne projekcije?",
+      a: "Projekcije odražavaju brojeve koje uneseš. Easeful nije alat za predviđanje. Pomaže ti razumjeti smjer i razmjer različitih odluka.",
+    },
+    {
+      q: "Što je snimak?",
+      a: "Snimak je polazna točka tvog plana. Uneseš jednostavnu sliku svojih financija danas, uključujući prihode, rashode i štednju.",
+    },
+    {
+      q: "Što je scenarij?",
+      a: "Scenarij prikazuje odluku koju želiš istražiti. Na primjer promjena posla, selidba u drugi grad ili dodavanje sporednog prihoda.",
+    },
+    {
+      q: "Trebam li spojiti bankovni račun?",
+      a: "Ne. Easeful ne koristi bankovne integracije niti prati transakcije. Unosiš samo brojeve koje želiš modelirati i zadržavaš potpunu kontrolu nad svojim podacima.",
+    },
+    {
+      q: "Koliko dugo traje postavljanje prvog snimka?",
+      a: "Većina korisnika može ga postaviti za manje od pet minuta. Dovoljna je okvirna predodžba o prihodima, rashodima i štednji.",
+    },
+    {
+      q: "Mogu li isprobati Easeful prije nadogradnje plana?",
+      a: "Da. Besplatni plan uključuje jedan snimak i do tri scenarija. To je dovoljno da istražiš kako Easeful funkcionira prije nego što se odlučiš na nadogradnju.",
+    },
   ],
   de: [
-    { q: "Was zeigt mir Easeful eigentlich?", a: "Easeful zeigt dir, wie sich eine finanzielle Entscheidung über die Zeit auswirkt. Gib ein paar wichtige Zahlen ein, erkunde eine Veränderung in deinem Leben und sieh, wie sie deine Finanzen Monat für Monat beeinflusst." },
-    { q: "Ist Easeful eine Budgetierungs-App?", a: "Nein. Easeful verfolgt keine Ausgaben und verbindet sich nicht mit deinem Bankkonto. Es hilft dir, Entscheidungen zu erkunden und ihre langfristigen finanziellen Auswirkungen zu verstehen." },
-    { q: "Wie genau sind die Projektionen?", a: "Die Projektionen spiegeln die von dir eingegebenen Zahlen wider. Easeful ist kein Vorhersage-Tool. Es hilft dir, die Richtung und das Ausmaß verschiedener Entscheidungen zu verstehen." },
-    { q: "Was ist ein Snapshot?", a: "Ein Snapshot ist der Ausgangspunkt deines Plans. Du gibst eine einfache Übersicht deiner aktuellen Finanzen ein, einschließlich Einkommen, Ausgaben und Ersparnissen." },
-    { q: "Was ist ein Szenario?", a: "Ein Szenario modelliert eine Entscheidung, die du erkunden möchtest. Zum Beispiel einen Jobwechsel, einen Umzug in eine andere Stadt oder ein zusätzliches Einkommen." },
-    { q: "Muss ich mein Bankkonto verbinden?", a: "Nein. Easeful verbindet sich nicht mit Bankkonten und verfolgt keine Transaktionen. Du gibst nur die Zahlen ein, die du modellieren möchtest, und behältst die volle Kontrolle über deine Daten." },
-    { q: "Wie lange dauert es, meinen ersten Snapshot einzurichten?", a: "Die meisten Nutzer schaffen es in unter fünf Minuten. Du brauchst nur eine grobe Vorstellung von deinem Einkommen, deinen Ausgaben und deinen Ersparnissen." },
-    { q: "Kann ich Easeful vor dem Upgrade ausprobieren?", a: "Ja. Der kostenlose Plan umfasst einen Snapshot und bis zu drei Szenarien. Das reicht, um ein gutes Gefühl für Easeful zu bekommen, bevor du upgradest." },
+    {
+      q: "Was zeigt mir Easeful eigentlich?",
+      a: "Easeful zeigt dir, wie sich eine finanzielle Entscheidung über die Zeit auswirkt. Gib ein paar wichtige Zahlen ein, erkunde eine Veränderung in deinem Leben und sieh, wie sie deine Finanzen Monat für Monat beeinflusst.",
+    },
+    {
+      q: "Ist Easeful eine Budgetierungs-App?",
+      a: "Nein. Easeful verfolgt keine Ausgaben und verbindet sich nicht mit deinem Bankkonto. Es hilft dir, Entscheidungen zu erkunden und ihre langfristigen finanziellen Auswirkungen zu verstehen.",
+    },
+    {
+      q: "Wie genau sind die Projektionen?",
+      a: "Die Projektionen spiegeln die von dir eingegebenen Zahlen wider. Easeful ist kein Vorhersage-Tool. Es hilft dir, die Richtung und das Ausmaß verschiedener Entscheidungen zu verstehen.",
+    },
+    {
+      q: "Was ist ein Snapshot?",
+      a: "Ein Snapshot ist der Ausgangspunkt deines Plans. Du gibst eine einfache Übersicht deiner aktuellen Finanzen ein, einschließlich Einkommen, Ausgaben und Ersparnissen.",
+    },
+    {
+      q: "Was ist ein Szenario?",
+      a: "Ein Szenario modelliert eine Entscheidung, die du erkunden möchtest. Zum Beispiel einen Jobwechsel, einen Umzug in eine andere Stadt oder ein zusätzliches Einkommen.",
+    },
+    {
+      q: "Muss ich mein Bankkonto verbinden?",
+      a: "Nein. Easeful verbindet sich nicht mit Bankkonten und verfolgt keine Transaktionen. Du gibst nur die Zahlen ein, die du modellieren möchtest, und behältst die volle Kontrolle über deine Daten.",
+    },
+    {
+      q: "Wie lange dauert es, meinen ersten Snapshot einzurichten?",
+      a: "Die meisten Nutzer schaffen es in unter fünf Minuten. Du brauchst nur eine grobe Vorstellung von deinem Einkommen, deinen Ausgaben und deinen Ersparnissen.",
+    },
+    {
+      q: "Kann ich Easeful vor dem Upgrade ausprobieren?",
+      a: "Ja. Der kostenlose Plan umfasst einen Snapshot und bis zu drei Szenarien. Das reicht, um ein gutes Gefühl für Easeful zu bekommen, bevor du upgradest.",
+    },
   ],
 } as const;
 
@@ -96,8 +168,18 @@ const faq = faqItems[lang];
             <span class="trustLineItem">
               <span class="trustLineIcon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                  <path d="M3.5 9.5L12 4.8L20.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-                  <path d="M4.5 9.5H19.5M5.5 9.5V18.5M9.5 9.5V18.5M14.5 9.5V18.5M18.5 9.5V18.5M4 18.5H20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path
+                    d="M3.5 9.5L12 4.8L20.5 9.5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                  <path
+                    d="M4.5 9.5H19.5M5.5 9.5V18.5M9.5 9.5V18.5M14.5 9.5V18.5M18.5 9.5V18.5M4 18.5H20"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"></path>
                 </svg>
               </span>
               <span>{t.pill1}</span>
@@ -106,8 +188,19 @@ const faq = faqItems[lang];
             <span class="trustLineItem">
               <span class="trustLineIcon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                  <path d="M7 3.5H14.5L18 7V20.5H7V3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-                  <path d="M14.5 3.5V7H18M9.5 11H15.5M9.5 14.5H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.62"></path>
+                  <path
+                    d="M7 3.5H14.5L18 7V20.5H7V3.5Z"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"></path>
+                  <path
+                    d="M14.5 3.5V7H18M9.5 11H15.5M9.5 14.5H15.5"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    opacity="0.62"></path>
                 </svg>
               </span>
               <span>{t.pill2}</span>
@@ -116,9 +209,26 @@ const faq = faqItems[lang];
             <span class="trustLineItem">
               <span class="trustLineIcon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                  <rect x="3.5" y="6" width="17" height="12" rx="2.5" stroke="currentColor" stroke-width="1.6"></rect>
-                  <circle cx="8.2" cy="12" r="1.6" fill="currentColor" opacity="0.62"></circle>
-                  <path d="M12 10H17M12 14H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.62"></path>
+                  <rect
+                    x="3.5"
+                    y="6"
+                    width="17"
+                    height="12"
+                    rx="2.5"
+                    stroke="currentColor"
+                    stroke-width="1.6"></rect>
+                  <circle
+                    cx="8.2"
+                    cy="12"
+                    r="1.6"
+                    fill="currentColor"
+                    opacity="0.62"></circle>
+                  <path
+                    d="M12 10H17M12 14H16"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    opacity="0.62"></path>
                 </svg>
               </span>
               <span>{t.pill3}</span>
@@ -175,10 +285,16 @@ const faq = faqItems[lang];
 
   <section class="landingPricing" aria-label="Pricing">
     <div class="landingPricingInner" data-sr-group>
-      <h2 class="landingPricingTitle" data-sr="item" style="--d: 0ms;">{t.landingPricingTitle}</h2>
-      <p class="landingPricingDesc" data-sr="item" style="--d: 80ms;">{t.landingPricingDesc}</p>
+      <h2 class="landingPricingTitle" data-sr="item" style="--d: 0ms;">
+        {t.landingPricingTitle}
+      </h2>
+      <p class="landingPricingDesc" data-sr="item" style="--d: 80ms;">
+        {t.landingPricingDesc}
+      </p>
       <PricingCards lang={lang} />
-      <a class="landingPricingMore" href={`/${lang}/pricing`}>{t.landingPricingMore}</a>
+      <a class="landingPricingMore" href={`/${lang}/pricing`}
+        >{t.landingPricingMore}</a
+      >
     </div>
   </section>
 
@@ -186,25 +302,43 @@ const faq = faqItems[lang];
   <section class="lpFaq" aria-label="Frequently asked questions">
     <div class="lpFaqInner">
       <div class="lpFaqHeader" data-sr-group>
-        <h2 class="lpFaqTitle" data-sr="item" style="--d: 0ms;">{t.lpFaqTitle}</h2>
+        <h2 class="lpFaqTitle" data-sr="item" style="--d: 0ms;">
+          {t.lpFaqTitle}
+        </h2>
         <p class="lpFaqSub" data-sr="item" style="--d: 80ms;">{t.lpFaqSub}</p>
       </div>
       <div class="lpFaqGrid">
         <div class="lpFaqCol" data-sr-group>
-          {faq.slice(0, 4).map(({ q, a }, i) => (
-            <details class="lpFaqItem" data-sr="item" style={`--d: ${i * 65}ms;`}>
-              <summary class="lpFaqQ">{q}</summary>
-              <div class="lpFaqBody"><p class="lpFaqA">{a}</p></div>
-            </details>
-          ))}
+          {
+            faq.slice(0, 4).map(({ q, a }, i) => (
+              <details
+                class="lpFaqItem"
+                data-sr="item"
+                style={`--d: ${i * 65}ms;`}
+              >
+                <summary class="lpFaqQ">{q}</summary>
+                <div class="lpFaqBody">
+                  <p class="lpFaqA">{a}</p>
+                </div>
+              </details>
+            ))
+          }
         </div>
         <div class="lpFaqCol" data-sr-group>
-          {faq.slice(4, 8).map(({ q, a }, i) => (
-            <details class="lpFaqItem" data-sr="item" style={`--d: ${i * 65}ms;`}>
-              <summary class="lpFaqQ">{q}</summary>
-              <div class="lpFaqBody"><p class="lpFaqA">{a}</p></div>
-            </details>
-          ))}
+          {
+            faq.slice(4, 8).map(({ q, a }, i) => (
+              <details
+                class="lpFaqItem"
+                data-sr="item"
+                style={`--d: ${i * 65}ms;`}
+              >
+                <summary class="lpFaqQ">{q}</summary>
+                <div class="lpFaqBody">
+                  <p class="lpFaqA">{a}</p>
+                </div>
+              </details>
+            ))
+          }
         </div>
       </div>
     </div>
@@ -245,47 +379,47 @@ const faq = faqItems[lang];
       ),
       /* Hero zone — toned-down top-right */
       radial-gradient(
-        720px 460px at 84% 3%,
-        rgba(167, 139, 250, 0.12) 0%,
-        rgba(167, 139, 250, 0.04) 48%,
-        transparent 76%
-      ),
+          720px 460px at 84% 3%,
+          rgba(167, 139, 250, 0.12) 0%,
+          rgba(167, 139, 250, 0.04) 48%,
+          transparent 76%
+        ),
       /* Mid-page left accent — near "What you actually get" */
       radial-gradient(
-        700px 500px at 12% 32%,
-        rgba(139, 124, 247, 0.07) 0%,
-        transparent 72%
-      ),
+          700px 500px at 12% 32%,
+          rgba(139, 124, 247, 0.07) 0%,
+          transparent 72%
+        ),
       /* Mid-page right accent — near mockup area */
       radial-gradient(
-        600px 440px at 78% 38%,
-        rgba(167, 139, 250, 0.055) 0%,
-        transparent 70%
-      ),
+          600px 440px at 78% 38%,
+          rgba(167, 139, 250, 0.055) 0%,
+          transparent 70%
+        ),
       /* Center transition — between sections */
       radial-gradient(
-        900px 520px at 50% 52%,
-        rgba(139, 124, 247, 0.045) 0%,
-        transparent 68%
-      ),
+          900px 520px at 50% 52%,
+          rgba(139, 124, 247, 0.045) 0%,
+          transparent 68%
+        ),
       /* Lower-left — near "Who this is for" */
       radial-gradient(
-        640px 420px at 22% 68%,
-        rgba(167, 139, 250, 0.05) 0%,
-        transparent 70%
-      ),
+          640px 420px at 22% 68%,
+          rgba(167, 139, 250, 0.05) 0%,
+          transparent 70%
+        ),
       /* Lower-right subtle fill */
       radial-gradient(
-        560px 380px at 74% 74%,
-        rgba(139, 124, 247, 0.04) 0%,
-        transparent 68%
-      ),
+          560px 380px at 74% 74%,
+          rgba(139, 124, 247, 0.04) 0%,
+          transparent 68%
+        ),
       /* Footer zone — centered, very soft */
       radial-gradient(
-        800px 400px at 50% 92%,
-        rgba(139, 124, 247, 0.05) 0%,
-        transparent 72%
-      );
+          800px 400px at 50% 92%,
+          rgba(139, 124, 247, 0.05) 0%,
+          transparent 72%
+        );
   }
 
   .hero {
@@ -297,8 +431,70 @@ const faq = faqItems[lang];
     max-height: none;
     overflow: visible;
     padding: 80px 20px 26px;
+    isolation: isolate;
+  }
+  .hero::before,
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+    will-change: transform;
   }
 
+  .hero::before {
+    background:
+      radial-gradient(
+        720px 420px at 16% 10%,
+        rgba(139, 124, 247, 0.14) 0%,
+        rgba(139, 124, 247, 0.05) 46%,
+        transparent 74%
+      ),
+      radial-gradient(
+        520px 320px at 30% 24%,
+        rgba(167, 139, 250, 0.08) 0%,
+        transparent 72%
+      );
+
+    animation: heroOrbFloatA 14s ease-in-out infinite alternate;
+  }
+
+  .hero::after {
+    background:
+      radial-gradient(
+        640px 400px at 82% 12%,
+        rgba(167, 139, 250, 0.12) 0%,
+        rgba(167, 139, 250, 0.04) 44%,
+        transparent 74%
+      ),
+      radial-gradient(
+        460px 300px at 68% 22%,
+        rgba(139, 124, 247, 0.08) 0%,
+        transparent 70%
+      );
+
+    animation: heroOrbFloatB 17s ease-in-out infinite alternate;
+  }
+
+  @keyframes heroOrbFloatA {
+    0% {
+      transform: translate3d(0px, 0px, 0) scale(1);
+    }
+    100% {
+      transform: translate3d(28px, 20px, 0) scale(1.05);
+    }
+  }
+
+  @keyframes heroOrbFloatB {
+    0% {
+      transform: translate3d(0px, 0px, 0) scale(1);
+    }
+    100% {
+      transform: translate3d(-32px, 24px, 0) scale(1.07);
+    }
+  }
   @media (min-width: 769px) {
     .hero {
       min-height: 100vh;
@@ -310,10 +506,9 @@ const faq = faqItems[lang];
     z-index: 1;
   }
 
-
-
   .heroInner {
     position: relative;
+    z-index: 1;
     max-width: 1320px;
     width: 100%;
     margin: 0 auto;
@@ -512,27 +707,102 @@ const faq = faqItems[lang];
     border: 0;
     border-radius: var(--radius-xl);
     cursor: pointer;
+    position: relative;
+    overflow: hidden;
     font-weight: 650;
-    color: #0f0f14;
-    background: linear-gradient(
-      135deg,
-      var(--color-primary) 0%,
-      var(--color-accent) 100%
-    );
-    box-shadow: 0 12px 30px rgba(139, 124, 247, 0.18);
-    transition:
-      background 240ms ease-out,
-      color 240ms ease-out,
-      box-shadow 240ms ease-out;
+    color: #fff;
     white-space: nowrap;
+    isolation: isolate;
+
+    background: linear-gradient(
+      120deg,
+      #7f6df2 0%,
+      #9d8cff 25%,
+      #b39cff 50%,
+      #8c7bfd 75%,
+      #7260ee 100%
+    );
+    background-size: 240% 240%;
+    background-position: 0% 50%;
+
+    box-shadow:
+      0 12px 30px rgba(139, 124, 247, 0.22),
+      0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+
+    transition:
+      transform 220ms ease,
+      box-shadow 260ms ease,
+      filter 260ms ease;
+
+    animation: ctaGradientFlow 5.5s ease-in-out infinite;
+  }
+
+  .ctaButton::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.08) 40%,
+      rgba(255, 255, 255, 0.16) 50%,
+      rgba(255, 255, 255, 0.08) 60%,
+      transparent 80%
+    );
+    transform: translateX(-120%) skewX(-18deg);
+    animation: ctaSheen 4.8s ease-in-out infinite;
+    mix-blend-mode: screen;
+  }
+
+  .ctaButton span,
+  .ctaButton > * {
+    position: relative;
+    z-index: 1;
   }
 
   .ctaButton:hover {
-    background: linear-gradient(135deg, #9a8cff 0%, #c7a8ff 100%);
-    color: #ffffff;
     box-shadow:
-      0 14px 34px rgba(139, 124, 247, 0.3),
-      0 0 16px rgba(167, 139, 250, 0.24);
+      0 16px 38px rgba(139, 124, 247, 0.3),
+      0 0 22px rgba(167, 139, 250, 0.16),
+      0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+    filter: brightness(1.04) saturate(1.08);
+    animation-duration: 3.8s;
+  }
+
+  .ctaButton:hover::before {
+    animation-duration: 3.2s;
+  }
+
+  @keyframes ctaGradientFlow {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  @keyframes ctaSheen {
+    0% {
+      transform: translateX(-135%) skewX(-18deg);
+      opacity: 0;
+    }
+    18% {
+      opacity: 1;
+    }
+    55% {
+      transform: translateX(135%) skewX(-18deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(135%) skewX(-18deg);
+      opacity: 0;
+    }
   }
 
   /* Right - hero cards */
@@ -828,6 +1098,42 @@ const faq = faqItems[lang];
     }
   }
 
+  @keyframes ctaGradientFlow {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  @keyframes heroOrbFloatA {
+    0% {
+      transform: translate3d(-1.5%, -1%, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(1.25%, 1.5%, 0) scale(1.02);
+    }
+    100% {
+      transform: translate3d(0.25%, -0.75%, 0) scale(0.99);
+    }
+  }
+
+  @keyframes heroOrbFloatB {
+    0% {
+      transform: translate3d(1.2%, -0.8%, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(-1%, 1.2%, 0) scale(1.018);
+    }
+    100% {
+      transform: translate3d(0.4%, 0.3%, 0) scale(0.992);
+    }
+  }
+
   @media (min-width: 769px) {
     .heroCard {
       --card-y: 12px;
@@ -888,6 +1194,8 @@ const faq = faqItems[lang];
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .hero::before,
+    .hero::after,
     .langSelect,
     .pill,
     .ctaButton,
@@ -895,6 +1203,7 @@ const faq = faqItems[lang];
     .heroCard {
       transition: none !important;
       transform: none !important;
+      animation: none !important;
     }
 
     .heroCard {
@@ -969,7 +1278,6 @@ const faq = faqItems[lang];
       margin-top: 8px;
       margin-bottom: 36px;
     }
-
   }
 
   /* ================================
@@ -1002,7 +1310,6 @@ const faq = faqItems[lang];
       margin-top: 4px;
       gap: 12px;
     }
-
   }
 
   @media (max-width: 600px) {
@@ -1080,7 +1387,6 @@ const faq = faqItems[lang];
       font-size: 14px;
       line-height: 1.5;
     }
-
   }
 
   @media (max-width: 400px) {
@@ -1163,7 +1469,6 @@ const faq = faqItems[lang];
       font-size: 13px;
       line-height: 1.45;
     }
-
   }
 
   /* ── Landing pricing section ── */
@@ -1285,7 +1590,9 @@ const faq = faqItems[lang];
     user-select: none;
   }
 
-  .lpFaqQ::-webkit-details-marker { display: none; }
+  .lpFaqQ::-webkit-details-marker {
+    display: none;
+  }
 
   .lpFaqQ::after {
     content: "";
@@ -1325,21 +1632,39 @@ const faq = faqItems[lang];
   }
 
   @media (max-width: 900px) {
-    .landingPricing { padding-top: 60px; }
-    .lpFaq { padding-top: 60px; }
+    .landingPricing {
+      padding-top: 60px;
+    }
+    .lpFaq {
+      padding-top: 60px;
+    }
   }
 
   @media (max-width: 768px) {
-    .lpFaqGrid { grid-template-columns: 1fr; gap: 8px; }
+    .lpFaqGrid {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
     /* ch3 bottom padding (10px) + flow bottom (0) + this = ~66px — matches the 76px reference */
-    .landingPricing { padding-top: 56px; }
+    .landingPricing {
+      padding-top: 56px;
+    }
     /* pricingMore (0) + inner padding (20px) + this = 56px — matches the reference */
-    .landingPricingMore { margin-bottom: 0; }
-    .lpFaq { padding-top: 36px; padding-bottom: 56px; }
+    .landingPricingMore {
+      margin-bottom: 0;
+    }
+    .lpFaq {
+      padding-top: 36px;
+      padding-bottom: 56px;
+    }
   }
 
   @media (max-width: 600px) {
-    .lpFaqSub { max-width: 280px; margin-left: auto; margin-right: auto; }
+    .lpFaqSub {
+      max-width: 280px;
+      margin-left: auto;
+      margin-right: auto;
+    }
   }
 
   /* ── Scroll reveal (pricing header + FAQ) ── */
@@ -1834,11 +2159,15 @@ const faq = faqItems[lang];
           body.style.transition = `height ${FAQ_DURATION} ${FAQ_EASING}, opacity ${FAQ_DURATION} ease`;
           body.style.height = "0px";
           body.style.opacity = "0";
-          body.addEventListener("transitionend", () => {
-            body.style.cssText = "";
-            details.removeAttribute("open");
-            details.removeAttribute("data-closing");
-          }, { once: true });
+          body.addEventListener(
+            "transitionend",
+            () => {
+              body.style.cssText = "";
+              details.removeAttribute("open");
+              details.removeAttribute("data-closing");
+            },
+            { once: true },
+          );
         } else {
           // Opening
           details.setAttribute("open", "");
@@ -1849,9 +2178,13 @@ const faq = faqItems[lang];
           body.style.transition = `height ${FAQ_DURATION} ${FAQ_EASING}, opacity ${FAQ_DURATION} ease`;
           body.style.height = targetH + "px";
           body.style.opacity = "1";
-          body.addEventListener("transitionend", () => {
-            body.style.cssText = "";
-          }, { once: true });
+          body.addEventListener(
+            "transitionend",
+            () => {
+              body.style.cssText = "";
+            },
+            { once: true },
+          );
         }
       });
     });
@@ -1864,7 +2197,8 @@ const faq = faqItems[lang];
       (entries, observer) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          if (entry.target instanceof HTMLElement) entry.target.classList.add("srInView");
+          if (entry.target instanceof HTMLElement)
+            entry.target.classList.add("srInView");
           observer.unobserve(entry.target);
         });
       },
@@ -1872,5 +2206,4 @@ const faq = faqItems[lang];
     );
     srGroups.forEach((g) => srObserver.observe(g));
   }
-
 </script>
