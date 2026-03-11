@@ -6,6 +6,7 @@ type Props = {
   t?: {
     brand?: string;
     langLabel?: string;
+    headerCta?: string;
   };
 };
 
@@ -42,6 +43,10 @@ const pricingLabel =
 const featuresLabel =
   lang === "hr" ? "Mogućnosti" : lang === "de" ? "Funktionen" : "Features";
 const featuresHref = `/${lang}/#features`;
+const signupLabel =
+  t?.headerCta ??
+  (lang === "hr" ? "Registracija" : lang === "de" ? "Registrieren" : "Sign up");
+const signupHref = "https://app.tryeaseful.com";
 ---
 
 <!-- Fixed navbar bar — always above the drawer (z-index 310) -->
@@ -74,6 +79,8 @@ const featuresHref = `/${lang}/#features`;
           href={`/${lang}/pricing`}
         >{pricingLabel}</a>
       </nav>
+
+      <a class="headerCtaButton" href={signupHref}>{signupLabel}</a>
 
       {showLangSwitcher && (
         <div class="langDD" id="langDD">
@@ -179,6 +186,7 @@ const featuresHref = `/${lang}/#features`;
         </svg>
       </a>
     </nav>
+    <a class="drawerActionLink" href={signupHref}>{signupLabel}</a>
     </div>
 
     <!-- Language switcher -->
@@ -330,6 +338,34 @@ const featuresHref = `/${lang}/#features`;
   .headerNavLink--active:hover {
     color: var(--color-accent);
     background: rgba(139, 124, 247, 0.12);
+  }
+
+  .headerCtaButton {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    color: #0f0f14;
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    box-shadow: 0 12px 30px rgba(139, 124, 247, 0.18);
+    transition:
+      color 200ms ease,
+      box-shadow 240ms ease,
+      filter 240ms ease;
+  }
+
+  .headerCtaButton:hover {
+    color: #fff;
+    filter: brightness(1.05);
+    box-shadow:
+      0 14px 34px rgba(139, 124, 247, 0.3),
+      0 0 16px rgba(167, 139, 250, 0.24);
   }
 
   /* ── Desktop language dropdown ─────────────────────────────────────────── */
@@ -644,6 +680,40 @@ const featuresHref = `/${lang}/#features`;
     margin-bottom: 8px;
   }
 
+  .drawerActionLink {
+    margin-top: 12px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    color: #0f0f14;
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    box-shadow: 0 16px 40px rgba(139, 124, 247, 0.18);
+    transition:
+      color 200ms ease,
+      box-shadow 240ms ease,
+      filter 240ms ease,
+      transform 120ms ease;
+  }
+
+  .drawerActionLink:hover {
+    color: #fff;
+    filter: brightness(1.05);
+    box-shadow:
+      0 18px 42px rgba(139, 124, 247, 0.3),
+      0 0 16px rgba(167, 139, 250, 0.24);
+  }
+
+  .drawerActionLink:active {
+    transform: scale(0.98);
+  }
+
   .drawerNavLink {
     display: flex;
     align-items: center;
@@ -829,7 +899,7 @@ const featuresHref = `/${lang}/#features`;
     .mobileDrawer {
       transition: none !important;
     }
-    .langBtn, .langMenu, .langOption, .langChevron {
+    .langBtn, .langMenu, .langOption, .langChevron, .headerCtaButton, .drawerActionLink {
       transition: none !important;
     }
     .langMenu { transform: none !important; }
@@ -1039,7 +1109,7 @@ const featuresHref = `/${lang}/#features`;
 
   mobileOverlay?.addEventListener("click", closeDrawer);
 
-  mobileDrawer?.querySelectorAll(".drawerNavLink").forEach((link) => {
+  mobileDrawer?.querySelectorAll(".drawerNavLink, .drawerActionLink").forEach((link) => {
     link.addEventListener("click", closeDrawer);
   });
 

@@ -5,9 +5,9 @@ type Props = {
     brand: string;
     headline: string;
     subheadline: string;
-    join: string;
-    placeholder: string;
-    microcopy: string;
+    headerCta: string;
+    heroCta: string;
+    footerCta: string;
 
     trustLine: string;
     pill1: string;
@@ -34,19 +34,11 @@ type Props = {
     langLabel: string;
     langEn: string;
     langHr: string;
-    alertSuccessTitle: string;
-    alertSuccessText: string;
-    alertAlreadyTitle: string;
-    alertAlreadyText: string;
-    alertErrorTitle: string;
-    alertErrorFallback: string;
-    alertNetworkTitle: string;
-    alertNetworkText: string;
-    alertOk: string;
   };
 };
 
 const { lang, t } = Astro.props;
+const appUrl = "https://app.tryeaseful.com";
 import LandingFlow from "./LandingFlow.astro";
 import SiteHeader from "./SiteHeader.astro";
 import PricingCards from "./PricingCards.astro";
@@ -87,14 +79,6 @@ const faqItems = {
 
 const faq = faqItems[lang];
 ---
-
-<div id="alertOverlay" class="alertOverlay" hidden>
-  <div class="alertModal" role="dialog" aria-modal="true">
-    <h3 id="alertTitle"></h3>
-    <p id="alertText"></p>
-    <button id="alertClose" class="alertBtn" type="button">OK</button>
-  </div>
-</div>
 
 <SiteHeader lang={lang} t={t} showLangSwitcher />
 
@@ -179,40 +163,11 @@ const faq = faqItems[lang];
           </div>
         </div>
 
-        <div class="ctaRow reveal" style="--d: 350ms;" id="wishlist">
+        <div class="ctaRow reveal" style="--d: 350ms;">
           <p class="trustLine">{t.trustLine}</p>
-          <form
-            class="wishlistForm"
-            id="wishlistForm"
-            action="#"
-            method="post"
-            aria-label={t.join}
-            data-sb-anon-key={import.meta.env.PUBLIC_SUPABASE_ANON_KEY}
-            data-alert-success-title={t.alertSuccessTitle}
-            data-alert-success-text={t.alertSuccessText}
-            data-alert-already-title={t.alertAlreadyTitle}
-            data-alert-already-text={t.alertAlreadyText}
-            data-alert-error-title={t.alertErrorTitle}
-            data-alert-error-fallback={t.alertErrorFallback}
-            data-alert-network-title={t.alertNetworkTitle}
-            data-alert-network-text={t.alertNetworkText}
-            data-alert-ok={t.alertOk}
-          >
-            <label class="srOnly" for="email">{t.join}</label>
-            <input
-              class="emailInput"
-              type="email"
-              id="email"
-              name="email"
-              placeholder={t.placeholder}
-              autocomplete="email"
-              required
-            />
-            <button class="ctaButton" type="submit">{t.join}</button>
-          </form>
-
-          <p class="microcopy">{t.microcopy}</p>
-          <p class="formMessage" id="formMessage"></p>
+          <div class="ctaActions">
+            <a class="ctaButton" href={appUrl}>{t.heroCta}</a>
+          </div>
         </div>
       </div>
 
@@ -306,8 +261,8 @@ const faq = faqItems[lang];
     footerTrustLabel={t.footerTrustLabel}
     footerCtaTitle={t.footerCtaTitle}
     footerCtaText={t.footerCtaText}
-    ctaLabel={t.join}
-    ctaHref="#wishlist"
+    ctaLabel={t.footerCta}
+    ctaHref={appUrl}
     copyright={t.footer}
   />
 </main>
@@ -545,43 +500,24 @@ const faq = faqItems[lang];
     letter-spacing: -0.01em;
   }
 
-  /* Wishlist (NO CARD) */
+  /* Hero CTA */
   .ctaRow {
     display: grid;
     gap: 10px;
     margin-top: 10px;
   }
 
-  .wishlistForm {
-    display: grid;
-    grid-template-columns: 1fr auto;
+  .ctaActions {
+    display: flex;
+    flex-wrap: wrap;
     gap: 12px;
-    padding: 0;
-  }
-
-  .emailInput {
-    min-width: 220px;
-    padding: 14px 16px;
-    border-radius: var(--radius-xl);
-    background: rgba(15, 15, 20, 0.54);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: var(--color-text);
-    transition:
-      box-shadow 620ms cubic-bezier(0.16, 1, 0.3, 1),
-      border-color 620ms cubic-bezier(0.16, 1, 0.3, 1),
-      background 620ms cubic-bezier(0.16, 1, 0.3, 1),
-      transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: transform;
-  }
-
-  .emailInput:focus {
-    outline: none;
-    border-color: rgba(139, 124, 247, 0.55);
-    box-shadow: 0 0 0 4px rgba(139, 124, 247, 0.14);
-    background: rgba(15, 15, 20, 0.64);
   }
 
   .ctaButton {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     padding: 14px 18px;
     border: 0;
     border-radius: var(--radius-xl);
@@ -607,20 +543,6 @@ const faq = faqItems[lang];
     box-shadow:
       0 14px 34px rgba(139, 124, 247, 0.3),
       0 0 16px rgba(167, 139, 250, 0.24);
-  }
-
-  .microcopy {
-    margin: 0;
-    font-size: 13px;
-    color: var(--color-text-secondary);
-    padding-left: 2px;
-  }
-
-  .formMessage {
-    margin: 0;
-    min-height: 18px;
-    font-size: 13px;
-    color: var(--color-text-muted);
   }
 
   /* Right - hero cards */
@@ -885,97 +807,6 @@ const faq = faqItems[lang];
     animation: heroCardStackIn 620ms var(--hero-entrance-ease)
       var(--card-enter-delay) backwards;
   }
-
-
-  /* hidden state: not rendered */
-  :global(body.modal-open) {
-    overflow: hidden;
-    touch-action: none;
-  }
-
-  .alertOverlay {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    display: grid;
-    place-items: center;
-    padding: 20px;
-    background: rgba(15, 15, 20, 0.58);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-
-  .alertOverlay[hidden] {
-    display: none !important;
-  }
-
-  .alertModal {
-    width: min(92%, 420px);
-    padding: 28px 26px;
-
-    background: linear-gradient(
-      180deg,
-      rgba(28, 28, 40, 0.95),
-      rgba(20, 20, 30, 0.95)
-    );
-
-    border-radius: 20px;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
-
-    text-align: center;
-
-    animation: alertIn 420ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .alertModal h3 {
-    margin: 0 0 10px;
-    font-size: 20px;
-    font-weight: 600;
-    color: var(--color-text);
-  }
-
-  .alertModal p {
-    margin: 0 0 22px;
-    font-size: 14.5px;
-    line-height: 1.5;
-    color: var(--color-text-secondary);
-  }
-
-  .alertBtn {
-    height: 42px;
-    padding: 0 24px;
-
-    border: none;
-    border-radius: 999px;
-
-    background: var(--color-primary);
-    color: #0f0f14;
-
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-
-    transition:
-      transform 120ms ease,
-      box-shadow 120ms ease;
-  }
-
-  .alertBtn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 8px 24px var(--color-primary-glow);
-  }
-
-  @keyframes alertIn {
-    from {
-      opacity: 0;
-      transform: translateY(12px) scale(0.96);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-
   @keyframes heroContentIn {
     from {
       opacity: 0;
@@ -1052,10 +883,6 @@ const faq = faqItems[lang];
       padding: 68px 16px 22px;
     }
 
-    .wishlistForm {
-      grid-template-columns: 1fr;
-    }
-
     .ctaButton {
       width: 100%;
     }
@@ -1073,7 +900,6 @@ const faq = faqItems[lang];
   @media (prefers-reduced-motion: reduce) {
     .langSelect,
     .pill,
-    .emailInput,
     .ctaButton,
     .qaCard,
     .heroCard {
@@ -1107,18 +933,6 @@ const faq = faqItems[lang];
       opacity: 1 !important;
       transform: none !important;
     }
-  }
-
-  .srOnly {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
   }
 
   /* ================================
@@ -1164,10 +978,6 @@ const faq = faqItems[lang];
       gap: 12px;
       margin-top: 8px;
       margin-bottom: 36px;
-    }
-
-    .wishlistForm {
-      margin-top: 6px;
     }
 
   }
@@ -1247,24 +1057,9 @@ const faq = faqItems[lang];
       margin-top: 6px;
     }
 
-    .wishlistForm {
-      gap: 10px;
-    }
-
-    .emailInput {
-      height: 44px;
-      font-size: 15px;
-    }
-
     .ctaButton {
       height: 44px;
       font-size: 14px;
-    }
-
-    .microcopy {
-      font-size: 12px;
-      text-align: center;
-      margin-top: 4px;
     }
 
     .ctaRow {
@@ -1343,24 +1138,9 @@ const faq = faqItems[lang];
       margin-top: 4px;
     }
 
-    .wishlistForm {
-      gap: 8px;
-    }
-
-    .emailInput {
-      height: 42px;
-      font-size: 14px;
-    }
-
     .ctaButton {
       height: 42px;
       font-size: 13.5px;
-    }
-
-    .microcopy {
-      font-size: 11.5px;
-      margin-top: 4px;
-      text-align: center;
     }
 
     .ctaRow {
@@ -2084,111 +1864,6 @@ const faq = faqItems[lang];
       });
     });
   }
-
-  // =========================
-  // Wishlist submit + modal alert
-  // =========================
-  const form = document.getElementById("wishlistForm");
-  const emailEl = document.getElementById("email");
-  const msg = document.getElementById("formMessage");
-
-  const overlay = document.getElementById("alertOverlay");
-  const closeBtn = document.getElementById("alertClose");
-  const titleEl = document.getElementById("alertTitle");
-  const textEl = document.getElementById("alertText");
-
-  const WISHLIST_URL =
-    "https://lplwfoxvoxubucnnntse.supabase.co/functions/v1/wishlist";
-
-  const ANON_KEY = form?.dataset?.sbAnonKey || "";
-
-  // Copy (i18n) from data-attributes on the form (fallback = EN)
-  const copy = {
-    successTitle: form?.dataset?.alertSuccessTitle || "You're on the list",
-    successText:
-      form?.dataset?.alertSuccessText ||
-      "Thanks for joining. We'll email you when Easeful is ready.",
-
-    alreadyTitle: form?.dataset?.alertAlreadyTitle || "Already on the list",
-    alreadyText:
-      form?.dataset?.alertAlreadyText ||
-      "This email is already subscribed - you're good.",
-
-    errorTitle: form?.dataset?.alertErrorTitle || "Something went wrong",
-    errorFallback:
-      form?.dataset?.alertErrorFallback || "Please try again in a moment.",
-
-    networkTitle: form?.dataset?.alertNetworkTitle || "Network error",
-    networkText: form?.dataset?.alertNetworkText || "Please try again.",
-
-    ok: form?.dataset?.alertOk || "OK",
-  };
-
-  function openAlert(title, text) {
-    if (titleEl) titleEl.textContent = title;
-    if (textEl) textEl.textContent = text;
-
-    if (overlay) overlay.hidden = false;
-    document.body.classList.add("modal-open");
-
-    // Ensure button label is localized
-    if (closeBtn) closeBtn.textContent = copy.ok;
-
-    closeBtn?.focus();
-  }
-
-  function closeAlert() {
-    if (overlay) overlay.hidden = true;
-    document.body.classList.remove("modal-open");
-  }
-
-  closeBtn?.addEventListener("click", closeAlert);
-
-  overlay?.addEventListener("click", (e) => {
-    if (e.target === overlay) closeAlert();
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && overlay && !overlay.hidden) closeAlert();
-  });
-
-  form?.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const email = emailEl?.value?.trim();
-    if (!email) return;
-
-    if (msg) msg.textContent = "";
-
-    try {
-      const res = await fetch(WISHLIST_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          apikey: ANON_KEY,
-          Authorization: `Bearer ${ANON_KEY}`,
-        },
-        body: JSON.stringify({ email }),
-      });
-
-      const data = await res.json().catch(() => ({}));
-
-      if (res.ok) {
-        openAlert(copy.successTitle, copy.successText);
-        form.reset();
-        return;
-      }
-
-      if (res.status === 409) {
-        openAlert(copy.alreadyTitle, copy.alreadyText);
-        return;
-      }
-
-      openAlert(copy.errorTitle, data?.error || copy.errorFallback);
-    } catch (err) {
-      openAlert(copy.networkTitle, copy.networkText);
-    }
-  });
 
   // ── Scroll reveal: FAQ + pricing header ────────────────────────────────────
   const srGroups = Array.from(document.querySelectorAll("[data-sr-group]"));

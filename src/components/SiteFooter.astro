@@ -17,11 +17,11 @@ const {
   pill2 = "No personal documents",
   pill3 = "No ID photos",
   footerTrustLabel = "Privacy commitments",
-  footerCtaTitle = "Want clearer decisions?",
-  footerCtaText = "Start with clarity.",
-  ctaLabel = "Notify me",
-  ctaHref = "#wishlist",
-  copyright = "Easeful. Built with care.",
+  footerCtaTitle = "Ready to plan with clarity?",
+  footerCtaText = "Start exploring your scenarios today.",
+  ctaLabel = "Start free",
+  ctaHref = "https://app.tryeaseful.com",
+  copyright = "Easeful. Built for thoughtful decisions.",
   showCta = true,
 } = Astro.props;
 ---
@@ -377,23 +377,6 @@ const {
 
 <script>
   const footerCta = document.querySelector(".siteFooterCtaButton");
-  footerCta?.addEventListener("click", (event) => {
-    const link = event.currentTarget;
-    if (!(link instanceof HTMLAnchorElement)) return;
-    const url = new URL(link.href, window.location.href);
-    if (url.pathname !== window.location.pathname) return;
-    event.preventDefault();
-
-    const wishlist = document.querySelector("#wishlist");
-    if (!(wishlist instanceof HTMLElement)) return;
-    wishlist.scrollIntoView({ behavior: "smooth", block: "center" });
-
-    const input = wishlist.querySelector('input[type="email"]');
-    if (input instanceof HTMLInputElement) {
-      window.setTimeout(() => input.focus({ preventScroll: true }), 430);
-    }
-  });
-
   if ("IntersectionObserver" in window && footerCta instanceof HTMLElement) {
     const ctaObserver = new IntersectionObserver(
       (entries, obs) => {

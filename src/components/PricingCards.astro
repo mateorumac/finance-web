@@ -1,11 +1,12 @@
 ---
 type Props = { lang?: "en" | "hr" | "de" };
 const { lang = "en" } = Astro.props;
+const appUrl = "https://app.tryeaseful.com";
 
 const pc = {
   en: {
     toggleLabel: "Billing period",
-    monthly: "Monthly", annual: "Annual", savePct: "Save 27%",
+    monthly: "Monthly", annual: "Annual", savePct: "Save 30%",
     freeName: "Free", freePer: "forever",
     freeDesc: "Get started and explore what Easeful can do.",
     f1: "1 snapshot", f2: "Up to 3 scenarios per snapshot",
@@ -13,8 +14,8 @@ const pc = {
     f5: "PDF export", f6: "Side-by-side scenario comparison",
     startFree: "Start free",
     badge: "Most value",
-    perYear: "/ year", save: "Save 26 €",
-    equiv: "≈ 5,83 € / month billed annually",
+    perYear: "/ year", save: "Save 29 €",
+    equiv: "≈ 5,58 € / month billed annually",
     perMonth: "/ month",
     proDesc: "For anyone making serious financial decisions.",
     p1: "Unlimited snapshots", p2: "Unlimited scenarios",
@@ -26,7 +27,7 @@ const pc = {
   },
   hr: {
     toggleLabel: "Razdoblje naplate",
-    monthly: "Mjesečno", annual: "Godišnje", savePct: "Uštedi 27%",
+    monthly: "Mjesečno", annual: "Godišnje", savePct: "Uštedi 30%",
     freeName: "Free", freePer: "zauvijek",
     freeDesc: "Počni besplatno i istraži što Easeful može.",
     f1: "1 snimak", f2: "Do 3 scenarija po snimku",
@@ -34,8 +35,8 @@ const pc = {
     f5: "PDF izvoz", f6: "Usporedba scenarija jedan uz drugi",
     startFree: "Počni besplatno",
     badge: "Najbolja vrijednost",
-    perYear: "/ god.", save: "Uštedi 26 €",
-    equiv: "≈ 5,83 € / mj. naplaćeno godišnje",
+    perYear: "/ god.", save: "Uštedi 29 €",
+    equiv: "≈ 5,58 € / mj. naplaćeno godišnje",
     perMonth: "/ mj.",
     proDesc: "Za sve koji donose ozbiljne financijske odluke.",
     p1: "Neograničeni snimci", p2: "Neograničeni scenariji",
@@ -47,7 +48,7 @@ const pc = {
   },
   de: {
     toggleLabel: "Abrechnungszeitraum",
-    monthly: "Monatlich", annual: "Jährlich", savePct: "27% sparen",
+    monthly: "Monatlich", annual: "Jährlich", savePct: "30% sparen",
     freeName: "Free", freePer: "für immer",
     freeDesc: "Starte kostenlos und erkunde, was Easeful kann.",
     f1: "1 Snapshot", f2: "Bis zu 3 Szenarien pro Snapshot",
@@ -55,8 +56,8 @@ const pc = {
     f5: "PDF-Export", f6: "Szenariovergleich nebeneinander",
     startFree: "Kostenlos starten",
     badge: "Bestes Angebot",
-    perYear: "/ Jahr", save: "26 € sparen",
-    equiv: "≈ 5,83 € / Monat, jährlich abgerechnet",
+    perYear: "/ Jahr", save: "29 € sparen",
+    equiv: "≈ 5,58 € / Monat, jährlich abgerechnet",
     perMonth: "/ Monat",
     proDesc: "Für alle, die ernsthafte Finanzentscheidungen treffen.",
     p1: "Unbegrenzte Snapshots", p2: "Unbegrenzte Szenarien",
@@ -126,7 +127,7 @@ const s = pc[lang];
         </li>
       </ul>
       <div class="cardFooter">
-        <a class="btn btn--ghost" href={`/${lang}/`}>{s.startFree}</a>
+        <a class="btn btn--ghost" href={appUrl}>{s.startFree}</a>
       </div>
     </div>
 
@@ -139,7 +140,7 @@ const s = pc[lang];
           <!-- Annual price (default) -->
           <div class="priceBlock" data-annual>
             <div class="planPrice">
-              <span class="priceAmount">69,99 €</span>
+              <span class="priceAmount">67 €</span>
               <span class="pricePer">{s.perYear}</span>
               <span class="priceSave">{s.save}</span>
             </div>

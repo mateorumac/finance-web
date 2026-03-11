@@ -9,6 +9,8 @@ const title = "Cijene - Easeful";
 const description =
   "Jednostavne, transparentne cijene. Počni besplatno i nadogradi na Pro za neograničene scenarije financijskog planiranja, PDF izvoz i usporedbu jednim pogledom.";
 
+const appUrl = "https://app.tryeaseful.com";
+
 const featureGroups = [
   {
     category: "Planiranje",
@@ -132,7 +134,7 @@ const upgradeReasons = [
             </button>
             <button class="billingBtn billingBtn--active" data-plan="annual" type="button" aria-pressed="true">
               Godišnje
-              <span class="billingBtnBadge">Uštedi 27%</span>
+              <span class="billingBtnBadge">Uštedi 30%</span>
             </button>
           </div>
         </div>
@@ -176,7 +178,7 @@ const upgradeReasons = [
               </li>
             </ul>
             <div class="cardFooter">
-              <a class="btn btn--ghost" href="/hr/">Počni besplatno</a>
+              <a class="btn btn--ghost" href={appUrl}>Počni besplatno</a>
             </div>
           </div>
 
@@ -189,11 +191,11 @@ const upgradeReasons = [
                 <!-- Annual price (default) -->
                 <div class="priceBlock" data-annual>
                   <div class="planPrice">
-                    <span class="priceAmount">69,99 €</span>
+                    <span class="priceAmount">67 €</span>
                     <span class="pricePer">/ godina</span>
-                    <span class="priceSave">Uštedi 26 €</span>
+                    <span class="priceSave">Uštedi 29 €</span>
                   </div>
-                  <p class="priceEquiv">≈ 5,83 € / mj. uz godišnju naplatu</p>
+                  <p class="priceEquiv">≈ 5,58 € / mj. uz godišnju naplatu</p>
                 </div>
                 <!-- Monthly price -->
                 <div class="priceBlock" data-monthly>
@@ -474,7 +476,7 @@ const upgradeReasons = [
         </p>
         <div class="finalCtaActions reveal" style="--d: 240ms;">
           <a class="btn btn--primary btn--lg" href="/hr/billing/checkout">Počni s Pro</a>
-          <a class="btn btn--ghost" href="/hr/">Probaj besplatno</a>
+          <a class="btn btn--ghost" href={appUrl}>Probaj besplatno</a>
         </div>
         <p class="finalCtaMicro reveal" style="--d: 360ms;">Počni besplatno · Nadogradi kad hoćeš · Otkaži kad hoćeš</p>
       </div>
@@ -1928,7 +1930,7 @@ const upgradeReasons = [
       gtag("event", "pricing_upgrade_click", {
         plan: "pro",
         billing_cycle: cycle,
-        price: cycle === "annual" ? "69,99 €" : "7,99 €",
+        price: cycle === "annual" ? "67 €" : "7,99 €",
         source: "pricing_page",
       });
     });
