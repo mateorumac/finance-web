@@ -9,7 +9,6 @@ type Props = {
     heroCta: string;
     footerCta: string;
 
-    trustLine: string;
     pill1: string;
     pill2: string;
     pill3: string;
@@ -89,84 +88,41 @@ const faq = faqItems[lang];
         <h1 class="headline reveal" style="--d: 140ms;">{t.headline}</h1>
         <p class="subheadline reveal" style="--d: 210ms;">{t.subheadline}</p>
 
-        <div class="trustInline reveal" style="--d: 280ms;" aria-label="Trust">
-          <div class="trustPills">
-            <span class="pill">
-              <span class="pillIcon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                  <path
-                    d="M3.5 9.5L12 4.8L20.5 9.5"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"></path>
-                  <path
-                    d="M4.5 9.5H19.5M5.5 9.5V18.5M9.5 9.5V18.5M14.5 9.5V18.5M18.5 9.5V18.5M4 18.5H20"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"></path>
-                  <path class="pillSlash" d="M3.5 20.5L20.5 3.5"></path>
-                </svg>
-              </span>
-              {t.pill1}
-            </span>
-            <span class="pill">
-              <span class="pillIcon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                  <path
-                    d="M7 3.5H14.5L18 7V20.5H7V3.5Z"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"></path>
-                  <path
-                    d="M14.5 3.5V7H18M9.5 11H15.5M9.5 14.5H15.5"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    opacity="0.62"></path>
-                  <path class="pillSlash" d="M3.5 20.5L20.5 3.5"></path>
-                </svg>
-              </span>
-              {t.pill2}
-            </span>
-            <span class="pill">
-              <span class="pillIcon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                  <rect
-                    x="3.5"
-                    y="6"
-                    width="17"
-                    height="12"
-                    rx="2.5"
-                    stroke="currentColor"
-                    stroke-width="1.6"></rect>
-                  <circle
-                    cx="8.2"
-                    cy="12"
-                    r="1.6"
-                    fill="currentColor"
-                    opacity="0.62"></circle>
-                  <path
-                    d="M12 10H17M12 14H16"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    opacity="0.62"></path>
-                  <path class="pillSlash" d="M3.5 20.5L20.5 3.5"></path>
-                </svg>
-              </span>
-              {t.pill3}
-            </span>
-          </div>
-        </div>
-
         <div class="ctaRow reveal" style="--d: 350ms;">
-          <p class="trustLine">{t.trustLine}</p>
           <div class="ctaActions">
             <a class="ctaButton" href={appUrl}>{t.heroCta}</a>
+          </div>
+          <div class="trustLine" aria-label="Trust">
+            <span class="trustLineItem">
+              <span class="trustLineIcon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                  <path d="M3.5 9.5L12 4.8L20.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M4.5 9.5H19.5M5.5 9.5V18.5M9.5 9.5V18.5M14.5 9.5V18.5M18.5 9.5V18.5M4 18.5H20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <span>{t.pill1}</span>
+            </span>
+            <span class="trustLineSep" aria-hidden="true">•</span>
+            <span class="trustLineItem">
+              <span class="trustLineIcon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                  <path d="M7 3.5H14.5L18 7V20.5H7V3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <path d="M14.5 3.5V7H18M9.5 11H15.5M9.5 14.5H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.62"></path>
+                </svg>
+              </span>
+              <span>{t.pill2}</span>
+            </span>
+            <span class="trustLineSep" aria-hidden="true">•</span>
+            <span class="trustLineItem">
+              <span class="trustLineIcon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                  <rect x="3.5" y="6" width="17" height="12" rx="2.5" stroke="currentColor" stroke-width="1.6"></rect>
+                  <circle cx="8.2" cy="12" r="1.6" fill="currentColor" opacity="0.62"></circle>
+                  <path d="M12 10H17M12 14H16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.62"></path>
+                </svg>
+              </span>
+              <span>{t.pill3}</span>
+            </span>
           </div>
         </div>
       </div>
@@ -493,18 +449,52 @@ const faq = faqItems[lang];
 
   .trustLine {
     margin: 0;
-    font-size: 15px;
-    line-height: 1.75;
-    color: var(--color-text);
-    font-weight: 600;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    opacity: 0.76;
     letter-spacing: -0.01em;
+  }
+
+  .trustLineItem {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .trustLineIcon {
+    width: 15px;
+    height: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: currentColor;
+    opacity: 0.72;
+    flex: 0 0 auto;
+  }
+
+  .trustLineIcon svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+  }
+
+  .trustLineSep {
+    opacity: 0.5;
+    margin: 0 2px;
   }
 
   /* Hero CTA */
   .ctaRow {
     display: grid;
-    gap: 10px;
-    margin-top: 10px;
+    gap: 8px;
+    margin-top: 22px;
   }
 
   .ctaActions {
@@ -1052,9 +1042,10 @@ const faq = faqItems[lang];
     }
 
     .trustLine {
-      font-size: 14px;
+      font-size: 12px;
+      justify-content: center;
       text-align: center;
-      margin-top: 6px;
+      margin-top: 2px;
     }
 
     .ctaButton {
@@ -1132,10 +1123,11 @@ const faq = faqItems[lang];
     }
 
     .trustLine {
-      font-size: 13px;
+      font-size: 11.5px;
       line-height: 1.45;
+      justify-content: center;
       text-align: center;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .ctaButton {

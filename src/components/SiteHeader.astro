@@ -35,7 +35,7 @@ const currentFlagAlt =
       ? "Germany flag"
       : "United Kingdom flag";
 const currentLangLabel =
-  lang === "hr" ? "Hrvatski" : lang === "de" ? "Deutsch" : "English";
+  lang === "hr" ? "HR" : lang === "de" ? "DE" : "EN";
 
 const pricingLabel =
   lang === "hr" ? "Cijene" : lang === "de" ? "Preise" : "Pricing";
@@ -113,15 +113,15 @@ const signupHref = "https://app.tryeaseful.com";
           >
             <button class="langOption" type="button" role="option" data-lang="en" aria-selected={lang === "en" ? "true" : "false"}>
               <img class="langFlag" src={ukFlag.src} alt="United Kingdom flag" width="18" height="18" loading="lazy" />
-              <span>English</span>
+              <span>EN</span>
             </button>
             <button class="langOption" type="button" role="option" data-lang="hr" aria-selected={lang === "hr" ? "true" : "false"}>
               <img class="langFlag" src={croFlag.src} alt="Croatia flag" width="18" height="18" loading="lazy" />
-              <span>Hrvatski</span>
+              <span>HR</span>
             </button>
             <button class="langOption" type="button" role="option" data-lang="de" aria-selected={lang === "de" ? "true" : "false"}>
               <img class="langFlag" src={deFlag.src} alt="Germany flag" width="18" height="18" loading="lazy" />
-              <span>Deutsch</span>
+              <span>DE</span>
             </button>
           </div>
         </div>
@@ -194,38 +194,38 @@ const signupHref = "https://app.tryeaseful.com";
       <div class="drawerLangSection">
         <p class="drawerLangLabel">{langLabel}</p>
         <div class="drawerLangGrid">
-          <button
-            class:list={["drawerLangOpt", { "drawerLangOpt--active": lang === "en" }]}
-            type="button"
+            <button
+              class:list={["drawerLangOpt", { "drawerLangOpt--active": lang === "en" }]}
+              type="button"
             data-mobile-lang="en"
             aria-pressed={lang === "en" ? "true" : "false"}
-          >
-            <img class="drawerLangFlag" src={ukFlag.src} alt="United Kingdom flag" width="20" height="20" loading="lazy" />
-            <span class="drawerLangName">English</span>
-            {lang === "en" && <span class="drawerLangCheck" aria-hidden="true"></span>}
-          </button>
+            >
+              <img class="drawerLangFlag" src={ukFlag.src} alt="United Kingdom flag" width="20" height="20" loading="lazy" />
+              <span class="drawerLangName">EN</span>
+              {lang === "en" && <span class="drawerLangCheck" aria-hidden="true"></span>}
+            </button>
 
           <button
             class:list={["drawerLangOpt", { "drawerLangOpt--active": lang === "hr" }]}
             type="button"
             data-mobile-lang="hr"
             aria-pressed={lang === "hr" ? "true" : "false"}
-          >
-            <img class="drawerLangFlag" src={croFlag.src} alt="Croatia flag" width="20" height="20" loading="lazy" />
-            <span class="drawerLangName">Hrvatski</span>
-            {lang === "hr" && <span class="drawerLangCheck" aria-hidden="true"></span>}
-          </button>
+            >
+              <img class="drawerLangFlag" src={croFlag.src} alt="Croatia flag" width="20" height="20" loading="lazy" />
+              <span class="drawerLangName">HR</span>
+              {lang === "hr" && <span class="drawerLangCheck" aria-hidden="true"></span>}
+            </button>
 
           <button
             class:list={["drawerLangOpt", { "drawerLangOpt--active": lang === "de" }]}
             type="button"
             data-mobile-lang="de"
             aria-pressed={lang === "de" ? "true" : "false"}
-          >
-            <img class="drawerLangFlag" src={deFlag.src} alt="Germany flag" width="20" height="20" loading="lazy" />
-            <span class="drawerLangName">Deutsch</span>
-            {lang === "de" && <span class="drawerLangCheck" aria-hidden="true"></span>}
-          </button>
+            >
+              <img class="drawerLangFlag" src={deFlag.src} alt="Germany flag" width="20" height="20" loading="lazy" />
+              <span class="drawerLangName">DE</span>
+              {lang === "de" && <span class="drawerLangCheck" aria-hidden="true"></span>}
+            </button>
         </div>
       </div>
     )}
@@ -374,7 +374,7 @@ const signupHref = "https://app.tryeaseful.com";
     display: inline-flex;
     color-scheme: dark;
     z-index: 1000;
-    --lang-width: 142px;
+    --lang-width: 94px;
   }
 
   .langBtn,
@@ -390,10 +390,10 @@ const signupHref = "https://app.tryeaseful.com";
     display: inline-flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
     height: 40px;
     width: var(--lang-width);
-    padding: 0 12px;
+    padding: 0 10px;
     border-radius: 9999px;
     border: 1px solid rgba(255, 255, 255, 0.1);
     background:
@@ -426,10 +426,10 @@ const signupHref = "https://app.tryeaseful.com";
   .langBtnInner {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     min-width: 0;
-    overflow: hidden;
-    padding-left: 4px;
+    overflow: visible;
+    padding-left: 2px;
   }
 
   .langFlag {
@@ -441,14 +441,13 @@ const signupHref = "https://app.tryeaseful.com";
   }
 
   .langLabel {
-    font-size: 14px;
+    flex: 0 0 auto;
+    font-size: 13px;
     font-weight: 650;
-    letter-spacing: -0.01em;
+    letter-spacing: 0.02em;
     line-height: 1;
     color: var(--color-text);
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .langChevron {
