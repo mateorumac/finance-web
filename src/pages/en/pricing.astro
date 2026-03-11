@@ -141,10 +141,10 @@ const upgradeReasons = [
     </section>
 
     <!-- ── Feature comparison ── -->
-    <section class="comparison reveal" aria-label="Feature comparison">
+    <section class="comparison" aria-label="Feature comparison">
       <div class="sectionInner">
-        <h2 class="sectionTitle">Compare plans</h2>
-        <div class="tableWrap">
+        <h2 class="sectionTitle reveal" style="--d: 0ms;">Compare plans</h2>
+        <div class="tableWrap reveal" style="--d: 120ms;">
           <table class="compTable">
             <thead>
               <tr>
@@ -198,7 +198,7 @@ const upgradeReasons = [
         <div class="trustBannerOrb trustBannerOrb--1"></div>
         <div class="trustBannerOrb trustBannerOrb--2"></div>
       </div>
-      <div class="trustTrack">
+      <div class="trustTrack reveal">
         <div class="trustTrackInner" aria-hidden="true">
 
           <div class="tItem"><div class="tIconWrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="tText"><span class="tTitle">Secure checkout</span><span class="tCaption">Payments processed by Stripe</span></div></div>
@@ -267,16 +267,16 @@ const upgradeReasons = [
         <div class="previewContent">
 
           <!-- Block 1: Compare scenarios — text left, mockup right -->
-          <div class="previewBlock previewBlock--narrow reveal">
+          <div class="previewBlock previewBlock--narrow">
             <div class="previewBlockText">
-              <p class="previewEyebrow">See it in action</p>
-              <h2 class="previewBlockTitle">Every option, visible at once</h2>
-              <p class="previewBlockSub">
+              <p class="previewEyebrow reveal" style="--d: 0ms;">See it in action</p>
+              <h2 class="previewBlockTitle reveal" style="--d: 90ms;">Every option, visible at once</h2>
+              <p class="previewBlockSub reveal" style="--d: 180ms;">
                 Compare multiple financial scenarios side by side before you
                 decide. Pro gives you the full picture.
               </p>
             </div>
-            <div class="previewBlockMedia">
+            <div class="previewBlockMedia reveal" style="--d: 260ms;">
               <img
                 class="previewBlockImg"
                 src={scenariosMockup.src}
@@ -290,16 +290,16 @@ const upgradeReasons = [
           </div>
 
           <!-- Block 2: PDF export — image left, text right (alternating) -->
-          <div class="previewBlock previewBlock--reverse reveal">
+          <div class="previewBlock previewBlock--reverse">
             <div class="previewBlockText">
-              <p class="previewEyebrow">PDF export</p>
-              <h2 class="previewBlockTitle">Take your plan anywhere</h2>
-              <p class="previewBlockSub">
+              <p class="previewEyebrow reveal" style="--d: 0ms;">PDF export</p>
+              <h2 class="previewBlockTitle reveal" style="--d: 90ms;">Take your plan anywhere</h2>
+              <p class="previewBlockSub reveal" style="--d: 180ms;">
                 Export any snapshot as a clean PDF. Share it with a partner,
                 advisor, or keep it for reference whenever you need it.
               </p>
             </div>
-            <div class="previewBlockMedia">
+            <div class="previewBlockMedia reveal" style="--d: 260ms;">
               <img
                 class="previewBlockImg"
                 src={snapshotMockup.src}
@@ -1322,7 +1322,7 @@ const upgradeReasons = [
 <script>
   // ── Reveal on scroll ──────────────────────────────────────────────────────
   const revealEls = document.querySelectorAll(
-    ".whyUpgrade .reveal, .comparison.reveal, .faq .reveal, .previewBlock.reveal, .finalCta .reveal"
+    ".whyUpgrade .reveal, .comparison .reveal, .faq .reveal, .preview .reveal, .trustBanner .reveal, .finalCta .reveal"
   );
 
   if (revealEls.length > 0) {

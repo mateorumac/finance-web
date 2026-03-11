@@ -285,10 +285,10 @@ const upgradeReasons = [
     </section>
 
     <!-- ── Feature comparison ── -->
-    <section class="comparison reveal" aria-label="Funktionsvergleich">
+    <section class="comparison" aria-label="Funktionsvergleich">
       <div class="sectionInner">
-        <h2 class="sectionTitle">Pläne vergleichen</h2>
-        <div class="tableWrap">
+        <h2 class="sectionTitle reveal" style="--d: 0ms;">Pläne vergleichen</h2>
+        <div class="tableWrap reveal" style="--d: 120ms;">
           <table class="compTable">
             <thead>
               <tr>
@@ -342,7 +342,7 @@ const upgradeReasons = [
         <div class="trustBannerOrb trustBannerOrb--1"></div>
         <div class="trustBannerOrb trustBannerOrb--2"></div>
       </div>
-      <div class="trustTrack">
+      <div class="trustTrack reveal">
         <div class="trustTrackInner" aria-hidden="true">
 
           <div class="tItem"><div class="tIconWrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="tText"><span class="tTitle">Sicherer Checkout</span><span class="tCaption">Zahlungen via Stripe</span></div></div>
@@ -411,16 +411,16 @@ const upgradeReasons = [
         <div class="previewContent">
 
           <!-- Block 1: Compare scenarios — text left, mockup right -->
-          <div class="previewBlock previewBlock--narrow reveal">
+          <div class="previewBlock previewBlock--narrow">
             <div class="previewBlockText">
-              <p class="previewEyebrow">In Aktion sehen</p>
-              <h2 class="previewBlockTitle">Alle Optionen auf einen Blick</h2>
-              <p class="previewBlockSub">
+              <p class="previewEyebrow reveal" style="--d: 0ms;">In Aktion sehen</p>
+              <h2 class="previewBlockTitle reveal" style="--d: 90ms;">Alle Optionen auf einen Blick</h2>
+              <p class="previewBlockSub reveal" style="--d: 180ms;">
                 Vergleiche mehrere Finanzszenarien nebeneinander, bevor du
                 entscheidest. Pro gibt dir das vollständige Bild.
               </p>
             </div>
-            <div class="previewBlockMedia">
+            <div class="previewBlockMedia reveal" style="--d: 260ms;">
               <img
                 class="previewBlockImg"
                 src={scenariosMockup.src}
@@ -434,17 +434,17 @@ const upgradeReasons = [
           </div>
 
           <!-- Block 2: PDF export — image left, text right (alternating) -->
-          <div class="previewBlock previewBlock--reverse reveal">
+          <div class="previewBlock previewBlock--reverse">
             <div class="previewBlockText">
-              <p class="previewEyebrow">PDF-Export</p>
-              <h2 class="previewBlockTitle">Deinen Plan überallhin mitnehmen</h2>
-              <p class="previewBlockSub">
+              <p class="previewEyebrow reveal" style="--d: 0ms;">PDF-Export</p>
+              <h2 class="previewBlockTitle reveal" style="--d: 90ms;">Deinen Plan überallhin mitnehmen</h2>
+              <p class="previewBlockSub reveal" style="--d: 180ms;">
                 Exportiere jeden Snapshot als sauberes PDF. Teile es mit einem
                 Partner, Berater oder behalte es als Referenz, wann immer du es
                 brauchst.
               </p>
             </div>
-            <div class="previewBlockMedia">
+            <div class="previewBlockMedia reveal" style="--d: 260ms;">
               <img
                 class="previewBlockImg"
                 src={snapshotMockup.src}
@@ -1762,7 +1762,7 @@ const upgradeReasons = [
 <script>
   // ── Reveal on scroll ──────────────────────────────────────────────────────
   const revealEls = document.querySelectorAll(
-    "[data-pricing-cards] .reveal, .whyUpgrade .reveal, .comparison.reveal, .faq .reveal, .previewBlock.reveal, .finalCta .reveal"
+    "[data-pricing-cards] .reveal, .whyUpgrade .reveal, .comparison .reveal, .faq .reveal, .preview .reveal, .trustBanner .reveal, .finalCta .reveal"
   );
 
   if (revealEls.length > 0) {

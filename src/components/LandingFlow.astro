@@ -851,18 +851,19 @@ const copy = copies[lang] || copies.en;
     width: 100%;
     max-width: 330px;
     filter: drop-shadow(0 12px 44px rgba(139, 124, 247, 0.10));
+    overflow: hidden;
   }
 
   /* ── Screen transitions: enter + exit ── */
   @keyframes hiwScreenIn {
-    0%   { opacity: 0; transform: translateY(18px) scale(0.97); filter: blur(2px); }
-    55%  { opacity: 0.88; transform: translateY(-2px) scale(1.004); filter: blur(0); }
-    100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    0%   { opacity: 0; transform: translateY(8px); }
+    60%  { opacity: 0.9; transform: translateY(-1px); }
+    100% { opacity: 1; transform: translateY(0); }
   }
 
   @keyframes hiwScreenOut {
-    0%   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-    100% { opacity: 0; transform: translateY(-18px) scale(0.97); filter: blur(2px); }
+    0%   { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-8px); }
   }
 
   .hiwScreen {
@@ -1110,7 +1111,6 @@ const copy = copies[lang] || copies.en;
       animation: none !important;
       opacity: 1 !important;
       transform: none !important;
-      filter: none !important;
     }
 
     .hiwPhoneFrame.isReady .hiwScreen.isExiting { opacity: 0 !important; }
