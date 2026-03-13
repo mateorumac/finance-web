@@ -1,111 +1,190 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
 
-// ── TODO: Auth check ──────────────────────────────────────────────────────────
-// Verify the user is authenticated before proceeding.
-// If not authenticated, redirect to the login page.
-//
-// Example (Supabase):
-//   const session = await getSession(Astro.request);
-//   if (!session) return Astro.redirect("/hr/login?next=/hr/billing/checkout");
-// ─────────────────────────────────────────────────────────────────────────────
-
-// ── TODO: Create Stripe Checkout session ─────────────────────────────────────
-// Call your backend (Supabase Edge Function or API route) to create a
-// Stripe Checkout session for the authenticated user.
-//
-// Example:
-//   const res = await fetch("/api/billing/create-checkout-session", {
-//     method: "POST",
-//     headers: { Authorization: `Bearer ${session.access_token}` },
-//   });
-//   const { url } = await res.json();
-// ─────────────────────────────────────────────────────────────────────────────
-
-// ── TODO: Redirect to Stripe Checkout ────────────────────────────────────────
-// Once you have the Stripe Checkout URL, redirect the user immediately.
-//
-// Example:
-//   if (url) return Astro.redirect(url);
-//   // Otherwise fall through to the error state below.
-// ─────────────────────────────────────────────────────────────────────────────
+const MONTHLY_DISPLAY = "$9";
+const YEARLY_DISPLAY = "$79";
+const YEARLY_SAVE_PCT = "27";
 ---
 
 <Layout
   lang="hr"
-  title="Naplata – Easeful"
-  description="Preusmjeravanje na sigurnu naplatu."
+  title="Nadogradi na Pro – Easeful"
+  description="Odaberi Easeful Pro plan i dobij neograničeno financijsko planiranje."
   canonicalPath="/hr/billing/checkout/"
 >
   <main class="page">
-    <div class="container">
-      <div class="spinner" aria-hidden="true">
-        <div class="spinnerRing"></div>
-      </div>
-      <p class="heading">Preusmjeravanje na sigurnu naplatu...</p>
-      <p class="sub">Pričekaj dok pripremamo tvoju naplatu.</p>
+
+    <div id="state-loading" class="container">
+      <div class="spinner" aria-hidden="true"><div class="spinnerRing"></div></div>
+      <p class="loadingText">Učitavanje…</p>
     </div>
+
+    <div id="state-plan-select" class="container" hidden>
+      <div class="card">
+        <div class="planHeader">
+          <span class="planBadge">Pro</span>
+          <h1 class="planTitle">Easeful Pro</h1>
+          <p class="planDesc">Neograničeni scenariji, sve značajke, otkaži kad god.</p>
+        </div>
+
+        <div class="options" role="radiogroup" aria-label="Ciklus naplate">
+          <label class="option selected" id="opt-yearly" data-cycle="yearly">
+            <span class="optLeft">
+              <span class="optTitle">Godišnje</span>
+              <span class="optSaveBadge">Uštedi {YEARLY_SAVE_PCT}%</span>
+            </span>
+            <span class="optPrice">
+              <span class="optAmount">{YEARLY_DISPLAY}</span>
+              <span class="optPer">/god</span>
+            </span>
+            <input type="radio" name="cycle" value="yearly" checked hidden />
+          </label>
+
+          <label class="option" id="opt-monthly" data-cycle="monthly">
+            <span class="optLeft">
+              <span class="optTitle">Mjesečno</span>
+            </span>
+            <span class="optPrice">
+              <span class="optAmount">{MONTHLY_DISPLAY}</span>
+              <span class="optPer">/mj</span>
+            </span>
+            <input type="radio" name="cycle" value="monthly" hidden />
+          </label>
+        </div>
+
+        <button id="btn-continue" class="btnPrimary" type="button">Nastavi na plaćanje →</button>
+        <p class="trust">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Zaštićeno Stripeom · Otkaži kad god
+        </p>
+      </div>
+    </div>
+
+    <div id="state-already-active" class="container" hidden>
+      <div class="iconCircle activeIcon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22"><polyline points="20 6 9 17 4 12" /></svg>
+      </div>
+      <h1 class="heading">Već si na Prou</h1>
+      <p class="sub">Tvoja Easeful Pro pretplata je aktivna.</p>
+      <a class="btnPrimary" href="/hr/billing/manage">Upravljaj pretplatom →</a>
+      <a class="btnGhost" href="https://app.tryeaseful.com">Otvori aplikaciju</a>
+    </div>
+
+    <div id="state-processing" class="container" hidden>
+      <div class="spinner" aria-hidden="true"><div class="spinnerRing"></div></div>
+      <p class="loadingText">Preusmjeravanje na sigurno plaćanje…</p>
+    </div>
+
+    <div id="state-error" class="container" hidden>
+      <div class="iconCircle errorIcon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <h1 class="heading">Nešto je pošlo po krivu</h1>
+      <p id="error-message" class="sub">Pokušaj ponovo ili kontaktiraj podršku.</p>
+      <button id="btn-retry" class="btnPrimary" type="button">Pokušaj ponovo</button>
+      <a class="btnGhost" href="/hr/pricing">Natrag na cijene</a>
+    </div>
+
   </main>
 </Layout>
 
 <style>
-  .page {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--color-background);
-  }
-
-  .container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-    text-align: center;
-    padding: 24px;
-  }
-
-  /* ── Spinner ── */
-  .spinner {
-    width: 40px;
-    height: 40px;
-    position: relative;
-  }
-
-  .spinnerRing {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    border: 2px solid rgba(139, 124, 247, 0.15);
-    border-top-color: var(--color-primary);
-    animation: spin 800ms linear infinite;
-  }
-
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
-
-  /* ── Text ── */
-  .heading {
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--color-text);
-  }
-
-  .sub {
-    margin: 0;
-    font-size: 0.875rem;
-    color: var(--color-text-muted);
-  }
-
-  @media (max-width: 600px) {
-    .container { padding: 20px 16px; }
-  }
-
-  @media (max-width: 400px) {
-    .container { padding: 16px 12px; max-width: 100%; }
-    .heading { font-size: 0.9375rem; }
-  }
+  .page { min-height:100vh; display:flex; align-items:center; justify-content:center; background:var(--color-background); padding:24px 16px; }
+  .container { display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center; width:100%; max-width:420px; }
+  .spinner { width:40px; height:40px; }
+  .spinnerRing { width:100%; height:100%; border-radius:50%; border:2px solid rgba(139,124,247,0.15); border-top-color:var(--color-primary); animation:spin 800ms linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .loadingText { margin:0; font-size:0.9375rem; color:var(--color-text-muted); }
+  .card { width:100%; background:var(--color-surface); border:1px solid rgba(255,255,255,0.07); border-radius:var(--radius-xl); padding:28px 24px 24px; display:flex; flex-direction:column; gap:20px; }
+  .planHeader { display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .planBadge { display:inline-flex; padding:3px 12px; border-radius:var(--radius-full); background:rgba(139,124,247,0.15); border:1px solid rgba(139,124,247,0.25); font-size:0.75rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:var(--color-accent); }
+  .planTitle { margin:0; font-size:1.375rem; font-weight:600; letter-spacing:-0.02em; color:var(--color-text); }
+  .planDesc { margin:0; font-size:0.875rem; color:var(--color-text-muted); }
+  .options { display:flex; flex-direction:column; gap:10px; }
+  .option { display:flex; align-items:center; justify-content:space-between; padding:14px 16px; border-radius:var(--radius-lg); border:1.5px solid rgba(255,255,255,0.07); background:var(--color-surface-elevated); cursor:pointer; transition:border-color 180ms ease, background 180ms ease; user-select:none; }
+  .option:hover { border-color:rgba(139,124,247,0.3); }
+  .option.selected { border-color:var(--color-primary); background:rgba(139,124,247,0.06); }
+  .optLeft { display:flex; align-items:center; gap:8px; }
+  .optTitle { font-size:0.9375rem; font-weight:500; color:var(--color-text); }
+  .optSaveBadge { font-size:0.6875rem; font-weight:600; padding:2px 7px; border-radius:var(--radius-full); background:rgba(139,124,247,0.15); color:var(--color-accent); }
+  .optPrice { display:flex; align-items:baseline; gap:2px; }
+  .optAmount { font-size:1.0625rem; font-weight:600; color:var(--color-text); }
+  .optPer { font-size:0.8125rem; color:var(--color-text-muted); }
+  .btnPrimary { display:inline-flex; align-items:center; justify-content:center; width:100%; padding:14px 24px; font-family:var(--font-sans); font-size:0.9375rem; font-weight:600; color:#fff; background:var(--color-primary); border:none; border-radius:var(--radius-full); cursor:pointer; text-decoration:none; box-shadow:var(--shadow-glow); transition:filter 200ms ease; }
+  .btnPrimary:hover:not(:disabled) { filter:brightness(1.08); }
+  .btnPrimary:disabled { opacity:0.6; cursor:not-allowed; }
+  .btnGhost { display:inline-flex; align-items:center; justify-content:center; width:100%; padding:12px 24px; font-family:var(--font-sans); font-size:0.875rem; font-weight:500; color:var(--color-text-muted); background:transparent; border:1px solid rgba(255,255,255,0.08); border-radius:var(--radius-full); cursor:pointer; text-decoration:none; transition:color 180ms ease; }
+  .btnGhost:hover { color:var(--color-text-secondary); border-color:rgba(255,255,255,0.16); }
+  .trust { margin:0; display:flex; align-items:center; justify-content:center; gap:5px; font-size:0.8125rem; color:var(--color-text-muted); }
+  .iconCircle { width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; animation:popIn 350ms cubic-bezier(0.34,1.56,0.64,1) both; }
+  .activeIcon { background:rgba(139,124,247,0.12); border:1px solid rgba(139,124,247,0.3); color:var(--color-primary); }
+  .errorIcon { background:rgba(239,68,68,0.08); border:1px solid rgba(239,68,68,0.25); color:#f87171; }
+  @keyframes popIn { from { opacity:0; transform:scale(0.75); } to { opacity:1; transform:scale(1); } }
+  .heading { margin:0; font-size:1.375rem; font-weight:600; letter-spacing:-0.02em; color:var(--color-text); }
+  .sub { margin:0; font-size:0.9375rem; color:var(--color-text-secondary); line-height:1.5; }
 </style>
+
+<script>
+  import { createClient } from "@supabase/supabase-js";
+
+  const supabase = createClient(
+    import.meta.env.PUBLIC_SUPABASE_URL,
+    import.meta.env.PUBLIC_SUPABASE_ANON_KEY
+  );
+  const fnUrl = `${import.meta.env.PUBLIC_SUPABASE_URL}/functions/v1/stripe-checkout`;
+
+  type StateName = "loading" | "planSelect" | "alreadyActive" | "processing" | "error";
+  const states: Record<StateName, HTMLElement | null> = {
+    loading: document.getElementById("state-loading"),
+    planSelect: document.getElementById("state-plan-select"),
+    alreadyActive: document.getElementById("state-already-active"),
+    processing: document.getElementById("state-processing"),
+    error: document.getElementById("state-error"),
+  };
+  function show(name: StateName) {
+    Object.values(states).forEach((el) => el?.setAttribute("hidden", ""));
+    states[name]?.removeAttribute("hidden");
+  }
+
+  let selectedCycle = "yearly";
+  document.querySelectorAll<HTMLElement>(".option").forEach((el) => {
+    el.addEventListener("click", () => {
+      selectedCycle = el.dataset.cycle ?? "yearly";
+      document.querySelectorAll(".option").forEach((o) => o.classList.remove("selected"));
+      el.classList.add("selected");
+    });
+  });
+
+  async function init() {
+    show("loading");
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) { window.location.href = "/hr/billing/auth"; return; }
+    const { data: sub } = await supabase.from("subscriptions").select("status").eq("user_id", session.user.id).in("status", ["active", "trialing"]).maybeSingle();
+    if (sub) { show("alreadyActive"); return; }
+    show("planSelect");
+  }
+
+  document.getElementById("btn-continue")?.addEventListener("click", async () => {
+    show("processing");
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) { window.location.href = "/hr/billing/auth"; return; }
+    try {
+      const res = await fetch(fnUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` },
+        body: JSON.stringify({ cycle: selectedCycle, lang: "hr" }),
+      });
+      const data = await res.json();
+      if (res.status === 409) { window.location.href = data.redirectTo ?? "/hr/billing/manage"; return; }
+      if (!res.ok || !data.url) {
+        const errEl = document.getElementById("error-message");
+        if (errEl) errEl.textContent = data.error ?? "Nešto je pošlo po krivu. Pokušaj ponovo.";
+        show("error"); return;
+      }
+      window.location.href = data.url;
+    } catch { show("error"); }
+  });
+
+  document.getElementById("btn-retry")?.addEventListener("click", () => show("planSelect"));
+  init();
+</script>

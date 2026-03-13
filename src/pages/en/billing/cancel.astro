@@ -21,9 +21,8 @@ import Layout from "../../../layouts/Layout.astro";
       <h1 class="heading">Checkout was not completed</h1>
       <p class="sub">No payment was made and your plan has not changed.</p>
 
-      <a class="btn" href="/en/pricing">Back to pricing</a>
-
-      <p class="note">You can try upgrading again at any time.</p>
+      <a class="btnPrimary" href="/en/billing/checkout">Try again</a>
+      <a class="btnGhost" href="/en/pricing">Back to pricing</a>
 
     </div>
   </main>
@@ -42,7 +41,7 @@ import Layout from "../../../layouts/Layout.astro";
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     text-align: center;
     padding: 24px;
     max-width: 380px;
@@ -84,8 +83,8 @@ import Layout from "../../../layouts/Layout.astro";
     line-height: 1.55;
   }
 
-  /* ── Button ── */
-  .btn {
+  /* ── Buttons ── */
+  .btnPrimary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -102,30 +101,40 @@ import Layout from "../../../layouts/Layout.astro";
     transition: filter 200ms ease, box-shadow 200ms ease;
   }
 
-  .btn:hover {
+  .btnPrimary:hover {
     filter: brightness(1.08);
     box-shadow: 0 0 32px rgba(139, 124, 247, 0.35);
   }
 
-  /* ── Note ── */
-  .note {
-    margin: 0;
-    font-size: 0.8125rem;
+  .btnGhost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
     color: var(--color-text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-full);
+    padding: 11px 24px;
+    transition: color 180ms ease, border-color 180ms ease;
+  }
+
+  .btnGhost:hover {
+    color: var(--color-text-secondary);
+    border-color: rgba(255, 255, 255, 0.16);
   }
 
   @media (max-width: 600px) {
-    .container { padding: 20px 16px; gap: 14px; }
+    .container { padding: 20px 16px; gap: 12px; }
     .heading { font-size: 1.25rem; }
     .sub { font-size: 0.875rem; }
   }
 
   @media (max-width: 400px) {
-    .container { padding: 16px 12px; gap: 12px; }
+    .container { padding: 16px 12px; }
     .heading { font-size: 1.125rem; }
-    .btn {
-      width: 100%;
-      padding: 13px 20px;
-    }
+    .btnPrimary, .btnGhost { width: 100%; padding: 13px 20px; }
   }
 </style>

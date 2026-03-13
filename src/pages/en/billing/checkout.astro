@@ -1,50 +1,109 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
 
-// ── TODO: Auth check ──────────────────────────────────────────────────────────
-// Verify the user is authenticated before proceeding.
-// If not authenticated, redirect to the login page.
-//
-// Example (Supabase):
-//   const session = await getSession(Astro.request);
-//   if (!session) return Astro.redirect("/en/login?next=/en/billing/checkout");
-// ─────────────────────────────────────────────────────────────────────────────
-
-// ── TODO: Create Stripe Checkout session ─────────────────────────────────────
-// Call your backend (Supabase Edge Function or API route) to create a
-// Stripe Checkout session for the authenticated user.
-//
-// Example:
-//   const res = await fetch("/api/billing/create-checkout-session", {
-//     method: "POST",
-//     headers: { Authorization: `Bearer ${session.access_token}` },
-//   });
-//   const { url } = await res.json();
-// ─────────────────────────────────────────────────────────────────────────────
-
-// ── TODO: Redirect to Stripe Checkout ────────────────────────────────────────
-// Once you have the Stripe Checkout URL, redirect the user immediately.
-//
-// Example:
-//   if (url) return Astro.redirect(url);
-//   // Otherwise fall through to the error state below.
-// ─────────────────────────────────────────────────────────────────────────────
+// Update these display values to match your Stripe prices
+const MONTHLY_DISPLAY = "$9";
+const YEARLY_DISPLAY = "$79";
+const YEARLY_SAVE_PCT = "27";
 ---
 
 <Layout
   lang="en"
-  title="Checkout – Easeful"
-  description="Redirecting to secure checkout."
+  title="Upgrade to Pro – Easeful"
+  description="Choose your Easeful Pro plan and get unlimited financial planning."
   canonicalPath="/en/billing/checkout/"
 >
   <main class="page">
-    <div class="container">
-      <div class="spinner" aria-hidden="true">
-        <div class="spinnerRing"></div>
-      </div>
-      <p class="heading">Redirecting to secure checkout...</p>
-      <p class="sub">Please wait while we prepare your checkout.</p>
+
+    <!-- ── Loading ── -->
+    <div id="state-loading" class="container">
+      <div class="spinner" aria-hidden="true"><div class="spinnerRing"></div></div>
+      <p class="loadingText">Loading…</p>
     </div>
+
+    <!-- ── Plan selection ── -->
+    <div id="state-plan-select" class="container" hidden>
+      <div class="card">
+
+        <div class="planHeader">
+          <span class="planBadge">Pro</span>
+          <h1 class="planTitle">Easeful Pro</h1>
+          <p class="planDesc">Unlimited scenarios, all features, cancel anytime.</p>
+        </div>
+
+        <div class="options" role="radiogroup" aria-label="Billing cycle">
+
+          <label class="option selected" id="opt-yearly" data-cycle="yearly">
+            <span class="optLeft">
+              <span class="optTitle">Yearly</span>
+              <span class="optSaveBadge">Save {YEARLY_SAVE_PCT}%</span>
+            </span>
+            <span class="optPrice">
+              <span class="optAmount">{YEARLY_DISPLAY}</span>
+              <span class="optPer">/year</span>
+            </span>
+            <input type="radio" name="cycle" value="yearly" checked hidden />
+          </label>
+
+          <label class="option" id="opt-monthly" data-cycle="monthly">
+            <span class="optLeft">
+              <span class="optTitle">Monthly</span>
+            </span>
+            <span class="optPrice">
+              <span class="optAmount">{MONTHLY_DISPLAY}</span>
+              <span class="optPer">/month</span>
+            </span>
+            <input type="radio" name="cycle" value="monthly" hidden />
+          </label>
+
+        </div>
+
+        <button id="btn-continue" class="btnPrimary" type="button">
+          Continue to payment →
+        </button>
+
+        <p class="trust">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Secured by Stripe · Cancel anytime
+        </p>
+
+      </div>
+    </div>
+
+    <!-- ── Already subscribed ── -->
+    <div id="state-already-active" class="container" hidden>
+      <div class="iconCircle activeIcon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+      <h1 class="heading">You're already on Pro</h1>
+      <p class="sub">Your Easeful Pro subscription is active.</p>
+      <a class="btnPrimary" href="/en/billing/manage">Manage subscription →</a>
+      <a class="btnGhost" href="https://app.tryeaseful.com">Open app</a>
+    </div>
+
+    <!-- ── Processing ── -->
+    <div id="state-processing" class="container" hidden>
+      <div class="spinner" aria-hidden="true"><div class="spinnerRing"></div></div>
+      <p class="loadingText">Redirecting to secure payment…</p>
+    </div>
+
+    <!-- ── Error ── -->
+    <div id="state-error" class="container" hidden>
+      <div class="iconCircle errorIcon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <h1 class="heading">Something went wrong</h1>
+      <p id="error-message" class="sub">Please try again or contact support.</p>
+      <button id="btn-retry" class="btnPrimary" type="button">Try again</button>
+      <a class="btnGhost" href="/en/pricing">Back to pricing</a>
+    </div>
+
   </main>
 </Layout>
 
@@ -55,22 +114,23 @@ import Layout from "../../../layouts/Layout.astro";
     align-items: center;
     justify-content: center;
     background: var(--color-background);
+    padding: 24px 16px;
   }
 
   .container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
+    gap: 16px;
     text-align: center;
-    padding: 24px;
+    width: 100%;
+    max-width: 420px;
   }
 
   /* ── Spinner ── */
   .spinner {
     width: 40px;
     height: 40px;
-    position: relative;
   }
 
   .spinnerRing {
@@ -82,30 +142,354 @@ import Layout from "../../../layouts/Layout.astro";
     animation: spin 800ms linear infinite;
   }
 
-  @keyframes spin {
-    to { transform: rotate(360deg); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loadingText {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--color-text-muted);
   }
 
-  /* ── Text ── */
-  .heading {
+  /* ── Plan card ── */
+  .card {
+    width: 100%;
+    background: var(--color-surface);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: var(--radius-xl);
+    padding: 28px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .planHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .planBadge {
+    display: inline-flex;
+    padding: 3px 12px;
+    border-radius: var(--radius-full);
+    background: rgba(139, 124, 247, 0.15);
+    border: 1px solid rgba(139, 124, 247, 0.25);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .planTitle {
     margin: 0;
-    font-size: 1rem;
-    font-weight: 500;
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     color: var(--color-text);
   }
 
-  .sub {
+  .planDesc {
     margin: 0;
     font-size: 0.875rem;
     color: var(--color-text-muted);
   }
 
+  /* ── Cycle options ── */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    border-radius: var(--radius-lg);
+    border: 1.5px solid rgba(255, 255, 255, 0.07);
+    background: var(--color-surface-elevated);
+    cursor: pointer;
+    transition: border-color 180ms ease, background 180ms ease;
+    user-select: none;
+  }
+
+  .option:hover {
+    border-color: rgba(139, 124, 247, 0.3);
+  }
+
+  .option.selected {
+    border-color: var(--color-primary);
+    background: rgba(139, 124, 247, 0.06);
+  }
+
+  .optLeft {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .optTitle {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  .optSaveBadge {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: var(--radius-full);
+    background: rgba(139, 124, 247, 0.15);
+    color: var(--color-accent);
+    letter-spacing: 0.02em;
+  }
+
+  .optPrice {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+  }
+
+  .optAmount {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .optPer {
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+
+  /* ── Buttons ── */
+  .btnPrimary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 14px 24px;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--color-primary);
+    border: none;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: var(--shadow-glow);
+    transition: filter 200ms ease, box-shadow 200ms ease;
+  }
+
+  .btnPrimary:hover:not(:disabled) {
+    filter: brightness(1.08);
+    box-shadow: 0 0 32px rgba(139, 124, 247, 0.35);
+  }
+
+  .btnPrimary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .btnGhost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px 24px;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 180ms ease, border-color 180ms ease;
+  }
+
+  .btnGhost:hover {
+    color: var(--color-text-secondary);
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  /* ── Trust line ── */
+  .trust {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+
+  /* ── Icon circles ── */
+  .iconCircle {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: popIn 350ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  .activeIcon {
+    background: rgba(139, 124, 247, 0.12);
+    border: 1px solid rgba(139, 124, 247, 0.3);
+    color: var(--color-primary);
+  }
+
+  .errorIcon {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    color: #f87171;
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.75); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  /* ── Text ── */
+  .heading {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+  }
+
+  .sub {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+  }
+
   @media (max-width: 600px) {
-    .container { padding: 20px 16px; }
+    .card { padding: 22px 18px 18px; }
   }
 
   @media (max-width: 400px) {
-    .container { padding: 16px 12px; max-width: 100%; }
-    .heading { font-size: 0.9375rem; }
+    .card { padding: 18px 14px; border-radius: var(--radius-lg); }
+    .planTitle { font-size: 1.25rem; }
+    .heading { font-size: 1.25rem; }
   }
 </style>
+
+<script>
+  import { createClient } from "@supabase/supabase-js";
+
+  const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
+
+  const supabase = createClient(supabaseUrl, supabaseAnonKey);
+  const fnUrl = `${supabaseUrl}/functions/v1/stripe-checkout`;
+
+  // ── State helpers ────────────────────────────────────────────────────────────
+  type StateName = "loading" | "planSelect" | "alreadyActive" | "processing" | "error";
+
+  const states: Record<StateName, HTMLElement | null> = {
+    loading: document.getElementById("state-loading"),
+    planSelect: document.getElementById("state-plan-select"),
+    alreadyActive: document.getElementById("state-already-active"),
+    processing: document.getElementById("state-processing"),
+    error: document.getElementById("state-error"),
+  };
+
+  function show(name: StateName) {
+    Object.values(states).forEach((el) => el?.setAttribute("hidden", ""));
+    states[name]?.removeAttribute("hidden");
+  }
+
+  // ── Cycle selection ──────────────────────────────────────────────────────────
+  let selectedCycle = "yearly";
+
+  document.querySelectorAll<HTMLElement>(".option").forEach((el) => {
+    el.addEventListener("click", () => {
+      selectedCycle = el.dataset.cycle ?? "yearly";
+      document.querySelectorAll(".option").forEach((o) => o.classList.remove("selected"));
+      el.classList.add("selected");
+    });
+  });
+
+  // ── Init: resolve session, guard, check subscription ────────────────────────
+  async function init() {
+    show("loading");
+
+    // getSession() handles magic-link hash fragments automatically (detectSessionInUrl)
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) {
+      window.location.href = "/en/billing/auth";
+      return;
+    }
+
+    // Check existing active subscription
+    const { data: sub } = await supabase
+      .from("subscriptions")
+      .select("status")
+      .eq("user_id", session.user.id)
+      .in("status", ["active", "trialing"])
+      .maybeSingle();
+
+    if (sub) {
+      show("alreadyActive");
+      return;
+    }
+
+    show("planSelect");
+  }
+
+  // ── Continue to payment ──────────────────────────────────────────────────────
+  document.getElementById("btn-continue")?.addEventListener("click", async () => {
+    show("processing");
+
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) {
+      window.location.href = "/en/billing/auth";
+      return;
+    }
+
+    try {
+      const res = await fetch(fnUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify({ cycle: selectedCycle, lang: "en" }),
+      });
+
+      const data = await res.json();
+
+      if (res.status === 409) {
+        window.location.href = data.redirectTo ?? "/en/billing/manage";
+        return;
+      }
+
+      if (!res.ok || !data.url) {
+        const errEl = document.getElementById("error-message");
+        if (errEl) errEl.textContent = data.error ?? "Something went wrong. Please try again.";
+        show("error");
+        return;
+      }
+
+      window.location.href = data.url;
+    } catch {
+      show("error");
+    }
+  });
+
+  // ── Retry from error state ───────────────────────────────────────────────────
+  document.getElementById("btn-retry")?.addEventListener("click", () => {
+    show("planSelect");
+  });
+
+  init();
+</script>
