@@ -254,4 +254,40 @@ const faqJsonLd = {
       scroll-behavior: auto;
     }
   }
+
+  /* ── Arrow button modifier ────────────────────────────────────────────────── */
+  /* Add class="btn-arrow" to any button/link that should show an animated      */
+  /* right-arrow icon after the label. No repeated SVGs needed.                 */
+  .btn-arrow {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .btn-arrow::after {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-left: 6px;
+    flex-shrink: 0;
+    background: currentColor;
+    /* Lucide arrow-right: M5 12h14 M12 5l7 7-7 7 */
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C%2Fsvg%3E");
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C%2Fsvg%3E");
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    transition: transform 220ms ease;
+  }
+
+  .btn-arrow:hover::after {
+    transform: translateX(3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-arrow::after { transition: none; }
+  }
 </style>

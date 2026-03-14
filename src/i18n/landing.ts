@@ -63,7 +63,7 @@ export const landingTranslations: Record<Locale, LandingT> = {
     landingPricingTitle: "Simple, transparent pricing",
     landingPricingDesc:
       "Start free and explore your scenarios. Upgrade when you need unlimited planning and more powerful decision tools.",
-    landingPricingMore: "See full pricing details →",
+    landingPricingMore: "See full pricing details",
     lpFaqTitle: "Questions people often ask",
     lpFaqSub: "Understanding how Easeful works before you start.",
     langLabel: "Language",
@@ -97,7 +97,7 @@ export const landingTranslations: Record<Locale, LandingT> = {
     landingPricingTitle: "Jednostavne, transparentne cijene",
     landingPricingDesc:
       "Počnite besplatno i istražite svoje scenarije. Nadogradite kada vam zatreba neograničeno planiranje i napredniji alati za donošenje odluka.",
-    landingPricingMore: "Vidi sve detalje o cijenama →",
+    landingPricingMore: "Vidi sve detalje o cijenama",
     lpFaqTitle: "Pitanja koja se često postavljaju",
     lpFaqSub: "Saznaj kako Easeful funkcionira prije nego što počneš.",
     langLabel: "Jezik",
@@ -131,7 +131,7 @@ export const landingTranslations: Record<Locale, LandingT> = {
     landingPricingTitle: "Einfache, transparente Preise",
     landingPricingDesc:
       "Starten Sie kostenlos und erkunden Sie Ihre Szenarien. Wechseln Sie zu Pro, wenn Sie unbegrenzte Planung und leistungsstärkere Entscheidungswerkzeuge benötigen.",
-    landingPricingMore: "Alle Preisdetails ansehen →",
+    landingPricingMore: "Alle Preisdetails ansehen",
     lpFaqTitle: "Häufig gestellte Fragen",
     lpFaqSub: "Erfahre, wie Easeful funktioniert, bevor du anfängst.",
     langLabel: "Sprache",
