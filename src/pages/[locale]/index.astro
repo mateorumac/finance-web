@@ -1,0 +1,18 @@
+---
+import { getStaticLocalePaths, assertLocale } from "../../lib/i18n";
+import { landingTranslations, landingMeta } from "../../i18n/landing";
+import Layout from "../../layouts/Layout.astro";
+import Landing from "../../components/Landing.astro";
+
+export function getStaticPaths() {
+  return getStaticLocalePaths();
+}
+
+const locale = assertLocale(Astro.params.locale);
+const t = landingTranslations[locale];
+const meta = landingMeta[locale];
+---
+
+<Layout lang={locale} title={meta.title} description={meta.description} canonicalPath={`/${locale}/`}>
+  <Landing lang={locale} t={t} />
+</Layout>

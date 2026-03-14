@@ -1,12 +1,21 @@
 ---
+import { getStaticLocalePaths, assertLocale } from "../../../lib/i18n";
+import { authTranslations } from "../../../i18n/billing";
 import Layout from "../../../layouts/Layout.astro";
+
+export function getStaticPaths() {
+  return getStaticLocalePaths();
+}
+
+const locale = assertLocale(Astro.params.locale);
+const t = authTranslations[locale];
 ---
 
 <Layout
-  lang="en"
-  title="Sign in to continue – Easeful"
-  description="Sign in to access checkout."
-  canonicalPath="/en/billing/auth/"
+  lang={locale}
+  title={t.pageTitle}
+  description={t.pageDescription}
+  canonicalPath={`/${locale}/billing/auth/`}
 >
   <main class="page">
     <div class="container">
@@ -20,21 +29,21 @@ import Layout from "../../../layouts/Layout.astro";
           </svg>
         </div>
 
-        <h1 class="heading">Sign in to continue</h1>
-        <p class="sub">We'll send you a magic link — no password needed.</p>
+        <h1 class="heading">{t.heading}</h1>
+        <p class="sub">{t.sub}</p>
 
         <form id="auth-form" class="form" novalidate>
-          <label class="label" for="email">Email address</label>
+          <label class="label" for="email">{t.emailLabel}</label>
           <input
             id="email"
             class="input"
             type="email"
-            placeholder="you@example.com"
+            placeholder={t.emailPlaceholder}
             autocomplete="email"
             required
           />
           <p id="email-error" class="fieldError" hidden></p>
-          <button id="btn-submit" class="btn" type="submit">Send magic link</button>
+          <button id="btn-submit" class="btn" type="submit">{t.submitBtn}</button>
         </form>
 
         <p id="form-error" class="formError" hidden></p>
@@ -48,15 +57,26 @@ import Layout from "../../../layouts/Layout.astro";
             <polyline points="22,6 12,13 2,6"/>
           </svg>
         </div>
-        <h1 class="heading">Check your email</h1>
-        <p class="sub">We sent a sign-in link to <strong id="sent-email"></strong></p>
-        <p class="hint">Click the link to continue to checkout. The link expires in 1 hour.</p>
-        <button id="btn-resend" class="btnGhost" type="button">Resend email</button>
+        <h1 class="heading">{t.sentHeading}</h1>
+        <p class="sub" set:html={t.sentSub}></p>
+        <p class="hint">{t.sentHint}</p>
+        <button id="btn-resend" class="btnGhost" type="button">{t.resendBtn}</button>
       </div>
 
     </div>
   </main>
 </Layout>
+
+<div id="page-data"
+  data-locale={locale}
+  data-submit-btn={t.submitBtn}
+  data-sending-text={t.sendingText}
+  data-email-error={t.emailError}
+  data-form-error={t.formError}
+  data-resend-btn={t.resendBtn}
+  data-resending-text={t.resendingText}
+  hidden
+></div>
 
 <style>
   .page {
@@ -261,6 +281,17 @@ import Layout from "../../../layouts/Layout.astro";
     import.meta.env.PUBLIC_SUPABASE_ANON_KEY
   );
 
+  const pageData = document.getElementById("page-data") as HTMLElement;
+  const locale = pageData.dataset.locale as 'en' | 'hr' | 'de';
+  const strings = {
+    submitBtn: pageData.dataset.submitBtn!,
+    sendingText: pageData.dataset.sendingText!,
+    emailError: pageData.dataset.emailError!,
+    formError: pageData.dataset.formError!,
+    resendBtn: pageData.dataset.resendBtn!,
+    resendingText: pageData.dataset.resendingText!,
+  };
+
   const stateForm = document.getElementById("state-form") as HTMLElement;
   const stateSent = document.getElementById("state-sent") as HTMLElement;
   const form = document.getElementById("auth-form") as HTMLFormElement;
@@ -276,7 +307,7 @@ import Layout from "../../../layouts/Layout.astro";
 
   // If already authenticated, skip straight to checkout
   supabase.auth.getSession().then(({ data: { session } }) => {
-    if (session) window.location.href = "/en/billing/checkout";
+    if (session) window.location.href = `/${locale}/billing/checkout`;
   });
 
   let lastEmail = "";
@@ -285,9 +316,7 @@ import Layout from "../../../layouts/Layout.astro";
     const { error } = await supabase.auth.signInWithOtp({
       email,
       options: {
-        // After clicking the magic link the checkout page receives the session
-        // automatically via Supabase's detectSessionInUrl (on by default).
-        emailRedirectTo: `${window.location.origin}/en/billing/checkout`,
+        emailRedirectTo: `${window.location.origin}/${locale}/billing/checkout`,
       },
     });
     return error;
@@ -303,7 +332,7 @@ import Layout from "../../../layouts/Layout.astro";
     emailInput.classList.remove("invalid");
 
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      emailError.textContent = "Please enter a valid email address.";
+      emailError.textContent = strings.emailError;
       emailError.hidden = false;
       emailInput.classList.add("invalid");
       emailInput.focus();
@@ -311,15 +340,15 @@ import Layout from "../../../layouts/Layout.astro";
     }
 
     btnSubmit.disabled = true;
-    btnSubmit.textContent = "Sending…";
+    btnSubmit.textContent = strings.sendingText;
 
     const error = await sendMagicLink(email);
 
     if (error) {
-      formError.textContent = "Something went wrong. Please try again.";
+      formError.textContent = strings.formError;
       formError.hidden = false;
       btnSubmit.disabled = false;
-      btnSubmit.textContent = "Send magic link";
+      btnSubmit.textContent = strings.submitBtn;
       return;
     }
 
@@ -333,9 +362,9 @@ import Layout from "../../../layouts/Layout.astro";
     if (!lastEmail) return;
     const btn = document.getElementById("btn-resend") as HTMLButtonElement;
     btn.disabled = true;
-    btn.textContent = "Sending…";
+    btn.textContent = strings.resendingText;
     await sendMagicLink(lastEmail);
     btn.disabled = false;
-    btn.textContent = "Resend email";
+    btn.textContent = strings.resendBtn;
   });
 </script>

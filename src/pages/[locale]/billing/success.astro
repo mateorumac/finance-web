@@ -1,14 +1,23 @@
 ---
+import { getStaticLocalePaths, assertLocale } from "../../../lib/i18n";
+import { successTranslations } from "../../../i18n/billing";
 import Layout from "../../../layouts/Layout.astro";
+
+export function getStaticPaths() {
+  return getStaticLocalePaths();
+}
+
+const locale = assertLocale(Astro.params.locale);
+const t = successTranslations[locale];
 
 const appUrl = "https://app.tryeaseful.com";
 ---
 
 <Layout
-  lang="en"
-  title="Subscription confirmed – Easeful"
-  description="Your Easeful Pro subscription is active. Welcome to Pro."
-  canonicalPath="/en/billing/success/"
+  lang={locale}
+  title={t.pageTitle}
+  description={t.pageDescription}
+  canonicalPath={`/${locale}/billing/success/`}
 >
   <main class="page">
     <div class="container">
@@ -21,17 +30,24 @@ const appUrl = "https://app.tryeaseful.com";
         </div>
       </div>
 
-      <h1 class="heading">You're all set!</h1>
-      <p class="sub" id="sub-text">Your Easeful Pro subscription is being activated.</p>
-      <p class="hint" id="hint-text">This usually takes just a few seconds.</p>
+      <h1 class="heading">{t.heading}</h1>
+      <p class="sub" id="sub-text">{t.subActivating}</p>
+      <p class="hint" id="hint-text">{t.hint}</p>
 
-      <a class="btn" href={appUrl}>Open app →</a>
+      <a class="btn" href={appUrl}>{t.openAppBtn}</a>
 
-      <p class="note">Your subscription is managed from the app.</p>
+      <p class="note">{t.note}</p>
 
     </div>
   </main>
 </Layout>
+
+<div id="page-data"
+  data-locale={locale}
+  data-interval-year={t.intervalYear}
+  data-interval-month={t.intervalMonth}
+  hidden
+></div>
 
 <style>
   .page {
@@ -156,6 +172,10 @@ const appUrl = "https://app.tryeaseful.com";
     import.meta.env.PUBLIC_SUPABASE_ANON_KEY
   );
 
+  const pageData = document.getElementById("page-data") as HTMLElement;
+  const intervalYear = pageData.dataset.intervalYear!;
+  const intervalMonth = pageData.dataset.intervalMonth!;
+
   // Poll for subscription activation (webhook may be a few seconds behind)
   async function pollForActivation(userId: string, attempts = 0): Promise<void> {
     if (attempts >= 8) return; // give up after ~16 seconds
@@ -171,8 +191,15 @@ const appUrl = "https://app.tryeaseful.com";
       const subText = document.getElementById("sub-text");
       const hintText = document.getElementById("hint-text");
       if (subText) {
-        const interval = data.billing_interval === "year" ? "yearly" : "monthly";
-        subText.textContent = `Your Easeful Pro (${interval}) subscription is active.`;
+        const interval = data.billing_interval === "year" ? intervalYear : intervalMonth;
+        // Reconstruct the activated message using the locale-specific interval word
+        const locale = pageData.dataset.locale as 'en' | 'hr' | 'de';
+        const activatedMsg: Record<string, string> = {
+          en: `Your Easeful Pro (${interval}) subscription is active.`,
+          hr: `Tvoja Easeful Pro (${interval}) pretplata je aktivna.`,
+          de: `Dein Easeful Pro (${interval}) Abonnement ist aktiv.`,
+        };
+        subText.textContent = activatedMsg[locale] ?? activatedMsg['en'];
       }
       if (hintText) hintText.hidden = true;
       return;

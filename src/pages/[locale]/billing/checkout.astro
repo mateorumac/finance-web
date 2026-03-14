@@ -1,57 +1,65 @@
 ---
+import { getStaticLocalePaths, assertLocale } from "../../../lib/i18n";
+import { checkoutTranslations } from "../../../i18n/billing";
 import Layout from "../../../layouts/Layout.astro";
 
-// Update these display values to match your Stripe prices
-const MONTHLY_DISPLAY = "$9";
-const YEARLY_DISPLAY = "$79";
-const YEARLY_SAVE_PCT = "27";
+export function getStaticPaths() {
+  return getStaticLocalePaths();
+}
+
+const locale = assertLocale(Astro.params.locale);
+const t = checkoutTranslations[locale];
+
+const MONTHLY_DISPLAY = "€7.99";
+const YEARLY_DISPLAY = "€67";
+const YEARLY_SAVE_PCT = "30";
 ---
 
 <Layout
-  lang="en"
-  title="Upgrade to Pro – Easeful"
-  description="Choose your Easeful Pro plan and get unlimited financial planning."
-  canonicalPath="/en/billing/checkout/"
+  lang={locale}
+  title={t.pageTitle}
+  description={t.pageDescription}
+  canonicalPath={`/${locale}/billing/checkout/`}
 >
   <main class="page">
 
     <!-- ── Loading ── -->
     <div id="state-loading" class="container">
       <div class="spinner" aria-hidden="true"><div class="spinnerRing"></div></div>
-      <p class="loadingText">Loading…</p>
+      <p class="loadingText">{t.loadingText}</p>
     </div>
 
     <!-- ── Plan selection ── -->
-    <div id="state-plan-select" class="container" hidden>
+    <div id="state-ready-for-checkout" class="container" hidden>
       <div class="card">
 
         <div class="planHeader">
           <span class="planBadge">Pro</span>
           <h1 class="planTitle">Easeful Pro</h1>
-          <p class="planDesc">Unlimited scenarios, all features, cancel anytime.</p>
+          <p class="planDesc">{t.planDesc}</p>
         </div>
 
-        <div class="options" role="radiogroup" aria-label="Billing cycle">
+        <div class="options" role="radiogroup" aria-label={t.billingCycleAriaLabel}>
 
           <label class="option selected" id="opt-yearly" data-cycle="yearly">
             <span class="optLeft">
-              <span class="optTitle">Yearly</span>
-              <span class="optSaveBadge">Save {YEARLY_SAVE_PCT}%</span>
+              <span class="optTitle">{t.yearlyLabel}</span>
+              <span class="optSaveBadge">{t.saveBadgePrefix} {YEARLY_SAVE_PCT}%</span>
             </span>
             <span class="optPrice">
               <span class="optAmount">{YEARLY_DISPLAY}</span>
-              <span class="optPer">/year</span>
+              <span class="optPer">{t.perYear}</span>
             </span>
             <input type="radio" name="cycle" value="yearly" checked hidden />
           </label>
 
           <label class="option" id="opt-monthly" data-cycle="monthly">
             <span class="optLeft">
-              <span class="optTitle">Monthly</span>
+              <span class="optTitle">{t.monthlyLabel}</span>
             </span>
             <span class="optPrice">
               <span class="optAmount">{MONTHLY_DISPLAY}</span>
-              <span class="optPer">/month</span>
+              <span class="optPer">{t.perMonth}</span>
             </span>
             <input type="radio" name="cycle" value="monthly" hidden />
           </label>
@@ -59,34 +67,34 @@ const YEARLY_SAVE_PCT = "27";
         </div>
 
         <button id="btn-continue" class="btnPrimary" type="button">
-          Continue to payment →
+          {t.continueBtn}
         </button>
 
         <p class="trust">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          Secured by Stripe · Cancel anytime
+          {t.trustText}
         </p>
 
       </div>
     </div>
 
     <!-- ── Already subscribed ── -->
-    <div id="state-already-active" class="container" hidden>
+    <div id="state-already-subscribed" class="container" hidden>
       <div class="iconCircle activeIcon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="22" height="22">
           <polyline points="20 6 9 17 4 12" />
         </svg>
       </div>
-      <h1 class="heading">You're already on Pro</h1>
-      <p class="sub">Your Easeful Pro subscription is active.</p>
-      <a class="btnPrimary" href="/en/billing/manage">Manage subscription →</a>
-      <a class="btnGhost" href="https://app.tryeaseful.com">Open app</a>
+      <h1 class="heading">{t.alreadyActiveHeading}</h1>
+      <p class="sub">{t.alreadyActiveSub}</p>
+      <a class="btnPrimary" id="link-manage">{t.manageSubBtn}</a>
+      <a class="btnGhost" href="https://app.tryeaseful.com">{t.openAppBtn}</a>
     </div>
 
-    <!-- ── Processing ── -->
-    <div id="state-processing" class="container" hidden>
+    <!-- ── Redirecting to Stripe ── -->
+    <div id="state-redirecting-to-stripe" class="container" hidden>
       <div class="spinner" aria-hidden="true"><div class="spinnerRing"></div></div>
-      <p class="loadingText">Redirecting to secure payment…</p>
+      <p class="loadingText">{t.processingText}</p>
     </div>
 
     <!-- ── Error ── -->
@@ -98,16 +106,25 @@ const YEARLY_SAVE_PCT = "27";
           <line x1="12" y1="16" x2="12.01" y2="16"/>
         </svg>
       </div>
-      <h1 class="heading">Something went wrong</h1>
-      <p id="error-message" class="sub">Please try again or contact support.</p>
-      <button id="btn-retry" class="btnPrimary" type="button">Try again</button>
-      <a class="btnGhost" href="/en/pricing">Back to pricing</a>
+      <h1 class="heading">{t.errorHeading}</h1>
+      <p id="error-message" class="sub">{t.errorDefault}</p>
+      <button id="btn-retry" class="btnPrimary" type="button">{t.retryBtn}</button>
+      <a class="btnGhost" id="link-pricing">{t.backToPricingBtn}</a>
     </div>
 
   </main>
 </Layout>
 
+<div id="page-data"
+  data-locale={locale}
+  data-error-default={t.errorDefault}
+  hidden
+></div>
+
 <style>
+  /* Ensure [hidden] always wins over display declarations */
+  [hidden] { display: none !important; }
+
   .page {
     min-height: 100vh;
     display: flex;
@@ -387,28 +404,39 @@ const YEARLY_SAVE_PCT = "27";
   import { createClient } from "@supabase/supabase-js";
 
   const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
-  const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
-
-  const supabase = createClient(supabaseUrl, supabaseAnonKey);
+  const supabase = createClient(supabaseUrl, import.meta.env.PUBLIC_SUPABASE_ANON_KEY);
   const fnUrl = `${supabaseUrl}/functions/v1/stripe-checkout`;
 
-  // ── State helpers ────────────────────────────────────────────────────────────
-  type StateName = "loading" | "planSelect" | "alreadyActive" | "processing" | "error";
+  const pageData = document.getElementById("page-data") as HTMLElement;
+  const locale = pageData.dataset.locale as 'en' | 'hr' | 'de';
+  const errorDefault = pageData.dataset.errorDefault!;
 
-  const states: Record<StateName, HTMLElement | null> = {
-    loading: document.getElementById("state-loading"),
-    planSelect: document.getElementById("state-plan-select"),
-    alreadyActive: document.getElementById("state-already-active"),
-    processing: document.getElementById("state-processing"),
-    error: document.getElementById("state-error"),
+  // ── Single-source view state ──────────────────────────────────────────────────
+  type ViewState =
+    | "loading"
+    | "ready_for_checkout"
+    | "already_subscribed"
+    | "redirecting_to_stripe"
+    | "error";
+
+  const stateEls: Record<ViewState, HTMLElement | null> = {
+    loading:               document.getElementById("state-loading"),
+    ready_for_checkout:    document.getElementById("state-ready-for-checkout"),
+    already_subscribed:    document.getElementById("state-already-subscribed"),
+    redirecting_to_stripe: document.getElementById("state-redirecting-to-stripe"),
+    error:                 document.getElementById("state-error"),
   };
 
-  function show(name: StateName) {
-    Object.values(states).forEach((el) => el?.setAttribute("hidden", ""));
-    states[name]?.removeAttribute("hidden");
+  function show(next: ViewState) {
+    for (const el of Object.values(stateEls)) el?.setAttribute("hidden", "");
+    stateEls[next]?.removeAttribute("hidden");
   }
 
-  // ── Cycle selection ──────────────────────────────────────────────────────────
+  // Set locale-aware hrefs (can't use Astro template literals inside <a> driven by script)
+  (document.getElementById("link-manage") as HTMLAnchorElement | null)!.href = `/${locale}/billing/manage`;
+  (document.getElementById("link-pricing") as HTMLAnchorElement | null)!.href = `/${locale}/pricing`;
+
+  // ── Cycle selection ───────────────────────────────────────────────────────────
   let selectedCycle = "yearly";
 
   document.querySelectorAll<HTMLElement>(".option").forEach((el) => {
@@ -419,18 +447,16 @@ const YEARLY_SAVE_PCT = "27";
     });
   });
 
-  // ── Init: resolve session, guard, check subscription ────────────────────────
+  // ── Init: resolve session → subscription → single transition ─────────────────
   async function init() {
     show("loading");
 
-    // getSession() handles magic-link hash fragments automatically (detectSessionInUrl)
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) {
-      window.location.href = "/en/billing/auth";
+      window.location.href = `/${locale}/billing/auth`;
       return;
     }
 
-    // Check existing active subscription
     const { data: sub } = await supabase
       .from("subscriptions")
       .select("status")
@@ -438,21 +464,16 @@ const YEARLY_SAVE_PCT = "27";
       .in("status", ["active", "trialing"])
       .maybeSingle();
 
-    if (sub) {
-      show("alreadyActive");
-      return;
-    }
-
-    show("planSelect");
+    show(sub ? "already_subscribed" : "ready_for_checkout");
   }
 
-  // ── Continue to payment ──────────────────────────────────────────────────────
+  // ── Continue to payment ───────────────────────────────────────────────────────
   document.getElementById("btn-continue")?.addEventListener("click", async () => {
-    show("processing");
+    show("redirecting_to_stripe");
 
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) {
-      window.location.href = "/en/billing/auth";
+      window.location.href = `/${locale}/billing/auth`;
       return;
     }
 
@@ -463,19 +484,19 @@ const YEARLY_SAVE_PCT = "27";
           "Content-Type": "application/json",
           Authorization: `Bearer ${session.access_token}`,
         },
-        body: JSON.stringify({ cycle: selectedCycle, lang: "en" }),
+        body: JSON.stringify({ cycle: selectedCycle, lang: locale }),
       });
 
       const data = await res.json();
 
       if (res.status === 409) {
-        window.location.href = data.redirectTo ?? "/en/billing/manage";
+        window.location.href = data.redirectTo ?? `/${locale}/billing/manage`;
         return;
       }
 
       if (!res.ok || !data.url) {
         const errEl = document.getElementById("error-message");
-        if (errEl) errEl.textContent = data.error ?? "Something went wrong. Please try again.";
+        if (errEl) errEl.textContent = data.error ?? errorDefault;
         show("error");
         return;
       }
@@ -486,9 +507,9 @@ const YEARLY_SAVE_PCT = "27";
     }
   });
 
-  // ── Retry from error state ───────────────────────────────────────────────────
+  // ── Retry: return to plan selection ──────────────────────────────────────────
   document.getElementById("btn-retry")?.addEventListener("click", () => {
-    show("planSelect");
+    show("ready_for_checkout");
   });
 
   init();

@@ -1,23 +1,32 @@
 ---
+import { getStaticLocalePaths, assertLocale } from "../../../lib/i18n";
+import { manageTranslations } from "../../../i18n/billing";
 import Layout from "../../../layouts/Layout.astro";
+
+export function getStaticPaths() {
+  return getStaticLocalePaths();
+}
+
+const locale = assertLocale(Astro.params.locale);
+const t = manageTranslations[locale];
 ---
 
 <Layout
-  lang="en"
-  title="Manage subscription – Easeful"
-  description="Manage your Easeful Pro subscription."
-  canonicalPath="/en/billing/manage/"
+  lang={locale}
+  title={t.pageTitle}
+  description={t.pageDescription}
+  canonicalPath={`/${locale}/billing/manage/`}
 >
   <main class="page">
 
     <!-- ── Loading / redirecting ── -->
     <div id="state-loading" class="container">
       <div class="spinner" aria-hidden="true"><div class="spinnerRing"></div></div>
-      <p class="loadingText">Opening subscription management…</p>
+      <p class="loadingText">{t.loadingText}</p>
     </div>
 
-    <!-- ── No subscription fallback ── -->
-    <div id="state-no-sub" class="container" hidden>
+    <!-- ── No subscription ── -->
+    <div id="state-no-active-subscription" class="container" hidden>
       <div class="iconCircle" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
           <circle cx="12" cy="12" r="10"/>
@@ -25,10 +34,10 @@ import Layout from "../../../layouts/Layout.astro";
           <line x1="12" y1="16" x2="12.01" y2="16"/>
         </svg>
       </div>
-      <h1 class="heading">No active subscription</h1>
-      <p class="sub">You don't have a Pro subscription yet.</p>
-      <a class="btnPrimary" href="/en/billing/checkout">Upgrade to Pro</a>
-      <a class="btnGhost" href="/en/pricing">See pricing</a>
+      <h1 class="heading">{t.noSubHeading}</h1>
+      <p class="sub">{t.noSubSub}</p>
+      <a class="btnPrimary" id="link-checkout">{t.upgradeBtn}</a>
+      <a class="btnGhost" id="link-pricing">{t.seePricingBtn}</a>
     </div>
 
     <!-- ── Error ── -->
@@ -40,16 +49,21 @@ import Layout from "../../../layouts/Layout.astro";
           <line x1="12" y1="16" x2="12.01" y2="16"/>
         </svg>
       </div>
-      <h1 class="heading">Something went wrong</h1>
-      <p class="sub">Unable to open the billing portal. Please try again.</p>
-      <button id="btn-retry" class="btnPrimary" type="button">Try again</button>
-      <a class="btnGhost" href="/en/pricing">Back to pricing</a>
+      <h1 class="heading">{t.errorHeading}</h1>
+      <p class="sub">{t.errorSub}</p>
+      <button id="btn-retry" class="btnPrimary" type="button">{t.retryBtn}</button>
+      <a class="btnGhost" id="link-pricing-err">{t.backToPricingBtn}</a>
     </div>
 
   </main>
 </Layout>
 
+<div id="page-data" data-locale={locale} hidden></div>
+
 <style>
+  /* Ensure [hidden] always wins over display declarations */
+  [hidden] { display: none !important; }
+
   .page {
     min-height: 100vh;
     display: flex;
@@ -188,32 +202,39 @@ import Layout from "../../../layouts/Layout.astro";
 <script>
   import { createClient } from "@supabase/supabase-js";
 
-  const supabase = createClient(
-    import.meta.env.PUBLIC_SUPABASE_URL,
-    import.meta.env.PUBLIC_SUPABASE_ANON_KEY
-  );
+  const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
+  const supabase = createClient(supabaseUrl, import.meta.env.PUBLIC_SUPABASE_ANON_KEY);
+  const fnUrl = `${supabaseUrl}/functions/v1/stripe-portal`;
 
-  const fnUrl = `${import.meta.env.PUBLIC_SUPABASE_URL}/functions/v1/stripe-portal`;
+  const pageData = document.getElementById("page-data") as HTMLElement;
+  const locale = pageData.dataset.locale as 'en' | 'hr' | 'de';
 
-  type StateName = "loading" | "noSub" | "error";
+  // ── Single-source view state ──────────────────────────────────────────────────
+  type ViewState = "loading" | "no_active_subscription" | "error";
 
-  const states: Record<StateName, HTMLElement | null> = {
-    loading: document.getElementById("state-loading"),
-    noSub: document.getElementById("state-no-sub"),
-    error: document.getElementById("state-error"),
+  const stateEls: Record<ViewState, HTMLElement | null> = {
+    loading:                document.getElementById("state-loading"),
+    no_active_subscription: document.getElementById("state-no-active-subscription"),
+    error:                  document.getElementById("state-error"),
   };
 
-  function show(name: StateName) {
-    Object.values(states).forEach((el) => el?.setAttribute("hidden", ""));
-    states[name]?.removeAttribute("hidden");
+  function show(next: ViewState) {
+    for (const el of Object.values(stateEls)) el?.setAttribute("hidden", "");
+    stateEls[next]?.removeAttribute("hidden");
   }
 
+  // Set locale-aware hrefs
+  (document.getElementById("link-checkout") as HTMLAnchorElement).href = `/${locale}/billing/checkout`;
+  (document.getElementById("link-pricing") as HTMLAnchorElement).href = `/${locale}/pricing`;
+  (document.getElementById("link-pricing-err") as HTMLAnchorElement).href = `/${locale}/pricing`;
+
+  // ── Open portal: session → portal request → redirect ─────────────────────────
   async function openPortal() {
     show("loading");
 
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) {
-      window.location.href = "/en/billing/auth";
+      window.location.href = `/${locale}/billing/auth`;
       return;
     }
 
@@ -224,15 +245,15 @@ import Layout from "../../../layouts/Layout.astro";
           "Content-Type": "application/json",
           Authorization: `Bearer ${session.access_token}`,
         },
-        body: JSON.stringify({ lang: "en" }),
+        body: JSON.stringify({ lang: locale }),
       });
 
-      const data = await res.json();
-
       if (res.status === 404) {
-        show("noSub");
+        show("no_active_subscription");
         return;
       }
+
+      const data = await res.json();
 
       if (!res.ok || !data.url) {
         show("error");
