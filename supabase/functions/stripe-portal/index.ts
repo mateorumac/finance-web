@@ -21,15 +21,16 @@ Deno.serve(async (req: Request) => {
 
   const authHeader = req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer ")) return json({ error: "Unauthorized" }, 401);
-  const jwt = authHeader.replace("Bearer ", "");
 
-  const supabase = createClient(
-    Deno.env.get("SB_URL") ?? "",
-    Deno.env.get("SB_SERVICE_ROLE_KEY") ?? ""
-  );
+  const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
+  const userClient = createClient(supabaseUrl, Deno.env.get("SUPABASE_ANON_KEY") ?? "", {
+    global: { headers: { Authorization: authHeader } },
+  });
 
-  const { data: { user }, error: authError } = await supabase.auth.getUser(jwt);
+  const { data: { user }, error: authError } = await userClient.auth.getUser();
   if (authError || !user) return json({ error: "Unauthorized" }, 401);
+
+  const supabase = createClient(supabaseUrl, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "");
 
   // Resolve Stripe customer from the subscriptions table
   const { data: sub } = await supabase

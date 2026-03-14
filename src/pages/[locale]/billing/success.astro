@@ -165,12 +165,7 @@ const appUrl = "https://app.tryeaseful.com";
 </style>
 
 <script>
-  import { createClient } from "@supabase/supabase-js";
-
-  const supabase = createClient(
-    import.meta.env.PUBLIC_SUPABASE_URL,
-    import.meta.env.PUBLIC_SUPABASE_ANON_KEY
-  );
+  import { supabase } from "../../../lib/supabase";
 
   const pageData = document.getElementById("page-data") as HTMLElement;
   const intervalYear = pageData.dataset.intervalYear!;

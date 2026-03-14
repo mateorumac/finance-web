@@ -401,11 +401,8 @@ const YEARLY_SAVE_PCT = "30";
 </style>
 
 <script>
-  import { createClient } from "@supabase/supabase-js";
-
-  const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
-  const supabase = createClient(supabaseUrl, import.meta.env.PUBLIC_SUPABASE_ANON_KEY);
-  const fnUrl = `${supabaseUrl}/functions/v1/stripe-checkout`;
+  import { FunctionsHttpError } from "@supabase/supabase-js";
+  import { supabase } from "../../../lib/supabase";
 
   const pageData = document.getElementById("page-data") as HTMLElement;
   const locale = pageData.dataset.locale as 'en' | 'hr' | 'de';
@@ -478,25 +475,24 @@ const YEARLY_SAVE_PCT = "30";
     }
 
     try {
-      const res = await fetch(fnUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${session.access_token}`,
-        },
-        body: JSON.stringify({ cycle: selectedCycle, lang: locale }),
+      const { data, error } = await supabase.functions.invoke("stripe-checkout", {
+        body: { cycle: selectedCycle, lang: locale },
       });
 
-      const data = await res.json();
-
-      if (res.status === 409) {
-        window.location.href = data.redirectTo ?? `/${locale}/billing/manage`;
+      if (error instanceof FunctionsHttpError) {
+        if (error.context.status === 409) {
+          const body = await error.context.json().catch(() => ({}));
+          window.location.href = body.redirectTo ?? `/${locale}/billing/manage`;
+          return;
+        }
+        const body = await error.context.json().catch(() => ({}));
+        const errEl = document.getElementById("error-message");
+        if (errEl) errEl.textContent = body.error ?? errorDefault;
+        show("error");
         return;
       }
 
-      if (!res.ok || !data.url) {
-        const errEl = document.getElementById("error-message");
-        if (errEl) errEl.textContent = data.error ?? errorDefault;
+      if (error || !data?.url) {
         show("error");
         return;
       }
