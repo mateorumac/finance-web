@@ -476,7 +476,7 @@ const YEARLY_SAVE_PCT = "30";
 
     try {
       const { data, error } = await supabase.functions.invoke("stripe-checkout", {
-        body: { cycle: selectedCycle, lang: locale },
+        body: { cycle: selectedCycle, lang: locale, origin: window.location.origin },
       });
 
       if (error instanceof FunctionsHttpError) {

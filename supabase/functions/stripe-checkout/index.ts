@@ -40,6 +40,9 @@ Deno.serve(async (req: Request) => {
   const cycle = body.cycle as string;
   const lang = (["en", "hr", "de"] as const).includes(body.lang) ? body.lang as "en" | "hr" | "de" : "en";
 
+  const allowedOrigins = ["http://localhost:4321", "https://tryeaseful.com"];
+  const baseUrl = allowedOrigins.includes(body.origin) ? body.origin as string : "https://tryeaseful.com";
+
   if (!cycle || !["monthly", "yearly"].includes(cycle)) {
     return json({ error: "cycle must be 'monthly' or 'yearly'" }, 400);
   }
@@ -85,8 +88,6 @@ Deno.serve(async (req: Request) => {
     });
     customerId = customer.id;
   }
-
-  const baseUrl = "https://tryeaseful.com";
 
   const session = await stripe.checkout.sessions.create({
     mode: "subscription",
