@@ -1,5 +1,6 @@
 ---
 type Props = {
+  lang?: "en" | "hr" | "de";
   pill1?: string;
   pill2?: string;
   pill3?: string;
@@ -13,6 +14,7 @@ type Props = {
 };
 
 const {
+  lang = "en",
   pill1 = "No bank connections",
   pill2 = "No personal documents",
   pill3 = "No ID photos",
@@ -79,9 +81,9 @@ const {
     <div class="siteFooterBottom">
       <p class="siteFooterCopy">&#169; 2026 {copyright}</p>
       <nav class="siteFooterLegal" aria-label="Legal">
-        <a href="/privacy/">Privacy Policy</a>
+        <a href={`/${lang}/privacy/`}>Privacy Policy</a>
         <span class="siteFooterLegalDot" aria-hidden="true">·</span>
-        <a href="/terms/">Terms of Service</a>
+        <a href={`/${lang}/terms/`}>Terms of Service</a>
       </nav>
     </div>
   </div>

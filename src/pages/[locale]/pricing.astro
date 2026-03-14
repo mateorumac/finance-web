@@ -47,8 +47,7 @@ const appUrl = "https://app.tryeaseful.com";
     <!-- ── Pricing cards ── -->
     <div class="cardsSection">
       <div class="cardsSectionGlow" aria-hidden="true"></div>
-      {locale === 'en' && <PricingCards />}
-      {locale !== 'en' && <div set:html={t.pricingCardsHtml} />}
+      <PricingCards lang={locale} />
     </div>
 
     <!-- ── Why people upgrade ── -->
@@ -255,6 +254,7 @@ const appUrl = "https://app.tryeaseful.com";
     </section>
 
     <SiteFooter
+      lang={locale}
       footerCtaTitle={t.footerCtaTitle}
       footerCtaText={t.footerCtaText}
       ctaLabel={t.footerCtaLabel}
@@ -823,7 +823,7 @@ const appUrl = "https://app.tryeaseful.com";
     transition: box-shadow 180ms ease, transform 180ms ease;
   }
 
-  .tIconWrap svg {
+  .tIconWrap :global(svg) {
     width: 19px;
     height: 19px;
     display: block;
@@ -1185,7 +1185,7 @@ const appUrl = "https://app.tryeaseful.com";
     .trustBanner { margin-bottom: 64px; }
     .tItem { padding: 0 28px; gap: 10px; }
     .tIconWrap { width: 32px; height: 32px; flex-shrink: 0; }
-    .tIconWrap svg { width: 16px; height: 16px; }
+    .tIconWrap :global(svg) { width: 16px; height: 16px; }
     .tTitle { font-size: 0.8125rem; }
     .tCaption { font-size: 0.6875rem; }
 
