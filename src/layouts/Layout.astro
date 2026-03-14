@@ -6,6 +6,8 @@ type Props = {
   title?: string;
   description?: string;
   canonicalPath?: string;
+  noindex?: boolean;
+  showFaqSchema?: boolean;
 };
 
 const {
@@ -13,15 +15,24 @@ const {
   title = "Easeful | Financial clarity for life decisions",
   description = "Understand your financial runway, cash flow and risk to make better life decisions.",
   canonicalPath,
+  noindex = false,
+  showFaqSchema = false,
 } = Astro.props;
 
 const site = Astro.site;
 const canonicalUrl =
   site && canonicalPath ? new URL(canonicalPath, site).toString() : null;
 
-const altEn = site ? new URL("/en/", site).toString() : "/en/";
-const altHr = site ? new URL("/hr/", site).toString() : "/hr/";
-const altDe = site ? new URL("/de/", site).toString() : "/de/";
+// Derive per-locale alternates from the actual page path so hreflang
+// points to the correct locale equivalent, not always the home page.
+const pathAfterLocale = canonicalPath
+  ? canonicalPath.replace(/^\/(en|hr|de)/, "") || "/"
+  : "/";
+const altEn = site ? new URL(`/en${pathAfterLocale}`, site).toString() : `/en${pathAfterLocale}`;
+const altHr = site ? new URL(`/hr${pathAfterLocale}`, site).toString() : `/hr${pathAfterLocale}`;
+const altDe = site ? new URL(`/de${pathAfterLocale}`, site).toString() : `/de${pathAfterLocale}`;
+
+const ogLocale = lang === "hr" ? "hr_HR" : lang === "de" ? "de_DE" : "en_US";
 
 const ogImage = site
   ? new URL("/og-image.png", site).toString()
@@ -136,6 +147,7 @@ const faqJsonLd = {
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <meta name="theme-color" content="#0f0f14" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -157,6 +169,7 @@ const faqJsonLd = {
     <meta property="og:description" content={description} />
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={ogLocale} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -166,7 +179,8 @@ const faqJsonLd = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)}></script>
+    {showFaqSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)}></script>}
+    <slot name="head-extra" />
 
     <!-- Premium cross-page hash navigation: jump instantly to position, then fade in -->
     <script is:inline>

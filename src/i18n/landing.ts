@@ -143,7 +143,7 @@ export const landingTranslations: Record<Locale, LandingT> = {
 export const landingMeta: Record<Locale, LandingMeta> = {
   en: {
     title:
-      "Can I Quit My Job or Move Cities? Financial Runway Calculator - Easeful",
+      "Can I Afford to Quit My Job? Financial Runway Calculator – Easeful",
     description:
       "Easeful helps you understand your financial runway, cash flow and risk before major life decisions like quitting a job, moving cities or starting a side business.",
   },
@@ -155,8 +155,8 @@ export const landingMeta: Record<Locale, LandingMeta> = {
   },
   de: {
     title:
-      "Kann ich meinen Job kuendigen oder umziehen? Finanzielle Klarheit fuer Lebensentscheidungen - Easeful",
+      "Kann ich mir kündigen leisten? Finanzieller Runway-Rechner – Easeful",
     description:
-      "Easeful hilft dir, finanziellen Runway, Cashflow und Risiko vor grossen Lebensentscheidungen wie Kuendigung, Umzug oder dem Start eines Nebenbusiness zu verstehen.",
+      "Easeful hilft dir, finanziellen Runway, Cashflow und Risiko vor großen Lebensentscheidungen wie Kündigung, Umzug oder dem Start eines Nebenbusiness zu verstehen.",
   },
 };

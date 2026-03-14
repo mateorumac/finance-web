@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /en/billing/
+Disallow: /hr/billing/
+Disallow: /de/billing/
 
 Sitemap: https://tryeaseful.com/sitemap-index.xml

@@ -80,7 +80,7 @@ const UPGRADE_SVG_PDF = `<svg viewBox="0 0 24 24" fill="none" focusable="false">
 
 export const pricingTranslations: Record<Locale, PricingTranslation> = {
   en: {
-    title: "Pricing - Easeful",
+    title: "Financial Runway Calculator Pricing – Free & Pro Plans – Easeful",
     description:
       "Simple, transparent pricing. Start free and upgrade to Pro for unlimited financial planning scenarios, PDF export, and side-by-side comparison.",
 
@@ -210,7 +210,7 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
   },
 
   hr: {
-    title: "Cijene - Easeful",
+    title: "Cijene kalkulatora financijske slobode – Besplatno i Pro – Easeful",
     description:
       "Jednostavne, transparentne cijene. Počni besplatno i nadogradi na Pro za neograničene scenarije financijskog planiranja, PDF izvoz i usporedbu jednim pogledom.",
 
@@ -483,7 +483,7 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
   },
 
   de: {
-    title: "Preise - Easeful",
+    title: "Preise – Finanzieller Runway-Rechner – Kostenlos & Pro – Easeful",
     description:
       "Einfache, transparente Preise. Starte kostenlos und upgrade auf Pro für unbegrenzte Finanzplanungs-Szenarien, PDF-Export und Nebeneinander-Vergleich.",
 

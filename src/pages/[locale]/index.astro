@@ -11,8 +11,46 @@ export function getStaticPaths() {
 const locale = assertLocale(Astro.params.locale);
 const t = landingTranslations[locale];
 const meta = landingMeta[locale];
+
+const appDesc = {
+  en: "Financial runway calculator for life decisions — understand if you can afford to quit your job, move cities, or start a side business.",
+  hr: "Kalkulator financijske slobode za životne odluke — saznaj možeš li si priuštiti otkaz, selidbu ili pokretanje dodatnog posla.",
+  de: "Finanzieller Runway-Rechner für Lebensentscheidungen — verstehe, ob du dir kündigen, umziehen oder ein Nebenbusiness leisten kannst.",
+};
+
+const proOfferLabel = {
+  en: "Unlimited scenarios, side-by-side comparison, PDF export",
+  hr: "Neograničeni scenariji, usporedba, PDF izvoz",
+  de: "Unbegrenzte Szenarien, Vergleich, PDF-Export",
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Easeful",
+  url: "https://tryeaseful.com/",
+  inLanguage: [locale],
+};
+
+const softwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Easeful",
+  applicationCategory: "FinanceApplication",
+  operatingSystem: "Web Browser",
+  url: "https://app.tryeaseful.com",
+  offers: [
+    { "@type": "Offer", name: "Free", price: "0", priceCurrency: "EUR" },
+    { "@type": "Offer", name: "Pro", price: "7.99", priceCurrency: "EUR", description: proOfferLabel[locale] },
+  ],
+  description: appDesc[locale],
+};
 ---
 
-<Layout lang={locale} title={meta.title} description={meta.description} canonicalPath={`/${locale}/`}>
+<Layout lang={locale} title={meta.title} description={meta.description} canonicalPath={`/${locale}/`} showFaqSchema={true}>
+  <Fragment slot="head-extra">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema)}></script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(softwareSchema)}></script>
+  </Fragment>
   <Landing lang={locale} t={t} />
 </Layout>
