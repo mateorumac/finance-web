@@ -1,6 +1,7 @@
 ---
 import { getStaticLocalePaths, assertLocale } from "../../lib/i18n";
 import { pricingTranslations } from "../../i18n/pricing";
+import { landingTranslations } from "../../i18n/landing";
 import Layout from "../../layouts/Layout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
@@ -88,7 +89,7 @@ const faqSchema = {
     <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
   </Fragment>
-  <SiteHeader lang={locale} activePage="pricing" showLangSwitcher />
+  <SiteHeader lang={locale} activePage="pricing" showLangSwitcher t={{ headerCta: landingTranslations[locale].headerCta }} />
 
   <main class="page">
 
