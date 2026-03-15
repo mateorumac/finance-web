@@ -1,6 +1,6 @@
 ---
-type Props = { lang?: "en" | "hr" | "de" };
-const { lang = "en" } = Astro.props;
+type Props = { lang?: "en" | "hr" | "de"; padded?: boolean };
+const { lang = "en", padded = false } = Astro.props;
 const appUrl = "https://app.tryeaseful.com";
 
 const pc = {
@@ -72,7 +72,7 @@ const pc = {
 const s = pc[lang];
 ---
 
-<section class="cards" aria-label="Pricing plans" data-pricing-cards data-billing="annual">
+<section class:list={["cards", { "cards--padded": padded }]} aria-label="Pricing plans" data-pricing-cards data-billing="annual">
 
   <!-- Billing toggle -->
   <div class="billingToggleWrap reveal" style="--d: 0ms;">
@@ -604,6 +604,13 @@ const s = pc[lang];
 
     .cards {
       padding-bottom: 56px;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .cards--padded {
+      padding-left: 20px;
+      padding-right: 20px;
     }
 
     /* Wrap the Save pill to its own line so price + /year stay together */
@@ -627,8 +634,13 @@ const s = pc[lang];
 
   @media (max-width: 400px) {
     .cards {
-      padding-left: 12px;
-      padding-right: 12px;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .cards--padded {
+      padding-left: 16px;
+      padding-right: 16px;
     }
 
     .cardsGrid {

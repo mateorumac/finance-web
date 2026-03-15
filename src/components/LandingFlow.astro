@@ -746,15 +746,6 @@ const copy = copies[lang] || copies.en;
       margin: 0 auto;
     }
 
-    /* HIW step panels — add card styling when stacked */
-    .hiwPanel {
-      background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%),
-        rgba(22, 23, 35, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 18px;
-      padding: 24px 20px;
-    }
   }
 
   @media (max-width: 768px) {
@@ -789,9 +780,12 @@ const copy = copies[lang] || copies.en;
       margin: 0 auto;
     }
 
-    /* Shrink LandingFlow phone further at 600px */
+    /* Shrink LandingFlow phone further at 600px, pull in the baked-in image whitespace */
     .landingFlow .landingFlowMockupWrap {
       max-width: 230px;
+      max-height: 520px;
+      margin-top: -2.5rem;
+      margin-bottom: -2rem;
     }
 
     /* Chapter 2 — outcome cards: center icon + text */
@@ -1121,16 +1115,209 @@ const copy = copies[lang] || copies.en;
   }
 
   @media (max-width: 900px) {
-    .hiwSticky { padding: 40px 0 60px; }
+    /* ── HIW: mobile sticky layout ── */
+    .hiwSticky {
+      min-height: 100svh;
+      padding: 64px 0 20px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+    }
 
-    /* HIW phone: match LandingFlow phone size */
-    .hiwPhoneFrame { max-width: 260px; }
+    /* Grid with named areas: intro → phone → steps */
+    .hiwGrid {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas: "intro" "phone" "steps";
+      gap: 28px 0;
+      flex: 1;
+      width: 100%;
+    }
+
+    .hiwPhoneCol {
+      grid-area: phone;
+      justify-self: center;
+      padding: 0;
+      gap: 8px;
+    }
+
+    .hiwPhoneFrame { max-width: 230px; max-height: 520px; }
+
+    .hiwGrid { gap: 40px 0; }
+
+    /* Flatten content col so panels become direct grid children */
+    .hiwContentCol { display: contents; }
+
+    /* Panel 0: intro — always visible, no card */
+    .hiwPanel[data-hiw-panel="0"] {
+      grid-area: intro;
+      opacity: 1 !important;
+      pointer-events: auto;
+      animation: none !important;
+      transform: none !important;
+      filter: none !important;
+      background: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+
+    /* Panels 1–3: stacked in steps area, only active visible — match landingFlowOutcomeCard */
+    .hiwPanel[data-hiw-panel="1"],
+    .hiwPanel[data-hiw-panel="2"],
+    .hiwPanel[data-hiw-panel="3"] {
+      grid-area: steps;
+      opacity: 0 !important;
+      pointer-events: none;
+      animation: none !important;
+      transform: none !important;
+      filter: none !important;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%),
+        rgba(22, 23, 35, 0.6);
+      border: 1px solid transparent;
+      border-radius: 18px;
+      padding: 20px 18px 18px;
+    }
+
+    .hiwPanel[data-hiw-panel="1"].isActive,
+    .hiwPanel[data-hiw-panel="2"].isActive,
+    .hiwPanel[data-hiw-panel="3"].isActive {
+      border-color: rgba(139, 124, 247, 0.22);
+    }
+
+    .hiwPanel[data-hiw-panel="1"].isActive,
+    .hiwPanel[data-hiw-panel="2"].isActive,
+    .hiwPanel[data-hiw-panel="3"].isActive {
+      opacity: 1 !important;
+      pointer-events: auto;
+    }
+
+    .hiwDots, .hiwDot { display: none; }
   }
 
   @media (max-width: 600px) {
-    .hiwPhoneFrame { max-width: 230px; }
-    .hiwPanelTitle { text-align: center; }
-    .hiwPanelIntro { text-align: center; }
+    /* ── HIW: flat linear layout — no scroll-lock ── */
+    .hiwSticky {
+      min-height: auto;
+      padding: 60px 0 40px;
+      display: block;
+    }
+
+    .hiwGrid {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "intro"
+        "screen0"
+        "step1"
+        "screen1"
+        "step2"
+        "screen2"
+        "step3";
+      gap: 32px 0;
+    }
+
+    /* Flatten wrappers — children participate directly in hiwGrid layout */
+    .hiwPhoneCol { display: contents; }
+    .hiwContentCol { display: contents; }
+    .hiwPhoneFrame { display: contents; }
+    .hiwDots { display: none; }
+
+    /* Place each screen in its named area */
+    .hiwScreen[data-hiw-screen="0"] { grid-area: screen0; }
+    .hiwScreen[data-hiw-screen="1"] { grid-area: screen1; }
+    .hiwScreen[data-hiw-screen="2"] { grid-area: screen2; }
+
+    /* Reset screens from absolute phone-frame stack to normal static flow */
+    .hiwScreen,
+    .hiwScreen:not(:first-child) {
+      position: static !important;
+      width: 100%;
+      max-width: 230px;
+      height: auto;
+      max-height: 520px;
+      object-fit: contain;
+      object-position: top;
+      margin: 16px auto;
+      display: block;
+      opacity: 1 !important;
+      animation: none !important;
+      transform: none !important;
+      filter: none !important;
+    }
+
+    /* Extra breathing room between step text and the next mockup */
+    .hiwScreen[data-hiw-screen="1"],
+    .hiwScreen[data-hiw-screen="2"] { margin-top: 28px; }
+
+    /* Override the JS isReady state that hides all screens */
+    .hiwPhoneFrame.isReady .hiwScreen,
+    .hiwPhoneFrame.isReady .hiwScreen.isActive,
+    .hiwPhoneFrame.isReady .hiwScreen.isExiting {
+      opacity: 1 !important;
+      animation: none !important;
+      transform: none !important;
+      position: static !important;
+    }
+
+    /* Intro panel (panel 0) — no card, centered text */
+    .hiwPanel[data-hiw-panel="0"] {
+      grid-area: intro;
+      opacity: 1 !important;
+      animation: none !important;
+      transform: none !important;
+      filter: none !important;
+      pointer-events: auto;
+      background: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .hiwPanel[data-hiw-panel="0"] .hiwPanelTitle,
+    .hiwPanel[data-hiw-panel="0"] .hiwPanelIntro { text-align: center; }
+
+    /* Step panels — assign to named areas, all visible, no card styling */
+    .hiwPanel[data-hiw-panel="1"] { grid-area: step1; }
+    .hiwPanel[data-hiw-panel="2"] { grid-area: step2; }
+    .hiwPanel[data-hiw-panel="3"] { grid-area: step3; }
+
+    .hiwPanel[data-hiw-panel="1"],
+    .hiwPanel[data-hiw-panel="2"],
+    .hiwPanel[data-hiw-panel="3"] {
+      opacity: 1 !important;
+      animation: none !important;
+      transform: none !important;
+      filter: none !important;
+      pointer-events: auto;
+      background: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+    }
+
+    .hiwStepTitle { font-size: clamp(22px, 5vw, 32px); }
+  }
+
+  @media (max-width: 400px) {
+    .landingFlow .landingFlowMockupWrap {
+      max-width: 200px;
+      max-height: 500px;
+      margin-top: -6rem;
+      margin-bottom: -3rem;
+    }
+
+    .hiwSticky { padding-top: 56px; padding-bottom: 12px; }
+    .hiwStepTitle { font-size: clamp(20px, 5vw, 28px); }
+    .hiwGrid { gap: 24px 0; }
+    .hiwScreen,
+    .hiwScreen:not(:first-child) { width: 100%; max-width: 200px; margin: 12px auto; }
+    .hiwScreen[data-hiw-screen="1"],
+    .hiwScreen[data-hiw-screen="2"] { margin-top: 20px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1289,9 +1476,14 @@ const copy = copies[lang] || copies.en;
     // Snap so the phone frame is vertically centered in the viewport, then lock
     function lock(startPanel) {
       if (locked) return;
-      if (window.innerWidth < 1080) return; // linear layout on mobile
+      if (window.innerWidth <= 600 || (window.innerWidth > 900 && window.innerWidth <= 1080)) return;
       var snapTo;
-      if (frame) {
+      if (window.innerWidth <= 900) {
+        // Mobile: snap section top just below fixed nav
+        var docTop = 0, el = chapter;
+        while (el) { docTop += el.offsetTop; el = el.offsetParent; }
+        snapTo = Math.max(0, docTop - 60);
+      } else if (frame) {
         // Walk offsetParents for transform-independent document position
         var docTop = 0, el = frame;
         while (el) { docTop += el.offsetTop; el = el.offsetParent; }
@@ -1381,6 +1573,13 @@ const copy = copies[lang] || copies.en;
     // Triggering from both directions against this same value means the snap
     // is always near-zero — no more asymmetric lurch when entering from below.
     var snapScrollY = (function () {
+      if (window.innerWidth <= 600) { return 0; }
+      if (window.innerWidth <= 900) {
+        // Mobile: snap section top just below fixed nav
+        var docTop = 0, el = chapter;
+        while (el) { docTop += el.offsetTop; el = el.offsetParent; }
+        return Math.max(0, docTop - 60);
+      }
       if (!frame) {
         var r = chapter.getBoundingClientRect();
         return Math.max(0, window.scrollY + r.top);
@@ -1394,7 +1593,7 @@ const copy = copies[lang] || copies.en;
     var prevScrollY = window.scrollY;
     window.addEventListener("scroll", function () {
       if (locked) { prevScrollY = window.scrollY; return; }
-      if (window.innerWidth < 1080) { prevScrollY = window.scrollY; return; }
+      if (window.innerWidth <= 600 || (window.innerWidth > 900 && window.innerWidth <= 1080)) { prevScrollY = window.scrollY; return; }
 
       var scrollingDown = window.scrollY >= prevScrollY;
       prevScrollY       = window.scrollY;
@@ -1414,7 +1613,7 @@ const copy = copies[lang] || copies.en;
 
     // Check initial position (e.g. page loaded mid-scroll or via anchor)
     (function () {
-      if (window.innerWidth < 1080) return;
+      if (window.innerWidth <= 600 || (window.innerWidth > 900 && window.innerWidth <= 1080)) return;
       var dist = window.scrollY - snapScrollY;
       if (dist >= -LOCK_ZONE && dist < chapter.offsetHeight) lock(0);
     }());
