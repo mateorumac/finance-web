@@ -89,6 +89,11 @@ export type CheckoutT = {
   perMonth: string;
   continueBtn: string;
   trustText: string;
+  consentBefore: string;
+  consentTermsLabel: string;
+  consentAnd: string;
+  consentPrivacyLabel: string;
+  consentError: string;
   alreadyActiveHeading: string;
   alreadyActiveSub: string;
   manageSubBtn: string;
@@ -114,6 +119,11 @@ export const checkoutTranslations: Record<Locale, CheckoutT> = {
     perMonth: "/month",
     continueBtn: "Continue to payment",
     trustText: "Secured by Stripe · Cancel anytime",
+    consentBefore: "I have read and agree to the ",
+    consentTermsLabel: "Terms of Service",
+    consentAnd: " and ",
+    consentPrivacyLabel: "Privacy Policy",
+    consentError: "You must agree to the Terms of Service and Privacy Policy to continue.",
     alreadyActiveHeading: "You're already on Pro",
     alreadyActiveSub: "Your Easeful Pro subscription is active.",
     manageSubBtn: "Manage subscription",
@@ -137,6 +147,11 @@ export const checkoutTranslations: Record<Locale, CheckoutT> = {
     perMonth: "/mj",
     continueBtn: "Nastavi na plaćanje",
     trustText: "Zaštićeno Stripeom · Otkaži kad god",
+    consentBefore: "Pročitao/la sam i prihvaćam ",
+    consentTermsLabel: "Uvjete korištenja",
+    consentAnd: " i ",
+    consentPrivacyLabel: "Politiku privatnosti",
+    consentError: "Moraš prihvatiti Uvjete korištenja i Politiku privatnosti za nastavak.",
     alreadyActiveHeading: "Već si na Prou",
     alreadyActiveSub: "Tvoja Easeful Pro pretplata je aktivna.",
     manageSubBtn: "Upravljaj pretplatom",
@@ -160,6 +175,11 @@ export const checkoutTranslations: Record<Locale, CheckoutT> = {
     perMonth: "/Monat",
     continueBtn: "Weiter zur Zahlung",
     trustText: "Gesichert durch Stripe · Jederzeit kündbar",
+    consentBefore: "Ich habe die ",
+    consentTermsLabel: "Nutzungsbedingungen",
+    consentAnd: " und ",
+    consentPrivacyLabel: "Datenschutzerklärung",
+    consentError: "Du musst den Nutzungsbedingungen und der Datenschutzerklärung zustimmen, um fortzufahren.",
     alreadyActiveHeading: "Du hast bereits Pro",
     alreadyActiveSub: "Dein Easeful Pro Abonnement ist aktiv.",
     manageSubBtn: "Abonnement verwalten",

@@ -67,7 +67,14 @@ const YEARLY_SAVE_PCT = "30";
 
         </div>
 
-        <button id="btn-continue" class="btnPrimary btn-arrow" type="button">
+        <!-- ── Legal consent ── -->
+        <div class="consentWrap">
+          <input type="checkbox" id="consent-checkbox" class="consentCheck" />
+          <label class="consentLabel" for="consent-checkbox">{t.consentBefore}<a href={`/${locale}/terms/`} target="_blank" rel="noopener noreferrer">{t.consentTermsLabel}</a>{t.consentAnd}<a href={`/${locale}/privacy/`} target="_blank" rel="noopener noreferrer">{t.consentPrivacyLabel}</a>.</label>
+        </div>
+        <p id="consent-error" class="consentError" hidden>{t.consentError}</p>
+
+        <button id="btn-continue" class="btnPrimary btn-arrow" type="button" disabled>
           {t.continueBtn}
         </button>
 
@@ -282,6 +289,49 @@ const YEARLY_SAVE_PCT = "30";
     color: var(--color-text-muted);
   }
 
+  /* ── Consent checkbox ── */
+  .consentWrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+  }
+
+  .consentCheck {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+  }
+
+  .consentLabel {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+
+  .consentLabel a {
+    color: var(--color-text-secondary);
+    text-decoration: underline;
+    text-decoration-color: rgba(181, 178, 199, 0.35);
+    transition: color 180ms ease;
+  }
+
+  .consentLabel a:hover {
+    color: var(--color-text);
+  }
+
+  .consentError {
+    margin: -8px 0 0;
+    font-size: 0.8125rem;
+    color: #f87171;
+    text-align: left;
+    line-height: 1.4;
+  }
+
   /* ── Buttons ── */
   .btnPrimary {
     display: inline-flex;
@@ -445,6 +495,16 @@ const YEARLY_SAVE_PCT = "30";
     });
   });
 
+  // ── Consent checkbox ─────────────────────────────────────────────────────────
+  const consentCheckbox = document.getElementById("consent-checkbox") as HTMLInputElement | null;
+  const continueBtn = document.getElementById("btn-continue") as HTMLButtonElement | null;
+  const consentErrorEl = document.getElementById("consent-error") as HTMLElement | null;
+
+  consentCheckbox?.addEventListener("change", () => {
+    if (continueBtn) continueBtn.disabled = !consentCheckbox.checked;
+    if (consentCheckbox.checked && consentErrorEl) consentErrorEl.hidden = true;
+  });
+
   // ── Init: resolve session → subscription → single transition ─────────────────
   async function init() {
     show("loading");
@@ -467,6 +527,10 @@ const YEARLY_SAVE_PCT = "30";
 
   // ── Continue to payment ───────────────────────────────────────────────────────
   document.getElementById("btn-continue")?.addEventListener("click", async () => {
+    if (!consentCheckbox?.checked) {
+      if (consentErrorEl) consentErrorEl.hidden = false;
+      return;
+    }
     show("redirecting_to_stripe");
 
     const { data: { session } } = await supabase.auth.getSession();
