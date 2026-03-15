@@ -79,12 +79,12 @@ const {
     )}
 
     <div class="siteFooterBottom">
-      <p class="siteFooterCopy">&#169; 2026 {copyright}</p>
       <nav class="siteFooterLegal" aria-label="Legal">
         <a href={`/${lang}/privacy/`}>Privacy Policy</a>
         <span class="siteFooterLegalDot" aria-hidden="true">·</span>
         <a href={`/${lang}/terms/`}>Terms of Service</a>
       </nav>
+      <p class="siteFooterCopy">&#169; 2026 {copyright}</p>
     </div>
   </div>
 </footer>
@@ -229,7 +229,7 @@ const {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 14px;
   }
 
   .siteFooterCopy {
@@ -242,23 +242,26 @@ const {
   .siteFooterLegal {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
   }
 
   .siteFooterLegal a {
     font-size: 11px;
-    color: rgba(181, 178, 199, 0.38);
+    color: rgba(181, 178, 199, 0.60);
     text-decoration: none;
-    transition: color 200ms ease;
+    transition: color 200ms ease, text-decoration-color 200ms ease;
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
   }
 
   .siteFooterLegal a:hover {
-    color: rgba(181, 178, 199, 0.72);
+    color: rgba(229, 231, 241, 0.86);
+    text-decoration-color: rgba(181, 178, 199, 0.32);
   }
 
   .siteFooterLegalDot {
     font-size: 11px;
-    color: rgba(181, 178, 199, 0.22);
+    color: rgba(181, 178, 199, 0.30);
     line-height: 1;
   }
 
@@ -348,6 +351,7 @@ const {
     .siteFooterLegal {
       flex-wrap: wrap;
       justify-content: center;
+      gap: 14px;
     }
   }
 
