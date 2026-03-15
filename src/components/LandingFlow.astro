@@ -739,6 +739,22 @@ const copy = copies[lang] || copies.en;
       grid-template-columns: 1fr;
     }
 
+    /* Match LandingFlow phone mockup to HIW phone scale */
+    .landingFlow .landingFlowMockupWrap {
+      max-width: 260px;
+      max-height: none;
+      margin: 0 auto;
+    }
+
+    /* HIW step panels — add card styling when stacked */
+    .hiwPanel {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%),
+        rgba(22, 23, 35, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      padding: 24px 20px;
+    }
   }
 
   @media (max-width: 768px) {
@@ -771,6 +787,11 @@ const copy = copies[lang] || copies.en;
     .landingFlow .landingFlowHead {
       text-align: center;
       margin: 0 auto;
+    }
+
+    /* Shrink LandingFlow phone further at 600px */
+    .landingFlow .landingFlowMockupWrap {
+      max-width: 230px;
     }
 
     /* Chapter 2 — outcome cards: center icon + text */
@@ -1101,6 +1122,9 @@ const copy = copies[lang] || copies.en;
 
   @media (max-width: 900px) {
     .hiwSticky { padding: 40px 0 60px; }
+
+    /* HIW phone: match LandingFlow phone size */
+    .hiwPhoneFrame { max-width: 260px; }
   }
 
   @media (max-width: 600px) {

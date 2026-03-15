@@ -1161,6 +1161,12 @@ const appUrl = "https://app.tryeaseful.com";
     .previewBlock--reverse .previewBlockText {
       max-width: none;
     }
+
+    /* Phone mockup block: cap to HIW phone scale when stacked */
+    .previewBlock--narrow .previewBlockMedia {
+      max-width: 260px;
+      margin: 0 auto;
+    }
   }
 
   @media (max-width: 600px) {
@@ -1195,6 +1201,7 @@ const appUrl = "https://app.tryeaseful.com";
 
     .preview { padding-bottom: 56px; }
     .previewContent { gap: 40px; }
+    .previewBlock--narrow .previewBlockMedia { max-width: 230px; }
 
     .sectionTitle { margin-bottom: 36px; }
 
@@ -1227,6 +1234,7 @@ const appUrl = "https://app.tryeaseful.com";
     .faqA { padding: 10px 14px 14px; }
 
     .trustBanner { margin-bottom: 48px; }
+    .previewBlock--narrow .previewBlockMedia { max-width: 200px; }
 
     .finalCta { padding: 52px 16px 68px; }
     .finalCtaTitle { font-size: clamp(1.5rem, 7vw, 1.875rem); }
