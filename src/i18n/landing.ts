@@ -49,20 +49,20 @@ export const landingTranslations: Record<Locale, LandingT> = {
     pill3: "No ID photos",
     q1Title: "Can I afford to quit my job?",
     q1Body:
-      "See how long your savings can sustain you, and what changes improve your runway.",
+      "Model your financial runway. See how long your savings hold and which changes give you more time.",
     q2Title: "What if I move cities?",
     q2Body:
-      "Compare scenarios side by side, account for rent and cost-of-living shifts, and see the true monthly impact before you commit.",
+      "Plan your cash flow before and after the move. Compare costs side by side and see the real monthly impact on your finances.",
     q3Title: "Should I start a side business?",
     q3Body:
-      "Model extra income streams, seasonality and uncertainty, and see how your safety margin changes month by month.",
+      "Add income scenarios to your financial plan and see how a side business changes your runway and monthly cash flow.",
     footerTrustLabel: "Trust promises",
     footerCtaTitle: "Ready to plan with clarity?",
-    footerCtaText: "Start exploring your scenarios today.",
+    footerCtaText: "Start modeling your financial scenarios free. No bank connection needed.",
     footer: "Easeful. Built for thoughtful decisions.",
     landingPricingTitle: "Simple, transparent pricing",
     landingPricingDesc:
-      "Start free and explore your scenarios. Upgrade when you need unlimited planning and more powerful decision tools.",
+      "Start free with our financial scenario planner. Upgrade to Pro for unlimited cash flow scenarios and side-by-side comparison.",
     landingPricingMore: "See full pricing details",
     lpFaqTitle: "Questions people often ask",
     lpFaqSub: "Understanding how Easeful works before you start.",
@@ -83,20 +83,20 @@ export const landingTranslations: Record<Locale, LandingT> = {
     pill3: "Bez fotografija osobne iskaznice",
     q1Title: "Mogu li si priuštiti dati otkaz?",
     q1Body:
-      "Saznaj koliko dugo te štednja može držati i što najviše poboljšava runway.",
+      "Modeliraj svoju financijsku sigurnost. Vidi koliko dugo štednja drži i koje promjene ti daju više vremena.",
     q2Title: "Što ako se preselim u drugi grad?",
     q2Body:
-      "Usporedi scenarije jedan uz drugi, uključi promjene najma i troškova života, i vidi stvarni mjesečni utjecaj prije odluke.",
+      "Planiraj novčani tok prije i nakon selidbe. Usporedi troškove jednim pogledom i vidi stvarni utjecaj na tvoje financije.",
     q3Title: "Trebam li pokrenuti side business?",
     q3Body:
-      "Modeliraj dodatne izvore prihoda, sezonalnost i nesigurnost, i vidi kako se mijenja safety margin iz mjeseca u mjesec.",
+      "Dodaj scenarije prihoda u financijski plan i vidi kako side business mijenja tvoju financijsku sigurnost i novčani tok.",
     footerTrustLabel: "Povjerenje",
     footerCtaTitle: "Spremni planirati s više jasnoće?",
-    footerCtaText: "Počnite istraživati svoje scenarije već danas.",
+    footerCtaText: "Počni modelirati financijske scenarije besplatno. Bez povezivanja s bankom.",
     footer: "Easeful. Stvoreno za promišljene odluke.",
     landingPricingTitle: "Jednostavne, transparentne cijene",
     landingPricingDesc:
-      "Počnite besplatno i istražite svoje scenarije. Nadogradite kada vam zatreba neograničeno planiranje i napredniji alati za donošenje odluka.",
+      "Počni besplatno s alatom za planiranje financijskih scenarija. Nadogradi na Pro za neograničene scenarije novčanog toka i usporedbu jednim pogledom.",
     landingPricingMore: "Vidi sve detalje o cijenama",
     lpFaqTitle: "Pitanja koja se često postavljaju",
     lpFaqSub: "Saznaj kako Easeful funkcionira prije nego što počneš.",
@@ -117,20 +117,20 @@ export const landingTranslations: Record<Locale, LandingT> = {
     pill3: "Keine Ausweisfotos",
     q1Title: "Kann ich es mir leisten, meinen Job zu kuendigen?",
     q1Body:
-      "Sieh, wie lange deine Ersparnisse dich tragen und welche Veraenderungen deinen Runway verbessern.",
+      "Modelliere deinen finanziellen Runway. Sieh, wie lange deine Ersparnisse reichen und welche Änderungen dir mehr Zeit geben.",
     q2Title: "Was, wenn ich in eine andere Stadt ziehe?",
     q2Body:
-      "Vergleiche Szenarien nebeneinander, beruecksichtige Miete und Lebenshaltungskosten und sieh die echte monatliche Auswirkung, bevor du dich entscheidest.",
+      "Plane deinen Cashflow vor und nach dem Umzug. Vergleiche Kosten nebeneinander und sieh die echte monatliche Auswirkung auf deine Finanzen.",
     q3Title: "Sollte ich ein Nebenbusiness starten?",
     q3Body:
-      "Modelliere zusaetzliche Einnahmen, Saisonalitaet und Unsicherheit und sieh, wie sich dein Sicherheitspuffer Monat fuer Monat veraendert.",
+      "Füge Einkommensszenarien zu deinem Finanzplan hinzu und sieh, wie ein Nebenbusiness deinen Runway und monatlichen Cashflow beeinflusst.",
     footerTrustLabel: "Vertrauen",
     footerCtaTitle: "Bereit, mit mehr Klarheit zu planen?",
-    footerCtaText: "Beginnen Sie noch heute, Ihre Szenarien zu erkunden.",
+    footerCtaText: "Modelliere deine Finanzszenarien kostenlos. Keine Bankverbindung nötig.",
     footer: "Easeful. Entwickelt für durchdachte Entscheidungen.",
     landingPricingTitle: "Einfache, transparente Preise",
     landingPricingDesc:
-      "Starten Sie kostenlos und erkunden Sie Ihre Szenarien. Wechseln Sie zu Pro, wenn Sie unbegrenzte Planung und leistungsstärkere Entscheidungswerkzeuge benötigen.",
+      "Starte kostenlos mit unserem Finanz-Szenarioplaner. Upgrade auf Pro für unbegrenzte Cashflow-Szenarien und Nebeneinander-Vergleich.",
     landingPricingMore: "Alle Preisdetails ansehen",
     lpFaqTitle: "Häufig gestellte Fragen",
     lpFaqSub: "Erfahre, wie Easeful funktioniert, bevor du anfängst.",
@@ -145,18 +145,18 @@ export const landingMeta: Record<Locale, LandingMeta> = {
     title:
       "Can I Afford to Quit My Job? Financial Runway Calculator – Easeful",
     description:
-      "Easeful helps you understand your financial runway, cash flow and risk before major life decisions like quitting a job, moving cities or starting a side business.",
+      "Free financial scenario planner. Understand your runway and cash flow before quitting a job, moving, or starting a business. No bank connection needed.",
   },
   hr: {
     title:
       "Mogu li dati otkaz ili se preseliti? Financijska jasnoća za životne odluke - Easeful",
     description:
-      "Easeful ti pomaže razumjeti financijsku sigurnost, mjesečne troškove i rizik prije velikih odluka poput davanja otkaza, selidbe ili pokretanja dodatnog posla.",
+      "Besplatni alat za financijske scenarije. Razumij svoju sigurnost i novčani tok prije davanja otkaza, selidbe ili pokretanja posla. Bez banke.",
   },
   de: {
     title:
       "Kann ich mir kündigen leisten? Finanzieller Runway-Rechner – Easeful",
     description:
-      "Easeful hilft dir, finanziellen Runway, Cashflow und Risiko vor großen Lebensentscheidungen wie Kündigung, Umzug oder dem Start eines Nebenbusiness zu verstehen.",
+      "Kostenloser Finanz-Szenarioplaner. Verstehe Runway und Cashflow vor Kündigung, Umzug oder dem Start eines Nebenbusiness. Keine Bankverbindung nötig.",
   },
 };

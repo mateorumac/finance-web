@@ -11,14 +11,33 @@ export function getStaticPaths() {
 
 const locale = assertLocale(Astro.params.locale);
 const meta = termsMeta[locale];
+
+const backLabel: Record<string, string> = { en: "Back to Easeful", hr: "Natrag na Easeful", de: "Zurück zu Easeful" };
+const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Startseite" };
+
+const breadcrumbSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: homeLabel[locale], item: `https://tryeaseful.com/${locale}/` },
+    { "@type": "ListItem", position: 2, name: meta.pageHeading, item: `https://tryeaseful.com${meta.canonicalPath}` },
+  ],
+});
 ---
 
 <Layout lang={locale} title={meta.title} description={meta.description} canonicalPath={meta.canonicalPath}>
+  <Fragment slot="head-extra">
+    <script type="application/ld+json" is:inline set:html={breadcrumbSchema} />
+  </Fragment>
   <SiteHeader lang={locale} showLangSwitcher />
 
   <main class="legalPage">
     <div class="legalHero">
       <div class="legalHeroInner">
+        <a class="legalBack" href={`/${locale}/`}>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          {backLabel[locale]}
+        </a>
         <p class="legalEyebrow">{meta.eyebrow}</p>
         <h1 class="legalTitle">{meta.pageHeading}</h1>
         <p class="legalMeta">{meta.lastUpdatedLabel} {meta.lastUpdated}</p>
@@ -38,7 +57,7 @@ const meta = termsMeta[locale];
                 use the service.
               </p>
               <p>
-                Easeful is operated by Mateo Rumac, an individual based in Pula, Croatia, Republic of Croatia.
+                Easeful is an independently operated service.
                 References to "Easeful", "we", "us", or "our" refer to this operator.
               </p>
               <p>
@@ -205,7 +224,7 @@ const meta = termsMeta[locale];
               <h2>8. Intellectual Property</h2>
               <p>
                 All content, design, code, and materials comprising Easeful are the property of
-                Mateo Rumac and are protected by applicable intellectual property laws.
+                Easeful and are protected by applicable intellectual property laws.
                 Nothing in these Terms grants you any right to use our trademarks, logos, or
                 proprietary materials.
               </p>
@@ -316,8 +335,6 @@ const meta = termsMeta[locale];
                 For any questions or concerns regarding these Terms:
               </p>
               <address>
-                Mateo Rumac<br />
-                Pula, Croatia<br />
                 <a href="mailto:support@tryeaseful.com">support@tryeaseful.com</a>
               </address>
             </section>
@@ -334,8 +351,8 @@ const meta = termsMeta[locale];
                 Uvjetima, ne smijete koristiti uslugu.
               </p>
               <p>
-                Easeful vodi Mateo Rumac, fizička osoba sa sjedištem u Puli, Hrvatska, Republika
-                Hrvatska. Upućivanja na „Easeful", „mi", „nas" ili „naš" odnose se na ovog operatera.
+                Easeful je neovisno operirana usluga.
+                Upućivanja na „Easeful", „mi", „nas" ili „naš" odnose se na ovog operatera.
               </p>
               <p>
                 Ove Uvjete možemo s vremena na vrijeme ažurirati. Nastavak korištenja Easefula nakon
@@ -613,8 +630,6 @@ const meta = termsMeta[locale];
                 Za sva pitanja ili nedoumice u vezi s ovim Uvjetima:
               </p>
               <address>
-                Mateo Rumac<br />
-                Pula, Hrvatska<br />
                 <a href="mailto:support@tryeaseful.com">support@tryeaseful.com</a>
               </address>
             </section>
@@ -631,8 +646,8 @@ const meta = termsMeta[locale];
                 Sie diesen Bedingungen nicht zustimmen, dürfen Sie den Dienst nicht nutzen.
               </p>
               <p>
-                Easeful wird betrieben von Mateo Rumac, einer Privatperson mit Sitz in Pula, Kroatien,
-                Republik Kroatien. Verweise auf „Easeful", „wir", „uns" oder „unser" beziehen sich auf
+                Easeful ist ein unabhängig betriebener Dienst.
+                Verweise auf „Easeful", „wir", „uns" oder „unser" beziehen sich auf
                 diesen Betreiber.
               </p>
               <p>
@@ -809,7 +824,7 @@ const meta = termsMeta[locale];
               <h2>8. Geistiges Eigentum</h2>
               <p>
                 Alle Inhalte, das Design, der Code und die Materialien, aus denen Easeful besteht,
-                sind Eigentum von Mateo Rumac und durch geltende Gesetze zum geistigen Eigentum
+                sind Eigentum von Easeful und durch geltende Gesetze zum geistigen Eigentum
                 geschützt. Nichts in diesen Bedingungen gewährt Ihnen das Recht, unsere Marken,
                 Logos oder urheberrechtlich geschützten Materialien zu verwenden.
               </p>
@@ -930,8 +945,6 @@ const meta = termsMeta[locale];
                 Bei Fragen oder Bedenken zu diesen Bedingungen:
               </p>
               <address>
-                Mateo Rumac<br />
-                Pula, Kroatien<br />
                 <a href="mailto:support@tryeaseful.com">support@tryeaseful.com</a>
               </address>
             </section>
@@ -972,10 +985,32 @@ const meta = termsMeta[locale];
 
   .legalHeroInner {
     position: relative;
-    max-width: 640px;
+    max-width: 840px;
     margin: 0 auto;
     display: grid;
     gap: 12px;
+  }
+
+  .legalBack {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color 200ms ease;
+    margin-bottom: 4px;
+    justify-self: start;
+  }
+
+  .legalBack svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+  }
+
+  .legalBack:hover {
+    color: var(--color-text-secondary);
   }
 
   .legalEyebrow {

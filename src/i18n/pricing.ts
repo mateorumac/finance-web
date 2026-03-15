@@ -82,7 +82,7 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
   en: {
     title: "Financial Runway Calculator Pricing – Free & Pro Plans – Easeful",
     description:
-      "Simple, transparent pricing. Start free and upgrade to Pro for unlimited financial planning scenarios, PDF export, and side-by-side comparison.",
+      "Try Easeful free, the financial scenario planning tool for big life decisions. Upgrade to Pro for unlimited scenarios, comparison, and PDF export.",
 
     heroBadge: "Pricing",
     heroHeadline: "Choose the plan that<br />fits your decisions",
@@ -104,12 +104,12 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
     previewBlock1Title: "Every option, visible at once",
     previewBlock1Sub:
       "Compare multiple financial scenarios side by side before you decide. Pro gives you the full picture.",
-    previewBlock1ImgAlt: "Easeful scenarios screen showing side-by-side financial comparison",
+    previewBlock1ImgAlt: "Easeful Pro scenario comparison screen showing multiple financial paths side by side",
     previewBlock2Eyebrow: "PDF export",
     previewBlock2Title: "Take your plan anywhere",
     previewBlock2Sub:
       "Export any snapshot as a clean PDF. Share it with a partner, advisor, or keep it for reference whenever you need it.",
-    previewBlock2ImgAlt: "Easeful snapshot export preview",
+    previewBlock2ImgAlt: "Easeful Pro PDF export screen showing a clean financial snapshot ready to download",
 
     finalCtaTitle: "Make your next big decision<br />with real clarity",
     finalCtaSub:
@@ -212,7 +212,7 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
   hr: {
     title: "Cijene kalkulatora financijske slobode – Besplatno i Pro – Easeful",
     description:
-      "Jednostavne, transparentne cijene. Počni besplatno i nadogradi na Pro za neograničene scenarije financijskog planiranja, PDF izvoz i usporedbu jednim pogledom.",
+      "Isprobaj Easeful besplatno. Nadogradi na Pro za neograničene scenarije planiranja novčanog toka, usporedbu jednim pogledom i PDF izvoz. Otkaži kad god.",
 
     heroBadge: "Cijene",
     heroHeadline: "Odaberi plan<br />za svoje odluke",
@@ -234,12 +234,12 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
     previewBlock1Title: "Sve opcije, vidljive odjednom",
     previewBlock1Sub:
       "Usporedi više financijskih scenarija jednim pogledom prije odluke. Pro ti daje cjelokupnu sliku.",
-    previewBlock1ImgAlt: "Easeful zaslon scenarija s usporednom financijskom analizom",
+    previewBlock1ImgAlt: "Easeful Pro zaslon s usoredbom više financijskih scenarija jednim pogledom",
     previewBlock2Eyebrow: "PDF izvoz",
     previewBlock2Title: "Ponesi svoj plan sa sobom",
     previewBlock2Sub:
       "Izvezi bilo koju snimku kao čist PDF. Podijeli ga s partnerom, savjetnikom ili ga zadrži za referencu kad god ti zatreba.",
-    previewBlock2ImgAlt: "Pregled izvoza Easeful snimke",
+    previewBlock2ImgAlt: "Easeful Pro PDF izvoz, čista financijska snimka spremna za preuzimanje",
 
     finalCtaTitle: "Donesi svoju sljedeću veliku odluku<br />s pravom jasnoćom",
     finalCtaSub:
@@ -485,7 +485,7 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
   de: {
     title: "Preise – Finanzieller Runway-Rechner – Kostenlos & Pro – Easeful",
     description:
-      "Einfache, transparente Preise. Starte kostenlos und upgrade auf Pro für unbegrenzte Finanzplanungs-Szenarien, PDF-Export und Nebeneinander-Vergleich.",
+      "Teste Easeful kostenlos, den Finanz-Szenarioplaner für große Lebensentscheidungen. Upgrade auf Pro für unbegrenzte Szenarien, Vergleich und PDF-Export.",
 
     heroBadge: "Preise",
     heroHeadline: "Wähle den Plan<br />für deine Entscheidungen",
@@ -507,12 +507,12 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
     previewBlock1Title: "Alle Optionen auf einen Blick",
     previewBlock1Sub:
       "Vergleiche mehrere Finanzszenarien nebeneinander, bevor du entscheidest. Pro gibt dir das vollständige Bild.",
-    previewBlock1ImgAlt: "Easeful Szenarien-Ansicht mit nebeneinander angeordnetem Finanzvergleich",
+    previewBlock1ImgAlt: "Easeful Pro Szenarien-Vergleichsansicht mit mehreren Finanzpfaden nebeneinander",
     previewBlock2Eyebrow: "PDF-Export",
     previewBlock2Title: "Deinen Plan überallhin mitnehmen",
     previewBlock2Sub:
       "Exportiere jeden Snapshot als sauberes PDF. Teile es mit einem Partner, Berater oder behalte es als Referenz, wann immer du es brauchst.",
-    previewBlock2ImgAlt: "Easeful Snapshot-Export Vorschau",
+    previewBlock2ImgAlt: "Easeful Pro PDF-Export, sauberer Finanz-Snapshot bereit zum Herunterladen",
 
     finalCtaTitle: "Triff deine nächste große Entscheidung<br />mit echter Klarheit",
     finalCtaSub:

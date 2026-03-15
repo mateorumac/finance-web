@@ -11,14 +11,33 @@ export function getStaticPaths() {
 
 const locale = assertLocale(Astro.params.locale);
 const meta = privacyMeta[locale];
+
+const backLabel: Record<string, string> = { en: "Back to Easeful", hr: "Natrag na Easeful", de: "Zurück zu Easeful" };
+const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Startseite" };
+
+const breadcrumbSchema = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: homeLabel[locale], item: `https://tryeaseful.com/${locale}/` },
+    { "@type": "ListItem", position: 2, name: meta.pageHeading, item: `https://tryeaseful.com${meta.canonicalPath}` },
+  ],
+});
 ---
 
 <Layout lang={locale} title={meta.title} description={meta.description} canonicalPath={meta.canonicalPath}>
+  <Fragment slot="head-extra">
+    <script type="application/ld+json" is:inline set:html={breadcrumbSchema} />
+  </Fragment>
   <SiteHeader lang={locale} showLangSwitcher />
 
   <main class="legalPage">
     <div class="legalHero">
       <div class="legalHeroInner">
+        <a class="legalBack" href={`/${locale}/`}>
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          {backLabel[locale]}
+        </a>
         <p class="legalEyebrow">{meta.eyebrow}</p>
         <h1 class="legalTitle">{meta.pageHeading}</h1>
         <p class="legalMeta">{meta.lastUpdatedLabel} {meta.lastUpdated}</p>
@@ -37,8 +56,7 @@ const meta = privacyMeta[locale];
                 personal data when you visit <strong>tryeaseful.com</strong> or use the Easeful web application.
               </p>
               <p>
-                Easeful is operated by Mateo Rumac, an individual based in Pula, Croatia, Republic of Croatia,
-                who acts as the data controller for the purposes of applicable data protection laws.
+                Easeful acts as the data controller for the purposes of applicable data protection laws.
                 By using Easeful, you agree to the practices described in this policy.
               </p>
               <p>
@@ -258,8 +276,6 @@ const meta = privacyMeta[locale];
                 For any questions, requests, or concerns regarding this Privacy Policy or your personal data:
               </p>
               <address>
-                Mateo Rumac<br />
-                Pula, Croatia<br />
                 <a href="mailto:support@tryeaseful.com">support@tryeaseful.com</a>
               </address>
             </section>
@@ -276,8 +292,7 @@ const meta = privacyMeta[locale];
                 koristite Easeful web aplikaciju.
               </p>
               <p>
-                Easeful vodi Mateo Rumac, fizička osoba sa sjedištem u Puli, Hrvatska, Republika
-                Hrvatska, koji djeluje kao voditelj obrade podataka u smislu primjenjivih zakona o
+                Easeful djeluje kao voditelj obrade podataka u smislu primjenjivih zakona o
                 zaštiti podataka. Korištenjem Easefula prihvaćate prakse opisane u ovim Pravilima.
               </p>
               <p>
@@ -501,8 +516,6 @@ const meta = privacyMeta[locale];
                 osobnim podacima:
               </p>
               <address>
-                Mateo Rumac<br />
-                Pula, Hrvatska<br />
                 <a href="mailto:support@tryeaseful.com">support@tryeaseful.com</a>
               </address>
             </section>
@@ -519,9 +532,8 @@ const meta = privacyMeta[locale];
                 <strong>tryeaseful.com</strong> besuchen oder die Easeful-Webanwendung nutzen.
               </p>
               <p>
-                Easeful wird betrieben von Mateo Rumac, einer Privatperson mit Sitz in Pula, Kroatien,
-                Republik Kroatien, die als Verantwortlicher im Sinne der geltenden Datenschutzgesetze
-                handelt. Durch die Nutzung von Easeful stimmen Sie den in dieser Erklärung beschriebenen
+                Easeful handelt als Verantwortlicher im Sinne der geltenden Datenschutzgesetze.
+                Durch die Nutzung von Easeful stimmen Sie den in dieser Erklärung beschriebenen
                 Praktiken zu.
               </p>
               <p>
@@ -752,8 +764,6 @@ const meta = privacyMeta[locale];
                 personenbezogenen Daten:
               </p>
               <address>
-                Mateo Rumac<br />
-                Pula, Kroatien<br />
                 <a href="mailto:support@tryeaseful.com">support@tryeaseful.com</a>
               </address>
             </section>
@@ -794,10 +804,32 @@ const meta = privacyMeta[locale];
 
   .legalHeroInner {
     position: relative;
-    max-width: 640px;
+    max-width: 840px;
     margin: 0 auto;
     display: grid;
     gap: 12px;
+  }
+
+  .legalBack {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color 200ms ease;
+    margin-bottom: 4px;
+    justify-self: start;
+  }
+
+  .legalBack svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+  }
+
+  .legalBack:hover {
+    color: var(--color-text-secondary);
   }
 
   .legalEyebrow {
