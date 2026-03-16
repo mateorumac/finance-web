@@ -34,6 +34,8 @@ const currentLangLabel = lang === "hr" ? "HR" : lang === "de" ? "DE" : "EN";
 const pricingLabel =
   lang === "hr" ? "Cijene" : lang === "de" ? "Preise" : "Pricing";
 
+const blogLabel = "Blog";
+
 const featuresLabel =
   lang === "hr" ? "Mogućnosti" : lang === "de" ? "Funktionen" : "Features";
 const featuresHref = `/${lang}/#features`;
@@ -69,6 +71,13 @@ const signupHref = "https://app.tryeaseful.com";
             { "headerNavLink--active": activePage === "pricing" },
           ]}
           href={`/${lang}/pricing`}>{pricingLabel}</a
+        >
+        <a
+          class:list={[
+            "headerNavLink",
+            { "headerNavLink--active": activePage === "blog" },
+          ]}
+          href={`/${lang}/blog`}>{blogLabel}</a
         >
       </nav>
 
@@ -232,6 +241,29 @@ const signupHref = "https://app.tryeaseful.com";
           id="mobileNavPricing"
         >
           <span class="drawerNavLinkText">{pricingLabel}</span>
+          <svg
+            class="drawerNavArrow"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 4l4 4-4 4"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </a>
+        <a
+          class:list={[
+            "drawerNavLink",
+            { "drawerNavLink--active": activePage === "blog" },
+          ]}
+          href={`/${lang}/blog`}
+          id="mobileNavBlog"
+        >
+          <span class="drawerNavLinkText">{blogLabel}</span>
           <svg
             class="drawerNavArrow"
             viewBox="0 0 16 16"

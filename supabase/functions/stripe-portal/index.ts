@@ -23,15 +23,24 @@ Deno.serve(async (req: Request) => {
   if (!authHeader?.startsWith("Bearer ")) return json({ error: "Unauthorized" }, 401);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
-  const userClient = createClient(supabaseUrl, Deno.env.get("SUPABASE_ANON_KEY") ?? "", {
-    global: { headers: { Authorization: authHeader } },
+
+  // Validate token via a direct request — bypasses supabase-js client internals
+  const authRes = await fetch(`${supabaseUrl}/auth/v1/user`, {
+    headers: {
+      Authorization: authHeader,
+      apikey: Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+    },
   });
+  if (!authRes.ok) {
+    console.error("auth/v1/user:", authRes.status, await authRes.text(), "url:", supabaseUrl);
+    return json({ error: "Unauthorized" }, 401);
+  }
+  const user: { id: string } = await authRes.json();
+  if (!user?.id) return json({ error: "Unauthorized" }, 401);
 
-  const token = authHeader.slice(7);
-  const { data: { user }, error: authError } = await userClient.auth.getUser(token);
-  if (authError || !user) return json({ error: "Unauthorized" }, 401);
-
-  const supabase = createClient(supabaseUrl, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "");
+  const supabase = createClient(supabaseUrl, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "", {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
 
   // Resolve Stripe customer from the subscriptions table
   const { data: sub } = await supabase

@@ -1,0 +1,800 @@
+---
+import { getCollection } from "astro:content";
+import { getStaticLocalePaths, assertLocale } from "../../../lib/i18n";
+import { blogTranslations, getCategoryLabel, BLOG_CATEGORIES, CATEGORY_COLORS, CATEGORY_BG } from "../../../i18n/blog";
+import Layout from "../../../layouts/Layout.astro";
+import SiteHeader from "../../../components/SiteHeader.astro";
+import SiteFooter from "../../../components/SiteFooter.astro";
+
+export function getStaticPaths() {
+  return getStaticLocalePaths();
+}
+
+const locale = assertLocale(Astro.params.locale);
+const t = blogTranslations[locale];
+
+const allPosts = await getCollection("blog");
+const posts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+function formatDate(date: Date, loc: string): string {
+  return date.toLocaleDateString(
+    loc === "hr" ? "hr-HR" : loc === "de" ? "de-DE" : "en-US",
+    { year: "numeric", month: "long", day: "numeric" }
+  );
+}
+
+const canonicalPath = `/${locale}/blog/`;
+---
+
+<Layout
+  title={t.title}
+  description={t.description}
+  lang={locale}
+  canonicalPath={canonicalPath}
+  hideCookieBtn={false}
+>
+  <SiteHeader lang={locale} activePage="blog" showLangSwitcher />
+
+  <main class="blogMain">
+
+    <!-- Hero -->
+    <section class="blogHero">
+      <div class="blogHeroInner">
+        <span class="blogEyebrow">{t.hubEyebrow}</span>
+        <h1 class="blogHeadline">{t.hubHeadline}</h1>
+        <p class="blogSub">{t.hubSub}</p>
+      </div>
+    </section>
+
+    <!-- Content area: sidebar + posts -->
+    <div class="blogContent">
+      <div class="blogContentInner">
+
+        <!-- Sidebar (desktop sticky, mobile: top filter strip) -->
+        <aside class="blogSidebar" id="blogSidebar">
+          <div class="sidebarInner" id="sidebarInner">
+            <p class="sidebarLabel">{t.filterLabel}</p>
+            <nav class="categoryNav" aria-label="Filter by category">
+              <button
+                class="catBtn catBtn--active"
+                data-cat="all"
+                type="button"
+              >
+                <span class="catBtnDot" style="background:#8b7cf7"></span>
+                <span class="catBtnText">{t.allCategories}</span>
+                <span class="catBtnCount" data-count-all>{posts.length}</span>
+              </button>
+              {BLOG_CATEGORIES.map((cat) => {
+                const count = posts.filter((p) => p.data.category === cat).length;
+                const label = getCategoryLabel(cat, t);
+                const color = CATEGORY_COLORS[cat] ?? "#8b7cf7";
+                return (
+                  <button
+                    class="catBtn"
+                    data-cat={cat}
+                    type="button"
+                  >
+                    <span class="catBtnDot" style={`background:${color}`}></span>
+                    <span class="catBtnText">{label}</span>
+                    <span class="catBtnCount" data-count-cat={cat}>{count}</span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            <div class="sidebarDivider"></div>
+
+            <div class="sidebarCta">
+              <p class="sidebarCtaTitle">Calculate your runway</p>
+              <p class="sidebarCtaText">Free financial planning tool. No sign-up required.</p>
+              <a class="sidebarCtaBtn" href="https://app.tryeaseful.com">Try free</a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Posts area -->
+        <div class="blogPostsWrap">
+
+          <!-- Post count + active filter label -->
+          <div class="postsHeader" id="postsHeader">
+            <p class="postsCount" id="postsCount">
+              <span id="visibleCount">{posts.length}</span> {t.postsFound}
+            </p>
+          </div>
+
+          <!-- Post cards grid -->
+          <div class="postsGrid" id="postsGrid">
+            {posts.map((post, i) => {
+              const color = CATEGORY_COLORS[post.data.category] ?? "#8b7cf7";
+              const bg = CATEGORY_BG[post.data.category] ?? "rgba(139,124,247,0.12)";
+              const catLabel = getCategoryLabel(post.data.category, t);
+              return (
+                <article
+                  class="postCard"
+                  data-category={post.data.category}
+                  data-index={i}
+                  style={`--reveal-delay:${i * 60}ms`}
+                >
+                  <a class="postCardLink" href={`/${locale}/blog/${post.id.replace(/\.md$/, "")}`} tabindex="-1" aria-hidden="true"></a>
+                  <div class="postCardTop">
+                    <span
+                      class="postCatBadge"
+                      style={`color:${color};background:${bg};`}
+                    >
+                      {catLabel}
+                    </span>
+                    {post.data.featured && (
+                      <span class="postFeaturedBadge">Featured</span>
+                    )}
+                  </div>
+                  <h2 class="postTitle">
+                    <a class="postTitleLink" href={`/${locale}/blog/${post.id.replace(/\.md$/, "")}`}>
+                      {post.data.title}
+                    </a>
+                  </h2>
+                  <p class="postExcerpt">{post.data.description}</p>
+                  <div class="postMeta">
+                    <time class="postDate" datetime={post.data.date.toISOString()}>
+                      {formatDate(post.data.date, locale)}
+                    </time>
+                    <span class="postMetaDot" aria-hidden="true">·</span>
+                    <span class="postReadTime">{post.data.readingTime} {t.minRead}</span>
+                  </div>
+                  <div class="postCardFooter">
+                    <a class="postReadMore" href={`/${locale}/blog/${post.id.replace(/\.md$/, "")}`}>
+                      {t.readMore}
+                      <svg class="postArrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <!-- Pagination -->
+          <nav class="pagination" id="pagination" aria-label="Blog pagination">
+            <button class="pageBtn pageBtn--prev" id="pagePrev" type="button" disabled>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M10 4L6 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              {t.prev}
+            </button>
+            <div class="pageNumbers" id="pageNumbers"></div>
+            <button class="pageBtn pageBtn--next" id="pageNext" type="button">
+              {t.next}
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </nav>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <SiteFooter lang={locale} showCta={false} />
+</Layout>
+
+<style>
+  /* ─── Layout ─────────────────────────────────────────────────── */
+  .blogMain {
+    min-height: 100vh;
+    padding-top: 72px; /* height of fixed navbar */
+  }
+
+  /* ─── Hero ───────────────────────────────────────────────────── */
+  .blogHero {
+    padding: 64px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .blogHero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(139,124,247,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .blogHeroInner {
+    position: relative;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .blogEyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    background: rgba(139,124,247,0.1);
+    border: 1px solid rgba(139,124,247,0.2);
+    border-radius: 999px;
+    padding: 4px 12px;
+    margin-bottom: 20px;
+  }
+
+  .blogHeadline {
+    margin: 0 0 16px;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    color: var(--color-text);
+  }
+
+  .blogSub {
+    margin: 0;
+    font-size: clamp(15px, 2vw, 17px);
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* ─── Content wrapper ────────────────────────────────────────── */
+  .blogContent {
+    padding: 0 24px 80px;
+    overflow: visible;
+  }
+
+  .blogContentInner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 40px;
+    overflow: visible;
+  }
+
+  /* ─── Sidebar ─────────────────────────────────────────────────── */
+  .blogSidebar {
+    /* Grid item spans full row height — gives sticky maximum travel distance */
+    order: 2; /* visually on the right; DOM stays first for mobile natural order */
+  }
+
+  .blogPostsWrap {
+    order: 1; /* visually on the left */
+  }
+
+  .sidebarInner {
+    /* Sticky is on the inner card, not the grid item, so it has full row height to travel */
+    position: sticky;
+    top: 100px;
+    background: var(--color-surface);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sidebarLabel {
+    margin: 0 0 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .categoryNav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .catBtn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 10px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: background 180ms ease, color 180ms ease;
+  }
+
+  .catBtn:hover {
+    background: rgba(139,124,247,0.08);
+    color: var(--color-text);
+  }
+
+  .catBtn--active {
+    background: rgba(139,124,247,0.12);
+    color: var(--color-text);
+  }
+
+  .catBtnDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .catBtnText {
+    flex: 1;
+  }
+
+  .catBtnCount {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    background: rgba(255,255,255,0.05);
+    border-radius: 999px;
+    padding: 1px 7px;
+    min-width: 22px;
+    text-align: center;
+    transition: background 180ms ease;
+  }
+
+  .catBtn--active .catBtnCount {
+    background: rgba(139,124,247,0.18);
+    color: var(--color-accent);
+  }
+
+  .sidebarDivider {
+    height: 1px;
+    background: rgba(139,124,247,0.1);
+    margin: 10px 0;
+  }
+
+  .sidebarCta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sidebarCtaTitle {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text);
+    line-height: 1.3;
+  }
+
+  .sidebarCtaText {
+    margin: 0;
+    font-size: 12px;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+
+  .sidebarCtaBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 4px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: filter 200ms ease, box-shadow 200ms ease;
+  }
+
+  .sidebarCtaBtn:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 16px rgba(139,124,247,0.25);
+  }
+
+  /* ─── Posts area ─────────────────────────────────────────────── */
+  .postsHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    min-height: 28px;
+  }
+
+  .postsCount {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-text-muted);
+  }
+
+  .postsGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  /* ─── Post card ───────────────────────────────────────────────── */
+  .postCard {
+    position: relative;
+    background: var(--color-surface);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: var(--radius-xl);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition:
+      border-color 260ms ease,
+      background 260ms ease,
+      transform 260ms ease,
+      box-shadow 260ms ease;
+    /* Reveal animation */
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    animation: cardReveal 480ms cubic-bezier(0.2,0.8,0.2,1) var(--reveal-delay, 0ms) forwards;
+  }
+
+  @keyframes cardReveal {
+    to { opacity: 1; transform: translate3d(0,0,0); }
+  }
+
+  .postCard:hover {
+    border-color: rgba(139,124,247,0.16);
+    background: var(--color-surface-elevated);
+    transform: translate3d(0, -2px, 0);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.20);
+  }
+
+  .postCard.is-hidden {
+    display: none;
+  }
+
+  /* Full-card click target (invisible overlay) */
+  .postCardLink {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: 0;
+  }
+
+  .postCardTop {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .postCatBadge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .postFeaturedBadge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    color: var(--color-accent);
+    background: rgba(167,139,250,0.10);
+  }
+
+  .postTitle {
+    margin: 0;
+    font-size: 16.5px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    color: var(--color-text);
+    position: relative;
+    z-index: 1;
+  }
+
+  .postTitleLink {
+    color: inherit;
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .postTitleLink:hover {
+    color: var(--color-accent);
+  }
+
+  .postExcerpt {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .postMeta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--color-text-muted);
+  }
+
+  .postMetaDot {
+    opacity: 0.5;
+  }
+
+  .postCardFooter {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+
+  .postReadMore {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 180ms ease, gap 180ms ease;
+  }
+
+  .postReadMore:hover {
+    color: var(--color-accent);
+    gap: 10px;
+  }
+
+  .postArrow {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    transition: transform 180ms ease;
+  }
+
+  .postReadMore:hover .postArrow {
+    transform: translate3d(3px, 0, 0);
+  }
+
+  /* ─── Pagination ─────────────────────────────────────────────── */
+  .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .pagination[aria-hidden="true"] {
+    display: none;
+  }
+
+  .pageBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  .pageBtn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .pageBtn:hover:not(:disabled) {
+    background: rgba(139,124,247,0.1);
+    border-color: rgba(139,124,247,0.3);
+    color: var(--color-text);
+  }
+
+  .pageBtn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .pageNumbers {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .pageNum {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  .pageNum:hover {
+    background: rgba(139,124,247,0.1);
+    color: var(--color-text);
+  }
+
+  .pageNum--active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+    font-weight: 650;
+  }
+
+  /* ─── Mobile: horizontal category filter strip ───────────────── */
+  @media (max-width: 900px) {
+    .blogContentInner {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .blogSidebar {
+      order: 0; /* restore DOM order so filter strip appears above posts */
+    }
+
+    .blogPostsWrap {
+      order: 0;
+    }
+
+    .sidebarInner {
+      position: static; /* no sticky on mobile */
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 4px;
+      padding: 12px 16px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 24px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .sidebarInner::-webkit-scrollbar { display: none; }
+
+    .sidebarLabel,
+    .sidebarDivider,
+    .sidebarCta {
+      display: none;
+    }
+
+    .categoryNav {
+      flex-direction: row;
+      gap: 4px;
+    }
+
+    .catBtn {
+      white-space: nowrap;
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .postsGrid {
+      grid-template-columns: 1fr;
+    }
+
+    .blogHero {
+      padding: 48px 20px 36px;
+    }
+
+    .blogContent {
+      padding: 0 16px 60px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .postCard {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const POSTS_PER_PAGE = 6;
+  const grid = document.getElementById("postsGrid") as HTMLElement;
+  const pagination = document.getElementById("pagination") as HTMLElement;
+  const pageNumbers = document.getElementById("pageNumbers") as HTMLElement;
+  const pagePrev = document.getElementById("pagePrev") as HTMLButtonElement;
+  const pageNext = document.getElementById("pageNext") as HTMLButtonElement;
+  const visibleCountEl = document.getElementById("visibleCount");
+  const catBtns = document.querySelectorAll<HTMLButtonElement>(".catBtn");
+
+  let currentFilter = "all";
+  let currentPage = 1;
+
+  function getFilteredCards(): HTMLElement[] {
+    const all = Array.from(grid.querySelectorAll<HTMLElement>(".postCard"));
+    if (currentFilter === "all") return all;
+    return all.filter((c) => c.dataset.category === currentFilter);
+  }
+
+  function render() {
+    const filtered = getFilteredCards();
+    const totalPages = Math.ceil(filtered.length / POSTS_PER_PAGE);
+    const allCards = Array.from(grid.querySelectorAll<HTMLElement>(".postCard"));
+
+    allCards.forEach((c) => c.classList.add("is-hidden"));
+
+    const start = (currentPage - 1) * POSTS_PER_PAGE;
+    filtered.slice(start, start + POSTS_PER_PAGE).forEach((c) => c.classList.remove("is-hidden"));
+
+    if (visibleCountEl) visibleCountEl.textContent = String(filtered.length);
+
+    if (totalPages <= 1) {
+      pagination.setAttribute("aria-hidden", "true");
+      return;
+    }
+    pagination.removeAttribute("aria-hidden");
+
+    pageNumbers.innerHTML = "";
+    for (let i = 1; i <= totalPages; i++) {
+      const btn = document.createElement("button");
+      btn.className = "pageNum" + (i === currentPage ? " pageNum--active" : "");
+      btn.textContent = String(i);
+      btn.type = "button";
+      btn.addEventListener("click", () => {
+        currentPage = i;
+        render();
+        grid.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      pageNumbers.appendChild(btn);
+    }
+
+    pagePrev.disabled = currentPage === 1;
+    pageNext.disabled = currentPage === totalPages;
+  }
+
+  catBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      catBtns.forEach((b) => b.classList.remove("catBtn--active"));
+      btn.classList.add("catBtn--active");
+      currentFilter = btn.dataset.cat ?? "all";
+      currentPage = 1;
+      render();
+    });
+  });
+
+  pagePrev.addEventListener("click", () => {
+    if (currentPage > 1) { currentPage--; render(); grid.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+  pageNext.addEventListener("click", () => {
+    const total = Math.ceil(getFilteredCards().length / POSTS_PER_PAGE);
+    if (currentPage < total) { currentPage++; render(); grid.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+
+  render();
+</script>

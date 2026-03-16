@@ -1,0 +1,766 @@
+---
+import { getCollection, render } from "astro:content";
+import { LOCALES, assertLocale } from "../../../lib/i18n";
+import { blogTranslations, getCategoryLabel, CATEGORY_COLORS, CATEGORY_BG } from "../../../i18n/blog";
+import Layout from "../../../layouts/Layout.astro";
+import SiteHeader from "../../../components/SiteHeader.astro";
+import SiteFooter from "../../../components/SiteFooter.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return LOCALES.flatMap((locale) =>
+    posts.map((post) => ({
+      params: { locale, slug: post.id.replace(/\.md$/, "") },
+      props: { post },
+    }))
+  );
+}
+
+const { post } = Astro.props;
+const locale = assertLocale(Astro.params.locale);
+const t = blogTranslations[locale];
+const { Content } = await render(post);
+
+const color = CATEGORY_COLORS[post.data.category] ?? "#8b7cf7";
+const bg = CATEGORY_BG[post.data.category] ?? "rgba(139,124,247,0.12)";
+const catLabel = getCategoryLabel(post.data.category, t);
+
+function formatDate(date: Date, loc: string): string {
+  return date.toLocaleDateString(
+    loc === "hr" ? "hr-HR" : loc === "de" ? "de-DE" : "en-US",
+    { year: "numeric", month: "long", day: "numeric" }
+  );
+}
+
+const canonicalPath = `/${locale}/blog/${post.id.replace(/\.md$/, "")}/`;
+
+const allPosts = await getCollection("blog");
+const relatedPosts = allPosts
+  .filter((p) => p.id !== post.id && p.data.category === post.data.category)
+  .slice(0, 2);
+const otherPosts = allPosts
+  .filter((p) => p.id !== post.id)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3 - relatedPosts.length);
+const suggestedPosts = [...relatedPosts, ...otherPosts].slice(0, 3);
+
+const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Startseite" };
+---
+
+<Layout
+  title={`${post.data.title} | Easeful`}
+  description={post.data.description}
+  lang={locale}
+  canonicalPath={canonicalPath}
+  hideCookieBtn={false}
+>
+  <SiteHeader lang={locale} activePage="blog" showLangSwitcher />
+
+  <main class="postMain">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <div class="breadcrumbInner">
+        <a class="breadcrumbLink" href={`/${locale}/`}>{homeLabel[locale]}</a>
+        <span class="breadcrumbSep" aria-hidden="true">/</span>
+        <a class="breadcrumbLink" href={`/${locale}/blog/`}>Blog</a>
+        <span class="breadcrumbSep" aria-hidden="true">/</span>
+        <span class="breadcrumbCurrent" aria-current="page">{post.data.title}</span>
+      </div>
+    </nav>
+
+    <!-- Article header -->
+    <header class="postHeader">
+      <div class="postHeaderInner">
+        <span
+          class="postCatBadge"
+          style={`color:${color};background:${bg};`}
+        >
+          {catLabel}
+        </span>
+        <h1 class="postTitle">{post.data.title}</h1>
+        <p class="postExcerpt">{post.data.description}</p>
+        <div class="postMeta">
+          <span class="postMetaItem">
+            <svg class="postMetaIcon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="3" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M2 7h12M5.5 2v2M10.5 2v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            <time datetime={post.data.date.toISOString()}>
+              {t.publishedOn} {formatDate(post.data.date, locale)}
+            </time>
+          </span>
+          <span class="postMetaDot" aria-hidden="true">·</span>
+          <span class="postMetaItem">
+            <svg class="postMetaIcon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M8 5v3.5l2 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            {post.data.readingTime} {t.minRead}
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Article body -->
+    <div class="postLayout">
+      <div class="postLayoutInner">
+
+        <!-- Main content -->
+        <article class="postContent prose">
+          <Content />
+        </article>
+
+        <!-- End CTA — outside <article> so prose styles don't bleed in -->
+        <div class="postCtaBlock">
+          <div class="postCtaGlow" aria-hidden="true"></div>
+          <p class="postCtaTitle">{t.ctaTitle}</p>
+          <p class="postCtaText">{t.ctaText}</p>
+          <a class="postCtaBtn" href="https://app.tryeaseful.com">
+            {t.ctaLabel}
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Sticky sidebar — spans both content rows so sticky has maximum travel height -->
+        <aside class="postSidebar">
+          <div class="postSidebarInner">
+            <div class="postSidebarCta">
+              <div class="sidebarCtaGlow" aria-hidden="true"></div>
+              <p class="sidebarCtaLabel">Free tool</p>
+              <p class="sidebarCtaTitle">{t.ctaTitle}</p>
+              <p class="sidebarCtaText">{t.ctaText}</p>
+              <a class="sidebarCtaBtn" href="https://app.tryeaseful.com">
+                {t.ctaLabel}
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+
+    <!-- More posts -->
+    {suggestedPosts.length > 0 && (
+      <section class="morePosts">
+        <div class="morePostsInner">
+          <div class="morePostsHeader">
+            <a class="backToBlog" href={`/${locale}/blog/`}>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M10 4L6 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              {t.backToBlog}
+            </a>
+          </div>
+          <div class="morePostsGrid">
+            {suggestedPosts.map((p) => {
+              const pc = CATEGORY_COLORS[p.data.category] ?? "#8b7cf7";
+              const pb = CATEGORY_BG[p.data.category] ?? "rgba(139,124,247,0.12)";
+              const pl = getCategoryLabel(p.data.category, t);
+              return (
+                <a class="morePostCard" href={`/${locale}/blog/${p.id.replace(/\.md$/, "")}`}>
+                  <span class="morePostCat" style={`color:${pc};background:${pb};`}>{pl}</span>
+                  <p class="morePostTitle">{p.data.title}</p>
+                  <p class="morePostMeta">{p.data.readingTime} {t.minRead}</p>
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    )}
+
+  </main>
+
+  <SiteFooter lang={locale} showCta={false} />
+</Layout>
+
+<style>
+  /* ─── Layout ─────────────────────────────────────────────────── */
+  .postMain {
+    padding-top: 72px;
+  }
+
+  /* ─── Breadcrumb ─────────────────────────────────────────────── */
+  .breadcrumb {
+    padding: 40px 24px 0;
+  }
+
+  .breadcrumbInner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .breadcrumbLink {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  .breadcrumbLink:hover {
+    color: var(--color-accent);
+  }
+
+  .breadcrumbSep {
+    font-size: 13px;
+    color: rgba(181,178,199,0.3);
+  }
+
+  .breadcrumbCurrent {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 280px;
+  }
+
+  /* ─── Post header ─────────────────────────────────────────────── */
+  .postHeader {
+    padding: 32px 24px 0;
+  }
+
+  .postHeaderInner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .postCatBadge {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+
+  .postTitle {
+    margin: 0;
+    font-size: clamp(26px, 5vw, 40px);
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--color-text);
+  }
+
+  .postExcerpt {
+    margin: 0;
+    font-size: clamp(15px, 2vw, 17px);
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+    max-width: 640px;
+  }
+
+  .postMeta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .postMetaItem {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+  }
+
+  .postMetaIcon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+
+  .postMetaDot {
+    color: rgba(181,178,199,0.3);
+    font-size: 14px;
+  }
+
+  /* ─── Post layout (content + sidebar) ───────────────────────── */
+  .postLayout {
+    padding: 40px 24px 0;
+    overflow: visible;
+  }
+
+  .postLayoutInner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    grid-template-rows: auto auto;
+    column-gap: 60px;
+    row-gap: 0;
+    overflow: visible;
+  }
+
+  /* Article: column 1, row 1 */
+  .postContent {
+    min-width: 0;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  /* End CTA: column 1, row 2 — below article, same width */
+  .postCtaBlock {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  /* Sidebar: column 2, spans both rows — full height = maximum sticky travel distance */
+  .postSidebar {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    /* No align-self: start — let it stretch to full height for sticky travel */
+  }
+
+  /* ─── Prose content ───────────────────────────────────────────── */
+
+  /* Prose styles for rendered markdown */
+  .prose :global(h2) {
+    margin: 2.2em 0 0.7em;
+    font-size: clamp(19px, 2.5vw, 24px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--color-text);
+  }
+
+  .prose :global(h3) {
+    margin: 1.8em 0 0.6em;
+    font-size: clamp(16px, 2vw, 19px);
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    color: var(--color-text);
+  }
+
+  .prose :global(p) {
+    margin: 0 0 1.1em;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--color-text-secondary);
+  }
+
+  .prose :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 0 0 1.2em;
+    padding-left: 1.5em;
+  }
+
+  .prose :global(li) {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.4em;
+  }
+
+  .prose :global(strong) {
+    color: var(--color-text);
+    font-weight: 650;
+  }
+
+  .prose :global(a) {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-color: rgba(167,139,250,0.4);
+    transition: text-decoration-color 160ms ease;
+  }
+
+  .prose :global(a:hover) {
+    text-decoration-color: var(--color-accent);
+  }
+
+  .prose :global(blockquote) {
+    margin: 1.5em 0;
+    padding: 16px 20px;
+    border-left: 3px solid var(--color-primary);
+    background: rgba(139,124,247,0.06);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+
+  .prose :global(blockquote p) {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text);
+    font-style: italic;
+  }
+
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5em 0;
+    font-size: 14px;
+  }
+
+  .prose :global(th) {
+    padding: 10px 14px;
+    background: var(--color-surface);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: var(--color-text);
+    font-weight: 650;
+    text-align: left;
+  }
+
+  .prose :global(td) {
+    padding: 10px 14px;
+    border: 1px solid rgba(255,255,255,0.06);
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .prose :global(tr:nth-child(even) td) {
+    background: rgba(255,255,255,0.02);
+  }
+
+  .prose :global(code) {
+    font-size: 13.5px;
+    padding: 2px 6px;
+    background: rgba(139,124,247,0.1);
+    border-radius: 4px;
+    color: var(--color-accent);
+    font-family: ui-monospace, monospace;
+  }
+
+  .prose :global(hr) {
+    border: none;
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+    margin: 2.5em 0;
+  }
+
+  /* ─── End CTA block ─────────────────────────────────────────── */
+  .postCtaBlock {
+    position: relative;
+    margin-top: 40px;
+    padding: 32px;
+    background: var(--color-surface);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .postCtaGlow {
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(139,124,247,0.15), transparent 70%);
+    pointer-events: none;
+  }
+
+  .postCtaTitle {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    position: relative;
+    z-index: 1;
+  }
+
+  .postCtaText {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    max-width: 440px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .postCtaBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+    position: relative;
+    z-index: 1;
+    transition: filter 200ms ease, box-shadow 200ms ease;
+  }
+
+  .postCtaBtn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .postCtaBtn:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 20px rgba(139,124,247,0.25);
+  }
+
+  /* ─── Sticky sidebar ─────────────────────────────────────────── */
+  /* Sticky is on the inner wrapper, not the grid item.
+     The grid item spans full row height (article + CTA), so the inner wrapper
+     has maximum distance to "travel" within its containing block. */
+  .postSidebarInner {
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .postSidebarCta {
+    position: relative;
+    padding: 24px;
+    background: var(--color-surface);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sidebarCtaGlow {
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(139,124,247,0.18), transparent 70%);
+    pointer-events: none;
+  }
+
+  .sidebarCtaLabel {
+    margin: 0;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    position: relative;
+    z-index: 1;
+  }
+
+  .sidebarCtaTitle {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--color-text);
+    position: relative;
+    z-index: 1;
+  }
+
+  .sidebarCtaText {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    position: relative;
+    z-index: 1;
+  }
+
+  .sidebarCtaBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 4px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    position: relative;
+    z-index: 1;
+    transition: filter 200ms ease, box-shadow 200ms ease;
+  }
+
+  .sidebarCtaBtn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .sidebarCtaBtn:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 16px rgba(139,124,247,0.25);
+  }
+
+  /* ─── More posts ─────────────────────────────────────────────── */
+  .morePosts {
+    padding: 64px 24px 80px;
+    margin-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .morePostsInner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .morePostsHeader {
+    margin-bottom: 32px;
+  }
+
+  .backToBlog {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  .backToBlog svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .backToBlog:hover {
+    color: var(--color-accent);
+  }
+
+  .morePostsGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .morePostCard {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    background: var(--color-surface);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    transition: border-color 220ms ease, background 220ms ease, transform 220ms ease;
+  }
+
+  .morePostCard:hover {
+    border-color: rgba(139,124,247,0.16);
+    background: var(--color-surface-elevated);
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .morePostCat {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .morePostTitle {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+    color: var(--color-text);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .morePostMeta {
+    margin: 0;
+    font-size: 12px;
+    color: var(--color-text-muted);
+    margin-top: auto;
+  }
+
+  /* ─── Responsive ─────────────────────────────────────────────── */
+  @media (max-width: 960px) {
+    .postLayoutInner {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto;
+      gap: 0;
+    }
+
+    /* Reset explicit placement so items stack naturally */
+    .postContent,
+    .postCtaBlock {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    .postSidebar {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .breadcrumb {
+      padding: 28px 20px 0;
+    }
+
+    .postHeader {
+      padding: 24px 20px 0;
+    }
+
+    .postLayout {
+      padding: 32px 20px 0;
+    }
+
+    .postTitle {
+      font-size: 26px;
+    }
+
+    .postCtaBlock {
+      padding: 24px 20px;
+    }
+
+    .breadcrumbCurrent {
+      max-width: 180px;
+    }
+
+    .morePostsGrid {
+      grid-template-columns: 1fr;
+    }
+
+    .morePosts {
+      padding: 48px 20px 60px;
+    }
+  }
+</style>

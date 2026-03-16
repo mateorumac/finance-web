@@ -1,0 +1,150 @@
+import type { Locale } from "../lib/i18n";
+
+export interface BlogTranslation {
+  // Page meta
+  title: string;
+  description: string;
+  // Hub page
+  hubEyebrow: string;
+  hubHeadline: string;
+  hubSub: string;
+  // Categories
+  filterLabel: string;
+  allCategories: string;
+  categoryCareer: string;
+  categoryCalculators: string;
+  categoryFreelancing: string;
+  categoryComparisons: string;
+  // Post list
+  readMore: string;
+  minRead: string;
+  postsFound: string;
+  // Pagination
+  prev: string;
+  next: string;
+  pageOf: string;
+  // Post page
+  backToBlog: string;
+  publishedOn: string;
+  // Inline CTA
+  ctaTitle: string;
+  ctaText: string;
+  ctaLabel: string;
+}
+
+export const blogTranslations: Record<Locale, BlogTranslation> = {
+  en: {
+    title: "Financial Planning Blog | Easeful",
+    description:
+      "Expert guides on financial runway, burn rate, career transitions, and making confident money decisions.",
+    hubEyebrow: "Blog",
+    hubHeadline: "Financial Planning Guides",
+    hubSub:
+      "Expert guides to help you calculate your runway, understand your burn rate, and make confident career moves.",
+    filterLabel: "Filter by topic",
+    allCategories: "All",
+    categoryCareer: "Career Transition",
+    categoryCalculators: "Calculators & Tools",
+    categoryFreelancing: "Freelancing",
+    categoryComparisons: "Comparisons",
+    readMore: "Read more",
+    minRead: "min read",
+    postsFound: "articles",
+    prev: "Previous",
+    next: "Next",
+    pageOf: "of",
+    backToBlog: "Back to Blog",
+    publishedOn: "Published",
+    ctaTitle: "Ready to calculate your runway?",
+    ctaText:
+      "Use our free calculator to see exactly how long your savings will last — and model best, realistic, and worst-case scenarios.",
+    ctaLabel: "Try Easeful Free",
+  },
+  hr: {
+    title: "Blog o financijskom planiranju | Easeful",
+    description:
+      "Stručni vodiči o financijskoj pisti, stopi potrošnje, promjeni karijere i donošenju sigurnih financijskih odluka.",
+    hubEyebrow: "Blog",
+    hubHeadline: "Vodiči za financijsko planiranje",
+    hubSub:
+      "Stručni vodiči koji vam pomažu izračunati financijsku pistu, razumjeti stopu potrošnje i donositi sigurne karijerane odluke.",
+    filterLabel: "Filtriraj po temi",
+    allCategories: "Sve",
+    categoryCareer: "Promjena karijere",
+    categoryCalculators: "Kalkulatori i alati",
+    categoryFreelancing: "Freelancing",
+    categoryComparisons: "Usporedbe",
+    readMore: "Pročitaj više",
+    minRead: "min čitanja",
+    postsFound: "članaka",
+    prev: "Prethodna",
+    next: "Sljedeća",
+    pageOf: "od",
+    backToBlog: "Natrag na Blog",
+    publishedOn: "Objavljeno",
+    ctaTitle: "Spreman izračunati svoju financijsku pistu?",
+    ctaText:
+      "Koristite naš besplatni kalkulator da vidite koliko dugo će trajati vaše uštedine i modelirajte optimistične, realne i pesimistične scenarije.",
+    ctaLabel: "Isprobaj Easeful besplatno",
+  },
+  de: {
+    title: "Finanzplanungs-Blog | Easeful",
+    description:
+      "Expertenratgeber zu finanzieller Startbahn, Burn Rate, Karrierewechsel und sicheren Finanzentscheidungen.",
+    hubEyebrow: "Blog",
+    hubHeadline: "Finanzplanungsratgeber",
+    hubSub:
+      "Expertenratgeber, die Ihnen helfen, Ihre Startbahn zu berechnen, Ihre Burn Rate zu verstehen und sichere Karriereentscheidungen zu treffen.",
+    filterLabel: "Nach Thema filtern",
+    allCategories: "Alle",
+    categoryCareer: "Karrierewechsel",
+    categoryCalculators: "Rechner und Tools",
+    categoryFreelancing: "Freiberuflichkeit",
+    categoryComparisons: "Vergleiche",
+    readMore: "Weiterlesen",
+    minRead: "Min. Lesezeit",
+    postsFound: "Artikel",
+    prev: "Zurück",
+    next: "Weiter",
+    pageOf: "von",
+    backToBlog: "Zurück zum Blog",
+    publishedOn: "Veröffentlicht",
+    ctaTitle: "Bereit, Ihre Startbahn zu berechnen?",
+    ctaText:
+      "Verwenden Sie unseren kostenlosen Rechner, um genau zu sehen, wie lange Ihre Ersparnisse reichen, und modellieren Sie Best-, Realistic- und Worst-Case-Szenarien.",
+    ctaLabel: "Easeful kostenlos testen",
+  },
+};
+
+export const BLOG_CATEGORIES = [
+  "Career Transition",
+  "Calculators & Tools",
+  "Freelancing",
+  "Comparisons",
+] as const;
+
+export type BlogCategory = (typeof BLOG_CATEGORIES)[number];
+
+export function getCategoryLabel(cat: string, t: BlogTranslation): string {
+  const map: Record<string, string> = {
+    "Career Transition": t.categoryCareer,
+    "Calculators & Tools": t.categoryCalculators,
+    Freelancing: t.categoryFreelancing,
+    Comparisons: t.categoryComparisons,
+  };
+  return map[cat] ?? cat;
+}
+
+export const CATEGORY_COLORS: Record<string, string> = {
+  "Career Transition": "#8b7cf7",
+  "Calculators & Tools": "#a78bfa",
+  Freelancing: "#c4b5fd",
+  Comparisons: "#b5b2c7",
+};
+
+export const CATEGORY_BG: Record<string, string> = {
+  "Career Transition": "rgba(139,124,247,0.10)",
+  "Calculators & Tools": "rgba(167,139,250,0.10)",
+  Freelancing: "rgba(196,181,253,0.09)",
+  Comparisons: "rgba(181,178,199,0.08)",
+};
