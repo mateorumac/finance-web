@@ -29,7 +29,8 @@ Deno.serve(async (req: Request) => {
     global: { headers: { Authorization: authHeader } },
   });
 
-  const { data: { user }, error: authError } = await userClient.auth.getUser();
+  const token = authHeader.slice(7);
+  const { data: { user }, error: authError } = await userClient.auth.getUser(token);
   if (authError || !user) return json({ error: "Unauthorized" }, 401);
 
   // Admin client (service role) for database operations — bypasses RLS

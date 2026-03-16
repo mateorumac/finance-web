@@ -8,6 +8,7 @@ type Props = {
   canonicalPath?: string;
   noindex?: boolean;
   showFaqSchema?: boolean;
+  hideCookieBtn?: boolean;
 };
 
 const {
@@ -17,6 +18,7 @@ const {
   canonicalPath,
   noindex = false,
   showFaqSchema = false,
+  hideCookieBtn = false,
 } = Astro.props;
 
 const site = Astro.site;
@@ -200,7 +202,7 @@ const faqJsonLd = {
 
   <body>
     <slot />
-    <CookieConsent lang={lang} />
+    {!hideCookieBtn && <CookieConsent lang={lang} />}
   </body>
 </html>
 
