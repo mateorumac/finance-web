@@ -16,7 +16,7 @@ const t = blogTranslations[locale];
 
 const allPosts = await getCollection("blog");
 const posts = allPosts
-  .filter((p) => !p.data.hidden)
+  .filter((p) => !p.data.hidden && (p.data.locale ?? "en") === locale)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
 function formatDate(date: Date, loc: string): string {
@@ -112,7 +112,7 @@ const canonicalPath = `/${locale}/blog/`;
                   data-index={i}
                   style={`--reveal-delay:${i * 60}ms`}
                 >
-                  <a class="postCardLink" href={`/${locale}/blog/${post.id.replace(/\.md$/, "")}`} tabindex="-1" aria-hidden="true"></a>
+                  <a class="postCardLink" href={`/${locale}/blog/${post.data.urlSlug ?? post.id.replace(/\.md$/, "")}`} tabindex="-1" aria-hidden="true"></a>
                   <div class="postCardTop">
                     <span
                       class="postCatBadge"
@@ -122,7 +122,7 @@ const canonicalPath = `/${locale}/blog/`;
                     </span>
                   </div>
                   <h2 class="postTitle">
-                    <a class="postTitleLink" href={`/${locale}/blog/${post.id.replace(/\.md$/, "")}`}>
+                    <a class="postTitleLink" href={`/${locale}/blog/${post.data.urlSlug ?? post.id.replace(/\.md$/, "")}`}>
                       {post.data.title}
                     </a>
                   </h2>
@@ -135,7 +135,7 @@ const canonicalPath = `/${locale}/blog/`;
                     <span class="postReadTime">{post.data.readingTime} {t.minRead}</span>
                   </div>
                   <div class="postCardFooter">
-                    <a class="postReadMore" href={`/${locale}/blog/${post.id.replace(/\.md$/, "")}`}>
+                    <a class="postReadMore" href={`/${locale}/blog/${post.data.urlSlug ?? post.id.replace(/\.md$/, "")}`}>
                       {t.readMore}
                       <svg class="postArrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                         <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>

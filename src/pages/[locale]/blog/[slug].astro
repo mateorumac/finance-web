@@ -1,6 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
-import { LOCALES, assertLocale } from "../../../lib/i18n";
+import { assertLocale } from "../../../lib/i18n";
 import { blogTranslations, getCategoryLabel, CATEGORY_COLORS, CATEGORY_BG } from "../../../i18n/blog";
 import { landingTranslations } from "../../../i18n/landing";
 import Layout from "../../../layouts/Layout.astro";
@@ -9,12 +9,11 @@ import SiteFooter from "../../../components/SiteFooter.astro";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
-  return LOCALES.flatMap((locale) =>
-    posts.map((post) => ({
-      params: { locale, slug: post.id.replace(/\.md$/, "") },
-      props: { post },
-    }))
-  );
+  return posts.map((post) => {
+    const locale = post.data.locale ?? "en";
+    const slug = post.data.urlSlug ?? post.id.replace(/\.md$/, "");
+    return { params: { locale, slug }, props: { post } };
+  });
 }
 
 const { post } = Astro.props;
@@ -33,9 +32,30 @@ function formatDate(date: Date, loc: string): string {
   );
 }
 
-const canonicalPath = `/${locale}/blog/${post.id.replace(/\.md$/, "")}/`;
+const postSlug = post.data.urlSlug ?? post.id.replace(/\.md$/, "");
+const canonicalPath = `/${locale}/blog/${postSlug}/`;
 
-const allPosts = (await getCollection("blog")).filter((p) => !p.data.hidden);
+const allPostsUnfiltered = await getCollection("blog");
+
+// Build per-locale URLs for the language switcher
+const translationKey = post.data.translationKey;
+const langUrls: Partial<Record<"en" | "hr" | "de", string>> = {};
+if (translationKey) {
+  for (const p of allPostsUnfiltered) {
+    if (p.data.translationKey !== translationKey) continue;
+    const pLocale = (p.data.locale ?? "en") as "en" | "hr" | "de";
+    const pSlug = p.data.urlSlug ?? p.id.replace(/\.md$/, "");
+    langUrls[pLocale] = `/${pLocale}/blog/${pSlug}/`;
+  }
+}
+// Fallback: hub page for any locale without a translation
+for (const loc of ["en", "hr", "de"] as const) {
+  if (!langUrls[loc]) langUrls[loc] = `/${loc}/blog/`;
+}
+
+const allPosts = allPostsUnfiltered.filter(
+  (p) => !p.data.hidden && (p.data.locale ?? "en") === locale
+);
 const relatedPosts = allPosts
   .filter((p) => p.id !== post.id && p.data.category === post.data.category)
   .slice(0, 2);
@@ -55,7 +75,7 @@ const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Sta
   canonicalPath={canonicalPath}
   hideCookieBtn={false}
 >
-  <SiteHeader lang={locale} activePage="blog" showLangSwitcher t={{ headerCta: landingTranslations[locale].headerCta }} />
+  <SiteHeader lang={locale} activePage="blog" showLangSwitcher langUrls={langUrls} t={{ headerCta: landingTranslations[locale].headerCta }} />
 
   <main class:list={["postMain", { "no-more-posts": suggestedPosts.length === 0 }]}>
 
@@ -164,7 +184,7 @@ const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Sta
               const pb = CATEGORY_BG[p.data.category] ?? "rgba(139,124,247,0.12)";
               const pl = getCategoryLabel(p.data.category, t);
               return (
-                <a class="morePostCard" href={`/${locale}/blog/${p.id.replace(/\.md$/, "")}`}>
+                <a class="morePostCard" href={`/${locale}/blog/${p.data.urlSlug ?? p.id.replace(/\.md$/, "")}`}>
                   <span class="morePostCat" style={`color:${pc};background:${pb};`}>{pl}</span>
                   <p class="morePostTitle">{p.data.title}</p>
                   <p class="morePostMeta">{p.data.readingTime} {t.minRead}</p>
@@ -454,6 +474,202 @@ const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Sta
     height: 1px;
     background: rgba(255,255,255,0.08);
     margin: 2.5em 0;
+  }
+
+  /* ─── Inline images ──────────────────────────────────────────── */
+  .prose :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    margin: 1.8em 0;
+  }
+
+  /* ─── Callout box ────────────────────────────────────────────── */
+  .prose :global(.post-callout) {
+    margin: 1.6em 0;
+    padding: 16px 20px;
+    background: rgba(139,124,247,0.07);
+    border: 1px solid rgba(139,124,247,0.22);
+    border-radius: var(--radius-md);
+  }
+
+  .prose :global(.post-callout p) {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text);
+    line-height: 1.6;
+    font-style: normal;
+  }
+
+  /* ─── Runway tier cards ──────────────────────────────────────── */
+  .prose :global(.runway-tiers) {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 1.6em 0;
+  }
+
+  .prose :global(.runway-tier) {
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    border-left: 3px solid;
+  }
+
+  .prose :global(.runway-tier--red) {
+    border-color: #f87171;
+    background: rgba(248,113,113,0.05);
+  }
+
+  .prose :global(.runway-tier--amber) {
+    border-color: #fbbf24;
+    background: rgba(251,191,36,0.05);
+  }
+
+  .prose :global(.runway-tier--good) {
+    border-color: #34d399;
+    background: rgba(52,211,153,0.05);
+  }
+
+  .prose :global(.runway-tier--strong) {
+    border-color: #8b7cf7;
+    background: rgba(139,124,247,0.07);
+  }
+
+  .prose :global(.tier-header) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .prose :global(.tier-range) {
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--color-text);
+    letter-spacing: -0.01em;
+  }
+
+  .prose :global(.tier-badge) {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .prose :global(.tier-badge--urgent) {
+    background: rgba(248,113,113,0.15);
+    color: #f87171;
+  }
+
+  .prose :global(.tier-badge--caution) {
+    background: rgba(251,191,36,0.12);
+    color: #fbbf24;
+  }
+
+  .prose :global(.tier-badge--good) {
+    background: rgba(52,211,153,0.12);
+    color: #34d399;
+  }
+
+  .prose :global(.tier-badge--strong) {
+    background: rgba(139,124,247,0.15);
+    color: #a78bfa;
+  }
+
+  .prose :global(.tier-text) {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+  }
+
+  /* ─── Adjustment numbered blocks ─────────────────────────────── */
+  .prose :global(.adjustment-list) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 1.6em 0;
+  }
+
+  .prose :global(.adjustment-item) {
+    display: flex;
+    gap: 16px;
+    padding: 18px 20px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius-md);
+  }
+
+  .prose :global(.adjustment-num) {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(139,124,247,0.15);
+    border: 1px solid rgba(139,124,247,0.28);
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .prose :global(.adjustment-body) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .prose :global(.adjustment-title) {
+    margin: 0 0 5px;
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--color-text);
+    letter-spacing: -0.01em;
+  }
+
+  .prose :global(.adjustment-text) {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+  }
+
+  /* ─── FAQ list ───────────────────────────────────────────────── */
+  .prose :global(.faq-list) {
+    display: flex;
+    flex-direction: column;
+    margin: 0.5em 0;
+  }
+
+  .prose :global(.faq-item) {
+    padding: 20px 0;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .prose :global(.faq-item:last-child) {
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .prose :global(.faq-q) {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--color-text);
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+
+  .prose :global(.faq-a) {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
   }
 
   /* ─── End CTA block ─────────────────────────────────────────── */

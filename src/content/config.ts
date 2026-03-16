@@ -10,6 +10,9 @@ const blog = defineCollection({
     readingTime: z.number(),
     featured: z.boolean().optional().default(false),
     hidden: z.boolean().optional().default(false),
+    locale: z.string().default("en"),
+    urlSlug: z.string().optional(),
+    translationKey: z.string().optional(),
   }),
 });
 

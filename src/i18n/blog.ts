@@ -77,7 +77,7 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     hubEyebrow: "Blog",
     hubHeadline: "Vodiči za financijsko planiranje",
     hubSub:
-      "Stručni vodiči koji vam pomažu izračunati financijsku pistu, razumjeti stopu potrošnje i donositi sigurne karijerane odluke.",
+      "Stručni vodiči koji vam pomažu izračunati financijsku pistu, razumjeti stopu potrošnje i donositi sigurne karijerne odluke.",
     filterLabel: "Filtriraj po temi",
     allCategories: "Sve",
     categoryCareer: "Promjena karijere",
