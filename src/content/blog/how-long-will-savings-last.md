@@ -1,126 +1,120 @@
 ---
 title: "How Long Will My Savings Last? Free Financial Runway Calculator (2026)"
 description: "Calculate exactly how long your savings will last before they run out. Step-by-step guide with real examples, formulas, and a free runway calculator."
-date: 2026-01-10
+date: 2026-03-16
 category: "Calculators & Tools"
 readingTime: 7
 featured: true
 ---
 
-Losing a job or planning a career transition? The first question on your mind is probably: "How long can I actually survive on my savings?" Let's break down exactly how to calculate your financial runway — and what to do with the number.
+If you're planning to quit your job, change careers, or start freelancing, the first question is always the same: how long can my savings actually last?
 
-## What Is a Financial Runway?
+That number has a name. It's called your financial runway, and it is the single most important input in any major career decision. Not your salary history, not your CV, not your savings balance in isolation. The runway is what determines what options are actually available to you. How much time you really have.
 
-Your **financial runway** is the number of months your current savings will last if your income stopped today. Think of it like a plane's runway: it tells you how much distance you have before you need to take off (find income) or crash.
+Most people have a rough sense of it. Few have calculated it precisely. The gap between those two things is where bad decisions get made.
 
-The basic formula is:
+## The Formula Is Simple. The Inputs Are Not.
+
+At its core:
 
 > **Financial Runway = Total Available Cash / Monthly Burn Rate**
 
-Simple on the surface. But getting the inputs right is where most people go wrong.
+| Available cash | Monthly burn rate | Runway |
+|----------------|-------------------|--------|
+| €30,000 | €3,000/month | **10 months** |
+| €30,000 | €5,000/month | **6 months** |
+| €50,000 | €3,000/month | **16 months** |
 
-## Step 1: Add Up Your Available Cash
+Two numbers. One answer. The problem is that both inputs are harder to get right than they appear.
 
-Don't just count your savings account. Your total available cash includes:
+Most people overcount their available cash, including money they cannot access without penalty or delay. And most people undercount their monthly burn rate, forgetting about irregular costs that do not appear every month. The combined result is a runway that looks longer on paper than it actually is.
 
-- **Checking and savings accounts** — everything liquid
-- **Emergency fund** — yes, this counts (that's what it's for)
-- **Severance pay** — if you were laid off, calculate your net take-home amount
-- **Expected tax refunds** — if one is coming, include a realistic estimate
-- **Side income** — any freelance, rental, or investment income still flowing in
+This is not a small rounding error. It is typically a two to four month difference, which in a job search or career transition is significant.
 
-**What not to count:** Retirement accounts (401k, IRA) unless you're truly desperate — early withdrawal penalties and taxes eat 30-40% of the value.
+## What Actually Counts as Available Cash
 
-## Step 2: Calculate Your Real Monthly Burn Rate
+The test is practical: if income stopped tomorrow, what could you spend within 30 days without penalties or major consequences?
 
-Be honest here. Pull out your last 3 months of credit card and bank statements and categorize everything.
+That includes your current accounts, savings accounts, and your emergency fund. It includes any severance you have received, calculated after tax. If a tax refund is coming in the next few months, include a conservative estimate.
 
-**Fixed costs (every month, same amount):**
-- Rent or mortgage
-- Car payment and insurance
-- Phone, internet, subscriptions
-- Minimum debt payments
-- Health insurance (COBRA if you just lost job coverage — budget $500-1,500/month)
+What it does not include: pension accounts, long-term investment accounts, or any savings vehicle with early exit penalties. On paper these are assets. In a runway calculation, they are not liquid. Penalties and tax treatment on early withdrawals can reduce the accessible amount by 20 to 40 percent depending on your country and account type. Treat them as a last resort, not a first resource.
 
-**Variable costs (fluctuate but still recurring):**
-- Groceries and household supplies
-- Gas or transportation
-- Utilities
-- Entertainment and dining
+## Why Your Burn Rate Is Probably Wrong
 
-**One-time or irregular costs:**
-- Medical expenses
-- Home or car repairs
-- Annual subscriptions billed monthly
+The instinct is to add up known bills (rent, car, subscriptions) and call it your burn rate. The problem is that spending does not work that way.
 
-Add these up and you have your monthly burn rate. Most people are surprised — the number is usually 15-25% higher than their intuitive guess.
+The more accurate method: pull three months of actual bank and card statements. Add up everything that left your accounts. Divide by three.
 
-## Step 3: Factor In Any Continuing Income
+This catches what people forget to budget for: the annual car service, the quarterly insurance premium, the dentist, the home repair that appears once and will appear again. These costs are irregular but not optional. Spread across 12 months, they often add 200 to 500 euros per month to what felt like a known number.
 
-If you have any income still coming in, subtract it from your monthly expenses to get your **net burn rate**:
+If any income is still coming in (a partner's salary, freelance work, social benefits, rental income), subtract the after-tax amount from your gross monthly spending. That gives you your net burn rate, which is the number that actually determines your runway.
 
-- Unemployment benefits (typically 40-60% of previous income, capped by state)
-- Partner's income if they're still working
-- Freelance or consulting income
-- Rental income
-- Investment dividends
+One common mistake: people include benefit payments at the gross figure. Use the net amount you actually receive. The difference matters for the calculation.
 
-## The Calculation: A Real Example
+## What the Number Tells You
 
-**Sarah's situation:**
-- Savings: $28,000
-- Monthly expenses: $3,800
-- Unemployment benefits: $1,200/month
+Once you have a runway number, the question is how to read it.
 
-Net monthly burn: $3,800 - $1,200 = **$2,600**
+Context matters more than benchmarks. A software developer with strong recent experience and an active network reads a six-month runway differently than someone making a mid-career shift into an unfamiliar field. The same number carries different weight depending on the situation.
 
-Financial runway: $28,000 / $2,600 = **10.8 months**
+That said, some patterns hold broadly.
 
-Sarah has roughly 11 months to find new work — enough for a thoughtful job search but not infinite time.
+A runway under three months means income needs to become the immediate focus. Not the longer-term job search, but income. Consulting, part-time work, contract arrangements. Anything that slows the burn while the search continues.
 
-## How Long Is "Enough" Runway?
+Three to six months is workable but not comfortable. The search needs to start now, and discretionary spending should be reviewed soon.
 
-There's no universal answer, but here are practical benchmarks:
+Six to twelve months is where real choices exist. You can afford to be selective about the type of role, the company, the offer. You can say no to something that is not right.
 
-| Runway | Assessment |
-|--------|-----------|
-| Under 3 months | Danger zone — prioritize income immediately |
-| 3-6 months | Caution — start job search now, cut expenses aggressively |
-| 6-12 months | Healthy — you have room to be selective |
-| 12+ months | Strong — you can afford strategic career moves or a sabbatical |
+Beyond twelve months, the dynamics shift entirely. Strategic moves become possible: a deliberate retraining period, a calculated bet on something new. This is the range where most financial advisors would say a planned transition becomes genuinely low-risk.
 
-The right number depends on your field. Software engineers typically find roles in 2-3 months. Senior leadership roles can take 6-9 months. Career changers should budget 9-12 months.
+## The Scenario You Are Not Modeling
 
-## What If Your Runway Is Too Short?
+Most people calculate one runway number at current spending, assuming no income. That is a starting point, not a plan.
 
-Three levers to pull:
+The more useful question is what happens when the inputs shift. What does your runway look like if the search takes two months longer than expected? What if you bring in part-time income that covers a third of your expenses? What if you accept a role at 85 percent of your current salary?
 
-**1. Increase cash:** Sell assets you don't need, negotiate a larger severance, tap home equity if owned.
+Each of these changes the endpoint by weeks or months. Modeling them side by side is what separates a financial plan from a financial estimate.
 
-**2. Cut burn rate:** The "big three" — housing, transportation, food — account for 60-70% of most budgets. Even small cuts here have outsized impact.
+The scenario that catches people most often: the realistic case looks fine, so the pessimistic one never gets modeled. Then the pessimistic case happens and there is no plan for it. Running the downside scenario in advance is not pessimism. It is preparation.
 
-**3. Add income:** Even $500-1,000/month in freelance work extends runway significantly. A $2,600 burn rate becomes $1,600-2,100 with part-time consulting.
+## Three Adjustments That Move the Number
 
-## The What-If Scenarios
+If your runway is shorter than you need, there are three ways to change it. They work best used together.
 
-Smart financial planning isn't just calculating one number — it's modeling multiple scenarios:
+**Slow the burn.** Housing and transportation represent 50 to 60 percent of most household budgets. Cuts elsewhere have limited effect by comparison. If the runway is genuinely tight, the honest question is whether those two categories can be reduced, even temporarily.
 
-- **Best case:** You find a job in 2 months with a raise
-- **Realistic case:** 5-month search at your current salary level
-- **Worst case:** 9-month search, unexpected medical bill, have to take a pay cut
+**Extend the cash.** Review what you own that you do not need. A home equity arrangement can serve as a backstop in some situations, though it should be treated as a floor for genuine emergencies, not a way to fund regular spending.
 
-Running all three scenarios tells you whether your runway is truly safe or just safe in the optimistic scenario.
+**Add partial income.** The math here is more powerful than it looks. At a 3,000 euro monthly burn rate, adding 1,000 per month in part-time income does not extend the runway by a third. It cuts the monthly drawdown by a third, which compounds over time. Even modest continuing income changes the picture significantly.
 
-## Common Mistakes to Avoid
+## The Calculation Is Only Half of It
 
-**Forgetting irregular expenses.** Your car registration, annual insurance premiums, and holiday spending aren't monthly — but they are real. Divide annual irregular expenses by 12 and add them to your monthly burn.
+Knowing your runway number is step one. The more useful habit is revisiting it regularly.
 
-**Not accounting for lifestyle inflation.** If you've been spending freely, assuming you'll suddenly cut back significantly is often optimistic. Build in a 10-15% buffer.
+Your runway changes every month as savings decrease and circumstances shift. A calculation from three months ago is not your current runway. For anyone in an active transition, recalculating monthly takes about ten minutes and keeps the picture accurate.
 
-**Ignoring the psychological cost.** Financial stress affects decision-making. Runway that looks fine on paper can feel insufficient if you're watching the balance drop weekly. Many financial advisors recommend a 20% safety buffer beyond your calculated need.
+The goal is not to obsess over the number. It is to make it a known, stable input in your decisions rather than a background anxiety.
 
-## The Bottom Line
+---
 
-Your financial runway is the foundation of any major career decision. Know it precisely — not as a rough estimate, but as a number you've calculated from real data.
+## Frequently Asked Questions
 
-With a clear runway number, you can stop worrying about worst-case scenarios and focus on making the best move for your career and life.
+**How do I calculate my financial runway?**
+
+Divide your total liquid savings by your net monthly burn rate. Net burn rate is your total monthly expenses minus any continuing income (social benefits, freelance work, a partner's salary). The result is the number of months your savings will last at your current spending level.
+
+**What is a good financial runway before quitting a job?**
+
+It depends on what you are transitioning into. For a job search in a familiar field, six to nine months is workable and twelve months is comfortable. For a career change into a new area, twelve months is a reasonable minimum. For moving into freelancing, where income takes time to stabilize, most advisors suggest twelve to eighteen months.
+
+**Does social or unemployment benefit income count when calculating runway?**
+
+Yes. Subtract your net benefit amount from your monthly expenses to get your real burn rate. Use the after-tax figure you actually receive, not the gross amount, for an accurate calculation.
+
+**What expenses should I include in my burn rate?**
+
+Everything. Fixed monthly costs like rent, car, and insurance. Variable costs like groceries and utilities. And irregular costs like annual subscriptions, car maintenance, and medical expenses, divided by 12 to get a monthly equivalent. The point is your real spending pattern, not an optimistic budget.
+
+**Should I include pension or retirement savings in my available cash?**
+
+Generally no. Early exit penalties and tax treatment on long-term savings accounts vary by country and account type, but the accessible value after penalties is often significantly lower than the headline balance. Treat these accounts as a last resort. Check the specific rules for your account type before including any of it in your runway calculation.

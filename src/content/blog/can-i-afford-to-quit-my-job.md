@@ -5,6 +5,7 @@ date: 2026-02-07
 category: "Career Transition"
 readingTime: 8
 featured: false
+hidden: true
 ---
 
 The desire to quit your job is one thing. The financial readiness to actually do it is another. Most career transition mistakes aren't about making the wrong move — they're about making the right move at the wrong time financially.

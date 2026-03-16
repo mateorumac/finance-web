@@ -5,6 +5,7 @@ date: 2026-03-14
 category: "Freelancing"
 readingTime: 8
 featured: false
+hidden: true
 ---
 
 Going freelance is one of the most financially complex transitions you can make. Unlike taking a new job — where the change is mostly about which employer pays you — going freelance means becoming a business. The financial preparation required is fundamentally different.

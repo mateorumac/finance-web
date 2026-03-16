@@ -5,6 +5,7 @@ date: 2026-02-21
 category: "Career Transition"
 readingTime: 7
 featured: false
+hidden: true
 ---
 
 "You need 6 months of expenses saved." You've heard this advice. It's reasonable generic advice — but generic advice is rarely the right advice for your specific situation.

@@ -5,6 +5,7 @@ date: 2026-01-24
 category: "Calculators & Tools"
 readingTime: 6
 featured: false
+hidden: true
 ---
 
 Startup founders obsess over their burn rate. It tells them exactly how fast they're spending investor money and how long the company has left. But here's the thing: the same concept applies to you personally — and most people have never calculated it.

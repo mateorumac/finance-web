@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import { getStaticLocalePaths, assertLocale } from "../../../lib/i18n";
 import { blogTranslations, getCategoryLabel, BLOG_CATEGORIES, CATEGORY_COLORS, CATEGORY_BG } from "../../../i18n/blog";
+import { landingTranslations } from "../../../i18n/landing";
 import Layout from "../../../layouts/Layout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
@@ -14,7 +15,9 @@ const locale = assertLocale(Astro.params.locale);
 const t = blogTranslations[locale];
 
 const allPosts = await getCollection("blog");
-const posts = allPosts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const posts = allPosts
+  .filter((p) => !p.data.hidden)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
 function formatDate(date: Date, loc: string): string {
   return date.toLocaleDateString(
@@ -33,7 +36,7 @@ const canonicalPath = `/${locale}/blog/`;
   canonicalPath={canonicalPath}
   hideCookieBtn={false}
 >
-  <SiteHeader lang={locale} activePage="blog" showLangSwitcher />
+  <SiteHeader lang={locale} activePage="blog" showLangSwitcher t={{ headerCta: landingTranslations[locale].headerCta }} />
 
   <main class="blogMain">
 
@@ -66,6 +69,7 @@ const canonicalPath = `/${locale}/blog/`;
               </button>
               {BLOG_CATEGORIES.map((cat) => {
                 const count = posts.filter((p) => p.data.category === cat).length;
+                if (count === 0) return null;
                 const label = getCategoryLabel(cat, t);
                 const color = CATEGORY_COLORS[cat] ?? "#8b7cf7";
                 return (
@@ -85,22 +89,15 @@ const canonicalPath = `/${locale}/blog/`;
             <div class="sidebarDivider"></div>
 
             <div class="sidebarCta">
-              <p class="sidebarCtaTitle">Calculate your runway</p>
-              <p class="sidebarCtaText">Free financial planning tool. No sign-up required.</p>
-              <a class="sidebarCtaBtn" href="https://app.tryeaseful.com">Try free</a>
+              <p class="sidebarCtaTitle">{t.sidebarCtaTitle}</p>
+              <p class="sidebarCtaText">{t.sidebarCtaText}</p>
+              <a class="sidebarCtaBtn" href="https://app.tryeaseful.com">{t.sidebarCtaLabel}</a>
             </div>
           </div>
         </aside>
 
         <!-- Posts area -->
         <div class="blogPostsWrap">
-
-          <!-- Post count + active filter label -->
-          <div class="postsHeader" id="postsHeader">
-            <p class="postsCount" id="postsCount">
-              <span id="visibleCount">{posts.length}</span> {t.postsFound}
-            </p>
-          </div>
 
           <!-- Post cards grid -->
           <div class="postsGrid" id="postsGrid">
@@ -123,9 +120,6 @@ const canonicalPath = `/${locale}/blog/`;
                     >
                       {catLabel}
                     </span>
-                    {post.data.featured && (
-                      <span class="postFeaturedBadge">Featured</span>
-                    )}
                   </div>
                   <h2 class="postTitle">
                     <a class="postTitleLink" href={`/${locale}/blog/${post.id.replace(/\.md$/, "")}`}>
@@ -176,7 +170,7 @@ const canonicalPath = `/${locale}/blog/`;
 
   </main>
 
-  <SiteFooter lang={locale} showCta={false} />
+  <SiteFooter lang={locale} />
 </Layout>
 
 <style>
@@ -184,6 +178,7 @@ const canonicalPath = `/${locale}/blog/`;
   .blogMain {
     min-height: 100vh;
     padding-top: 72px; /* height of fixed navbar */
+    overflow-x: clip; /* prevent any child from causing horizontal scroll */
   }
 
   /* ─── Hero ───────────────────────────────────────────────────── */
@@ -242,37 +237,35 @@ const canonicalPath = `/${locale}/blog/`;
 
   /* ─── Content wrapper ────────────────────────────────────────── */
   .blogContent {
-    padding: 0 24px 80px;
-    overflow: visible;
+    padding: 56px 24px 80px;
   }
 
   .blogContentInner {
     max-width: 1240px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr 240px;
-    gap: 40px;
-    overflow: visible;
+    grid-template-columns: 1fr 290px;
+    gap: 48px;
   }
 
   /* ─── Sidebar ─────────────────────────────────────────────────── */
   .blogSidebar {
-    /* Grid item spans full row height — gives sticky maximum travel distance */
     order: 2; /* visually on the right; DOM stays first for mobile natural order */
+    position: relative;
+    min-width: 0; /* prevent grid blowout */
   }
 
   .blogPostsWrap {
     order: 1; /* visually on the left */
+    min-width: 0; /* prevent grid blowout */
   }
 
   .sidebarInner {
-    /* Sticky is on the inner card, not the grid item, so it has full row height to travel */
-    position: sticky;
-    top: 100px;
+    /* JS-managed sticky — see script block */
     background: var(--color-surface);
     border: 1px solid rgba(255,255,255,0.06);
     border-radius: var(--radius-lg);
-    padding: 20px;
+    padding: 22px;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -396,20 +389,6 @@ const canonicalPath = `/${locale}/blog/`;
   }
 
   /* ─── Posts area ─────────────────────────────────────────────── */
-  .postsHeader {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 24px;
-    min-height: 28px;
-  }
-
-  .postsCount {
-    margin: 0;
-    font-size: 13px;
-    color: var(--color-text-muted);
-  }
-
   .postsGrid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -450,6 +429,11 @@ const canonicalPath = `/${locale}/blog/`;
 
   .postCard.is-hidden {
     display: none;
+  }
+
+  /* Last card spans full width when page count is odd */
+  .postCard.card--full {
+    grid-column: 1 / -1;
   }
 
   /* Full-card click target (invisible overlay) */
@@ -651,7 +635,7 @@ const canonicalPath = `/${locale}/blog/`;
     font-weight: 650;
   }
 
-  /* ─── Mobile: horizontal category filter strip ───────────────── */
+  /* ─── 900px: collapse to single column, sidebar → filter strip ── */
   @media (max-width: 900px) {
     .blogContentInner {
       grid-template-columns: 1fr;
@@ -659,15 +643,20 @@ const canonicalPath = `/${locale}/blog/`;
     }
 
     .blogSidebar {
-      order: 0; /* restore DOM order so filter strip appears above posts */
+      order: 0;
+      position: static;
     }
 
     .blogPostsWrap {
       order: 0;
     }
 
+    /* Reset ALL JS-sticky inline styles on mobile */
     .sidebarInner {
-      position: static; /* no sticky on mobile */
+      position: static !important;
+      top: auto !important;
+      left: auto !important;
+      width: auto !important;
       flex-direction: row;
       align-items: center;
       flex-wrap: nowrap;
@@ -675,7 +664,7 @@ const canonicalPath = `/${locale}/blog/`;
       gap: 4px;
       padding: 12px 16px;
       border-radius: var(--radius-lg);
-      margin-bottom: 24px;
+      margin-bottom: 28px;
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
@@ -698,19 +687,117 @@ const canonicalPath = `/${locale}/blog/`;
       padding: 7px 12px;
       font-size: 13px;
     }
-  }
 
-  @media (max-width: 640px) {
-    .postsGrid {
-      grid-template-columns: 1fr;
+    .blogContent {
+      padding: 40px 20px 0;
     }
 
     .blogHero {
-      padding: 48px 20px 36px;
+      padding: 52px 20px 36px;
+    }
+  }
+
+  /* ─── 640px: single card column ──────────────────────────────── */
+  @media (max-width: 640px) {
+    .postsGrid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .blogHero {
+      padding: 40px 16px 28px;
     }
 
     .blogContent {
-      padding: 0 16px 60px;
+      padding: 32px 16px 0;
+    }
+
+    .blogEyebrow {
+      font-size: 10px;
+      padding: 3px 10px;
+      margin-bottom: 14px;
+    }
+
+    .blogHeadline {
+      font-size: clamp(24px, 7vw, 34px);
+    }
+
+    .blogSub {
+      font-size: 14px;
+    }
+
+    .postCard {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+    }
+
+    .sidebarInner {
+      padding: 10px 14px;
+      margin-bottom: 20px;
+    }
+
+    .catBtn {
+      padding: 6px 10px;
+      font-size: 12.5px;
+    }
+
+    .pagination {
+      margin-top: 36px;
+      padding-top: 24px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+  }
+
+  /* ─── 400px: very small screens ──────────────────────────────── */
+  @media (max-width: 400px) {
+    .blogHero {
+      padding: 32px 14px 24px;
+    }
+
+    .blogContent {
+      padding: 24px 14px 0;
+    }
+
+    .blogHeadline {
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .blogSub {
+      font-size: 13.5px;
+    }
+
+    .postCard {
+      padding: 16px;
+    }
+
+    .postTitle {
+      font-size: 15px;
+    }
+
+    .postExcerpt {
+      font-size: 13px;
+    }
+
+    .sidebarInner {
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+    }
+
+    .catBtn {
+      padding: 5px 9px;
+      font-size: 12px;
+      gap: 6px;
+    }
+
+    .catBtnCount {
+      display: none;
+    }
+
+    .pageBtn {
+      padding: 8px 12px;
+      font-size: 12px;
     }
   }
 
@@ -730,7 +817,6 @@ const canonicalPath = `/${locale}/blog/`;
   const pageNumbers = document.getElementById("pageNumbers") as HTMLElement;
   const pagePrev = document.getElementById("pagePrev") as HTMLButtonElement;
   const pageNext = document.getElementById("pageNext") as HTMLButtonElement;
-  const visibleCountEl = document.getElementById("visibleCount");
   const catBtns = document.querySelectorAll<HTMLButtonElement>(".catBtn");
 
   let currentFilter = "all";
@@ -747,12 +833,19 @@ const canonicalPath = `/${locale}/blog/`;
     const totalPages = Math.ceil(filtered.length / POSTS_PER_PAGE);
     const allCards = Array.from(grid.querySelectorAll<HTMLElement>(".postCard"));
 
-    allCards.forEach((c) => c.classList.add("is-hidden"));
+    allCards.forEach((c) => {
+      c.classList.add("is-hidden");
+      c.classList.remove("card--full");
+    });
 
     const start = (currentPage - 1) * POSTS_PER_PAGE;
-    filtered.slice(start, start + POSTS_PER_PAGE).forEach((c) => c.classList.remove("is-hidden"));
+    const pageCards = filtered.slice(start, start + POSTS_PER_PAGE);
+    pageCards.forEach((c) => c.classList.remove("is-hidden"));
 
-    if (visibleCountEl) visibleCountEl.textContent = String(filtered.length);
+    // If odd number of cards on this page, last one spans full width
+    if (pageCards.length % 2 !== 0 && pageCards.length > 0) {
+      pageCards[pageCards.length - 1].classList.add("card--full");
+    }
 
     if (totalPages <= 1) {
       pagination.setAttribute("aria-hidden", "true");
@@ -797,4 +890,49 @@ const canonicalPath = `/${locale}/blog/`;
   });
 
   render();
+
+  // ─── JS-managed sticky sidebar ───────────────────────────────────
+  // CSS position:sticky can be blocked by overflow:auto on body (Firefox).
+  // This JS implementation works reliably across all browsers.
+  (function () {
+    const BREAKPOINT = 900;
+    const TOP_OFFSET = 100;
+    const sidebarEl = document.getElementById("blogSidebar") as HTMLElement | null;
+    const innerEl = document.getElementById("sidebarInner") as HTMLElement | null;
+    if (!sidebarEl || !innerEl) return;
+
+    const sidebar = sidebarEl;
+    const inner = innerEl;
+
+    function updateSticky() {
+      // Use clientWidth — more reliable than innerWidth on mobile browsers
+      const vw = document.documentElement.clientWidth;
+      if (vw <= BREAKPOINT) {
+        inner.style.cssText = "";
+        return;
+      }
+      const sbRect = sidebar.getBoundingClientRect();
+      const innerH = inner.offsetHeight;
+
+      if (sbRect.top <= TOP_OFFSET) {
+        if (sbRect.bottom <= innerH + TOP_OFFSET) {
+          inner.style.position = "absolute";
+          inner.style.top = Math.max(0, sidebar.offsetHeight - innerH) + "px";
+          inner.style.width = "";
+          inner.style.left = "";
+        } else {
+          inner.style.position = "fixed";
+          inner.style.top = TOP_OFFSET + "px";
+          inner.style.width = sidebar.offsetWidth + "px";
+          inner.style.left = sbRect.left + "px";
+        }
+      } else {
+        inner.style.cssText = "";
+      }
+    }
+
+    window.addEventListener("scroll", updateSticky, { passive: true });
+    window.addEventListener("resize", updateSticky, { passive: true });
+    updateSticky();
+  })();
 </script>

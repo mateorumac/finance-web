@@ -5,6 +5,7 @@ date: 2026-03-07
 category: "Comparisons"
 readingTime: 6
 featured: false
+hidden: true
 ---
 
 Most people planning a career transition start with a spreadsheet. It's a reasonable instinct — spreadsheets are flexible, free, and familiar. But there are specific, structural reasons why spreadsheets are the wrong tool for financial runway planning, and understanding them might change how you approach this decision.

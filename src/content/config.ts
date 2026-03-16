@@ -9,6 +9,7 @@ const blog = defineCollection({
     category: z.string(),
     readingTime: z.number(),
     featured: z.boolean().optional().default(false),
+    hidden: z.boolean().optional().default(false),
   }),
 });
 

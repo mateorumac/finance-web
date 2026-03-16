@@ -23,6 +23,12 @@ export interface BlogTranslation {
   prev: string;
   next: string;
   pageOf: string;
+  // Sidebar CTA
+  sidebarCtaTitle: string;
+  sidebarCtaText: string;
+  sidebarCtaLabel: string;
+  // Featured badge
+  featuredLabel: string;
   // Post page
   backToBlog: string;
   publishedOn: string;
@@ -53,6 +59,10 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     prev: "Previous",
     next: "Next",
     pageOf: "of",
+    sidebarCtaTitle: "Calculate your runway",
+    sidebarCtaText: "Free financial planning tool. No sign-up required.",
+    sidebarCtaLabel: "Try free",
+    featuredLabel: "Featured",
     backToBlog: "Back to Blog",
     publishedOn: "Published",
     ctaTitle: "Ready to calculate your runway?",
@@ -80,6 +90,10 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     prev: "Prethodna",
     next: "Sljedeća",
     pageOf: "od",
+    sidebarCtaTitle: "Izračunaj svoju pistu",
+    sidebarCtaText: "Besplatni alat za financijsko planiranje. Bez registracije.",
+    sidebarCtaLabel: "Isprobaj besplatno",
+    featuredLabel: "Istaknuto",
     backToBlog: "Natrag na Blog",
     publishedOn: "Objavljeno",
     ctaTitle: "Spreman izračunati svoju financijsku pistu?",
@@ -107,6 +121,10 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     prev: "Zurück",
     next: "Weiter",
     pageOf: "von",
+    sidebarCtaTitle: "Berechne deine Startbahn",
+    sidebarCtaText: "Kostenloses Finanzplanungstool. Keine Registrierung erforderlich.",
+    sidebarCtaLabel: "Kostenlos testen",
+    featuredLabel: "Empfohlen",
     backToBlog: "Zurück zum Blog",
     publishedOn: "Veröffentlicht",
     ctaTitle: "Bereit, Ihre Startbahn zu berechnen?",
