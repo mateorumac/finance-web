@@ -36,6 +36,10 @@ export interface BlogTranslation {
   ctaTitle: string;
   ctaText: string;
   ctaLabel: string;
+  // Share
+  shareLabel: string;
+  copyLinkLabel: string;
+  copiedLabel: string;
 }
 
 export const blogTranslations: Record<Locale, BlogTranslation> = {
@@ -69,6 +73,9 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     ctaText:
       "Use our free calculator to see exactly how long your savings will last — and model best, realistic, and worst-case scenarios.",
     ctaLabel: "Try Easeful Free",
+    shareLabel: "Share",
+    copyLinkLabel: "Copy link",
+    copiedLabel: "Copied!",
   },
   hr: {
     title: "Blog o financijskom planiranju | Easeful",
@@ -100,6 +107,9 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     ctaText:
       "Koristite naš besplatni kalkulator da vidite koliko dugo će trajati vaše uštedine i modelirajte optimistične, realne i pesimistične scenarije.",
     ctaLabel: "Isprobaj Easeful besplatno",
+    shareLabel: "Podijeli",
+    copyLinkLabel: "Kopiraj vezu",
+    copiedLabel: "Kopirano!",
   },
   de: {
     title: "Finanzplanungs-Blog | Easeful",
@@ -131,6 +141,9 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     ctaText:
       "Verwenden Sie unseren kostenlosen Rechner, um genau zu sehen, wie lange Ihre Ersparnisse reichen, und modellieren Sie Best-, Realistic- und Worst-Case-Szenarien.",
     ctaLabel: "Easeful kostenlos testen",
+    shareLabel: "Teilen",
+    copyLinkLabel: "Link kopieren",
+    copiedLabel: "Kopiert!",
   },
 };
 

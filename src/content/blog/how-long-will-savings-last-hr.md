@@ -8,6 +8,7 @@ featured: true
 locale: hr
 urlSlug: koliko-ce-dugo-trajati-moje-ustedine
 translationKey: how-long-will-savings-last
+coverImage: ../../assets/blog/blog-1-hero.webp
 ---
 
 Ako planirate napustiti posao, promijeniti karijeru ili početi raditi kao freelancer, prvo pitanje je uvijek isto: koliko dugo moje uštedine zapravo mogu potrajati?

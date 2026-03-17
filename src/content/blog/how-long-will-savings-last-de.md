@@ -8,6 +8,7 @@ featured: true
 locale: de
 urlSlug: wie-lange-reichen-meine-ersparnisse
 translationKey: how-long-will-savings-last
+coverImage: ../../assets/blog/blog-1-hero.webp
 ---
 
 Wenn Sie Ihren Job kündigen, die Karriere wechseln oder freiberuflich tätig werden möchten, stellt sich immer dieselbe Frage: Wie lange reichen meine Ersparnisse wirklich?

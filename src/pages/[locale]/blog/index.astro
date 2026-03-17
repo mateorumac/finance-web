@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
 import { getStaticLocalePaths, assertLocale } from "../../../lib/i18n";
 import { blogTranslations, getCategoryLabel, BLOG_CATEGORIES, CATEGORY_COLORS, CATEGORY_BG } from "../../../i18n/blog";
 import { landingTranslations } from "../../../i18n/landing";
@@ -38,7 +39,7 @@ const canonicalPath = `/${locale}/blog/`;
 >
   <SiteHeader lang={locale} activePage="blog" showLangSwitcher t={{ headerCta: landingTranslations[locale].headerCta }} />
 
-  <main class="blogMain">
+  <main class="blogMain" data-locale={locale}>
 
     <!-- Hero -->
     <section class="blogHero">
@@ -91,7 +92,7 @@ const canonicalPath = `/${locale}/blog/`;
             <div class="sidebarCta">
               <p class="sidebarCtaTitle">{t.sidebarCtaTitle}</p>
               <p class="sidebarCtaText">{t.sidebarCtaText}</p>
-              <a class="sidebarCtaBtn" href="https://app.tryeaseful.com">{t.sidebarCtaLabel}</a>
+              <a class="sidebarCtaBtn" id="hubSidebarCtaBtn" href="https://app.tryeaseful.com">{t.sidebarCtaLabel}</a>
             </div>
           </div>
         </aside>
@@ -113,34 +114,47 @@ const canonicalPath = `/${locale}/blog/`;
                   style={`--reveal-delay:${i * 60}ms`}
                 >
                   <a class="postCardLink" href={`/${locale}/blog/${post.data.urlSlug ?? post.id.replace(/\.md$/, "")}`} tabindex="-1" aria-hidden="true"></a>
-                  <div class="postCardTop">
-                    <span
-                      class="postCatBadge"
-                      style={`color:${color};background:${bg};`}
-                    >
-                      {catLabel}
-                    </span>
-                  </div>
-                  <h2 class="postTitle">
-                    <a class="postTitleLink" href={`/${locale}/blog/${post.data.urlSlug ?? post.id.replace(/\.md$/, "")}`}>
-                      {post.data.title}
+                  {post.data.coverImage && (
+                    <a class="postCardImg" href={`/${locale}/blog/${post.data.urlSlug ?? post.id.replace(/\.md$/, "")}`} tabindex="-1" aria-hidden="true">
+                      <Image src={post.data.coverImage} alt={post.data.title} width={600} height={400} />
                     </a>
-                  </h2>
-                  <p class="postExcerpt">{post.data.description}</p>
-                  <div class="postMeta">
-                    <time class="postDate" datetime={post.data.date.toISOString()}>
-                      {formatDate(post.data.date, locale)}
-                    </time>
-                    <span class="postMetaDot" aria-hidden="true">·</span>
-                    <span class="postReadTime">{post.data.readingTime} {t.minRead}</span>
-                  </div>
-                  <div class="postCardFooter">
-                    <a class="postReadMore" href={`/${locale}/blog/${post.data.urlSlug ?? post.id.replace(/\.md$/, "")}`}>
-                      {t.readMore}
-                      <svg class="postArrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                      </svg>
-                    </a>
+                  )}
+                  <div class="postCardContent">
+                    <div class="postCardTop">
+                      <span
+                        class="postCatBadge"
+                        style={`color:${color};background:${bg};`}
+                      >
+                        {catLabel}
+                      </span>
+                    </div>
+                    <h2 class="postTitle">
+                      <a class="postTitleLink" href={`/${locale}/blog/${post.data.urlSlug ?? post.id.replace(/\.md$/, "")}`}>
+                        {post.data.title}
+                      </a>
+                    </h2>
+                    <p class="postExcerpt">{post.data.description}</p>
+                    <div class="postMeta">
+                      <time class="postDate" datetime={post.data.date.toISOString()}>
+                        {formatDate(post.data.date, locale)}
+                      </time>
+                      <span class="postMetaDot" aria-hidden="true">·</span>
+                      <span class="postReadTime">{post.data.readingTime} {t.minRead}</span>
+                    </div>
+                    <div class="postCardFooter">
+                      <a
+                        class="postReadMore"
+                        href={`/${locale}/blog/${post.data.urlSlug ?? post.id.replace(/\.md$/, "")}`}
+                        data-slug={post.data.urlSlug ?? post.id.replace(/\.md$/, "")}
+                        data-title={post.data.title}
+                        data-category={post.data.category}
+                      >
+                        {t.readMore}
+                        <svg class="postArrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </a>
+                    </div>
                   </div>
                 </article>
               );
@@ -401,10 +415,11 @@ const canonicalPath = `/${locale}/blog/`;
     background: var(--color-surface);
     border: 1px solid rgba(255,255,255,0.05);
     border-radius: var(--radius-xl);
-    padding: 24px;
+    padding: 0;
+    overflow: hidden;
     display: flex;
-    flex-direction: column;
-    gap: 12px;
+    flex-direction: row;
+    gap: 0;
     transition:
       border-color 260ms ease,
       background 260ms ease,
@@ -442,6 +457,37 @@ const canonicalPath = `/${locale}/blog/`;
     inset: 0;
     border-radius: inherit;
     z-index: 0;
+  }
+
+  /* ─── Card image (left side) ────────────────────────────────── */
+  .postCardImg {
+    width: 36%;
+    min-width: 140px;
+    flex-shrink: 0;
+    align-self: stretch;
+    overflow: hidden;
+  }
+
+  .postCardImg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 480ms ease;
+  }
+
+  .postCard:hover .postCardImg img {
+    transform: scale(1.03);
+  }
+
+  /* ─── Card content (right side) ─────────────────────────────── */
+  .postCardContent {
+    flex: 1;
+    min-width: 0;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .postCardTop {
@@ -689,7 +735,7 @@ const canonicalPath = `/${locale}/blog/`;
     }
 
     .blogContent {
-      padding: 40px 20px 0;
+      padding: 40px 20px 80px;
     }
 
     .blogHero {
@@ -709,7 +755,11 @@ const canonicalPath = `/${locale}/blog/`;
     }
 
     .blogContent {
-      padding: 32px 16px 0;
+      padding: 32px 16px 72px;
+    }
+
+    .postCardTop {
+      margin-bottom: 4px;
     }
 
     .blogEyebrow {
@@ -727,8 +777,11 @@ const canonicalPath = `/${locale}/blog/`;
     }
 
     .postCard {
-      padding: 20px;
       border-radius: var(--radius-lg);
+    }
+
+    .postCardContent {
+      padding: 20px;
     }
 
     .sidebarInner {
@@ -756,7 +809,7 @@ const canonicalPath = `/${locale}/blog/`;
     }
 
     .blogContent {
-      padding: 24px 14px 0;
+      padding: 24px 14px 64px;
     }
 
     .blogHeadline {
@@ -768,7 +821,18 @@ const canonicalPath = `/${locale}/blog/`;
       font-size: 13.5px;
     }
 
+    /* Stack image on top at very small sizes */
     .postCard {
+      flex-direction: column;
+    }
+
+    .postCardImg {
+      width: 100%;
+      min-width: unset;
+      height: 160px;
+    }
+
+    .postCardContent {
       padding: 16px;
     }
 
@@ -811,6 +875,17 @@ const canonicalPath = `/${locale}/blog/`;
 </style>
 
 <script>
+  declare var gtag: Function;
+  function track(event: string, params: Record<string, unknown>) {
+    if (typeof gtag === "function") gtag("event", event, params);
+  }
+
+  // ─── Locale from DOM ─────────────────────────────────────────
+  const _lang = (document.querySelector("[data-locale]") as HTMLElement | null)?.dataset.locale ?? "en";
+
+  // ─── Page view ───────────────────────────────────────────────
+  track("blog_hub_view", { language: _lang });
+
   const POSTS_PER_PAGE = 6;
   const grid = document.getElementById("postsGrid") as HTMLElement;
   const pagination = document.getElementById("pagination") as HTMLElement;
@@ -878,6 +953,7 @@ const canonicalPath = `/${locale}/blog/`;
       currentFilter = btn.dataset.cat ?? "all";
       currentPage = 1;
       render();
+      track("blog_filter_click", { category: currentFilter, language: _lang });
     });
   });
 
@@ -890,6 +966,23 @@ const canonicalPath = `/${locale}/blog/`;
   });
 
   render();
+
+  // ─── Post click tracking ──────────────────────────────────────────
+  document.querySelectorAll<HTMLAnchorElement>(".postReadMore").forEach((link) => {
+    link.addEventListener("click", () => {
+      track("blog_post_click", {
+        post_slug: link.dataset.slug ?? "",
+        post_title: link.dataset.title ?? "",
+        post_category: link.dataset.category ?? "",
+        language: _lang,
+      });
+    });
+  });
+
+  // ─── Sidebar CTA click tracking ───────────────────────────────────
+  document.getElementById("hubSidebarCtaBtn")?.addEventListener("click", () => {
+    track("blog_sidebar_cta_click", { language: _lang });
+  });
 
   // ─── JS-managed sticky sidebar ───────────────────────────────────
   // CSS position:sticky can be blocked by overflow:auto on body (Firefox).

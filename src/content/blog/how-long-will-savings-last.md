@@ -8,6 +8,7 @@ featured: true
 locale: en
 urlSlug: how-long-will-savings-last
 translationKey: how-long-will-savings-last
+coverImage: ../../assets/blog/blog-1-hero.webp
 ---
 
 If you're planning to quit your job, change careers, or start freelancing, the first question is always the same: how long can my savings actually last?

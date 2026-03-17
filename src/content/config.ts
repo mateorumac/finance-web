@@ -2,7 +2,7 @@ import { defineCollection, z } from "astro:content";
 
 const blog = defineCollection({
   type: "content",
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
     date: z.date(),
@@ -13,6 +13,7 @@ const blog = defineCollection({
     locale: z.string().default("en"),
     urlSlug: z.string().optional(),
     translationKey: z.string().optional(),
+    coverImage: image().optional(),
   }),
 });
 
