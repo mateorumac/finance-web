@@ -1,6 +1,7 @@
 ---
 import { getStaticLocalePaths, assertLocale } from "../../lib/i18n";
 import { privacyMeta } from "../../i18n/legal";
+import { landingTranslations } from "../../i18n/landing";
 import Layout from "../../layouts/Layout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
@@ -29,7 +30,7 @@ const breadcrumbSchema = JSON.stringify({
   <Fragment slot="head-extra">
     <script type="application/ld+json" is:inline set:html={breadcrumbSchema} />
   </Fragment>
-  <SiteHeader lang={locale} showLangSwitcher />
+  <SiteHeader lang={locale} showLangSwitcher t={{ headerCta: landingTranslations[locale].headerCta }} />
 
   <main class="legalPage">
     <div class="legalHero">
@@ -101,7 +102,67 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>3. How We Use Your Data</h2>
+              <h2>3. Google User Data</h2>
+              <p>
+                Easeful uses Google OAuth to allow you to sign in with your Google account. This section
+                specifically describes how we handle data received from Google.
+              </p>
+
+              <h3>What Google data we access</h3>
+              <p>
+                When you sign in with Google, we receive only the information you authorise through
+                the OAuth consent screen: your <strong>email address</strong> and basic
+                <strong>profile information</strong> (name, profile picture URL). We do not request
+                access to Gmail, Google Drive, Google Calendar, Contacts, or any other Google service.
+              </p>
+
+              <h3>How we use Google user data</h3>
+              <p>
+                The email address and profile information received from Google are used solely to:
+              </p>
+              <ul>
+                <li>Create and identify your Easeful account</li>
+                <li>Authenticate you on subsequent sign-ins</li>
+              </ul>
+              <p>
+                We do not use Google user data for advertising, profiling, or any purpose beyond
+                providing the Easeful service to you.
+              </p>
+
+              <h3>Sharing of Google user data</h3>
+              <p>
+                We do not sell, rent, or share Google user data with third parties for their own
+                purposes. Your email address is stored on Supabase infrastructure (our database
+                provider) solely to operate your account. No other third party receives your
+                Google user data.
+              </p>
+
+              <h3>Storage and protection of Google user data</h3>
+              <p>
+                Google user data is stored in our database hosted on Supabase, which applies
+                encryption at rest and in transit. Access is restricted to authorised application
+                processes only. We do not store your Google password or OAuth tokens beyond
+                what is required for session management.
+              </p>
+
+              <h3>Retention and deletion of Google user data</h3>
+              <p>
+                Google user data is retained for as long as your Easeful account exists. When you
+                delete your account, all associated data — including your email address received
+                from Google — is permanently removed from our systems. You can delete your account
+                at any time from within the application settings, or by contacting us at
+                <a href="mailto:support@tryeaseful.com">support@tryeaseful.com</a>.
+              </p>
+
+              <p>
+                Easeful's use and transfer of information received from Google APIs adheres to the
+                <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+                including the Limited Use requirements.
+              </p>
+            </section>
+
+            <section class="legalSection">
+              <h2>4. How We Use Your Data</h2>
               <p>We use the data we collect to:</p>
               <ul>
                 <li>Create and manage your account</li>
@@ -121,7 +182,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>4. Analytics</h2>
+              <h2>5. Analytics</h2>
               <p>
                 Easeful uses Google Analytics 4 to understand how users interact with the website.
                 Google Analytics 4 automatically anonymizes IP addresses. Analytics data is used solely
@@ -136,7 +197,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>5. Cookies</h2>
+              <h2>6. Cookies</h2>
               <p>
                 Easeful uses cookies for the following purposes:
               </p>
@@ -153,7 +214,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>6. Third-Party Service Providers</h2>
+              <h2>7. Third-Party Service Providers</h2>
               <p>
                 We use the following third-party services to operate Easeful. Each acts as a data
                 processor and is contractually bound to process data only as instructed:
@@ -173,7 +234,7 @@ const breadcrumbSchema = JSON.stringify({
                   not store them. Stripe's privacy policy applies to payment data.
                 </li>
                 <li>
-                  <strong>Google Analytics</strong> — website usage analytics, as described in Section 4.
+                  <strong>Google Analytics</strong> — website usage analytics, as described in Section 5.
                 </li>
               </ul>
               <p>
@@ -182,7 +243,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>7. Data Retention and Account Deletion</h2>
+              <h2>8. Data Retention and Account Deletion</h2>
               <p>
                 We retain personal data only for as long as necessary to provide the service and
                 maintain your account. We retain your account data for as long as your account remains
@@ -202,7 +263,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>8. Your Rights Under GDPR</h2>
+              <h2>9. Your Rights Under GDPR</h2>
               <p>
                 If you are located in the European Union or European Economic Area, you have the
                 following rights under the General Data Protection Regulation (GDPR):
@@ -228,7 +289,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>9. Legal Basis for Processing</h2>
+              <h2>10. Legal Basis for Processing</h2>
               <p>We process your personal data on the following legal bases:</p>
               <ul>
                 <li><strong>Contract performance</strong> — processing necessary to provide the service you have signed up for</li>
@@ -238,7 +299,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>10. Data Security</h2>
+              <h2>11. Data Security</h2>
               <p>
                 We take reasonable technical and organisational measures to protect your personal data
                 against unauthorised access, loss, or disclosure. These measures include encrypted data
@@ -252,7 +313,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>11. International Data Transfers</h2>
+              <h2>12. International Data Transfers</h2>
               <p>
                 Easeful is operated from Croatia. Our infrastructure providers (Supabase, Cloudflare,
                 Stripe, and Google) may process data in countries outside the European Economic Area.
@@ -262,7 +323,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>12. Changes to This Policy</h2>
+              <h2>13. Changes to This Policy</h2>
               <p>
                 We may update this Privacy Policy from time to time. When we make material changes,
                 we will update the "Last updated" date at the top of this page. Continued use of
@@ -271,7 +332,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>13. Contact</h2>
+              <h2>14. Contact</h2>
               <p>
                 For any questions, requests, or concerns regarding this Privacy Policy or your personal data:
               </p>
@@ -339,7 +400,67 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>3. Kako koristimo vaše podatke</h2>
+              <h2>3. Google korisnički podaci</h2>
+              <p>
+                Easeful koristi Google OAuth kako bi vam omogućio prijavu Google računom. Ovaj odjeljak
+                opisuje kako postupamo s podacima primljenima od Googlea.
+              </p>
+
+              <h3>Koji Google podaci su nam dostupni</h3>
+              <p>
+                Kada se prijavite putem Googlea, primamo samo informacije koje odobrite putem OAuth zaslona
+                suglasnosti: vašu <strong>adresu e-pošte</strong> i osnovne <strong>podatke profila</strong>
+                (ime, URL slike profila). Ne tražimo pristup Gmailu, Google Driveu, Google Calendaru,
+                Kontaktima ni bilo kojoj drugoj Google usluzi.
+              </p>
+
+              <h3>Kako koristimo Google korisničke podatke</h3>
+              <p>
+                Adresa e-pošte i podaci profila primljeni od Googlea koriste se isključivo za:
+              </p>
+              <ul>
+                <li>Izrada i identifikacija vašeg Easeful računa</li>
+                <li>Autentifikacija pri naknadnim prijavama</li>
+              </ul>
+              <p>
+                Google korisničke podatke ne koristimo za oglašavanje, profiliranje ni u bilo koje druge
+                svrhe osim pružanja Easeful usluge.
+              </p>
+
+              <h3>Dijeljenje Google korisničkih podataka</h3>
+              <p>
+                Ne prodajemo, iznajmljujemo niti dijelimo Google korisničke podatke trećim stranama
+                za njihove vlastite svrhe. Vaša adresa e-pošte pohranjuje se na Supabase infrastrukturi
+                (naš pružatelj baze podataka) isključivo radi upravljanja računom. Nijedna druga treća
+                strana ne prima vaše Google korisničke podatke.
+              </p>
+
+              <h3>Pohrana i zaštita Google korisničkih podataka</h3>
+              <p>
+                Google korisnički podaci pohranjuju se u našoj bazi podataka na Supabase infrastrukturi,
+                koja primjenjuje enkripciju podataka u mirovanju i prijenosu. Pristup je ograničen
+                isključivo na ovlaštene aplikacijske procese. Ne pohranjujemo vašu Google lozinku
+                ni OAuth tokene izvan onog što je potrebno za upravljanje sesijom.
+              </p>
+
+              <h3>Zadržavanje i brisanje Google korisničkih podataka</h3>
+              <p>
+                Google korisnički podaci čuvaju se dok vaš Easeful račun postoji. Kada izbrišete
+                račun, svi povezani podaci — uključujući vašu adresu e-pošte primljenu od Googlea —
+                trajno se uklanjaju iz naših sustava. Račun možete izbrisati u bilo kojem trenutku
+                iz postavki aplikacije ili kontaktiranjem na
+                <a href="mailto:support@tryeaseful.com">support@tryeaseful.com</a>.
+              </p>
+
+              <p>
+                Korištenje i prijenos informacija primljenih od Google API-ja u skladu je s
+                <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Pravilima o korisničkim podacima Google API usluga</a>,
+                uključujući zahtjeve ograničene upotrebe.
+              </p>
+            </section>
+
+            <section class="legalSection">
+              <h2>4. Kako koristimo vaše podatke</h2>
               <p>Prikupljene podatke koristimo za:</p>
               <ul>
                 <li>Izradu i upravljanje vašim računom</li>
@@ -359,7 +480,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>4. Analitika</h2>
+              <h2>5. Analitika</h2>
               <p>
                 Easeful koristi Google Analytics 4 radi razumijevanja načina interakcije korisnika s
                 web stranicom. Google Analytics 4 automatski anonimizira IP adrese. Analitički podaci
@@ -374,7 +495,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>5. Kolačići</h2>
+              <h2>6. Kolačići</h2>
               <p>
                 Easeful koristi kolačiće u sljedeće svrhe:
               </p>
@@ -391,7 +512,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>6. Pružatelji usluga trećih strana</h2>
+              <h2>7. Pružatelji usluga trećih strana</h2>
               <p>
                 Za rad Easefula koristimo sljedeće usluge trećih strana. Svaki od njih djeluje kao
                 izvršitelj obrade podataka i ugovorno je obvezan obrađivati podatke isključivo prema
@@ -421,7 +542,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>7. Čuvanje podataka i brisanje računa</h2>
+              <h2>8. Čuvanje podataka i brisanje računa</h2>
               <p>
                 Osobne podatke čuvamo samo onoliko dugo koliko je potrebno za pružanje usluge i
                 održavanje vašeg računa. Čuvamo vaše podatke o računu dok je vaš račun aktivan.
@@ -441,7 +562,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>8. Vaša prava prema GDPR-u</h2>
+              <h2>9. Vaša prava prema GDPR-u</h2>
               <p>
                 Ako se nalazite u Europskoj uniji ili Europskom gospodarskom prostoru, imate sljedeća
                 prava prema Općoj uredbi o zaštiti podataka (GDPR):
@@ -467,7 +588,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>9. Pravna osnova za obradu</h2>
+              <h2>10. Pravna osnova za obradu</h2>
               <p>Vaše osobne podatke obrađujemo na sljedećim pravnim osnovama:</p>
               <ul>
                 <li><strong>Izvršenje ugovora</strong> — obrada neophodna za pružanje usluge za koju ste se registrirali</li>
@@ -477,7 +598,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>10. Sigurnost podataka</h2>
+              <h2>11. Sigurnost podataka</h2>
               <p>
                 Poduzimamo razumne tehničke i organizacijske mjere za zaštitu vaših osobnih podataka
                 od neovlaštenog pristupa, gubitka ili otkrivanja. Te mjere uključuju šifriranu
@@ -491,7 +612,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>11. Međunarodni prijenosi podataka</h2>
+              <h2>12. Međunarodni prijenosi podataka</h2>
               <p>
                 Easeful posluje iz Hrvatske. Naši pružatelji infrastrukture (Supabase, Cloudflare,
                 Stripe i Google) mogu obrađivati podatke u državama izvan Europskog gospodarskog
@@ -501,7 +622,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>12. Izmjene ove politike</h2>
+              <h2>13. Izmjene ove politike</h2>
               <p>
                 Ova Pravila privatnosti možemo s vremena na vrijeme ažurirati. Kada napravimo bitne
                 izmjene, ažurirat ćemo datum „Zadnjeg ažuriranja" na vrhu ove stranice. Nastavak
@@ -510,7 +631,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>13. Kontakt</h2>
+              <h2>14. Kontakt</h2>
               <p>
                 Za sva pitanja, zahtjeve ili nedoumice u vezi s ovim Pravilima privatnosti ili vašim
                 osobnim podacima:
@@ -581,7 +702,71 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>3. Wie wir Ihre Daten verwenden</h2>
+              <h2>3. Google-Nutzerdaten</h2>
+              <p>
+                Easeful verwendet Google OAuth, damit Sie sich mit Ihrem Google-Konto anmelden können.
+                Dieser Abschnitt beschreibt, wie wir von Google erhaltene Daten verarbeiten.
+              </p>
+
+              <h3>Auf welche Google-Daten wir zugreifen</h3>
+              <p>
+                Wenn Sie sich mit Google anmelden, erhalten wir nur die Informationen, die Sie über den
+                OAuth-Einwilligungsbildschirm autorisieren: Ihre <strong>E-Mail-Adresse</strong> und
+                grundlegende <strong>Profilinformationen</strong> (Name, Profilbild-URL). Wir fordern
+                keinen Zugriff auf Gmail, Google Drive, Google Kalender, Kontakte oder andere
+                Google-Dienste an.
+              </p>
+
+              <h3>Wie wir Google-Nutzerdaten verwenden</h3>
+              <p>
+                Die von Google erhaltene E-Mail-Adresse und Profilinformationen werden ausschließlich
+                verwendet, um:
+              </p>
+              <ul>
+                <li>Ihr Easeful-Konto zu erstellen und zu identifizieren</li>
+                <li>Sie bei nachfolgenden Anmeldungen zu authentifizieren</li>
+              </ul>
+              <p>
+                Wir verwenden Google-Nutzerdaten nicht für Werbung, Profilerstellung oder andere Zwecke
+                als die Bereitstellung des Easeful-Dienstes.
+              </p>
+
+              <h3>Weitergabe von Google-Nutzerdaten</h3>
+              <p>
+                Wir verkaufen, vermieten oder teilen Google-Nutzerdaten nicht mit Dritten für deren
+                eigene Zwecke. Ihre E-Mail-Adresse wird in unserer Datenbank bei Supabase (unserem
+                Datenbankdienstleister) gespeichert, ausschließlich um Ihr Konto zu betreiben. Kein
+                anderer Dritter erhält Ihre Google-Nutzerdaten.
+              </p>
+
+              <h3>Speicherung und Schutz von Google-Nutzerdaten</h3>
+              <p>
+                Google-Nutzerdaten werden in unserer Datenbank bei Supabase gespeichert, die
+                Verschlüsselung im Ruhezustand und bei der Übertragung anwendet. Der Zugriff ist
+                ausschließlich auf autorisierte Anwendungsprozesse beschränkt. Wir speichern weder
+                Ihr Google-Passwort noch OAuth-Token über das hinaus, was für die Sitzungsverwaltung
+                erforderlich ist.
+              </p>
+
+              <h3>Aufbewahrung und Löschung von Google-Nutzerdaten</h3>
+              <p>
+                Google-Nutzerdaten werden so lange aufbewahrt, wie Ihr Easeful-Konto existiert. Wenn
+                Sie Ihr Konto löschen, werden alle zugehörigen Daten — einschließlich Ihrer von Google
+                erhaltenen E-Mail-Adresse — dauerhaft aus unseren Systemen entfernt. Sie können Ihr
+                Konto jederzeit in den Anwendungseinstellungen oder durch Kontaktaufnahme unter
+                <a href="mailto:support@tryeaseful.com">support@tryeaseful.com</a> löschen.
+              </p>
+
+              <p>
+                Die Nutzung und Übertragung von Informationen, die von Google APIs empfangen werden,
+                entspricht der
+                <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Datenschutzrichtlinie für Google API-Nutzerdaten</a>,
+                einschließlich der Anforderungen zur eingeschränkten Nutzung.
+              </p>
+            </section>
+
+            <section class="legalSection">
+              <h2>4. Wie wir Ihre Daten verwenden</h2>
               <p>Die von uns erhobenen Daten verwenden wir, um:</p>
               <ul>
                 <li>Ihr Konto zu erstellen und zu verwalten</li>
@@ -601,7 +786,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>4. Analyse</h2>
+              <h2>5. Analyse</h2>
               <p>
                 Easeful verwendet Google Analytics 4, um zu verstehen, wie Nutzer mit der Website
                 interagieren. Google Analytics 4 anonymisiert IP-Adressen automatisch. Analysedaten
@@ -617,7 +802,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>5. Cookies</h2>
+              <h2>6. Cookies</h2>
               <p>
                 Easeful verwendet Cookies für folgende Zwecke:
               </p>
@@ -635,7 +820,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>6. Drittanbieter</h2>
+              <h2>7. Drittanbieter</h2>
               <p>
                 Zum Betrieb von Easeful nutzen wir folgende Drittanbieterdienste. Jeder von ihnen
                 handelt als Auftragsverarbeiter und ist vertraglich verpflichtet, Daten nur gemäß
@@ -666,7 +851,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>7. Datenspeicherung und Kontolöschung</h2>
+              <h2>8. Datenspeicherung und Kontolöschung</h2>
               <p>
                 Wir speichern personenbezogene Daten nur so lange, wie es für die Bereitstellung des
                 Dienstes und die Führung Ihres Kontos erforderlich ist. Wir speichern Ihre Kontodaten,
@@ -687,7 +872,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>8. Ihre Rechte gemäß DSGVO</h2>
+              <h2>9. Ihre Rechte gemäß DSGVO</h2>
               <p>
                 Wenn Sie sich in der Europäischen Union oder dem Europäischen Wirtschaftsraum befinden,
                 haben Sie folgende Rechte gemäß der Datenschutz-Grundverordnung (DSGVO):
@@ -713,7 +898,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>9. Rechtsgrundlagen der Verarbeitung</h2>
+              <h2>10. Rechtsgrundlagen der Verarbeitung</h2>
               <p>Wir verarbeiten Ihre personenbezogenen Daten auf folgenden Rechtsgrundlagen:</p>
               <ul>
                 <li><strong>Vertragserfüllung</strong> — Verarbeitung, die zur Erbringung des Dienstes erforderlich ist, für den Sie sich angemeldet haben</li>
@@ -723,7 +908,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>10. Datensicherheit</h2>
+              <h2>11. Datensicherheit</h2>
               <p>
                 Wir treffen angemessene technische und organisatorische Maßnahmen zum Schutz Ihrer
                 personenbezogenen Daten vor unbefugtem Zugriff, Verlust oder Offenlegung. Zu diesen
@@ -737,7 +922,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>11. Internationale Datenübermittlungen</h2>
+              <h2>12. Internationale Datenübermittlungen</h2>
               <p>
                 Easeful wird von Kroatien aus betrieben. Unsere Infrastrukturanbieter (Supabase,
                 Cloudflare, Stripe und Google) können Daten in Ländern außerhalb des Europäischen
@@ -748,7 +933,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>12. Änderungen dieser Erklärung</h2>
+              <h2>13. Änderungen dieser Erklärung</h2>
               <p>
                 Wir können diese Datenschutzerklärung von Zeit zu Zeit aktualisieren. Bei wesentlichen
                 Änderungen aktualisieren wir das Datum „Letzte Aktualisierung" oben auf dieser Seite.
@@ -758,7 +943,7 @@ const breadcrumbSchema = JSON.stringify({
             </section>
 
             <section class="legalSection">
-              <h2>13. Kontakt</h2>
+              <h2>14. Kontakt</h2>
               <p>
                 Bei Fragen, Anfragen oder Bedenken zu dieser Datenschutzerklärung oder Ihren
                 personenbezogenen Daten:
@@ -774,7 +959,13 @@ const breadcrumbSchema = JSON.stringify({
     </div>
   </main>
 
-  <SiteFooter lang={locale} showCta={false} />
+  <SiteFooter
+    lang={locale}
+    footerCtaTitle={landingTranslations[locale].footerCtaTitle}
+    footerCtaText={landingTranslations[locale].footerCtaText}
+    ctaLabel={landingTranslations[locale].footerCta}
+    ctaHref="https://app.tryeaseful.com"
+  />
 </Layout>
 
 <style>

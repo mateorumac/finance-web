@@ -1,6 +1,7 @@
 ---
 import { getStaticLocalePaths, assertLocale } from "../../lib/i18n";
 import { termsMeta } from "../../i18n/legal";
+import { landingTranslations } from "../../i18n/landing";
 import Layout from "../../layouts/Layout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
@@ -29,7 +30,7 @@ const breadcrumbSchema = JSON.stringify({
   <Fragment slot="head-extra">
     <script type="application/ld+json" is:inline set:html={breadcrumbSchema} />
   </Fragment>
-  <SiteHeader lang={locale} showLangSwitcher />
+  <SiteHeader lang={locale} showLangSwitcher t={{ headerCta: landingTranslations[locale].headerCta }} />
 
   <main class="legalPage">
     <div class="legalHero">
@@ -955,7 +956,13 @@ const breadcrumbSchema = JSON.stringify({
     </div>
   </main>
 
-  <SiteFooter lang={locale} showCta={false} />
+  <SiteFooter
+    lang={locale}
+    footerCtaTitle={landingTranslations[locale].footerCtaTitle}
+    footerCtaText={landingTranslations[locale].footerCtaText}
+    ctaLabel={landingTranslations[locale].footerCta}
+    ctaHref="https://app.tryeaseful.com"
+  />
 </Layout>
 
 <style>
