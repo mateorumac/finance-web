@@ -471,12 +471,16 @@ const canonicalPath = `/${locale}/blog/`;
     z-index: 0;
   }
 
-  /* ─── Card image (left side) ────────────────────────────────── */
+  /* ─── Post card: default = column (image on top, used in 2-col grid) ── */
+  .postCard {
+    flex-direction: column;
+  }
+
+  /* ─── Card image ─────────────────────────────────────────────── */
   .postCardImg {
-    width: 36%;
-    min-width: 140px;
+    width: 100%;
+    height: 180px;
     flex-shrink: 0;
-    align-self: stretch;
     overflow: hidden;
   }
 
@@ -492,7 +496,19 @@ const canonicalPath = `/${locale}/blog/`;
     transform: scale(1.03);
   }
 
-  /* ─── Card content (right side) ─────────────────────────────── */
+  /* ─── Full-width card: row layout (image on left) ────────────── */
+  .postCard.card--full {
+    flex-direction: row;
+  }
+
+  .postCard.card--full .postCardImg {
+    width: 36%;
+    min-width: 140px;
+    height: auto;
+    align-self: stretch;
+  }
+
+  /* ─── Card content ───────────────────────────────────────────── */
   .postCardContent {
     flex: 1;
     min-width: 0;
@@ -833,15 +849,16 @@ const canonicalPath = `/${locale}/blog/`;
       font-size: 13.5px;
     }
 
-    /* Stack image on top at very small sizes */
-    .postCard {
+    /* At very small sizes, full-width card also goes column */
+    .postCard.card--full {
       flex-direction: column;
     }
 
-    .postCardImg {
+    .postCard.card--full .postCardImg {
       width: 100%;
       min-width: unset;
       height: 160px;
+      align-self: auto;
     }
 
     .postCardContent {

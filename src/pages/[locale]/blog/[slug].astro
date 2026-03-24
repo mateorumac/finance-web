@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
 import { assertLocale } from "../../../lib/i18n";
 import { blogTranslations, getCategoryLabel, CATEGORY_COLORS, CATEGORY_BG } from "../../../i18n/blog";
 import { landingTranslations } from "../../../i18n/landing";
@@ -235,14 +236,7 @@ const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Sta
     {suggestedPosts.length > 0 && (
       <section class="morePosts">
         <div class="morePostsInner">
-          <div class="morePostsHeader">
-            <a class="backToBlog" href={`/${locale}/blog/`}>
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M10 4L6 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              {t.backToBlog}
-            </a>
-          </div>
+          <h2 class="morePostsHeading">More from the blog</h2>
           <div class="morePostsGrid">
             {suggestedPosts.map((p) => {
               const pc = CATEGORY_COLORS[p.data.category] ?? "#8b7cf7";
@@ -250,9 +244,17 @@ const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Sta
               const pl = getCategoryLabel(p.data.category, t);
               return (
                 <a class="morePostCard" href={`/${locale}/blog/${p.data.urlSlug ?? p.id.replace(/\.md$/, "")}`}>
-                  <span class="morePostCat" style={`color:${pc};background:${pb};`}>{pl}</span>
-                  <p class="morePostTitle">{p.data.title}</p>
-                  <p class="morePostMeta">{p.data.readingTime} {t.minRead}</p>
+                  {p.data.coverImage && (
+                    <div class="morePostImg">
+                      <Image src={p.data.coverImage} alt={p.data.title} width={480} height={240} />
+                    </div>
+                  )}
+                  <div class="morePostBody">
+                    <span class="morePostCat" style={`color:${pc};background:${pb};`}>{pl}</span>
+                    <p class="morePostTitle">{p.data.title}</p>
+                    {p.data.description && <p class="morePostDesc">{p.data.description}</p>}
+                    <p class="morePostMeta">{p.data.readingTime} {t.minRead}</p>
+                  </div>
                 </a>
               );
             })}
@@ -1078,53 +1080,37 @@ const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Sta
 
   /* ─── More posts ─────────────────────────────────────────────── */
   .morePosts {
-    padding: 64px 24px 80px;
-    margin-top: 16px;
+    padding: 80px 24px 96px;
+    margin-top: 48px;
     border-top: 1px solid rgba(255,255,255,0.06);
   }
 
   .morePostsInner {
-    max-width: 860px;
+    max-width: 1100px;
     margin: 0 auto;
   }
 
-  .morePostsHeader {
-    margin-bottom: 32px;
-  }
-
-  .backToBlog {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--color-text-secondary);
-    text-decoration: none;
-    transition: color 160ms ease;
-  }
-
-  .backToBlog svg {
-    width: 14px;
-    height: 14px;
-    flex-shrink: 0;
-  }
-
-  .backToBlog:hover {
-    color: var(--color-accent);
+  .morePostsHeading {
+    margin: 0 0 32px;
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
   }
 
   .morePostsGrid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    gap: 20px;
   }
 
   .morePostCard {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 20px;
+    gap: 0;
+    padding: 0;
     background: var(--color-surface);
+    overflow: hidden;
     border: 1px solid rgba(255,255,255,0.05);
     border-radius: var(--radius-lg);
     text-decoration: none;
@@ -1135,6 +1121,33 @@ const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Sta
     border-color: rgba(139,124,247,0.16);
     background: var(--color-surface-elevated);
     transform: translate3d(0, -2px, 0);
+  }
+
+  .morePostImg {
+    width: 100%;
+    height: 160px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .morePostImg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 480ms ease;
+  }
+
+  .morePostCard:hover .morePostImg img {
+    transform: scale(1.04);
+  }
+
+  .morePostBody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 20px 20px;
+    flex: 1;
   }
 
   .morePostCat {
@@ -1155,6 +1168,17 @@ const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Sta
     letter-spacing: -0.01em;
     line-height: 1.4;
     color: var(--color-text);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .morePostDesc {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -1225,6 +1249,10 @@ const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Sta
       padding: 52px 20px 64px;
     }
 
+    .morePostsGrid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
     .no-more-posts .postMobileShare {
       margin-bottom: 64px;
     }
@@ -1285,7 +1313,8 @@ const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Sta
       padding: 40px 16px 56px;
     }
 
-    .morePostsHeader {
+    .morePostsHeading {
+      font-size: 18px;
       margin-bottom: 20px;
     }
 
@@ -1357,11 +1386,8 @@ const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Sta
     }
 
     .morePostsGrid {
+      grid-template-columns: 1fr;
       gap: 12px;
-    }
-
-    .backToBlog {
-      font-size: 12px;
     }
 
     .prose :global(p),
