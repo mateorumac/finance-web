@@ -6,6 +6,7 @@ type Props = {
   title?: string;
   description?: string;
   canonicalPath?: string;
+  hreflangUrls?: Partial<Record<"en" | "hr" | "de", string>>;
   noindex?: boolean;
   showFaqSchema?: boolean;
   hideCookieBtn?: boolean;
@@ -16,6 +17,7 @@ const {
   title = "Easeful | Financial clarity for life decisions",
   description = "Understand your financial runway, cash flow and risk to make better life decisions.",
   canonicalPath,
+  hreflangUrls,
   noindex = false,
   showFaqSchema = false,
   hideCookieBtn = false,
@@ -25,14 +27,20 @@ const site = Astro.site;
 const canonicalUrl =
   site && canonicalPath ? new URL(canonicalPath, site).toString() : null;
 
-// Derive per-locale alternates from the actual page path so hreflang
-// points to the correct locale equivalent, not always the home page.
+// Derive per-locale alternates. If explicit hreflangUrls are passed (e.g. blog
+// posts with locale-specific slugs), use those; otherwise derive from canonicalPath.
 const pathAfterLocale = canonicalPath
   ? canonicalPath.replace(/^\/(en|hr|de)/, "") || "/"
   : "/";
-const altEn = site ? new URL(`/en${pathAfterLocale}`, site).toString() : `/en${pathAfterLocale}`;
-const altHr = site ? new URL(`/hr${pathAfterLocale}`, site).toString() : `/hr${pathAfterLocale}`;
-const altDe = site ? new URL(`/de${pathAfterLocale}`, site).toString() : `/de${pathAfterLocale}`;
+const altEn = hreflangUrls?.en
+  ? (site ? new URL(hreflangUrls.en, site).toString() : hreflangUrls.en)
+  : (site ? new URL(`/en${pathAfterLocale}`, site).toString() : `/en${pathAfterLocale}`);
+const altHr = hreflangUrls?.hr
+  ? (site ? new URL(hreflangUrls.hr, site).toString() : hreflangUrls.hr)
+  : (site ? new URL(`/hr${pathAfterLocale}`, site).toString() : `/hr${pathAfterLocale}`);
+const altDe = hreflangUrls?.de
+  ? (site ? new URL(hreflangUrls.de, site).toString() : hreflangUrls.de)
+  : (site ? new URL(`/de${pathAfterLocale}`, site).toString() : `/de${pathAfterLocale}`);
 
 const ogLocale = lang === "hr" ? "hr_HR" : lang === "de" ? "de_DE" : "en_US";
 

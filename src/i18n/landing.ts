@@ -106,7 +106,7 @@ export const landingTranslations: Record<Locale, LandingT> = {
   },
   de: {
     brand: "Easeful",
-    headline: "Kannst du dir grosse Entscheidungen im Leben leisten?",
+    headline: "Kannst du dir große Entscheidungen im Leben leisten?",
     subheadline:
       "Sieh, wie sich deine finanziellen Entscheidungen entwickeln, bevor du sie triffst.\nVergleiche Szenarien und verstehe, wie sich jede Entscheidung auf deinen finanziellen Runway auswirkt.",
     headerCta: "Kostenlos testen",
@@ -115,7 +115,7 @@ export const landingTranslations: Record<Locale, LandingT> = {
     pill1: "Keine Bankverbindungen",
     pill2: "Keine persönlichen Dokumente",
     pill3: "Keine Ausweisfotos",
-    q1Title: "Kann ich es mir leisten, meinen Job zu kuendigen?",
+    q1Title: "Kann ich es mir leisten, meinen Job zu kündigen?",
     q1Body:
       "Modelliere deinen finanziellen Runway. Sieh, wie lange deine Ersparnisse reichen und welche Änderungen dir mehr Zeit geben.",
     q2Title: "Was, wenn ich in eine andere Stadt ziehe?",
@@ -155,7 +155,7 @@ export const landingMeta: Record<Locale, LandingMeta> = {
   },
   de: {
     title:
-      "Kann ich mir kündigen leisten? Finanzieller Runway-Rechner – Easeful",
+      "Kann ich mir eine Kündigung leisten? Finanzieller Runway-Rechner – Easeful",
     description:
       "Kostenloser Finanz-Szenarioplaner. Verstehe Runway und Cashflow vor Kündigung, Umzug oder dem Start eines Nebenbusiness. Keine Bankverbindung nötig.",
   },

@@ -10,22 +10,63 @@ type Props = {
   ctaLabel?: string;
   ctaHref?: string;
   copyright?: string;
+  privacyLabel?: string;
+  termsLabel?: string;
   showCta?: boolean;
 };
 
-const {
-  lang = "en",
-  pill1 = "No bank connections",
-  pill2 = "No personal documents",
-  pill3 = "No ID photos",
-  footerTrustLabel = "Privacy commitments",
-  footerCtaTitle = "Ready to plan with clarity?",
-  footerCtaText = "Start exploring your scenarios today.",
-  ctaLabel = "Start free",
-  ctaHref = "https://app.tryeaseful.com",
-  copyright = "Easeful. Built for thoughtful decisions.",
-  showCta = true,
-} = Astro.props;
+const footerI18n = {
+  en: {
+    pill1: "No bank connections",
+    pill2: "No personal documents",
+    pill3: "No ID photos",
+    footerTrustLabel: "Trust promises",
+    footerCtaTitle: "Ready to plan with clarity?",
+    footerCtaText: "Start modeling your financial scenarios free. No bank connection needed.",
+    ctaLabel: "Try for free",
+    copyright: "Easeful. Built for thoughtful decisions.",
+    privacyLabel: "Privacy Policy",
+    termsLabel: "Terms of Service",
+  },
+  hr: {
+    pill1: "Bez povezivanja s bankom",
+    pill2: "Bez osobnih dokumenata",
+    pill3: "Bez fotografija osobne iskaznice",
+    footerTrustLabel: "Povjerenje",
+    footerCtaTitle: "Spremni planirati s više jasnoće?",
+    footerCtaText: "Počni modelirati financijske scenarije besplatno. Bez povezivanja s bankom.",
+    ctaLabel: "Isprobaj besplatno",
+    copyright: "Easeful. Stvoreno za promišljene odluke.",
+    privacyLabel: "Pravila privatnosti",
+    termsLabel: "Uvjeti korištenja",
+  },
+  de: {
+    pill1: "Keine Bankverbindungen",
+    pill2: "Keine persönlichen Dokumente",
+    pill3: "Keine Ausweisfotos",
+    footerTrustLabel: "Vertrauen",
+    footerCtaTitle: "Bereit, mit mehr Klarheit zu planen?",
+    footerCtaText: "Modelliere deine Finanzszenarien kostenlos. Keine Bankverbindung nötig.",
+    ctaLabel: "Kostenlos testen",
+    copyright: "Easeful. Entwickelt für durchdachte Entscheidungen.",
+    privacyLabel: "Datenschutzerklärung",
+    termsLabel: "Nutzungsbedingungen",
+  },
+};
+
+const { lang = "en", showCta = true, ctaHref = "https://app.tryeaseful.com", ...overrides } = Astro.props;
+const d = footerI18n[lang];
+
+const pill1 = overrides.pill1 ?? d.pill1;
+const pill2 = overrides.pill2 ?? d.pill2;
+const pill3 = overrides.pill3 ?? d.pill3;
+const footerTrustLabel = overrides.footerTrustLabel ?? d.footerTrustLabel;
+const footerCtaTitle = overrides.footerCtaTitle ?? d.footerCtaTitle;
+const footerCtaText = overrides.footerCtaText ?? d.footerCtaText;
+const ctaLabel = overrides.ctaLabel ?? d.ctaLabel;
+const copyright = overrides.copyright ?? d.copyright;
+const privacyLabel = overrides.privacyLabel ?? d.privacyLabel;
+const termsLabel = overrides.termsLabel ?? d.termsLabel;
 ---
 
 <footer class="siteFooter" aria-label="Site footer" data-footer-reveal>
@@ -80,9 +121,9 @@ const {
 
     <div class="siteFooterBottom">
       <nav class="siteFooterLegal" aria-label="Legal">
-        <a href={`/${lang}/privacy/`}>Privacy Policy</a>
+        <a href={`/${lang}/privacy/`}>{privacyLabel}</a>
         <span class="siteFooterLegalDot" aria-hidden="true">·</span>
-        <a href={`/${lang}/terms/`}>Terms of Service</a>
+        <a href={`/${lang}/terms/`}>{termsLabel}</a>
       </nav>
       <p class="siteFooterCopy">&#169; 2026 {copyright}</p>
     </div>

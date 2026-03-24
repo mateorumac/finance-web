@@ -1,23 +1,23 @@
 ---
-title: "Koliko će dugo trajati moje uštedine? Besplatni kalkulator financijske piste (2026)"
-description: "Izračunajte točno koliko dugo će vaše uštedine potrajati. Vodič korak-po-korak s primjerima, formulama i besplatnim kalkulatorom financijske piste."
+title: "Koliko dugo će mi trajati ušteđevina? Besplatni kalkulator financijske piste (2026)"
+description: "Izračunajte točno koliko dugo će vam trajati ušteđevina. Vodič korak-po-korak s primjerima, formulama i besplatnim kalkulatorom financijske piste."
 date: 2026-03-16
 category: "Calculators & Tools"
 readingTime: 7
 featured: true
 locale: hr
-urlSlug: koliko-ce-dugo-trajati-moje-ustedine
+urlSlug: koliko-dugo-ce-mi-trajati-ustedjevina
 translationKey: how-long-will-savings-last
 coverImage: ../../assets/blog/blog-1-hero.webp
 ---
 
-Ako planirate napustiti posao, promijeniti karijeru ili početi raditi kao freelancer, prvo pitanje je uvijek isto: koliko dugo moje uštedine zapravo mogu potrajati?
+Ako planirate napustiti posao, promijeniti karijeru ili početi raditi kao freelancer, prvo pitanje je uvijek isto: koliko dugo mi zapravo može trajati ušteđevina?
 
 Taj broj ima ime. Zove se financijska pista, i to je najvažniji čimbenik u svakoj velikoj karijernoj odluci. Ne vaša prethodna plaća, ne vaš životopis, ne stanje na računu samo po sebi. Pista određuje koje su vam opcije zaista dostupne. Koliko vremena zapravo imate.
 
 Većina ljudi to otprilike procijeni. Rijetko tko to precizno izračuna. Jaz između ta dva pristupa je mjesto gdje se donose loše odluke.
 
-![Kalkulator financijske piste — koliko će dugo trajati moje uštedine](../../assets/blog/blog-1-hero.webp)
+![Kalkulator financijske piste — koliko dugo će mi trajati ušteđevina](../../assets/blog/blog-1-hero.webp)
 
 ## Formula je jednostavna. Ulazni podaci nisu.
 
@@ -96,7 +96,7 @@ Ako je vaša pista kraća nego što trebate, postoje tri načina da je promijeni
 
 Poznavanje broja piste je prvi korak. Korisnija navika je redovito ga ažurirati.
 
-Vaša pista se mijenja svaki mjesec kako se uštedine smanjuju i okolnosti mijenjaju. Izračun od prije tri mjeseca nije vaša trenutna pista. Za svakoga u aktivnoj tranziciji, ponovni izračun svaki mjesec traje oko deset minuta i održava sliku točnom.
+Vaša pista se mijenja svaki mjesec kako se ušteđevina smanjuje i okolnosti mijenjaju. Izračun od prije tri mjeseca nije vaša trenutna pista. Za svakoga u aktivnoj tranziciji, ponovni izračun svaki mjesec traje oko deset minuta i održava sliku točnom.
 
 Cilj nije opsjedati se brojem. Cilj je učiniti ga poznatom, stabilnom veličinom u vašim odlukama, umjesto pozadinske tjeskobe.
 
@@ -105,7 +105,7 @@ Cilj nije opsjedati se brojem. Cilj je učiniti ga poznatom, stabilnom veličino
 ## Često postavljana pitanja
 
 <div class="faq-list">
-<div class="faq-item"><p class="faq-q">Kako izračunati financijsku pistu?</p><p class="faq-a">Podijelite ukupne likvidne uštedine s neto mjesečnom stopom potrošnje. Neto stopa potrošnje su vaši ukupni mjesečni troškovi minus bilo koji kontinuirani prihod (socijalne naknade, freelance rad, plaća partnera). Rezultat je broj mjeseci koliko će vaše uštedine trajati pri trenutnoj razini potrošnje.</p></div>
+<div class="faq-item"><p class="faq-q">Kako izračunati financijsku pistu?</p><p class="faq-a">Podijelite ukupnu likvidnu ušteđevinu s neto mjesečnom stopom potrošnje. Neto stopa potrošnje su vaši ukupni mjesečni troškovi minus bilo koji kontinuirani prihod (socijalne naknade, freelance rad, plaća partnera). Rezultat je broj mjeseci koliko dugo će vam trajati ušteđevina pri trenutnoj razini potrošnje.</p></div>
 <div class="faq-item"><p class="faq-q">Kolika je dobra financijska pista prije napuštanja posla?</p><p class="faq-a">Ovisi o tome na što prelazite. Za potragu za poslom u poznatom području, šest do devet mjeseci je izvedivo, a dvanaest je ugodno. Za promjenu karijere u novo područje, dvanaest mjeseci je razuman minimum. Za prelazak na freelancing, gdje prihod treba vremena za stabilizaciju, većina savjetnika predlaže dvanaest do osamnaest mjeseci.</p></div>
 <div class="faq-item"><p class="faq-q">Računa li se socijalna naknada ili naknada za nezaposlenost u izračun piste?</p><p class="faq-a">Da. Oduzmite neto iznos naknade od vaših mjesečnih troškova da biste dobili pravu stopu potrošnje. Koristite iznos nakon poreza koji stvarno primate, a ne bruto iznos, za točan izračun.</p></div>
 <div class="faq-item"><p class="faq-q">Koje troškove trebam uključiti u stopu potrošnje?</p><p class="faq-a">Sve. Fiksne mjesečne troškove poput stanarine, auta i osiguranja. Varijabilne troškove poput namirnica i komunalnih usluga. I nepravilne troškove poput godišnjih pretplata, održavanja auta i medicinskih troškova, podijeljenih s 12 da biste dobili mjesečni ekvivalent. Cilj je vaš stvarni obrazac potrošnje, ne optimistični proračun.</p></div>

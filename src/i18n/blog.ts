@@ -36,6 +36,10 @@ export interface BlogTranslation {
   ctaTitle: string;
   ctaText: string;
   ctaLabel: string;
+  // More from blog heading
+  moreFromBlog: string;
+  // Sidebar free tool badge
+  freeTool: string;
   // Share
   shareLabel: string;
   copyLinkLabel: string;
@@ -73,6 +77,8 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     ctaText:
       "Use our free calculator to see exactly how long your savings will last — and model best, realistic, and worst-case scenarios.",
     ctaLabel: "Try Easeful Free",
+    moreFromBlog: "More from the blog",
+    freeTool: "Free tool",
     shareLabel: "Share this post",
     copyLinkLabel: "Copy link",
     copiedLabel: "Copied!",
@@ -107,6 +113,8 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     ctaText:
       "Koristite naš besplatni kalkulator da vidite koliko dugo će trajati vaše uštedine i modelirajte optimistične, realne i pesimistične scenarije.",
     ctaLabel: "Isprobaj Easeful besplatno",
+    moreFromBlog: "Više s bloga",
+    freeTool: "Besplatni alat",
     shareLabel: "Podijeli ovaj post",
     copyLinkLabel: "Kopiraj vezu",
     copiedLabel: "Kopirano!",
@@ -141,6 +149,8 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     ctaText:
       "Verwenden Sie unseren kostenlosen Rechner, um genau zu sehen, wie lange Ihre Ersparnisse reichen, und modellieren Sie Best-, Realistic- und Worst-Case-Szenarien.",
     ctaLabel: "Easeful kostenlos testen",
+    moreFromBlog: "Mehr vom Blog",
+    freeTool: "Kostenloses Tool",
     shareLabel: "Diesen Beitrag teilen",
     copyLinkLabel: "Link kopieren",
     copiedLabel: "Kopiert!",

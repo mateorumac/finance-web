@@ -78,6 +78,7 @@ const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Sta
   description={post.data.description}
   lang={locale}
   canonicalPath={canonicalPath}
+  hreflangUrls={langUrls}
   hideCookieBtn={false}
 >
   <SiteHeader lang={locale} activePage="blog" showLangSwitcher langUrls={langUrls} t={{ headerCta: landingTranslations[locale].headerCta }} />
@@ -187,7 +188,7 @@ const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Sta
             <!-- CTA box -->
             <div class="postSidebarCta">
               <div class="sidebarCtaGlow" aria-hidden="true"></div>
-              <p class="sidebarCtaLabel">Free tool</p>
+              <p class="sidebarCtaLabel">{t.freeTool}</p>
               <p class="sidebarCtaTitle">{t.ctaTitle}</p>
               <p class="sidebarCtaText">{t.ctaText}</p>
               <a class="sidebarCtaBtn" id="sidebarCtaBtn" href="https://app.tryeaseful.com">
@@ -236,7 +237,7 @@ const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Sta
     {suggestedPosts.length > 0 && (
       <section class="morePosts">
         <div class="morePostsInner">
-          <h2 class="morePostsHeading">More from the blog</h2>
+          <h2 class="morePostsHeading">{t.moreFromBlog}</h2>
           <div class="morePostsGrid">
             {suggestedPosts.map((p) => {
               const pc = CATEGORY_COLORS[p.data.category] ?? "#8b7cf7";

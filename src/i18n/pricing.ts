@@ -234,7 +234,7 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
     previewBlock1Title: "Sve opcije, vidljive odjednom",
     previewBlock1Sub:
       "Usporedi više financijskih scenarija jednim pogledom prije odluke. Pro ti daje cjelokupnu sliku.",
-    previewBlock1ImgAlt: "Easeful Pro zaslon s usoredbom više financijskih scenarija jednim pogledom",
+    previewBlock1ImgAlt: "Easeful Pro zaslon s usporedbom više financijskih scenarija jednim pogledom",
     previewBlock2Eyebrow: "PDF izvoz",
     previewBlock2Title: "Ponesi svoj plan sa sobom",
     previewBlock2Sub:
