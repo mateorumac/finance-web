@@ -6,6 +6,7 @@ type Props = {
 
 const { lang } = Astro.props;
 import scenarioMockup from "../assets/mockups/easeful-landing.webp";
+import hiwHomeMockup from "../assets/mockups/easeful-home.webp";
 import hiwSnapshotMockup from "../assets/mockups/easeful-snapshot.webp";
 import hiwScenariosMockup from "../assets/mockups/easeful-scenarios.webp";
 import hiwHistoryMockup from "../assets/mockups/easeful-history.webp";
@@ -332,8 +333,18 @@ const copy = copies[lang] || copies.en;
               <img
                 class="hiwScreen"
                 data-hiw-screen="0"
-                src={hiwSnapshotMockup.src}
+                src={hiwHomeMockup.src}
                 alt={copy.hiwSteps[0].title}
+                width={hiwHomeMockup.width}
+                height={hiwHomeMockup.height}
+                loading="lazy"
+                decoding="async"
+              />
+              <img
+                class="hiwScreen"
+                data-hiw-screen="1"
+                src={hiwSnapshotMockup.src}
+                alt={copy.hiwSteps[1].title}
                 width={hiwSnapshotMockup.width}
                 height={hiwSnapshotMockup.height}
                 loading="lazy"
@@ -341,9 +352,9 @@ const copy = copies[lang] || copies.en;
               />
               <img
                 class="hiwScreen"
-                data-hiw-screen="1"
+                data-hiw-screen="2"
                 src={hiwScenariosMockup.src}
-                alt={copy.hiwSteps[1].title}
+                alt={copy.hiwSteps[2].title}
                 width={hiwScenariosMockup.width}
                 height={hiwScenariosMockup.height}
                 loading="lazy"
@@ -351,7 +362,7 @@ const copy = copies[lang] || copies.en;
               />
               <img
                 class="hiwScreen"
-                data-hiw-screen="2"
+                data-hiw-screen="3"
                 src={hiwHistoryMockup.src}
                 alt={copy.hiwSteps[2].title}
                 width={hiwHistoryMockup.width}
@@ -1251,7 +1262,8 @@ const copy = copies[lang] || copies.en;
 
     /* Extra breathing room between step text and the next mockup */
     .hiwScreen[data-hiw-screen="1"],
-    .hiwScreen[data-hiw-screen="2"] { margin-top: 28px; }
+    .hiwScreen[data-hiw-screen="2"],
+    .hiwScreen[data-hiw-screen="3"] { margin-top: 28px; }
 
     /* Override the JS isReady state that hides all screens */
     .hiwPhoneFrame.isReady .hiwScreen,
@@ -1317,7 +1329,8 @@ const copy = copies[lang] || copies.en;
     .hiwScreen,
     .hiwScreen:not(:first-child) { width: 100%; max-width: 200px; margin: 12px auto; }
     .hiwScreen[data-hiw-screen="1"],
-    .hiwScreen[data-hiw-screen="2"] { margin-top: 20px; }
+    .hiwScreen[data-hiw-screen="2"],
+    .hiwScreen[data-hiw-screen="3"] { margin-top: 20px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1418,8 +1431,8 @@ const copy = copies[lang] || copies.en;
     var dots    = Array.from(chapter.querySelectorAll("[data-hiw-dot]"));
     var frame   = chapter.querySelector(".hiwPhoneFrame");
 
-    // panel 0 = intro → screen 0; 1 → screen 0; 2 → screen 1; 3 → screen 2
-    var SCREEN_FOR_PANEL = [0, 0, 1, 2];
+    // panel 0 = intro → screen 0; 1 → screen 1; 2 → screen 2; 3 → screen 3
+    var SCREEN_FOR_PANEL = [0, 1, 2, 3];
     var DOT_FOR_PANEL    = [-1, 0, 1, 2];
     var PANEL_COUNT      = panels.length; // 4
 
