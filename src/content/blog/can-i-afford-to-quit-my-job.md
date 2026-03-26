@@ -9,14 +9,14 @@ hidden: false
 locale: en
 urlSlug: can-i-afford-to-quit-my-job
 translationKey: can-i-afford-to-quit-my-job
-coverImage: ../../assets/blog/blog-1-hero.webp
+coverImage: ../../assets/blog/blog-4-hero.webp
 ---
 
 "Save six months of expenses before quitting" is the most common piece of advice for career transitions. It is also the least useful. Six months relative to what monthly burn rate? Six months before what kind of transition? Six months accounting for what hidden costs that only appear after you stop being an employee?
 
 The real question is not how many months of savings you need in the abstract. It is how many months of *your specific* spending you need, and how that figure interacts with your transition type, your debt, your income prospects, and your social insurance position in Europe. Most people find their actual monthly outflow is €300 to €600 higher than their first estimate — enough to erase two or three months of runway from a nine-month search before a single interview has been scheduled. This is a framework for calculating that number precisely.
 
-![Financial planning framework for career transition decisions](../../assets/blog/blog-1-hero.webp)
+![Financial planning framework for career transition decisions](../../assets/blog/blog-4-hero.webp)
 
 <div class="post-callout"><p>Before running these checks, you need one number: your monthly burn rate. If you have not calculated it from real bank data yet, the <a href="/en/blog/personal-burn-rate-calculator/">personal burn rate guide</a> covers the most accurate method. Without it, the runway figures below are guesswork.</p></div>
 
