@@ -10,11 +10,13 @@ import SiteFooter from "../../../components/SiteFooter.astro";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
-  return posts.map((post) => {
-    const locale = post.data.locale ?? "en";
-    const slug = post.data.urlSlug ?? post.id.replace(/\.md$/, "");
-    return { params: { locale, slug }, props: { post } };
-  });
+  return posts
+    .filter((post) => !post.data.hidden)
+    .map((post) => {
+      const locale = post.data.locale ?? "en";
+      const slug = post.data.urlSlug ?? post.id.replace(/\.md$/, "");
+      return { params: { locale, slug }, props: { post } };
+    });
 }
 
 const { post } = Astro.props;
