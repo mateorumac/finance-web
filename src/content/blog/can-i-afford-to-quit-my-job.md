@@ -6,6 +6,7 @@ category: "Career Transition"
 readingTime: 8
 featured: false
 hidden: true
+coverImage: ../../assets/blog/blog-1-hero.webp
 ---
 
 The desire to quit your job is one thing. The financial readiness to actually do it is another. Most career transition mistakes aren't about making the wrong move — they're about making the right move at the wrong time financially.
@@ -120,4 +121,4 @@ You can afford to quit your job when:
 - Debt won't create a structural trap
 - You've modeled pessimistic scenarios and can survive them
 
-If you can't check all four boxes yet, the question isn't "should I quit" — it's "what do I need to do to be ready, and by when?"
+If you can't check all four boxes yet, the question isn't "should I quit" but rather "what do I need to do to be ready, and by when?"

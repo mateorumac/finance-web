@@ -6,6 +6,7 @@ category: "Comparisons"
 readingTime: 6
 featured: false
 hidden: true
+coverImage: ../../assets/blog/blog-1-hero.webp
 ---
 
 Most people planning a career transition start with a spreadsheet. It's a reasonable instinct — spreadsheets are flexible, free, and familiar. But there are specific, structural reasons why spreadsheets are the wrong tool for financial runway planning, and understanding them might change how you approach this decision.
@@ -14,10 +15,10 @@ Most people planning a career transition start with a spreadsheet. It's a reason
 
 Let's be fair first. Spreadsheets genuinely excel at:
 
-- **Simple calculations** — if your situation is straightforward, a spreadsheet captures it easily
-- **Custom structures** — you can build exactly the layout you want
-- **Data you already have** — pulling in historical transactions, building custom categories
-- **Sharing with an advisor** — easy to export and discuss
+- **Simple calculations:** if your situation is straightforward, a spreadsheet captures it easily
+- **Custom structures:** you can build exactly the layout you want
+- **Data you already have:** pulling in historical transactions, building custom categories
+- **Sharing with an advisor:** easy to export and discuss
 
 For a basic runway calculation (savings ÷ expenses = months), a spreadsheet is perfectly adequate.
 
@@ -41,7 +42,7 @@ And they still don't have a clean comparison of all scenarios side by side.
 
 ### Problem 2: They're Fragile
 
-Spreadsheets are notoriously fragile. A misplaced formula, a circular reference, a copy-paste error — and your runway calculation is wrong without you knowing it.
+Spreadsheets are notoriously fragile. A misplaced formula, a circular reference, a copy-paste error, and your runway calculation is wrong without you knowing it.
 
 This matters because you're making real decisions — about whether to quit your job, when to accept an offer, how aggressively to cut expenses — based on these numbers. An error in a formula could mean you're 2 months less safe than you think.
 
@@ -55,7 +56,7 @@ In practice, people update their runway spreadsheet infrequently — maybe quart
 
 ### Problem 4: No Visual Timeline
 
-When is the danger zone? When will you need to make a decision? A spreadsheet gives you numbers, but the visual timeline — the arc of your savings declining, the point of no return, the month when you need income — lives only in your head.
+When is the danger zone? When will you need to make a decision? A spreadsheet gives you numbers, but the visual timeline (the arc of your savings declining, the point of no return, the month when you need income) lives only in your head.
 
 Visualizing this timeline makes the stakes concrete in a way that a number in a cell doesn't.
 
@@ -95,6 +96,6 @@ They're complementary, not competitive. Export your expense data from your sprea
 
 A spreadsheet gives you control and flexibility. A purpose-built tool gives you speed, reliability, and scenario comparison. For financial planning with real stakes, the latter usually wins.
 
-The question isn't "which is better in the abstract" — it's "which one will give me accurate, actionable insight when I'm deciding whether to quit my job in 6 months?"
+The question isn't "which is better in the abstract" but rather "which one will give me accurate, actionable insight when I'm deciding whether to quit my job in 6 months?"
 
 For that specific question, a tool built for that purpose is the right choice.

@@ -44,6 +44,8 @@ export interface BlogTranslation {
   shareLabel: string;
   copyLinkLabel: string;
   copiedLabel: string;
+  tooltipCopyLink: string;
+  tooltipLinkCopied: string;
 }
 
 export const blogTranslations: Record<Locale, BlogTranslation> = {
@@ -82,6 +84,8 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     shareLabel: "Share this post",
     copyLinkLabel: "Copy link",
     copiedLabel: "Copied!",
+    tooltipCopyLink: "Copy link",
+    tooltipLinkCopied: "Link copied",
   },
   hr: {
     title: "Blog o financijskom planiranju | Easeful",
@@ -118,6 +122,8 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     shareLabel: "Podijeli ovaj post",
     copyLinkLabel: "Kopiraj vezu",
     copiedLabel: "Kopirano!",
+    tooltipCopyLink: "Kopiraj link",
+    tooltipLinkCopied: "Link kopiran",
   },
   de: {
     title: "Finanzplanungs-Blog | Easeful",
@@ -154,6 +160,8 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     shareLabel: "Diesen Beitrag teilen",
     copyLinkLabel: "Link kopieren",
     copiedLabel: "Kopiert!",
+    tooltipCopyLink: "Link kopieren",
+    tooltipLinkCopied: "Link kopiert",
   },
 };
 

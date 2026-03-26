@@ -6,6 +6,7 @@ category: "Career Transition"
 readingTime: 7
 featured: false
 hidden: true
+coverImage: ../../assets/blog/blog-1-hero.webp
 ---
 
 "You need 6 months of expenses saved." You've heard this advice. It's reasonable generic advice — but generic advice is rarely the right advice for your specific situation.
@@ -19,8 +20,8 @@ The 6-month emergency fund rule was designed for a specific scenario: unexpected
 But that's a different situation than a planned career transition, launching a freelance practice, starting a company, or taking a sabbatical. Each of these has different risk profiles, different income ramp timelines, and different optimal savings targets.
 
 Applying a one-size-fits-all benchmark to fundamentally different decisions leads people to either:
-- **Quit too early** — running out of money mid-transition and accepting the first available job out of desperation
-- **Wait too long** — accumulating far more savings than needed, delaying a transition for years unnecessarily
+- **Quit too early:** running out of money mid-transition and accepting the first available job out of desperation
+- **Wait too long:** accumulating far more savings than needed, delaying a transition for years unnecessarily
 
 The right number is specific. Let's calculate it.
 
