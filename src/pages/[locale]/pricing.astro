@@ -42,7 +42,7 @@ const productSchema = {
     {
       "@type": "Offer",
       name: "Pro Monthly",
-      price: "7.99",
+      price: "5.99",
       priceCurrency: "EUR",
       availability: "https://schema.org/InStock",
       billingIncrement: 1,
@@ -50,7 +50,7 @@ const productSchema = {
     {
       "@type": "Offer",
       name: "Pro Yearly",
-      price: "67.00",
+      price: "49.00",
       priceCurrency: "EUR",
       availability: "https://schema.org/InStock",
       billingIncrement: 12,
@@ -1410,7 +1410,7 @@ const faqSchema = {
       gtag("event", "pricing_upgrade_click", {
         plan: "pro",
         billing_cycle: cycle,
-        price: cycle === "annual" ? "67 €" : "7,99 €",
+        price: cycle === "annual" ? "49 €" : "5,99 €",
         source: "pricing_page",
       });
     });

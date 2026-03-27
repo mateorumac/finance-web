@@ -403,16 +403,16 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
                 <!-- Annual price (default) -->
                 <div class="priceBlock" data-annual>
                   <div class="planPrice">
-                    <span class="priceAmount">67 €</span>
+                    <span class="priceAmount">49 €</span>
                     <span class="pricePer">/ godina</span>
-                    <span class="priceSave">Uštedi 29 €</span>
+                    <span class="priceSave">Uštedi 23 €</span>
                   </div>
-                  <p class="priceEquiv">≈ 5,58 € / mj. uz godišnju naplatu</p>
+                  <p class="priceEquiv">≈ 4,08 € / mj. uz godišnju naplatu</p>
                 </div>
                 <!-- Monthly price -->
                 <div class="priceBlock" data-monthly>
                   <div class="planPrice">
-                    <span class="priceAmount">7,99 €</span>
+                    <span class="priceAmount">5,99 €</span>
                     <span class="pricePer">/ mjesec</span>
                   </div>
                 </div>
@@ -676,16 +676,16 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
                 <!-- Annual price (default) -->
                 <div class="priceBlock" data-annual>
                   <div class="planPrice">
-                    <span class="priceAmount">67 €</span>
+                    <span class="priceAmount">49 €</span>
                     <span class="pricePer">/ Jahr</span>
-                    <span class="priceSave">Spare 29 €</span>
+                    <span class="priceSave">Spare 23 €</span>
                   </div>
-                  <p class="priceEquiv">≈ 5,58 € / Monat, jährlich abgerechnet</p>
+                  <p class="priceEquiv">≈ 4,08 € / Monat, jährlich abgerechnet</p>
                 </div>
                 <!-- Monthly price -->
                 <div class="priceBlock" data-monthly>
                   <div class="planPrice">
-                    <span class="priceAmount">7,99 €</span>
+                    <span class="priceAmount">5,99 €</span>
                     <span class="pricePer">/ Monat</span>
                   </div>
                 </div>
