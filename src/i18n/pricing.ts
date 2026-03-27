@@ -358,7 +358,7 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
             <div class="cardHeader">
               <span class="planName">Besplatno</span>
               <div class="planPrice">
-                <span class="priceAmount">$0</span>
+                <span class="priceAmount">€0</span>
                 <span class="pricePer">zauvijek</span>
               </div>
               <p class="planDesc">Počni besplatno i istraži mogućnosti Easefula.</p>
@@ -631,7 +631,7 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
             <div class="cardHeader">
               <span class="planName">Kostenlos</span>
               <div class="planPrice">
-                <span class="priceAmount">$0</span>
+                <span class="priceAmount">€0</span>
                 <span class="pricePer">für immer</span>
               </div>
               <p class="planDesc">Jetzt starten und Easeful kostenlos erkunden.</p>
