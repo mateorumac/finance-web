@@ -1179,6 +1179,15 @@ const signupHref = "https://app.tryeaseful.com";
 </style>
 
 <script>
+  // ── Language cookie sync ───────────────────────────────────────────────────
+  // Persist current locale to a cross-subdomain cookie so app.tryeaseful.com can read it.
+  {
+    const match = window.location.pathname.match(/^\/(en|hr|de)(\/|$)/);
+    if (match) {
+      document.cookie = `lang=${match[1]}; domain=.tryeaseful.com; path=/; max-age=31536000; SameSite=Lax`;
+    }
+  }
+
   // ── Features smooth scroll ─────────────────────────────────────────────────
   // Cross-page navigation with #features hash: handled natively by scroll-behavior: smooth on html.
 
@@ -1225,7 +1234,12 @@ const signupHref = "https://app.tryeaseful.com";
     dd.classList.contains("isOpen") ? closeMenu() : openMenu();
   }
 
+  function setLangCookie(lang: string) {
+    document.cookie = `lang=${lang}; domain=.tryeaseful.com; path=/; max-age=31536000; SameSite=Lax`;
+  }
+
   function navigateTo(lang: string, el?: Element | null) {
+    setLangCookie(lang);
     const explicit = el?.getAttribute("data-lang-url");
     if (explicit) { window.location.href = explicit; return; }
     const url = new URL(window.location.href);
