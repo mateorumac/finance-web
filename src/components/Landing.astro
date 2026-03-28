@@ -515,6 +515,12 @@ const faq = faqItems[lang];
         460px 300px at 68% 22%,
         rgba(139, 124, 247, 0.08) 0%,
         transparent 70%
+      ),
+      radial-gradient(
+        560px 360px at 86% 72%,
+        rgba(167, 139, 250, 0.22) 0%,
+        rgba(139, 124, 247, 0.09) 42%,
+        transparent 68%
       );
 
     animation: heroOrbFloatB 17s ease-in-out infinite alternate;
@@ -1113,18 +1119,28 @@ const faq = faqItems[lang];
     }
   }
 
-  /* ── ≤ 900px: smaller cards, hide third ── */
+  /* ── ≤ 900px: two-card layout, tighter center ── */
   @media (max-width: 900px) {
+    .heroInner {
+      padding: 20px 24px;
+    }
+
+    .heroCenter {
+      max-width: 480px;
+    }
+
     .heroCardsField .heroCard {
-      width: 218px;
+      width: 210px;
     }
 
     .qaPos1 {
+      left: 1%;
       top: 6%;
     }
 
     .qaPos2 {
-      top: 42%;
+      right: 1%;
+      top: 36%;
     }
 
     .qaPos3 {
@@ -1132,11 +1148,33 @@ const faq = faqItems[lang];
     }
 
     .headline {
-      font-size: clamp(38px, 5.5vw, 52px);
+      font-size: clamp(36px, 5vw, 48px);
+    }
+
+    .subheadline {
+      font-size: 16px;
+      max-width: 44ch;
+    }
+
+    .ctaRow {
+      margin-top: 40px;
+      gap: 36px;
+    }
+
+    .cardVisual {
+      height: 52px;
+    }
+
+    .qaTitle {
+      font-size: 14px;
+    }
+
+    .qaBody {
+      font-size: 12px;
     }
   }
 
-  /* ── ≤ 768px: mobile hero — stacked layout ── */
+  /* ── ≤ 768px: mobile hero — structural switch (601–768px range) ── */
   @media (max-width: 768px) {
     .hero {
       min-height: auto;
@@ -1150,14 +1188,11 @@ const faq = faqItems[lang];
       padding: 0;
     }
 
-    .heroCenter {
-      max-width: 100%;
-      width: 100%;
-    }
-
     /* Text content first, cards after */
     .heroCenter {
       order: 1;
+      max-width: 100%;
+      width: 100%;
     }
 
     /* Cards: switch from floating to stacked below CTA */
@@ -1168,7 +1203,7 @@ const faq = faqItems[lang];
       flex-direction: column;
       gap: 16px;
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       margin: 60px auto 0;
       pointer-events: auto;
     }
@@ -1196,6 +1231,26 @@ const faq = faqItems[lang];
       bottom: auto;
     }
 
+    .headline {
+      font-size: clamp(34px, 6vw, 42px);
+      line-height: 1.08;
+    }
+
+    .subheadline {
+      font-size: 17px;
+      line-height: 1.68;
+    }
+
+    .ctaButton {
+      width: 100%;
+      font-size: 16px;
+    }
+
+    .ctaRow {
+      margin-top: 44px;
+      gap: 36px;
+    }
+
     /* Trust row: hide standalone separators and icons, attach dots via ::after
        so they always travel with their item and never strand on a new row */
     .trustLineIcon {
@@ -1217,13 +1272,16 @@ const faq = faqItems[lang];
       gap: 3px 8px;
     }
 
-    /* Larger chart area on mobile */
     .cardVisual {
       height: 72px;
     }
+
+    .qaTitle {
+      font-size: 15px;
+    }
   }
 
-  /* ── ≤ 600px ── */
+  /* ── ≤ 600px: standard phone ── */
   @media (max-width: 600px) {
     .hero {
       padding: 96px 20px 56px;
@@ -1250,17 +1308,28 @@ const faq = faqItems[lang];
     }
 
     .ctaButton {
-      width: 100%;
       font-size: 15px;
     }
 
     .ctaRow {
       gap: 28px;
-      margin-top: 32px;
+      margin-top: 36px;
+    }
+
+    .cardVisual {
+      height: 64px;
+    }
+
+    .qaTitle {
+      font-size: 14.5px;
+    }
+
+    .qaBody {
+      font-size: 12px;
     }
   }
 
-  /* ── ≤ 400px ── */
+  /* ── ≤ 400px: small phone ── */
   @media (max-width: 400px) {
     .hero {
       padding: 90px 16px 52px;
@@ -1272,14 +1341,13 @@ const faq = faqItems[lang];
       margin-bottom: 16px;
     }
 
-    html[lang="hr"] .trustLine {
-      font-size: 11px;
-      gap: 2px 6px;
-    }
-
     .subheadline {
       font-size: 15px;
       line-height: 1.6;
+    }
+
+    .ctaButton {
+      font-size: 14.5px;
     }
 
     .ctaRow {
@@ -1287,9 +1355,30 @@ const faq = faqItems[lang];
       gap: 24px;
     }
 
+    .trustLine {
+      font-size: 12px;
+    }
+
+    html[lang="hr"] .trustLine {
+      font-size: 11px;
+      gap: 2px 6px;
+    }
+
     .heroCardsField {
       margin-top: 40px;
       gap: 12px;
+    }
+
+    .cardVisual {
+      height: 56px;
+    }
+
+    .qaTitle {
+      font-size: 14px;
+    }
+
+    .qaBody {
+      font-size: 11.5px;
     }
   }
 
