@@ -81,7 +81,7 @@ const t = copy[lang] ?? copy.en;
         <div class="cookieTypeRow">
           <span class="cookieTypeName">{t.analytics}</span>
           <label class="cookieToggle">
-            <input type="checkbox" id="analyticsToggle" />
+            <input type="checkbox" id="analyticsToggle" checked />
             <span class="cookieToggleTrack">
               <span class="cookieToggleThumb"></span>
             </span>
@@ -395,7 +395,7 @@ const t = copy[lang] ?? copy.en;
       var(--color-primary) 0%,
       var(--color-accent) 100%
     );
-    color: #ffffff;
+    color: var(--color-background);
     box-shadow: 0 2px 14px rgba(139, 124, 247, 0.32);
   }
 
@@ -433,7 +433,7 @@ const t = copy[lang] ?? copy.en;
     background: var(--color-primary);
     border: none;
     border-radius: var(--radius-full);
-    color: #ffffff;
+    color: var(--color-background);
     cursor: pointer;
     padding: 0;
     box-shadow:
@@ -566,7 +566,7 @@ const t = copy[lang] ?? copy.en;
     if (!banner) return;
     // Sync toggle to reflect the current stored consent before showing
     if (analyticsToggle) {
-      analyticsToggle.checked = getConsent() === "accepted";
+      analyticsToggle.checked = getConsent() !== "declined";
     }
     banner.removeAttribute("hidden");
     // Two rAF frames to ensure the element is painted before transitioning

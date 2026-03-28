@@ -38,7 +38,7 @@ export type LandingMeta = {
 export const landingTranslations: Record<Locale, LandingT> = {
   en: {
     brand: "Easeful",
-    headline: "Can you afford life's big decisions?",
+    headline: "Can you afford life's <span class=\"hAccent\">big decisions</span>?",
     subheadline:
       "See how your financial choices play out before you make them.\nCompare scenarios and understand how each decision affects your financial runway.",
     headerCta: "Try for free",
@@ -48,14 +48,11 @@ export const landingTranslations: Record<Locale, LandingT> = {
     pill2: "No personal documents",
     pill3: "No ID photos",
     q1Title: "Can I afford to quit my job?",
-    q1Body:
-      "Model your financial runway. See how long your savings hold and which changes give you more time.",
+    q1Body: "See how long your savings hold before they run out.",
     q2Title: "What if I move cities?",
-    q2Body:
-      "Plan your cash flow before and after the move. Compare costs side by side and see the real monthly impact on your finances.",
+    q2Body: "Compare your costs before and after the move.",
     q3Title: "Should I start a side business?",
-    q3Body:
-      "Add income scenarios to your financial plan and see how a side business changes your runway and monthly cash flow.",
+    q3Body: "See how extra income changes your monthly cash flow.",
     footerTrustLabel: "Trust promises",
     footerCtaTitle: "Ready to plan with clarity?",
     footerCtaText: "Start modeling your financial scenarios free. No bank connection needed.",
@@ -72,7 +69,7 @@ export const landingTranslations: Record<Locale, LandingT> = {
   },
   hr: {
     brand: "Easeful",
-    headline: "Možeš li si priuštiti velike životne odluke?",
+    headline: "Možeš li si priuštiti velike <span class=\"hAccent\">životne odluke</span>?",
     subheadline:
       "Pogledaj kako će se tvoje financijske odluke razvijati prije nego što ih doneseš.\nUsporedi scenarije i razumij kako svaka odluka utječe na tvoju financijsku sigurnost.",
     headerCta: "Isprobaj besplatno",
@@ -82,14 +79,11 @@ export const landingTranslations: Record<Locale, LandingT> = {
     pill2: "Bez osobnih dokumenata",
     pill3: "Bez fotografija osobne iskaznice",
     q1Title: "Mogu li si priuštiti dati otkaz?",
-    q1Body:
-      "Modeliraj svoju financijsku sigurnost. Vidi koliko dugo štednja drži i koje promjene ti daju više vremena.",
+    q1Body: "Vidi koliko dugo tvoja štednja može potrajati.",
     q2Title: "Što ako se preselim u drugi grad?",
-    q2Body:
-      "Planiraj novčani tok prije i nakon selidbe. Usporedi troškove jednim pogledom i vidi stvarni utjecaj na tvoje financije.",
+    q2Body: "Usporedi troškove prije i nakon selidbe.",
     q3Title: "Trebam li pokrenuti side business?",
-    q3Body:
-      "Dodaj scenarije prihoda u financijski plan i vidi kako side business mijenja tvoju financijsku sigurnost i novčani tok.",
+    q3Body: "Vidi kako dodatan prihod mijenja tvoj novčani tok.",
     footerTrustLabel: "Povjerenje",
     footerCtaTitle: "Spremni planirati s više jasnoće?",
     footerCtaText: "Počni modelirati financijske scenarije besplatno. Bez povezivanja s bankom.",
@@ -106,7 +100,7 @@ export const landingTranslations: Record<Locale, LandingT> = {
   },
   de: {
     brand: "Easeful",
-    headline: "Kannst du dir große Entscheidungen im Leben leisten?",
+    headline: "Kannst du dir <span class=\"hAccent\">große Entscheidungen</span> leisten?",
     subheadline:
       "Sieh, wie sich deine finanziellen Entscheidungen entwickeln, bevor du sie triffst.\nVergleiche Szenarien und verstehe, wie sich jede Entscheidung auf deinen finanziellen Runway auswirkt.",
     headerCta: "Kostenlos testen",
@@ -116,14 +110,11 @@ export const landingTranslations: Record<Locale, LandingT> = {
     pill2: "Keine persönlichen Dokumente",
     pill3: "Keine Ausweisfotos",
     q1Title: "Kann ich es mir leisten, meinen Job zu kündigen?",
-    q1Body:
-      "Modelliere deinen finanziellen Runway. Sieh, wie lange deine Ersparnisse reichen und welche Änderungen dir mehr Zeit geben.",
+    q1Body: "Sieh, wie lange deine Ersparnisse reichen.",
     q2Title: "Was, wenn ich in eine andere Stadt ziehe?",
-    q2Body:
-      "Plane deinen Cashflow vor und nach dem Umzug. Vergleiche Kosten nebeneinander und sieh die echte monatliche Auswirkung auf deine Finanzen.",
+    q2Body: "Vergleiche deine Kosten vor und nach dem Umzug.",
     q3Title: "Sollte ich ein Nebenbusiness starten?",
-    q3Body:
-      "Füge Einkommensszenarien zu deinem Finanzplan hinzu und sieh, wie ein Nebenbusiness deinen Runway und monatlichen Cashflow beeinflusst.",
+    q3Body: "Sieh, wie Nebeneinkommen deinen monatlichen Cashflow verändert.",
     footerTrustLabel: "Vertrauen",
     footerCtaTitle: "Bereit, mit mehr Klarheit zu planen?",
     footerCtaText: "Modelliere deine Finanzszenarien kostenlos. Keine Bankverbindung nötig.",

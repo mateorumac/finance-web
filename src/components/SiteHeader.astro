@@ -60,30 +60,30 @@ const signupHref = "https://app.tryeaseful.com";
       <span class="brandText">{brandName}</span>
     </a>
 
-    <!-- Desktop right: nav + lang switcher -->
+    <!-- Desktop center: nav links -->
+    <nav class="headerNav" aria-label="Site navigation">
+      <a class="headerNavLink" href={featuresHref} data-scroll-to="features"
+        >{featuresLabel}</a
+      >
+      <a
+        class:list={[
+          "headerNavLink",
+          { "headerNavLink--active": activePage === "pricing" },
+        ]}
+        href={`/${lang}/pricing`}>{pricingLabel}</a
+      >
+      <a
+        class:list={[
+          "headerNavLink",
+          { "headerNavLink--active": activePage === "blog" },
+        ]}
+        href={`/${lang}/blog`}>{blogLabel}</a
+      >
+    </nav>
+
+    <!-- Desktop right: CTA + lang switcher -->
     <div class="headerRight">
-      <nav class="headerNav" aria-label="Site navigation">
-        <a class="headerNavLink" href={featuresHref} data-scroll-to="features"
-          >{featuresLabel}</a
-        >
-        <a
-          class:list={[
-            "headerNavLink",
-            { "headerNavLink--active": activePage === "pricing" },
-          ]}
-          href={`/${lang}/pricing`}>{pricingLabel}</a
-        >
-        <a
-          class:list={[
-            "headerNavLink",
-            { "headerNavLink--active": activePage === "blog" },
-          ]}
-          href={`/${lang}/blog`}>{blogLabel}</a
-        >
-      </nav>
-
       <a class="headerCtaButton" href={signupHref}>{signupLabel}</a>
-
       {
         showLangSwitcher && (
           <div class="langDD" id="langDD">
@@ -379,7 +379,7 @@ const signupHref = "https://app.tryeaseful.com";
     left: 0;
     right: 0;
     z-index: 310;
-    padding: 0 20px;
+    padding: 0 24px;
     transition:
       transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
       background-color 260ms ease,
@@ -403,12 +403,11 @@ const signupHref = "https://app.tryeaseful.com";
   .siteHeader {
     position: relative;
     z-index: 2;
-    max-width: 1320px;
+    max-width: 1440px;
     width: 100%;
     margin: 0 auto;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     padding: 20px 0;
     animation: headerFadeIn 400ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
   }
@@ -424,6 +423,7 @@ const signupHref = "https://app.tryeaseful.com";
 
   /* ── Brand ─────────────────────────────────────────────────────────────── */
   .brand {
+    flex: 1;
     display: inline-flex;
     align-items: center;
     gap: 12px;
@@ -444,17 +444,20 @@ const signupHref = "https://app.tryeaseful.com";
     top: -1px;
   }
 
-  /* ── Desktop nav ────────────────────────────────────────────────────────── */
-  .headerRight {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-  }
-
+  /* ── Desktop three-zone nav ─────────────────────────────────────────────── */
   .headerNav {
     display: inline-flex;
     align-items: center;
     gap: 4px;
+    flex: 0 0 auto;
+  }
+
+  .headerRight {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
   }
 
   .headerNavLink {
@@ -497,7 +500,7 @@ const signupHref = "https://app.tryeaseful.com";
       var(--color-primary) 0%,
       var(--color-accent) 100%
     );
-    color: #fff;
+    color: var(--color-background);
     font-size: 14px;
     font-weight: 650;
     letter-spacing: -0.01em;
@@ -509,7 +512,7 @@ const signupHref = "https://app.tryeaseful.com";
   }
 
   .headerCtaButton:hover {
-    color: #fff;
+    color: var(--color-background);
     filter: brightness(1.05);
     box-shadow:
       0 14px 34px rgba(139, 124, 247, 0.3),
@@ -1110,11 +1113,16 @@ const signupHref = "https://app.tryeaseful.com";
 
   /* ── Mobile: show hamburger, hide desktop right ─────────────────────────── */
   @media (max-width: 768px) {
+    .siteHeaderWrap {
+      padding: 0 20px;
+    }
+
     .siteHeader {
       padding: 16px 0;
     }
 
-    .headerRight {
+    .headerRight,
+    .headerNav {
       display: none;
     }
 
