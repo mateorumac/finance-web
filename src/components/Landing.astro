@@ -1024,10 +1024,10 @@ const faq = faqItems[lang];
     letter-spacing: 0;
   }
 
-  /* Entrance: cards fade up once on load, then static */
-  .heroCardsField .heroCard:nth-child(1) { --card-enter-delay: 360ms; }
-  .heroCardsField .heroCard:nth-child(2) { --card-enter-delay: 460ms; }
-  .heroCardsField .heroCard:nth-child(3) { --card-enter-delay: 540ms; }
+  /* Entrance: cards appear after text content settles, then stagger */
+  .heroCardsField .heroCard:nth-child(1) { --card-enter-delay: 760ms; }
+  .heroCardsField .heroCard:nth-child(2) { --card-enter-delay: 1060ms; }
+  .heroCardsField .heroCard:nth-child(3) { --card-enter-delay: 1340ms; }
 
   .hero:not(.isLoaded) .heroCard {
     opacity: 0;
