@@ -28,6 +28,9 @@ export type LandingT = {
   langLabel: string;
   langEn: string;
   langHr: string;
+  metricMonths: string;
+  metricRunway: string;
+  metricPerMonth: string;
 };
 
 export type LandingMeta = {
@@ -66,6 +69,9 @@ export const landingTranslations: Record<Locale, LandingT> = {
     langLabel: "Language",
     langEn: "Eng",
     langHr: "Hrv",
+    metricMonths: "mo",
+    metricRunway: "runway",
+    metricPerMonth: "/mo",
   },
   hr: {
     brand: "Easeful",
@@ -97,6 +103,9 @@ export const landingTranslations: Record<Locale, LandingT> = {
     langLabel: "Jezik",
     langEn: "Eng",
     langHr: "Hrv",
+    metricMonths: "mj",
+    metricRunway: "rezerva",
+    metricPerMonth: "/mj",
   },
   de: {
     brand: "Easeful",
@@ -128,6 +137,9 @@ export const landingTranslations: Record<Locale, LandingT> = {
     langLabel: "Sprache",
     langEn: "Eng",
     langHr: "Hrv",
+    metricMonths: "Mo.",
+    metricRunway: "Reserve",
+    metricPerMonth: "/Mo.",
   },
 };
 

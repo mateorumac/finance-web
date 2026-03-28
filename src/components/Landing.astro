@@ -33,6 +33,9 @@ type Props = {
     langLabel: string;
     langEn: string;
     langHr: string;
+    metricMonths: string;
+    metricRunway: string;
+    metricPerMonth: string;
   };
 };
 
@@ -182,7 +185,7 @@ const faq = faqItems[lang];
             </svg>
           </div>
           <div class="cardMetric" aria-hidden="true">
-            <span class="cardMetricVal">8 mo</span><span class="cardMetricLbl">runway</span>
+            <span class="cardMetricVal">8 {t.metricMonths}</span><span class="cardMetricLbl">{t.metricRunway}</span>
           </div>
           <h3 class="qaTitle">{t.q1Title}</h3>
           <p class="qaBody">{t.q1Body}</p>
@@ -192,10 +195,10 @@ const faq = faqItems[lang];
           <div class="cardVisual" aria-hidden="true">
             <svg viewBox="0 0 90 56" fill="none" class="cvChart">
               <line x1="3" y1="51" x2="87" y2="51" stroke="rgba(255,255,255,0.08)" stroke-width="1"></line>
-              <text x="22" y="9" font-size="5.5" fill="rgba(255,255,255,0.28)" text-anchor="middle" font-family="system-ui,sans-serif">before</text>
-              <rect x="5"  y="14" width="10" height="37" rx="2.5" fill="rgba(100,90,180,0.36)"></rect>
-              <rect x="18" y="26" width="10" height="25" rx="2.5" fill="rgba(110,100,190,0.44)"></rect>
-              <rect x="31" y="35" width="10" height="16" rx="2.5" fill="rgba(100,90,180,0.30)"></rect>
+              <text x="22" y="9" font-size="5.5" fill="rgba(125,195,240,0.44)" text-anchor="middle" font-family="system-ui,sans-serif">before</text>
+              <rect x="5"  y="14" width="10" height="37" rx="2.5" fill="rgba(79,140,200,0.42)"></rect>
+              <rect x="18" y="26" width="10" height="25" rx="2.5" fill="rgba(88,155,215,0.52)"></rect>
+              <rect x="31" y="35" width="10" height="16" rx="2.5" fill="rgba(79,140,200,0.33)"></rect>
               <line x1="45.5" y1="6" x2="45.5" y2="51" stroke="rgba(255,255,255,0.11)" stroke-width="1" stroke-dasharray="2.5,2.5"></line>
               <text x="67" y="9" font-size="5.5" fill="rgba(167,139,250,0.58)" text-anchor="middle" font-family="system-ui,sans-serif">after</text>
               <rect x="50" y="28" width="10" height="23" rx="2.5" fill="rgba(139,124,247,0.65)"></rect>
@@ -204,7 +207,7 @@ const faq = faqItems[lang];
             </svg>
           </div>
           <div class="cardMetric" aria-hidden="true">
-            <span class="cardMetricVal">−€340</span><span class="cardMetricLbl">/mo</span>
+            <span class="cardMetricVal">−€340</span><span class="cardMetricLbl">{t.metricPerMonth}</span>
           </div>
           <h3 class="qaTitle">{t.q2Title}</h3>
           <p class="qaBody">{t.q2Body}</p>
@@ -220,12 +223,14 @@ const faq = faqItems[lang];
               <rect x="43" y="16" width="10" height="35" rx="2" fill="rgba(155,136,252,0.80)"></rect>
               <rect x="56" y="8"  width="10" height="43" rx="2" fill="rgba(167,139,250,0.95)"></rect>
               <path d="M9 44 L22 36 L35 26 L48 16 L61 8" stroke="rgba(200,185,255,0.35)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.5,3"></path>
-              <line x1="78" y1="44" x2="78" y2="20" stroke="rgba(167,139,250,0.88)" stroke-width="2" stroke-linecap="round"></line>
-              <path d="M73.5 24 L78 16 L82.5 24" stroke="rgba(167,139,250,0.88)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+              <circle cx="61" cy="8" r="2.6" fill="rgba(52,211,153,0.92)"></circle>
+              <circle cx="61" cy="8" r="5.5" fill="rgba(52,211,153,0.12)"></circle>
+              <line x1="78" y1="44" x2="78" y2="20" stroke="rgba(52,211,153,0.82)" stroke-width="2" stroke-linecap="round"></line>
+              <path d="M73.5 24 L78 16 L82.5 24" stroke="rgba(52,211,153,0.82)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
             </svg>
           </div>
           <div class="cardMetric" aria-hidden="true">
-            <span class="cardMetricVal">+€820</span><span class="cardMetricLbl">/mo</span>
+            <span class="cardMetricVal">+€820</span><span class="cardMetricLbl">{t.metricPerMonth}</span>
           </div>
           <h3 class="qaTitle">{t.q3Title}</h3>
           <p class="qaBody">{t.q3Body}</p>
@@ -584,8 +589,8 @@ const faq = faqItems[lang];
   }
 
   .qaPos3 {
-    left: 4%;
-    bottom: 9%;
+    left: 7%;
+    bottom: 7%;
   }
 
   /* Mini chart visual inside each card */
@@ -1191,8 +1196,25 @@ const faq = faqItems[lang];
       bottom: auto;
     }
 
+    /* Trust row: hide standalone separators and icons, attach dots via ::after
+       so they always travel with their item and never strand on a new row */
+    .trustLineIcon {
+      display: none;
+    }
+
+    .trustLineSep {
+      display: none;
+    }
+
+    .trustLineItem:not(:last-child)::after {
+      content: "·";
+      margin-left: 6px;
+      opacity: 0.5;
+    }
+
     .trustLine {
-      font-size: 14px;
+      font-size: 12.5px;
+      gap: 3px 8px;
     }
 
     /* Larger chart area on mobile */
@@ -1236,22 +1258,23 @@ const faq = faqItems[lang];
       gap: 28px;
       margin-top: 32px;
     }
-
-    .trustLine {
-      font-size: 13.5px;
-    }
   }
 
   /* ── ≤ 400px ── */
   @media (max-width: 400px) {
     .hero {
-      padding: 68px 16px 52px;
+      padding: 90px 16px 52px;
     }
 
     .headline {
       font-size: 32px;
       line-height: 1.1;
       margin-bottom: 16px;
+    }
+
+    html[lang="hr"] .trustLine {
+      font-size: 11px;
+      gap: 2px 6px;
     }
 
     .subheadline {
