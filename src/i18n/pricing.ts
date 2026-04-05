@@ -176,16 +176,8 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
         a: "Easeful Pro is a monthly subscription billed through Stripe. You are charged once per billing cycle with no hidden fees.",
       },
       {
-        q: "Can I cancel anytime?",
-        a: "Yes. You can cancel your subscription at any time from your account settings. There are no cancellation fees.",
-      },
-      {
-        q: "What happens after cancellation?",
-        a: "Your Pro access continues until the end of the current billing period. After that your account moves to the Free plan.",
-      },
-      {
-        q: "Will I keep access until the end of the billing period?",
-        a: "Yes. Cancelling stops future charges but does not end your current paid period early.",
+        q: "Can I change my plan later?",
+        a: "Yes. You can upgrade or change your plan at any time in your account settings. Changes take effect immediately or at the start of the next billing cycle, depending on the type of change.",
       },
       {
         q: "Where can I manage my subscription?",
@@ -196,12 +188,20 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
         a: "No. Easeful never asks for bank credentials or read access. You enter only the numbers you choose to share, nothing more.",
       },
       {
+        q: "What payment methods do you support?",
+        a: "Payments are processed securely through Stripe. Most major credit and debit cards are supported depending on your region. Easeful does not store your full card details.",
+      },
+      {
         q: "Is there a refund policy?",
         a: "Yes. If you are not satisfied, you can request a full refund within 7 days of your first charge — no questions asked. After 7 days, payments are non-refundable, though you can cancel anytime to stop future billing. To request a refund, email support@tryeaseful.com.",
       },
       {
-        q: "What payment methods are supported?",
-        a: "Payments are processed securely through Stripe. Most major credit and debit cards are supported depending on your region. Easeful does not store your full card details.",
+        q: "Can I cancel anytime?",
+        a: "Yes. You can cancel your subscription at any time from your account settings. There are no cancellation fees.",
+      },
+      {
+        q: "What happens after cancellation?",
+        a: "Your Pro access continues until the end of the current billing period. After that your account moves to the Free plan.",
       },
     ],
 
@@ -306,16 +306,8 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
         a: "Easeful Pro je mjesečna pretplata koja se naplaćuje putem Stripea. Naplaćuje se jednom po ciklusu naplate bez skrivenih troškova.",
       },
       {
-        q: "Mogu li otkazati u bilo koje vrijeme?",
-        a: "Da. Možeš otkazati pretplatu u bilo koje doba u postavkama svog računa. Nema naknade za otkazivanje.",
-      },
-      {
-        q: "Što se događa nakon otkazivanja?",
-        a: "Pro pristup nastavlja se do kraja trenutnog obračunskog razdoblja. Nakon toga tvoj račun prelazi na besplatni plan.",
-      },
-      {
-        q: "Hoću li zadržati pristup do kraja obračunskog razdoblja?",
-        a: "Da. Otkazivanjem se zaustavljaju buduće naplate, ali ne završava tvoje trenutno plaćeno razdoblje ranije.",
+        q: "Mogu li promijeniti plan kasnije?",
+        a: "Da. Možeš u bilo kojem trenutku nadograditi ili promijeniti plan u postavkama računa. Promjene se primjenjuju odmah ili na početku sljedećeg obračunskog razdoblja, ovisno o vrsti promjene.",
       },
       {
         q: "Gdje mogu upravljati svojom pretplatom?",
@@ -326,12 +318,20 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
         a: "Ne. Easeful nikada ne traži bankovne podatke ni pristup za čitanje. Unosiš samo brojeve koje odabereš, ništa više.",
       },
       {
+        q: "Koje načine plaćanja podržavate?",
+        a: "Plaćanja se obrađuju sigurno putem Stripea. Podržane su većina glavnih kreditnih i debitnih kartica, ovisno o tvojoj regiji. Easeful ne pohranjuje tvoje potpune podatke o kartici.",
+      },
+      {
         q: "Postoji li politika povrata sredstava?",
         a: "Da. Ako nisi zadovoljan, možeš zatražiti puni povrat unutar 7 dana od prve naplate — bez pitanja. Nakon 7 dana, plaćanja su nepovratna, ali možeš otkazati u bilo koje doba kako bi zaustavio buduće naplate. Za zahtjev za povrat, pošalji e-mail na support@tryeaseful.com.",
       },
       {
-        q: "Koje načine plaćanja podržavate?",
-        a: "Plaćanja se obrađuju sigurno putem Stripea. Podržane su većina glavnih kreditnih i debitnih kartica, ovisno o tvojoj regiji. Easeful ne pohranjuje tvoje potpune podatke o kartici.",
+        q: "Mogu li otkazati u bilo koje vrijeme?",
+        a: "Da. Možeš otkazati pretplatu u bilo koje doba u postavkama svog računa. Nema naknade za otkazivanje.",
+      },
+      {
+        q: "Što se događa nakon otkazivanja?",
+        a: "Pro pristup nastavlja se do kraja trenutnog obračunskog razdoblja. Nakon toga tvoj račun prelazi na besplatni plan.",
       },
     ],
 
@@ -579,16 +579,8 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
         a: "Easeful Pro ist ein monatliches Abonnement, das über Stripe abgerechnet wird. Du wirst einmal pro Abrechnungszeitraum belastet, ohne versteckte Gebühren.",
       },
       {
-        q: "Kann ich jederzeit kündigen?",
-        a: "Ja. Du kannst dein Abonnement jederzeit in deinen Kontoeinstellungen kündigen. Es gibt keine Stornogebühren.",
-      },
-      {
-        q: "Was passiert nach der Kündigung?",
-        a: "Dein Pro-Zugang bleibt bis zum Ende des aktuellen Abrechnungszeitraums bestehen. Danach wechselt dein Konto zum kostenlosen Plan.",
-      },
-      {
-        q: "Behalte ich den Zugang bis zum Ende des Abrechnungszeitraums?",
-        a: "Ja. Die Kündigung stoppt zukünftige Abbuchungen, beendet aber dein aktuelles bezahltes Zeitraum nicht vorzeitig.",
+        q: "Kann ich meinen Plan später ändern?",
+        a: "Ja. Du kannst deinen Plan jederzeit in den Kontoeinstellungen upgraden oder ändern. Änderungen werden entweder sofort oder zu Beginn des nächsten Abrechnungszeitraums wirksam, je nach Art der Änderung.",
       },
       {
         q: "Wo kann ich mein Abonnement verwalten?",
@@ -599,12 +591,20 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
         a: "Nein. Easeful fragt nie nach Bankzugangsdaten oder Lesezugang. Du gibst nur die Zahlen ein, die du teilen möchtest, nichts mehr.",
       },
       {
-        q: "Gibt es eine Erstattungsrichtlinie?",
+        q: "Welche Zahlungsmethoden unterstützt ihr?",
+        a: "Zahlungen werden sicher über Stripe verarbeitet. Die meisten gängigen Kredit- und Debitkarten werden unterstützt, abhängig von deiner Region. Easeful speichert nicht deine vollständigen Kartendaten.",
+      },
+      {
+        q: "Gibt es eine Rückerstattungsrichtlinie?",
         a: "Ja. Wenn du nicht zufrieden bist, kannst du innerhalb von 7 Tagen nach deiner ersten Abbuchung eine vollständige Rückerstattung beantragen — ohne Fragen. Nach 7 Tagen sind Zahlungen nicht erstattungsfähig, du kannst aber jederzeit kündigen, um zukünftige Abbuchungen zu stoppen. Für eine Rückerstattung sende eine E-Mail an support@tryeaseful.com.",
       },
       {
-        q: "Welche Zahlungsmethoden werden unterstützt?",
-        a: "Zahlungen werden sicher über Stripe verarbeitet. Die meisten gängigen Kredit- und Debitkarten werden unterstützt, abhängig von deiner Region. Easeful speichert nicht deine vollständigen Kartendaten.",
+        q: "Kann ich jederzeit kündigen?",
+        a: "Ja. Du kannst dein Abonnement jederzeit in deinen Kontoeinstellungen kündigen. Es gibt keine Stornogebühren.",
+      },
+      {
+        q: "Was passiert nach der Kündigung?",
+        a: "Dein Pro-Zugang bleibt bis zum Ende des aktuellen Abrechnungszeitraums bestehen. Danach wechselt dein Konto zum kostenlosen Plan.",
       },
     ],
 
