@@ -1393,13 +1393,24 @@ const faqSchema = {
   const _lang = document.documentElement.lang || "en";
   const _cards = document.querySelector<HTMLElement>("[data-pricing-cards]");
 
-  // 1. Page view
+  function trackViewItem(billingCycle: string) {
+    const isAnnual = billingCycle === "annual";
+    gtag("event", "view_item", {
+      currency: "EUR",
+      value: isAnnual ? 49.00 : 5.99,
+      items: [{ item_id: "easeful_pro", item_name: "Easeful Pro", item_category: isAnnual ? "yearly" : "monthly", price: isAnnual ? 49.00 : 5.99, quantity: 1 }],
+    });
+  }
+
+  // 1. Page view + initial view_item
   gtag("event", "pricing_page_view", { page: "pricing", language: _lang });
+  trackViewItem(_cards?.dataset.billing || "annual");
 
   // 2. Billing toggle
   document.querySelectorAll<HTMLElement>("[data-billing-toggle] [data-plan]").forEach((btn) => {
     btn.addEventListener("click", () => {
       gtag("event", "pricing_toggle_click", { billing_cycle: btn.dataset.plan });
+      trackViewItem(btn.dataset.plan || "annual");
     });
   });
 

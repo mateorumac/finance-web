@@ -456,6 +456,12 @@ const YEARLY_SAVE_PCT = "30";
   import { FunctionsHttpError } from "@supabase/supabase-js";
   import { supabase } from "../../../lib/supabase";
 
+  declare var gtag: (...args: unknown[]) => void;
+  function track(event: string, params: Record<string, unknown> = {}) {
+    if (typeof gtag === "function") gtag("event", event, params);
+  }
+  function cyclePrice(cycle: string) { return cycle === "yearly" ? 49.00 : 5.99; }
+
   const pageData = document.getElementById("page-data") as HTMLElement;
   const locale = pageData.dataset.locale as 'en' | 'hr' | 'de';
   const errorDefault = pageData.dataset.errorDefault!;
@@ -493,6 +499,7 @@ const YEARLY_SAVE_PCT = "30";
       selectedCycle = el.dataset.cycle ?? "yearly";
       document.querySelectorAll(".option").forEach((o) => o.classList.remove("selected"));
       el.classList.add("selected");
+      track("select_plan", { plan: "pro", billing_cycle: selectedCycle, price: cyclePrice(selectedCycle), currency: "EUR" });
     });
   });
 
@@ -516,6 +523,8 @@ const YEARLY_SAVE_PCT = "30";
       return;
     }
 
+    if (typeof gtag === "function") gtag("set", { user_id: session.user.id });
+
     const { data: sub } = await supabase
       .from("subscriptions")
       .select("status")
@@ -532,6 +541,7 @@ const YEARLY_SAVE_PCT = "30";
       if (consentErrorEl) consentErrorEl.hidden = false;
       return;
     }
+    track("begin_checkout", { plan: "pro", billing_cycle: selectedCycle, value: cyclePrice(selectedCycle), currency: "EUR" });
     show("redirecting_to_stripe");
 
     const { data: { session } } = await supabase.auth.getSession();
@@ -554,17 +564,21 @@ const YEARLY_SAVE_PCT = "30";
         const body = await error.context.json().catch(() => ({}));
         const errEl = document.getElementById("error-message");
         if (errEl) errEl.textContent = body.error ?? errorDefault;
+        track("checkout_error", { billing_cycle: selectedCycle, reason: body.error ?? "unknown", step: "stripe" });
         show("error");
         return;
       }
 
       if (error || !data?.url) {
+        track("checkout_error", { billing_cycle: selectedCycle, reason: "unknown", step: "stripe" });
         show("error");
         return;
       }
 
+      track("add_payment_info", { plan: "pro", billing_cycle: selectedCycle, value: cyclePrice(selectedCycle), currency: "EUR" });
       window.location.href = data.url;
     } catch {
+      track("checkout_error", { billing_cycle: selectedCycle, reason: "unknown", step: "network" });
       show("error");
     }
   });

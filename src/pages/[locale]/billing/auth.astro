@@ -278,6 +278,11 @@ const t = authTranslations[locale];
 <script>
   import { supabase } from "../../../lib/supabase";
 
+  declare var gtag: (...args: unknown[]) => void;
+  function track(event: string, params: Record<string, unknown> = {}) {
+    if (typeof gtag === "function") gtag("event", event, params);
+  }
+
   const pageData = document.getElementById("page-data") as HTMLElement;
   const locale = pageData.dataset.locale as 'en' | 'hr' | 'de';
   const strings = {
@@ -338,6 +343,7 @@ const t = authTranslations[locale];
 
     btnSubmit.disabled = true;
     btnSubmit.textContent = strings.sendingText;
+    track("sign_up_submit", { language: locale });
 
     const error = await sendMagicLink(email);
 
@@ -346,9 +352,11 @@ const t = authTranslations[locale];
       formError.hidden = false;
       btnSubmit.disabled = false;
       btnSubmit.textContent = strings.submitBtn;
+      track("sign_up_error", { language: locale });
       return;
     }
 
+    track("sign_up_link_sent", { language: locale });
     lastEmail = email;
     sentEmail.textContent = email;
     stateForm.hidden = true;

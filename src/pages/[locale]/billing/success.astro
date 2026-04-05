@@ -169,9 +169,17 @@ const appUrl = "https://app.tryeaseful.com";
 <script>
   import { supabase } from "../../../lib/supabase";
 
+  declare var gtag: (...args: unknown[]) => void;
+  function track(event: string, params: Record<string, unknown> = {}) {
+    if (typeof gtag === "function") gtag("event", event, params);
+  }
+
   const pageData = document.getElementById("page-data") as HTMLElement;
   const intervalYear = pageData.dataset.intervalYear!;
   const intervalMonth = pageData.dataset.intervalMonth!;
+
+  const sessionId = new URLSearchParams(window.location.search).get("session_id") ?? "unknown";
+  const PURCHASE_KEY = `purchase_tracked_${sessionId}`;
 
   // Poll for subscription activation (webhook may be a few seconds behind)
   async function pollForActivation(userId: string, attempts = 0): Promise<void> {
@@ -185,6 +193,25 @@ const appUrl = "https://app.tryeaseful.com";
       .maybeSingle();
 
     if (data) {
+      // Fire purchase event once per session_id (survives refresh, clears on tab close)
+      if (!sessionStorage.getItem(PURCHASE_KEY)) {
+        sessionStorage.setItem(PURCHASE_KEY, "1");
+        const isYearly = data.billing_interval === "year";
+        track("purchase", {
+          transaction_id: sessionId,
+          value: isYearly ? 49.00 : 5.99,
+          currency: "EUR",
+          affiliation: "easeful_web",
+          items: [{
+            item_id: "easeful_pro",
+            item_name: "Easeful Pro",
+            item_category: isYearly ? "yearly" : "monthly",
+            price: isYearly ? 49.00 : 5.99,
+            quantity: 1,
+          }],
+        });
+      }
+
       const subText = document.getElementById("sub-text");
       const hintText = document.getElementById("hint-text");
       if (subText) {
@@ -207,6 +234,9 @@ const appUrl = "https://app.tryeaseful.com";
   }
 
   supabase.auth.getSession().then(({ data: { session } }) => {
-    if (session) pollForActivation(session.user.id);
+    if (session) {
+      if (typeof gtag === "function") gtag("set", { user_id: session.user.id });
+      pollForActivation(session.user.id);
+    }
   });
 </script>
