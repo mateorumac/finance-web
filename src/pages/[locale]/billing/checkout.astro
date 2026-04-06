@@ -518,7 +518,7 @@ const YEARLY_SAVE_PCT = "30";
     show("loading");
 
     const { data: { session } } = await supabase.auth.getSession();
-    if (!session || !session.user) {
+    if (!session) {
       window.location.href = `/${locale}/billing/auth`;
       return;
     }
@@ -545,7 +545,7 @@ const YEARLY_SAVE_PCT = "30";
     show("redirecting_to_stripe");
 
     const { data: { session } } = await supabase.auth.getSession();
-    if (!session || !session.user) {
+    if (!session) {
       window.location.href = `/${locale}/billing/auth`;
       return;
     }
