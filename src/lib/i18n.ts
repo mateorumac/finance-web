@@ -1,4 +1,4 @@
-export const LOCALES = ['en', 'hr', 'de'] as const;
+export const LOCALES = ['en', 'hr', 'de', 'es'] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export function getStaticLocalePaths() {

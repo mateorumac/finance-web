@@ -1,5 +1,5 @@
 ---
-type Props = { lang?: "en" | "hr" | "de"; padded?: boolean };
+type Props = { lang?: "en" | "hr" | "de" | "es"; padded?: boolean };
 const { lang = "en", padded = false } = Astro.props;
 const appUrl = "https://app.tryeaseful.com";
 
@@ -67,9 +67,30 @@ const pc = {
     e3: "Zukünftige erweiterte Tools",
     upgrade: "Auf Pro upgraden", cancel: "Jederzeit kündbar",
   },
+  es: {
+    toggleLabel: "Ciclo de facturación",
+    monthly: "Mensual", annual: "Anual", savePct: "Ahorra 30%",
+    freeName: "Gratis", freePer: "para siempre",
+    freeDesc: "Empieza gratis y explora todo lo que Easeful ofrece.",
+    f1: "1 instantánea", f2: "Hasta 3 escenarios por instantánea",
+    f3: "Planificación básica de decisiones", f4: "Acceso al historial",
+    f5: "Exportar PDF", f6: "Comparación de escenarios lado a lado",
+    startFree: "Empezar gratis",
+    badge: "Mejor valor",
+    perYear: "/ año", save: "Ahorra 23 €",
+    equiv: "≈ 4,08 € / mes con facturación anual",
+    perMonth: "/ mes",
+    proDesc: "Para quienes toman decisiones financieras importantes.",
+    p1: "Instantáneas ilimitadas", p2: "Escenarios ilimitados",
+    p3: "Acceso al historial", p4: "Exportar PDF",
+    p5: "Comparación de escenarios lado a lado",
+    e1: "Soporte prioritario", e2: "Acceso anticipado a nuevas funciones",
+    e3: "Futuras herramientas avanzadas",
+    upgrade: "Mejorar a Pro", cancel: "Cancela cuando quieras",
+  },
 } as const;
 
-const s = pc[lang];
+const s = pc[lang as keyof typeof pc] ?? pc.en;
 ---
 
 <section class:list={["cards", { "cards--padded": padded }]} aria-label="Pricing plans" data-pricing-cards data-billing="annual">

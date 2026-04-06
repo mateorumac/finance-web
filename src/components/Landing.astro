@@ -1,6 +1,6 @@
 ---
 type Props = {
-  lang: "en" | "hr" | "de";
+  lang: "en" | "hr" | "de" | "es";
   t: {
     brand: string;
     headline: string;
@@ -149,7 +149,41 @@ const faqItems = {
       a: "Ja. Der kostenlose Plan umfasst einen Snapshot und bis zu drei Szenarien. Das reicht, um ein gutes Gefühl für Easeful zu bekommen, bevor du upgradest.",
     },
   ],
-} as const;
+  es: [
+    {
+      q: "¿Qué me ayuda a entender Easeful exactamente?",
+      a: "Easeful te ayuda a ver cómo podría desarrollarse una decisión financiera con el tiempo. Introduce algunos números clave, explora un cambio en tu vida y ve cómo afecta a tus finanzas mes a mes.",
+    },
+    {
+      q: "¿Es Easeful una app de presupuestos?",
+      a: "No. Easeful no registra gastos ni se conecta a tu cuenta bancaria. Te ayuda a explorar decisiones y entender su impacto financiero a largo plazo.",
+    },
+    {
+      q: "¿Qué precisión tienen las proyecciones?",
+      a: "Las proyecciones reflejan los números que introduces. Easeful no es una herramienta de predicción. Te ayuda a entender la dirección y el alcance de distintas decisiones.",
+    },
+    {
+      q: "¿Qué es una instantánea?",
+      a: "Una instantánea es el punto de partida de tu plan. Introduces una imagen sencilla de tus finanzas actuales: ingresos, gastos y ahorros.",
+    },
+    {
+      q: "¿Qué es un escenario?",
+      a: "Un escenario modela una decisión que quieres explorar. Por ejemplo, cambiar de trabajo, mudarte a otra ciudad o añadir ingresos extra.",
+    },
+    {
+      q: "¿Necesito conectar mi cuenta bancaria?",
+      a: "No. Easeful es completamente manual. Solo introduces los números que quieres modelar y mantienes el control total de tus datos.",
+    },
+    {
+      q: "¿Cuánto tiempo lleva configurar mi primera instantánea?",
+      a: "La mayoría de los usuarios lo configura en menos de cinco minutos. Solo necesitas una idea aproximada de tus ingresos, gastos y ahorros.",
+    },
+    {
+      q: "¿Puedo probar Easeful antes de mejorar de plan?",
+      a: "Sí. El plan gratuito incluye una instantánea y hasta tres escenarios. Es suficiente para explorar cómo funciona Easeful antes de decidirte.",
+    },
+  ],
+};
 
 const faq = faqItems[lang];
 ---

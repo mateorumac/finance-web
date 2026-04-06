@@ -2,11 +2,11 @@
 import CookieConsent from "../components/CookieConsent.astro";
 
 type Props = {
-  lang?: "en" | "hr" | "de";
+  lang?: "en" | "hr" | "de" | "es";
   title?: string;
   description?: string;
   canonicalPath?: string;
-  hreflangUrls?: Partial<Record<"en" | "hr" | "de", string>>;
+  hreflangUrls?: Partial<Record<"en" | "hr" | "de" | "es", string>>;
   noindex?: boolean;
   showFaqSchema?: boolean;
   hideCookieBtn?: boolean;
@@ -30,7 +30,7 @@ const canonicalUrl =
 // Derive per-locale alternates. If explicit hreflangUrls are passed (e.g. blog
 // posts with locale-specific slugs), use those; otherwise derive from canonicalPath.
 const pathAfterLocale = canonicalPath
-  ? canonicalPath.replace(/^\/(en|hr|de)/, "") || "/"
+  ? canonicalPath.replace(/^\/(en|hr|de|es)/, "") || "/"
   : "/";
 const altEn = hreflangUrls?.en
   ? (site ? new URL(hreflangUrls.en, site).toString() : hreflangUrls.en)
@@ -41,8 +41,11 @@ const altHr = hreflangUrls?.hr
 const altDe = hreflangUrls?.de
   ? (site ? new URL(hreflangUrls.de, site).toString() : hreflangUrls.de)
   : (site ? new URL(`/de${pathAfterLocale}`, site).toString() : `/de${pathAfterLocale}`);
+const altEs = hreflangUrls?.es
+  ? (site ? new URL(hreflangUrls.es, site).toString() : hreflangUrls.es)
+  : (site ? new URL(`/es${pathAfterLocale}`, site).toString() : `/es${pathAfterLocale}`);
 
-const ogLocale = lang === "hr" ? "hr_HR" : lang === "de" ? "de_DE" : "en_US";
+const ogLocale = lang === "hr" ? "hr_HR" : lang === "de" ? "de_DE" : lang === "es" ? "es_ES" : "en_US";
 
 const ogImage = site
   ? new URL("/og-image.png", site).toString()
@@ -129,7 +132,34 @@ const faqDe = [
   },
 ];
 
-const faq = lang === "hr" ? faqHr : lang === "de" ? faqDe : faqEn;
+const faqEs = [
+  {
+    q: "¿Puedo permitirme dejar mi trabajo?",
+    a: "Easeful te ayuda a estimar cuánto tiempo duran tus ahorros, cómo cambia el flujo de caja al dejar de trabajar y qué ajustes reducen el riesgo financiero.",
+  },
+  {
+    q: "¿Y si me mudo a otra ciudad?",
+    a: "Compara alquiler, coste de vida e ingresos para entender el impacto mensual real antes de trasladarte.",
+  },
+  {
+    q: "¿Debería empezar un negocio paralelo?",
+    a: "Modela ingresos adicionales, estacionalidad e incertidumbre para ver cómo cambia tu margen de seguridad financiera con el tiempo.",
+  },
+  {
+    q: "¿Puedo permitirme comprar una casa?",
+    a: "Comprende la viabilidad a largo plazo, el impacto en el flujo de caja y el riesgo antes de comprometerte con una hipoteca.",
+  },
+  {
+    q: "¿Puedo permitirme comprar un coche?",
+    a: "Ve cómo la compra o el leasing de un coche afecta a tus gastos mensuales y a tu margen financiero general.",
+  },
+  {
+    q: "¿Cuánto durarán mis ahorros?",
+    a: "Calcula tu margen financiero en función de los gastos actuales, los ingresos y diferentes escenarios de vida.",
+  },
+];
+
+const faq = lang === "hr" ? faqHr : lang === "de" ? faqDe : lang === "es" ? faqEs : faqEn;
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -173,6 +203,7 @@ const faqJsonLd = {
     <link rel="alternate" hreflang="en" href={altEn} />
     <link rel="alternate" hreflang="hr" href={altHr} />
     <link rel="alternate" hreflang="de" href={altDe} />
+    <link rel="alternate" hreflang="es" href={altEs} />
     <link rel="alternate" hreflang="x-default" href={altEn} />
 
     <meta property="og:title" content={title} />

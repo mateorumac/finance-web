@@ -30,7 +30,7 @@ const catLabel = getCategoryLabel(post.data.category, t);
 
 function formatDate(date: Date, loc: string): string {
   return date.toLocaleDateString(
-    loc === "hr" ? "hr-HR" : loc === "de" ? "de-DE" : "en-US",
+    loc === "hr" ? "hr-HR" : loc === "de" ? "de-DE" : loc === "es" ? "es-ES" : "en-US",
     { year: "numeric", month: "long", day: "numeric" }
   );
 }
@@ -46,17 +46,17 @@ const allPostsUnfiltered = await getCollection("blog");
 
 // Build per-locale URLs for the language switcher
 const translationKey = post.data.translationKey;
-const langUrls: Partial<Record<"en" | "hr" | "de", string>> = {};
+const langUrls: Partial<Record<"en" | "hr" | "de" | "es", string>> = {};
 if (translationKey) {
   for (const p of allPostsUnfiltered) {
     if (p.data.translationKey !== translationKey) continue;
-    const pLocale = (p.data.locale ?? "en") as "en" | "hr" | "de";
+    const pLocale = (p.data.locale ?? "en") as "en" | "hr" | "de" | "es";
     const pSlug = p.data.urlSlug ?? p.id.replace(/\.md$/, "");
     langUrls[pLocale] = `/${pLocale}/blog/${pSlug}/`;
   }
 }
 // Fallback: hub page for any locale without a translation
-for (const loc of ["en", "hr", "de"] as const) {
+for (const loc of ["en", "hr", "de", "es"] as const) {
   if (!langUrls[loc]) langUrls[loc] = `/${loc}/blog/`;
 }
 

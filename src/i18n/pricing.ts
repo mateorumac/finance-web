@@ -754,4 +754,277 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
         </div>
       </section>`,
   },
+
+  es: {
+    title: "Precios de la calculadora de margen financiero – Gratis y Pro – Easeful",
+    description:
+      "Prueba Easeful gratis, la herramienta de planificación de escenarios financieros para grandes decisiones vitales. Mejora a Pro para escenarios ilimitados, comparación y exportación a PDF.",
+
+    heroBadge: "Precios",
+    heroHeadline: "Elige el plan que<br />se adapta a tus decisiones",
+    heroSub:
+      "Easeful te ayuda a planificar decisiones financieras con claridad. Desde si puedes dejar tu trabajo hasta si tiene sentido mudarte. Comienza gratis y mejora cuando necesites más.",
+    heroCtaGhostLabel: "Obtener Pro",
+
+    whyUpgradeEyebrow: "Por qué mejorar",
+
+    featureCompareHeading: "Comparar planes",
+    colFeatureLabel: "Función",
+    colFreeLabel: "Gratis",
+    checkMarkLabel: "Sí",
+    crossMarkLabel: "No",
+
+    faqSectionHeading: "Preguntas frecuentes",
+
+    previewEyebrow: "Véalo en acción",
+    previewBlock1Title: "Todas las opciones, visibles de un vistazo",
+    previewBlock1Sub:
+      "Compara múltiples escenarios financieros uno al lado del otro antes de decidir. Pro te da la imagen completa.",
+    previewBlock1ImgAlt: "Pantalla de comparación de escenarios de Easeful Pro mostrando múltiples caminos financieros",
+    previewBlock2Eyebrow: "Exportar PDF",
+    previewBlock2Title: "Lleva tu plan a cualquier lugar",
+    previewBlock2Sub:
+      "Exporta cualquier instantánea como un PDF limpio. Compártelo con tu pareja, asesor o guárdalo como referencia cuando lo necesites.",
+    previewBlock2ImgAlt: "Pantalla de exportación PDF de Easeful Pro con una instantánea financiera lista para descargar",
+
+    finalCtaTitle: "Toma tu próxima gran decisión<br />con total claridad",
+    finalCtaSub:
+      "Mejora a Pro y obtén escenarios ilimitados, exportación a PDF y comparación lado a lado, todo lo que necesitas para avanzar con confianza.",
+    finalCtaBtnPrimary: "Empezar con Pro",
+    finalCtaBtnGhost: "Probar gratis primero",
+    finalCtaMicro: "Empieza gratis · Mejora cuando quieras · Cancela cuando quieras",
+
+    footerCtaTitle: "¿Listo para mejorar?",
+    footerCtaText: "Escenarios ilimitados, exportación a PDF y comparación lado a lado.",
+    footerCtaLabel: "Obtener Pro",
+
+    checkoutPath: "/es/billing/checkout",
+
+    trustItems: [
+      { title: "Pago seguro", caption: "Pagos procesados por Stripe", svg: TRUST_ICON_LOCK },
+      { title: "Cancela cuando quieras", caption: "Sin compromisos, sin cargos", svg: TRUST_ICON_CANCEL },
+      { title: "Sin publicidad", caption: "Nunca vendemos tus datos", svg: TRUST_ICON_NOADS },
+      { title: "Sin conexión bancaria", caption: "Introduce solo lo que quieras compartir", svg: TRUST_ICON_NOBANK },
+      { title: "Sin documentos", caption: "Sin DNI, sin formularios, sin subidas", svg: TRUST_ICON_NODOCS },
+      { title: "Privacidad ante todo", caption: "Tus datos son siempre tuyos", svg: TRUST_ICON_SHIELD },
+    ],
+
+    upgradeReasons: [
+      {
+        title: "Escenarios ilimitados",
+        body: "Ejecuta tantos caminos financieros como necesites. Sin límites. Explora cada versión de tu decisión.",
+        svg: UPGRADE_SVG_CHART,
+      },
+      {
+        title: "Compara decisiones lado a lado",
+        body: "Ve cada opción con claridad antes de elegir. Presenta varios escenarios y deja que los números hablen.",
+        svg: UPGRADE_SVG_COMPARE,
+      },
+      {
+        title: "Exporta tu plan como PDF",
+        body: "Lleva tu análisis financiero a cualquier lugar. Compártelo con tu pareja, un asesor o guárdalo para más adelante.",
+        svg: UPGRADE_SVG_PDF,
+      },
+    ],
+
+    featureGroups: [
+      {
+        category: "Planificación",
+        rows: [
+          { label: "Instantáneas", free: "1", pro: "Ilimitadas" },
+          { label: "Escenarios por instantánea", free: "3", pro: "Ilimitados" },
+          { label: "Comparación de escenarios", free: false, pro: true },
+        ],
+      },
+      {
+        category: "Historial",
+        rows: [{ label: "Acceso al historial", free: true, pro: true }],
+      },
+      {
+        category: "Exportar",
+        rows: [{ label: "Exportar PDF", free: false, pro: true }],
+      },
+    ],
+
+    faqs: [
+      {
+        q: "¿Cómo funciona la facturación?",
+        a: "Easeful Pro es una suscripción mensual facturada a través de Stripe. Se te cobra una vez por ciclo de facturación sin cargos ocultos.",
+      },
+      {
+        q: "¿Puedo cambiar mi plan más adelante?",
+        a: "Sí. Puedes mejorar o cambiar tu plan en cualquier momento desde la configuración de tu cuenta. Los cambios surten efecto de inmediato o al inicio del siguiente ciclo de facturación, según el tipo de cambio.",
+      },
+      {
+        q: "¿Dónde puedo gestionar mi suscripción?",
+        a: "Puedes gestionar tu plan, actualizar los datos de pago y ver las facturas directamente desde la sección de facturación en la configuración de tu cuenta.",
+      },
+      {
+        q: "¿Necesito conectar mi cuenta bancaria?",
+        a: "No. Easeful nunca solicita credenciales bancarias ni acceso de lectura. Solo introduces los números que tú eliges compartir, nada más.",
+      },
+      {
+        q: "¿Qué métodos de pago aceptáis?",
+        a: "Los pagos se procesan de forma segura a través de Stripe. Se admiten la mayoría de las tarjetas de crédito y débito principales según tu región. Easeful no almacena los datos completos de tu tarjeta.",
+      },
+      {
+        q: "¿Existe una política de reembolso?",
+        a: "Sí. Si no estás satisfecho, puedes solicitar un reembolso completo dentro de los 7 días desde tu primer cargo, sin preguntas. Pasados los 7 días, los pagos no son reembolsables, aunque puedes cancelar en cualquier momento para detener cobros futuros. Para solicitar un reembolso, escríbenos a support@tryeaseful.com.",
+      },
+      {
+        q: "¿Puedo cancelar en cualquier momento?",
+        a: "Sí. Puedes cancelar tu suscripción en cualquier momento desde la configuración de tu cuenta. No hay cargos por cancelación.",
+      },
+      {
+        q: "¿Qué ocurre tras la cancelación?",
+        a: "Tu acceso Pro continúa hasta el final del período de facturación actual. Después, tu cuenta pasa al plan gratuito.",
+      },
+    ],
+
+    pricingCardsHtml: `<section class="cards" aria-label="Planes de precios" data-pricing-cards data-billing="annual">
+
+        <!-- Billing toggle -->
+        <div class="billingToggleWrap">
+          <div class="billingToggle" role="group" aria-label="Ciclo de facturación" data-billing-toggle>
+            <div class="billingSlider" aria-hidden="true"></div>
+            <button class="billingBtn" data-plan="monthly" type="button" aria-pressed="false">
+              Mensual
+            </button>
+            <button class="billingBtn billingBtn--active" data-plan="annual" type="button" aria-pressed="true">
+              Anual
+              <span class="billingBtnBadge">Ahorra 30%</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cardsGrid">
+
+          <!-- Free -->
+          <div class="card reveal" style="--d: 0ms;">
+            <div class="cardHeader">
+              <span class="planName">Gratis</span>
+              <div class="planPrice">
+                <span class="priceAmount">€0</span>
+                <span class="pricePer">para siempre</span>
+              </div>
+              <p class="planDesc">Empieza gratis y explora todo lo que Easeful ofrece.</p>
+            </div>
+            <ul class="featureList" aria-label="Funciones del plan gratuito">
+              <li class="featureItem featureItem--included">
+                <span class="featureCheck" aria-hidden="true"></span>
+                1 instantánea
+              </li>
+              <li class="featureItem featureItem--included">
+                <span class="featureCheck" aria-hidden="true"></span>
+                Hasta 3 escenarios por instantánea
+              </li>
+              <li class="featureItem featureItem--included">
+                <span class="featureCheck" aria-hidden="true"></span>
+                Planificación básica de decisiones
+              </li>
+              <li class="featureItem featureItem--included">
+                <span class="featureCheck" aria-hidden="true"></span>
+                Acceso al historial
+              </li>
+              <li class="featureItem featureItem--excluded">
+                <span class="featureX" aria-hidden="true"></span>
+                Exportar PDF
+              </li>
+              <li class="featureItem featureItem--excluded">
+                <span class="featureX" aria-hidden="true"></span>
+                Comparación de escenarios lado a lado
+              </li>
+            </ul>
+            <div class="cardFooter">
+              <a class="btn btn--ghost" href="https://app.tryeaseful.com">Empezar gratis</a>
+            </div>
+          </div>
+
+          <!-- Pro -->
+          <div class="card card--pro reveal" style="--d: 100ms;" aria-label="Plan Pro — recomendado">
+            <div class="proBadge">Mejor valor</div>
+            <div class="cardHeader">
+              <span class="planName">Pro</span>
+              <div class="priceBlockWrap">
+                <!-- Annual price (default) -->
+                <div class="priceBlock" data-annual>
+                  <div class="planPrice">
+                    <span class="priceAmount">49 €</span>
+                    <span class="pricePer">/ año</span>
+                    <span class="priceSave">Ahorra 23 €</span>
+                  </div>
+                  <p class="priceEquiv">≈ 4,08 € / mes con facturación anual</p>
+                </div>
+                <!-- Monthly price -->
+                <div class="priceBlock" data-monthly>
+                  <div class="planPrice">
+                    <span class="priceAmount">5,99 €</span>
+                    <span class="pricePer">/ mes</span>
+                  </div>
+                </div>
+              </div>
+              <p class="planDesc">Para quienes toman decisiones financieras importantes.</p>
+            </div>
+            <ul class="featureList" aria-label="Funciones del plan Pro">
+              <li class="featureItem featureItem--included">
+                <span class="featureCheck" aria-hidden="true"></span>
+                Instantáneas ilimitadas
+              </li>
+              <li class="featureItem featureItem--included">
+                <span class="featureCheck" aria-hidden="true"></span>
+                Escenarios ilimitados
+              </li>
+              <li class="featureItem featureItem--included">
+                <span class="featureCheck" aria-hidden="true"></span>
+                Acceso al historial
+              </li>
+              <li class="featureItem featureItem--included">
+                <span class="featureCheck" aria-hidden="true"></span>
+                Exportar PDF
+              </li>
+              <li class="featureItem featureItem--included">
+                <span class="featureCheck" aria-hidden="true"></span>
+                Comparación de escenarios lado a lado
+              </li>
+            </ul>
+            <div class="proExtras">
+              <div class="proExtra">
+                <span class="proExtraIcon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                    <path d="M5 14.5V12a7 7 0 0 1 14 0v2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                    <rect x="3.5" y="14" width="3" height="5" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+                    <rect x="17.5" y="14" width="3" height="5" rx="1.5" stroke="currentColor" stroke-width="1.6"/>
+                  </svg>
+                </span>
+                Soporte prioritario
+              </div>
+              <div class="proExtra">
+                <span class="proExtraIcon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                    <path d="M12 2.5l2.4 7.2h7.6l-6.2 4.5 2.4 7.2L12 17l-6.2 4.4 2.4-7.2L2 9.7h7.6L12 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                Acceso anticipado a nuevas funciones
+              </div>
+              <div class="proExtra">
+                <span class="proExtraIcon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                    <path d="M12 3.5L21 8.5L12 13.5L3 8.5L12 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M3 13.5L12 18.5L21 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                Futuras herramientas avanzadas
+              </div>
+            </div>
+            <div class="cardFooter">
+              <a class="btn btn--primary" href="/es/billing/checkout">Mejorar a Pro</a>
+              <div class="trustMicro">
+                Cancela cuando quieras
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>`,
+  },
 };

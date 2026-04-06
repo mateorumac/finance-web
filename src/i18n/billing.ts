@@ -73,6 +73,23 @@ export const authTranslations: Record<Locale, AuthT> = {
     resendBtn: "E-Mail erneut senden",
     resendingText: "Sende…",
   },
+  es: {
+    pageTitle: "Iniciar sesión para continuar – Easeful",
+    pageDescription: "Inicia sesión para acceder al pago.",
+    heading: "Iniciar sesión para continuar",
+    sub: "Te enviaremos un enlace mágico — sin contraseña.",
+    emailLabel: "Correo electrónico",
+    emailPlaceholder: "tu@ejemplo.com",
+    submitBtn: "Enviar enlace mágico",
+    sendingText: "Enviando…",
+    emailError: "Por favor, introduce un correo electrónico válido.",
+    formError: "Algo ha salido mal. Por favor, inténtalo de nuevo.",
+    sentHeading: "Revisa tu correo",
+    sentSub: 'Hemos enviado un enlace de acceso a <strong id="sent-email"></strong>',
+    sentHint: "Haz clic en el enlace para continuar al pago. El enlace expira en 1 hora.",
+    resendBtn: "Reenviar correo",
+    resendingText: "Enviando…",
+  },
 };
 
 // ── Checkout page ─────────────────────────────────────────────────────────────
@@ -191,6 +208,34 @@ export const checkoutTranslations: Record<Locale, CheckoutT> = {
     backToPricingBtn: "Zurück zu den Preisen",
     saveBadgePrefix: "Spare",
   },
+  es: {
+    pageTitle: "Mejora a Pro – Easeful",
+    pageDescription: "Elige tu plan Easeful Pro y obtén planificación financiera ilimitada.",
+    loadingText: "Cargando…",
+    planDesc: "Escenarios ilimitados, todas las funciones, cancela cuando quieras.",
+    billingCycleAriaLabel: "Ciclo de facturación",
+    yearlyLabel: "Anual",
+    monthlyLabel: "Mensual",
+    perYear: "/año",
+    perMonth: "/mes",
+    continueBtn: "Continuar al pago",
+    trustText: "Pagos seguros con Stripe · Cancela cuando quieras",
+    consentBefore: "He leído y acepto los ",
+    consentTermsLabel: "Términos de servicio",
+    consentAnd: " y la ",
+    consentPrivacyLabel: "Política de privacidad",
+    consentError: "Debes aceptar los Términos de servicio y la Política de privacidad para continuar.",
+    alreadyActiveHeading: "Ya tienes Pro",
+    alreadyActiveSub: "Tu suscripción a Easeful Pro está activa.",
+    manageSubBtn: "Gestionar suscripción",
+    openAppBtn: "Abrir la app",
+    processingText: "Redirigiendo al pago seguro…",
+    errorHeading: "Algo ha salido mal",
+    errorDefault: "Por favor, inténtalo de nuevo o contacta con soporte.",
+    retryBtn: "Intentar de nuevo",
+    backToPricingBtn: "Volver a precios",
+    saveBadgePrefix: "Ahorra",
+  },
 };
 
 // ── Success page ──────────────────────────────────────────────────────────────
@@ -241,6 +286,17 @@ export const successTranslations: Record<Locale, SuccessT> = {
     intervalYear: "jährliche",
     intervalMonth: "monatliche",
   },
+  es: {
+    pageTitle: "Suscripción confirmada – Easeful",
+    pageDescription: "Tu suscripción a Easeful Pro está activa.",
+    heading: "¡Todo listo!",
+    subActivating: "Tu suscripción a Easeful Pro se está activando.",
+    hint: "Esto suele tardar solo unos segundos.",
+    openAppBtn: "Abrir la app",
+    note: "Tu suscripción se gestiona desde la app.",
+    intervalYear: "anual",
+    intervalMonth: "mensual",
+  },
 };
 
 // ── Cancel page ───────────────────────────────────────────────────────────────
@@ -278,6 +334,14 @@ export const cancelTranslations: Record<Locale, CancelT> = {
     sub: "Es wurde keine Zahlung vorgenommen und dein Plan hat sich nicht geändert.",
     tryAgainBtn: "Erneut versuchen",
     backToPricingBtn: "Zurück zu den Preisen",
+  },
+  es: {
+    pageTitle: "Pago cancelado – Easeful",
+    pageDescription: "Tu pago no se completó. No se realizó ningún cargo.",
+    heading: "El pago no se completó",
+    sub: "No se realizó ningún cargo y tu plan no ha cambiado.",
+    tryAgainBtn: "Intentar de nuevo",
+    backToPricingBtn: "Volver a precios",
   },
 };
 
@@ -336,5 +400,18 @@ export const manageTranslations: Record<Locale, ManageT> = {
     errorSub: "Das Abrechnungsportal konnte nicht geöffnet werden. Bitte versuche es erneut.",
     retryBtn: "Erneut versuchen",
     backToPricingBtn: "Zurück zu den Preisen",
+  },
+  es: {
+    pageTitle: "Gestionar suscripción – Easeful",
+    pageDescription: "Gestiona tu suscripción a Easeful Pro.",
+    loadingText: "Abriendo gestión de suscripción…",
+    noSubHeading: "Sin suscripción activa",
+    noSubSub: "Aún no tienes una suscripción Pro.",
+    upgradeBtn: "Mejorar a Pro",
+    seePricingBtn: "Ver precios",
+    errorHeading: "Algo ha salido mal",
+    errorSub: "No se pudo abrir el portal de facturación. Por favor, inténtalo de nuevo.",
+    retryBtn: "Intentar de nuevo",
+    backToPricingBtn: "Volver a precios",
   },
 };

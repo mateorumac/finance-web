@@ -1,5 +1,5 @@
 ﻿---
-type Lang = "en" | "hr" | "de";
+type Lang = "en" | "hr" | "de" | "es";
 type Props = {
   lang: Lang;
 };
@@ -174,6 +174,87 @@ const copies = {
       },
     ],
   },
+  es: {
+    chapter2Title: "No es una app de presupuestos. Es una herramienta de decisiones.",
+    chapter2Sub:
+      "Ve cómo se desarrollan tus elecciones a lo largo del tiempo, antes de que marquen tu vida.",
+    outcomes: [
+      {
+        title: "Runway",
+        body: "Ve cuántos meses tu plan actual puede sostenerse de forma realista.",
+      },
+      {
+        title: "Cash Flow",
+        body: "Ve cómo cada decisión cambia tu saldo mensual con el tiempo.",
+      },
+      {
+        title: "Risk Zone",
+        body: "Señales claras que indican cuándo tu plan pasa de seguro a arriesgado.",
+      },
+      {
+        title: "Scenario Compare",
+        body: "Compara diferentes caminos uno al lado del otro antes de decidirte por uno.",
+      },
+    ],
+    proofTitle: "Visual Proof",
+    proofText: "Un resumen compacto de los números que realmente definen tu próximo paso.",
+    proofRunway: "Margen",
+    proofZone: "Zona",
+    proofZoneValue: "Amarillo en 4 mes.",
+    proofDelta: "Diferencia mensual",
+    proofDeltaValue: "+ EUR 320",
+    chapter3Title: "Creado para decisiones de la vida real",
+    chapter3Sub:
+      "Para los momentos en que adivinar no es suficiente y la claridad marca la diferencia.",
+    moments: [
+      {
+        headline: "Cambiar de trabajo",
+        body: "Ve cuánto tiempo pueden sostenerte tus ahorros y qué te ayuda a extender ese tiempo.",
+      },
+      {
+        headline: "Mudarse a otra ciudad",
+        body: "Compara ciudades una al lado de la otra y descubre el coste real antes de comprometerte.",
+      },
+      {
+        headline: "Comenzar un trabajo paralelo",
+        body: "Ve cómo los ingresos extra afectan tu estabilidad financiera con el tiempo.",
+      },
+      {
+        headline: "Planificar un gran cambio de vida",
+        body: "Ve qué ocurre antes y después de un gran cambio y si tu plan sigue siendo viable.",
+      },
+      {
+        headline: "Reducir el riesgo",
+        body: "Recibe señales tempranas para saber qué ajustar a tiempo.",
+      },
+      {
+        headline: "Comprobar si estás realmente seguro",
+        body: "Ve lo cerca que estás del riesgo antes de que cambien las circunstancias.",
+      },
+    ],
+    hiwTitle: "Cómo funciona",
+    hiwIntro: "Easeful te guía para entender tus finanzas y explorar decisiones, con un flujo sencillo basado en instantáneas y escenarios.",
+    hiwSteps: [
+      {
+        num: "01",
+        title: "Asistente de instantánea",
+        body: "Introduce tus ingresos, gastos, ahorros y deudas para crear una base financiera precisa.",
+        bullets: ["Tus ingresos y gastos mensuales", "Deudas y ahorros existentes", "Crea una base realista para tus finanzas"],
+      },
+      {
+        num: "02",
+        title: "Planificación de escenarios",
+        body: "Prueba tus decisiones como escenarios. Ve cómo cada opción cambia tu flujo de caja y margen financiero antes de comprometerte.",
+        bullets: ["Cambiar de trabajo o ajustar ingresos", "Mudarse o cambiar gastos", "Añadir ingresos extra o un gasto importante"],
+      },
+      {
+        num: "03",
+        title: "Historial",
+        body: "Todas tus instantáneas y escenarios se guardan. Vuelve a cualquier plan anterior, cambia entre ellos o elimina lo que ya no necesitas.",
+        bullets: ["Cambia la instantánea activa en cualquier momento", "Renombra o elimina instantáneas y escenarios", "Vuelve a abrir cualquier resultado anterior al instante"],
+      },
+    ],
+  },
   en: {
     chapter2Title: "Not a budget app. A decision tool.",
     chapter2Sub:
@@ -257,7 +338,7 @@ const copies = {
   },
 };
 
-const copy = copies[lang] || copies.en;
+const copy = copies[lang as keyof typeof copies] || copies.en;
 ---
 
 <section class="landingFlow" aria-label="Post-hero landing flow">

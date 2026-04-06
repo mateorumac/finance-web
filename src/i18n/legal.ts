@@ -38,6 +38,15 @@ export const privacyMeta: Record<Locale, LegalMeta> = {
     pageHeading: "Datenschutzerklärung",
     canonicalPath: "/de/privacy/",
   },
+  es: {
+    title: "Política de privacidad - Easeful",
+    description: "Cómo Easeful recopila, usa y protege tus datos personales. Última actualización: marzo 2026.",
+    lastUpdated: "10 de marzo de 2026",
+    lastUpdatedLabel: "Última actualización:",
+    eyebrow: "Legal",
+    pageHeading: "Política de privacidad",
+    canonicalPath: "/es/privacy/",
+  },
 };
 
 export const termsMeta: Record<Locale, LegalMeta> = {
@@ -67,5 +76,14 @@ export const termsMeta: Record<Locale, LegalMeta> = {
     eyebrow: "Rechtliches",
     pageHeading: "Nutzungsbedingungen",
     canonicalPath: "/de/terms/",
+  },
+  es: {
+    title: "Términos de servicio - Easeful",
+    description: "Los términos y condiciones que rigen el uso de Easeful. Última actualización: marzo 2026.",
+    lastUpdated: "10 de marzo de 2026",
+    lastUpdatedLabel: "Última actualización:",
+    eyebrow: "Legal",
+    pageHeading: "Términos de servicio",
+    canonicalPath: "/es/terms/",
   },
 };

@@ -1,6 +1,6 @@
 ---
 type Props = {
-  lang?: "en" | "hr" | "de";
+  lang?: "en" | "hr" | "de" | "es";
 };
 const { lang = "en" } = Astro.props;
 
@@ -41,6 +41,17 @@ const copy = {
     accept: "Einstellungen speichern",
     decline: "Ablehnen",
     settings: "Cookie-Einstellungen",
+  },
+  es: {
+    title: "Tu privacidad, tu elección",
+    body: "Las cookies esenciales mantienen este sitio en funcionamiento. Con tu permiso, usamos Google Analytics para entender cómo se usa Easeful. Nunca se venden ni comparten datos personales.",
+    essential: "Esenciales",
+    essentialNote: "Siempre activas",
+    analytics: "Analítica (opcional)",
+    analyticsDesc: "Google Analytics nos ayuda a entender cómo se usa Easeful.",
+    accept: "Guardar preferencias",
+    decline: "Rechazar",
+    settings: "Preferencias de cookies",
   },
 };
 

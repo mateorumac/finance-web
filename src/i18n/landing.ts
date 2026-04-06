@@ -141,6 +141,40 @@ export const landingTranslations: Record<Locale, LandingT> = {
     metricRunway: "Reserve",
     metricPerMonth: "/Mo.",
   },
+  es: {
+    brand: "Easeful",
+    headline: "¿Puedes permitirte las grandes <span class=\"hAccent\">decisiones de tu vida</span>?",
+    subheadline:
+      "Descubre cómo se desarrollarán tus decisiones financieras antes de tomarlas.\nCompara escenarios y entiende cómo cada decisión afecta tu margen financiero.",
+    headerCta: "Pruébalo gratis",
+    heroCta: "Empieza a planificar gratis",
+    footerCta: "Pruébalo gratis",
+    pill1: "Sin conexión bancaria",
+    pill2: "Sin documentos personales",
+    pill3: "Sin fotos de DNI",
+    q1Title: "¿Puedo permitirme renunciar a mi trabajo?",
+    q1Body: "Descubre cuánto tiempo pueden sostenerte tus ahorros.",
+    q2Title: "¿Y si me mudo a otra ciudad?",
+    q2Body: "Compara tus gastos antes y después de la mudanza.",
+    q3Title: "¿Debería iniciar un negocio paralelo?",
+    q3Body: "Ve cómo los ingresos extra cambian tu flujo de caja mensual.",
+    footerTrustLabel: "Confianza",
+    footerCtaTitle: "¿Listo para planificar con claridad?",
+    footerCtaText: "Empieza a modelar tus escenarios financieros gratis. Sin conexión bancaria.",
+    footer: "Easeful. Creado para decisiones reflexivas.",
+    landingPricingTitle: "Precios simples y transparentes",
+    landingPricingDesc:
+      "Comienza gratis con nuestro planificador de escenarios financieros. Mejora a Pro para escenarios ilimitados de flujo de caja y comparación lado a lado.",
+    landingPricingMore: "Ver todos los detalles de precios",
+    lpFaqTitle: "Preguntas frecuentes",
+    lpFaqSub: "Entiende cómo funciona Easeful antes de empezar.",
+    langLabel: "Idioma",
+    langEn: "Eng",
+    langHr: "Hrv",
+    metricMonths: "mes",
+    metricRunway: "margen",
+    metricPerMonth: "/mes",
+  },
 };
 
 export const landingMeta: Record<Locale, LandingMeta> = {
@@ -161,5 +195,11 @@ export const landingMeta: Record<Locale, LandingMeta> = {
       "Kann ich mir eine Kündigung leisten? Finanzieller Runway-Rechner – Easeful",
     description:
       "Kostenloser Finanz-Szenarioplaner. Verstehe Runway und Cashflow vor Kündigung, Umzug oder dem Start eines Nebenbusiness. Keine Bankverbindung nötig.",
+  },
+  es: {
+    title:
+      "¿Puedo permitirme dejar mi trabajo? Calculadora de margen financiero – Easeful",
+    description:
+      "Planificador de escenarios financieros gratuito. Comprende tu margen y flujo de caja antes de renunciar, mudarte o iniciar un negocio. Sin conexión bancaria.",
   },
 };

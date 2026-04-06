@@ -22,7 +22,7 @@ const posts = allPosts
 
 function formatDate(date: Date, loc: string): string {
   return date.toLocaleDateString(
-    loc === "hr" ? "hr-HR" : loc === "de" ? "de-DE" : "en-US",
+    loc === "hr" ? "hr-HR" : loc === "de" ? "de-DE" : loc === "es" ? "es-ES" : "en-US",
     { year: "numeric", month: "long", day: "numeric" }
   );
 }
