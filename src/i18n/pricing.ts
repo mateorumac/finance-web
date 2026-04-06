@@ -776,7 +776,7 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
 
     faqSectionHeading: "Preguntas frecuentes",
 
-    previewEyebrow: "Véalo en acción",
+    previewEyebrow: "Míralo en acción",
     previewBlock1Title: "Todas las opciones, visibles de un vistazo",
     previewBlock1Sub:
       "Compara múltiples escenarios financieros uno al lado del otro antes de decidir. Pro te da la imagen completa.",

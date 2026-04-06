@@ -230,7 +230,11 @@ const signupHref = "https://app.tryeaseful.com";
         {
           lang === "hr"
             ? "Navigacija"
-            : "Navigation"
+            : lang === "de"
+              ? "Navigation"
+              : lang === "es"
+                ? "Navegación"
+                : "Navigation"
         }
       </p>
       <nav class="drawerNav" aria-label="Mobile site navigation">
@@ -1225,7 +1229,7 @@ const signupHref = "https://app.tryeaseful.com";
   // ── Language cookie sync ───────────────────────────────────────────────────
   // Persist current locale to a cross-subdomain cookie so app.tryeaseful.com can read it.
   {
-    const match = window.location.pathname.match(/^\/(en|hr|de)(\/|$)/);
+    const match = window.location.pathname.match(/^\/(en|hr|de|es)(\/|$)/);
     if (match) {
       document.cookie = `lang=${match[1]}; domain=.tryeaseful.com; path=/; max-age=31536000; SameSite=Lax`;
     }
@@ -1286,7 +1290,7 @@ const signupHref = "https://app.tryeaseful.com";
     const explicit = el?.getAttribute("data-lang-url");
     if (explicit) { window.location.href = explicit; return; }
     const url = new URL(window.location.href);
-    const stripped = url.pathname.replace(/^\/(en|hr|de)(\/|$)/, "/");
+    const stripped = url.pathname.replace(/^\/(en|hr|de|es)(\/|$)/, "/");
     const newPath = "/" + lang + (stripped === "/" ? "/" : stripped);
     window.location.href = newPath + (url.search || "") + (url.hash || "");
   }

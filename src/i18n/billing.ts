@@ -232,7 +232,7 @@ export const checkoutTranslations: Record<Locale, CheckoutT> = {
     processingText: "Redirigiendo al pago seguro…",
     errorHeading: "Algo ha salido mal",
     errorDefault: "Por favor, inténtalo de nuevo o contacta con soporte.",
-    retryBtn: "Intentar de nuevo",
+    retryBtn: "Reintentar",
     backToPricingBtn: "Volver a precios",
     saveBadgePrefix: "Ahorra",
   },
@@ -340,7 +340,7 @@ export const cancelTranslations: Record<Locale, CancelT> = {
     pageDescription: "Tu pago no se completó. No se realizó ningún cargo.",
     heading: "El pago no se completó",
     sub: "No se realizó ningún cargo y tu plan no ha cambiado.",
-    tryAgainBtn: "Intentar de nuevo",
+    tryAgainBtn: "Reintentar",
     backToPricingBtn: "Volver a precios",
   },
 };
@@ -411,7 +411,7 @@ export const manageTranslations: Record<Locale, ManageT> = {
     seePricingBtn: "Ver precios",
     errorHeading: "Algo ha salido mal",
     errorSub: "No se pudo abrir el portal de facturación. Por favor, inténtalo de nuevo.",
-    retryBtn: "Intentar de nuevo",
+    retryBtn: "Reintentar",
     backToPricingBtn: "Volver a precios",
   },
 };

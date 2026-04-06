@@ -13,8 +13,8 @@ export function getStaticPaths() {
 const locale = assertLocale(Astro.params.locale);
 const meta = privacyMeta[locale];
 
-const backLabel: Record<string, string> = { en: "Back to Easeful", hr: "Natrag na Easeful", de: "Zurück zu Easeful" };
-const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Startseite" };
+const backLabel: Record<string, string> = { en: "Back to Easeful", hr: "Natrag na Easeful", de: "Zurück zu Easeful", es: "Volver a Easeful" };
+const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Startseite", es: "Inicio" };
 
 const breadcrumbSchema = JSON.stringify({
   "@context": "https://schema.org",
@@ -947,6 +947,320 @@ const breadcrumbSchema = JSON.stringify({
               <p>
                 Bei Fragen, Anfragen oder Bedenken zu dieser Datenschutzerklärung oder Ihren
                 personenbezogenen Daten:
+              </p>
+              <address>
+                <a href="mailto:support@tryeaseful.com">support@tryeaseful.com</a>
+              </address>
+            </section>
+          </>
+        )}
+
+        {locale === 'es' && (
+          <>
+            <section class="legalSection">
+              <h2>1. Introducción</h2>
+              <p>
+                Esta Política de privacidad explica cómo Easeful («nosotros» o «nuestro») recopila,
+                utiliza y protege los datos personales cuando visitas <strong>tryeaseful.com</strong>
+                o utilizas la aplicación web de Easeful.
+              </p>
+              <p>
+                Easeful actúa como responsable del tratamiento a los efectos de la legislación
+                aplicable en materia de protección de datos. Al utilizar Easeful, aceptas las
+                prácticas descritas en esta política.
+              </p>
+              <p>
+                Si tienes alguna pregunta, puedes contactarnos en
+                <a href="mailto:support@tryeaseful.com">support@tryeaseful.com</a>.
+              </p>
+            </section>
+
+            <section class="legalSection">
+              <h2>2. Datos que recopilamos</h2>
+              <p>Solo recopilamos la información necesaria para prestar el servicio.</p>
+
+              <h3>Datos de la cuenta</h3>
+              <p>
+                Cuando creas una cuenta, almacenamos tu dirección de correo electrónico y tus
+                credenciales de autenticación. Si inicias sesión con Google, la autenticación
+                es gestionada por Supabase Auth mediante el flujo OAuth proporcionado por Google.
+                No almacenamos tu contraseña de Google. Si eliges iniciar sesión con Google,
+                podemos recibir información básica del perfil, como tu dirección de correo
+                electrónico, para crear o autenticar tu cuenta.
+              </p>
+
+              <h3>Datos financieros introducidos</h3>
+              <p>
+                Easeful te permite introducir datos financieros —como ingresos, gastos, ahorros
+                y deudas— para modelar cómo pueden afectar diferentes decisiones a tus finanzas
+                a lo largo del tiempo. Estos datos se almacenan en tu cuenta para que tus
+                escenarios persistan entre sesiones. No verificamos, cruzamos ni compartimos
+                estos datos con terceros para fines distintos a la prestación del servicio.
+              </p>
+
+              <h3>Preferencias de la aplicación</h3>
+              <p>
+                Almacenamos el idioma y la moneda que has seleccionado en la aplicación para
+                que esta funcione de forma coherente entre sesiones.
+              </p>
+
+              <h3>Lo que no recopilamos</h3>
+              <p>
+                Easeful <strong>no</strong> se conecta a tus cuentas bancarias, no lee transacciones
+                financieras, no solicita acceso a entidades financieras ni recopila documentos de
+                identidad expedidos por organismos públicos. Los únicos datos financieros que
+                almacenamos son los que tú introduces manualmente.
+              </p>
+            </section>
+
+            <section class="legalSection">
+              <h2>3. Datos de usuario de Google</h2>
+              <p>
+                Easeful utiliza Google OAuth para permitirte iniciar sesión con tu cuenta de Google.
+                Esta sección describe específicamente cómo tratamos los datos recibidos de Google.
+              </p>
+
+              <h3>Qué datos de Google consultamos</h3>
+              <p>
+                Cuando inicias sesión con Google, solo recibimos la información que autorizas a través
+                de la pantalla de consentimiento OAuth: tu <strong>dirección de correo electrónico</strong>
+                e información básica de <strong>perfil</strong> (nombre, URL de la foto de perfil).
+                No solicitamos acceso a Gmail, Google Drive, Google Calendar, Contactos ni a ningún
+                otro servicio de Google.
+              </p>
+
+              <h3>Cómo usamos los datos de usuario de Google</h3>
+              <p>
+                La dirección de correo electrónico y la información de perfil recibidas de Google
+                se utilizan exclusivamente para:
+              </p>
+              <ul>
+                <li>Crear e identificar tu cuenta de Easeful</li>
+                <li>Autenticarte en sesiones posteriores</li>
+              </ul>
+              <p>
+                No utilizamos los datos de usuario de Google para publicidad, elaboración de perfiles
+                ni para ningún fin más allá de prestarte el servicio de Easeful.
+              </p>
+
+              <h3>Cesión de datos de usuario de Google</h3>
+              <p>
+                No vendemos, alquilamos ni compartimos los datos de usuario de Google con terceros
+                para sus propios fines. Tu dirección de correo electrónico se almacena en la
+                infraestructura de Supabase (nuestro proveedor de base de datos) únicamente para
+                gestionar tu cuenta. Ningún otro tercero recibe tus datos de usuario de Google.
+              </p>
+
+              <h3>Almacenamiento y protección de los datos de usuario de Google</h3>
+              <p>
+                Los datos de usuario de Google se almacenan en nuestra base de datos alojada en
+                Supabase, que aplica cifrado en reposo y en tránsito. El acceso está restringido
+                exclusivamente a los procesos de la aplicación autorizados. No almacenamos tu
+                contraseña de Google ni tokens OAuth más allá de lo necesario para la gestión
+                de sesiones.
+              </p>
+
+              <h3>Conservación y eliminación de los datos de usuario de Google</h3>
+              <p>
+                Los datos de usuario de Google se conservan mientras exista tu cuenta de Easeful.
+                Cuando eliminas tu cuenta, todos los datos asociados —incluida tu dirección de
+                correo electrónico recibida de Google— se eliminan de forma permanente de nuestros
+                sistemas. Puedes eliminar tu cuenta en cualquier momento desde la configuración de
+                la aplicación o contactándonos en
+                <a href="mailto:support@tryeaseful.com">support@tryeaseful.com</a>.
+              </p>
+
+              <p>
+                El uso y la transferencia de información recibida de las API de Google se ajustan a la
+                <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Política de datos de usuario de los servicios de API de Google</a>,
+                incluidos los requisitos de uso limitado.
+              </p>
+            </section>
+
+            <section class="legalSection">
+              <h2>4. Cómo utilizamos tus datos</h2>
+              <p>Utilizamos los datos que recopilamos para:</p>
+              <ul>
+                <li>Crear y gestionar tu cuenta</li>
+                <li>Proporcionar las funciones de modelado financiero de la aplicación</li>
+                <li>Procesar los pagos de suscripción a través de Stripe</li>
+                <li>Enviar correos electrónicos transaccionales relacionados con tu cuenta o suscripción (por ejemplo, confirmaciones de facturación)</li>
+                <li>Entender cómo se utiliza el producto para mejorarlo</li>
+              </ul>
+              <p>
+                No utilizamos tus datos para publicidad. No vendemos, alquilamos ni compartimos
+                tus datos personales con terceros para sus propios fines de marketing.
+              </p>
+              <p>
+                Easeful no utiliza datos personales para la toma de decisiones automatizada que
+                produzca efectos jurídicos o igualmente significativos.
+              </p>
+            </section>
+
+            <section class="legalSection">
+              <h2>5. Analítica</h2>
+              <p>
+                Easeful utiliza Google Analytics 4 para entender cómo interactúan los usuarios con
+                el sitio web. Google Analytics 4 anonimiza automáticamente las direcciones IP. Los
+                datos analíticos se utilizan únicamente para mejorar el producto y no se emplean
+                con fines publicitarios ni se comparten con terceros más allá del servicio estándar
+                de Google Analytics.
+              </p>
+              <p>
+                Google Analytics puede instalar cookies en tu navegador. Puedes desactivar el
+                seguimiento de Google Analytics mediante el
+                <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">complemento de inhabilitación de Google Analytics</a>.
+              </p>
+            </section>
+
+            <section class="legalSection">
+              <h2>6. Cookies</h2>
+              <p>
+                Easeful utiliza cookies para los siguientes fines:
+              </p>
+              <ul>
+                <li><strong>Funcionalidad del sitio</strong> — cookies necesarias para la autenticación y la gestión de sesiones</li>
+                <li><strong>Analítica</strong> — cookies instaladas por Google Analytics 4 para medir el uso</li>
+              </ul>
+              <p>
+                Las cookies no esenciales, como las de analítica, solo se activan cuando das tu
+                consentimiento a través del banner de cookies. Se mostrará un banner de cookies en
+                tu primera visita al sitio. Puedes retirar tu consentimiento para las cookies no
+                esenciales en cualquier momento borrando las cookies del navegador o ajustando su
+                configuración.
+              </p>
+            </section>
+
+            <section class="legalSection">
+              <h2>7. Proveedores de servicios externos</h2>
+              <p>
+                Utilizamos los siguientes servicios de terceros para operar Easeful. Cada uno actúa
+                como encargado del tratamiento y está obligado contractualmente a tratar los datos
+                solo según las instrucciones recibidas:
+              </p>
+              <ul>
+                <li>
+                  <strong>Supabase</strong> — alojamiento de la base de datos y autenticación. Los datos
+                  de la cuenta de usuario y los datos financieros introducidos se almacenan en la
+                  infraestructura de Supabase.
+                </li>
+                <li>
+                  <strong>Cloudflare</strong> — alojamiento del frontend y distribución de contenido.
+                  Cloudflare puede procesar direcciones IP como parte de la entrega de la aplicación.
+                </li>
+                <li>
+                  <strong>Stripe</strong> — procesamiento de pagos. Cuando te suscribes, Stripe gestiona
+                  todos los datos de pago. Easeful no tiene acceso a los datos completos de tu tarjeta
+                  de pago ni los almacena. La política de privacidad de Stripe se aplica a los datos
+                  de pago.
+                </li>
+                <li>
+                  <strong>Google Analytics</strong> — analítica de uso del sitio web, según se describe en la sección 5.
+                </li>
+              </ul>
+              <p>
+                No compartimos datos personales con ningún otro tercero.
+              </p>
+            </section>
+
+            <section class="legalSection">
+              <h2>8. Conservación de datos y eliminación de cuenta</h2>
+              <p>
+                Conservamos los datos personales solo durante el tiempo necesario para prestar el
+                servicio y mantener tu cuenta. Conservamos los datos de tu cuenta mientras esta
+                permanezca activa. Las cuentas inactivas pueden eliminarse tras un período prolongado
+                de inactividad; en ese caso, te notificaremos con antelación cuando sea posible. Si
+                eliminas tu cuenta, todos los datos personales asociados —incluidos tu dirección de
+                correo electrónico, los datos financieros introducidos y las preferencias de la
+                aplicación— se eliminan de forma permanente de nuestros sistemas activos.
+              </p>
+              <p>
+                Puedes eliminar tu cuenta en cualquier momento desde la configuración de la aplicación.
+                La eliminación es irreversible.
+              </p>
+              <p>
+                Stripe puede conservar registros de facturación de forma independiente de acuerdo con
+                sus propias políticas de conservación de datos y la normativa financiera aplicable.
+              </p>
+            </section>
+
+            <section class="legalSection">
+              <h2>9. Tus derechos según el RGPD</h2>
+              <p>
+                Si te encuentras en la Unión Europea o el Espacio Económico Europeo, tienes los
+                siguientes derechos en virtud del Reglamento General de Protección de Datos (RGPD):
+              </p>
+              <ul>
+                <li><strong>Derecho de acceso</strong> — puedes solicitar una copia de los datos personales que conservamos sobre ti</li>
+                <li><strong>Derecho de rectificación</strong> — puedes solicitar la corrección de datos inexactos</li>
+                <li><strong>Derecho de supresión</strong> — puedes solicitar la eliminación de tus datos personales</li>
+                <li><strong>Derecho a la limitación del tratamiento</strong> — puedes solicitar que limitemos el modo en que tratamos tus datos</li>
+                <li><strong>Derecho a la portabilidad de los datos</strong> — puedes solicitar tus datos en un formato estructurado y legible por máquina</li>
+                <li><strong>Derecho de oposición</strong> — puedes oponerte al tratamiento basado en intereses legítimos</li>
+                <li><strong>Derecho a retirar el consentimiento</strong> — cuando el tratamiento se basa en el consentimiento, puedes retirarlo en cualquier momento</li>
+              </ul>
+              <p>
+                Para ejercer cualquiera de estos derechos, contáctanos en
+                <a href="mailto:support@tryeaseful.com">support@tryeaseful.com</a>.
+                Responderemos en un plazo de 30 días.
+              </p>
+              <p>
+                También tienes derecho a presentar una reclamación ante la Agencia Croata de
+                Protección de Datos Personales (AZOP) o ante la autoridad de control de tu
+                país de residencia.
+              </p>
+            </section>
+
+            <section class="legalSection">
+              <h2>10. Base jurídica del tratamiento</h2>
+              <p>Tratamos tus datos personales sobre las siguientes bases jurídicas:</p>
+              <ul>
+                <li><strong>Ejecución del contrato</strong> — tratamiento necesario para prestar el servicio para el que te has registrado</li>
+                <li><strong>Intereses legítimos</strong> — analítica utilizada para mejorar el servicio, siempre que dichos intereses no prevalezcan sobre tus derechos</li>
+                <li><strong>Consentimiento</strong> — para cookies no esenciales, cuando has dado tu consentimiento a través del banner de cookies</li>
+              </ul>
+            </section>
+
+            <section class="legalSection">
+              <h2>11. Seguridad de los datos</h2>
+              <p>
+                Adoptamos medidas técnicas y organizativas razonables para proteger tus datos
+                personales frente a accesos no autorizados, pérdidas o divulgaciones. Estas medidas
+                incluyen la transmisión cifrada de datos (HTTPS), controles de acceso a nuestra
+                base de datos y el uso de proveedores de infraestructura de reconocido prestigio.
+              </p>
+              <p>
+                Ningún método de transmisión por Internet es completamente seguro. Aunque nos
+                esforzamos por proteger tus datos, no podemos garantizar una seguridad absoluta.
+              </p>
+            </section>
+
+            <section class="legalSection">
+              <h2>12. Transferencias internacionales de datos</h2>
+              <p>
+                Easeful opera desde Croacia. Nuestros proveedores de infraestructura (Supabase,
+                Cloudflare, Stripe y Google) pueden tratar datos en países fuera del Espacio
+                Económico Europeo. Cuando se producen dichas transferencias, se realizan bajo
+                garantías adecuadas, como las Cláusulas Contractuales Tipo aprobadas por la
+                Comisión Europea.
+              </p>
+            </section>
+
+            <section class="legalSection">
+              <h2>13. Cambios en esta política</h2>
+              <p>
+                Podemos actualizar esta Política de privacidad periódicamente. Cuando realicemos
+                cambios sustanciales, actualizaremos la fecha de «Última actualización» en la parte
+                superior de esta página. El uso continuado de Easeful tras dichos cambios implica
+                la aceptación de la política actualizada.
+              </p>
+            </section>
+
+            <section class="legalSection">
+              <h2>14. Contacto</h2>
+              <p>
+                Para cualquier consulta, solicitud o duda relacionada con esta Política de privacidad
+                o con tus datos personales:
               </p>
               <address>
                 <a href="mailto:support@tryeaseful.com">support@tryeaseful.com</a>
