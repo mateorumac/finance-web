@@ -93,6 +93,11 @@ const copies = {
         bullets: ["Promijeni aktivnu snimku u bilo koje vrijeme", "Preimenuj ili obriši snimke i scenarije", "Otvori bilo koji prošli rezultat odmah"],
       },
     ],
+    pdHeadline: "Svaka kupnja košta tvoje vrijeme.",
+    pdSubline: "Vidi što te stvari stvarno koštaju prije nego odlučiš.",
+    pdBtn: "Isprobaj besplatno",
+    pdMicro: "Bez praćenja. Bez kategorija. Samo jasan odgovor.",
+    pdCaption: "To je vrijeme koje nećeš dobiti natrag.",
   },
   de: {
     chapter2Title: "Keine Budget-App. Ein Tool für klare Entscheidungen.",
@@ -174,6 +179,11 @@ const copies = {
         bullets: ["Aktiven Snapshot jederzeit wechseln", "Snapshots und Szenarien umbenennen oder löschen", "Jedes frühere Ergebnis sofort wieder öffnen"],
       },
     ],
+    pdHeadline: "Jeder Kauf kostet dich Zeit.",
+    pdSubline: "Sieh, was dich etwas wirklich kostet, bevor du entscheidest.",
+    pdBtn: "Kostenlos ausprobieren",
+    pdMicro: "Kein Tracking. Keine Kategorien. Nur eine klare Antwort.",
+    pdCaption: "Diese Zeit bekommst du nicht zurück.",
   },
   es: {
     chapter2Title: "No es una app de presupuestos. Es una herramienta de decisiones.",
@@ -255,6 +265,11 @@ const copies = {
         bullets: ["Cambia la instantánea activa en cualquier momento", "Renombra o elimina instantáneas y escenarios", "Vuelve a abrir cualquier resultado anterior al instante"],
       },
     ],
+    pdHeadline: "Cada compra te cuesta tiempo.",
+    pdSubline: "Mira cuánto te cuesta realmente algo antes de decidir.",
+    pdBtn: "Pruébalo gratis",
+    pdMicro: "Sin seguimiento. Sin categorías. Solo una respuesta clara.",
+    pdCaption: "Es tiempo que no recuperarás.",
   },
   en: {
     chapter2Title: "Not a budget app. A decision tool.",
@@ -336,6 +351,11 @@ const copies = {
         bullets: ["Switch the active snapshot at any time", "Rename or delete snapshots and scenarios", "Reopen any past result instantly"],
       },
     ],
+    pdHeadline: "Every purchase costs you time.",
+    pdSubline: "See what anything really costs you before you decide.",
+    pdBtn: "Try it free",
+    pdMicro: "No tracking. No categories. Just a clear answer.",
+    pdCaption: "That's time you won't get back.",
   },
 };
 
@@ -492,16 +512,16 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
       <div class="pdGrid" data-reveal-group>
 
         <div class="pdText">
-          <h2 class="pdHeadline" data-reveal="item" style="--d: 0ms;">Every purchase costs you time.</h2>
-          <p class="pdSubline" data-reveal="item" style="--d: 80ms;">See what anything really costs you before you decide.</p>
+          <h2 class="pdHeadline" data-reveal="item" style="--d: 0ms;">{copy.pdHeadline}</h2>
+          <p class="pdSubline" data-reveal="item" style="--d: 80ms;">{copy.pdSubline}</p>
           <div class="pdActions" data-reveal="item" style="--d: 150ms;">
-            <a class="pdBtn" href="https://app.tryeaseful.com">Try it free</a>
-            <p class="pdMicro">No tracking. No categories. Just a clear answer.</p>
+            <a class="pdBtn" href="https://app.tryeaseful.com">{copy.pdBtn}</a>
+            <p class="pdMicro">{copy.pdMicro}</p>
           </div>
         </div>
 
         <div class="pdMockupWrap" data-reveal="item" style="--d: 80ms;">
-          <p class="pdMockupCaption">That's time you won't get back.</p>
+          <p class="pdMockupCaption">{copy.pdCaption}</p>
           <div class="pdMockupImgWrap">
             <img
               class="pdMockupImg"

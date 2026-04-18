@@ -162,7 +162,10 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
       },
       {
         category: "Tracking",
-        rows: [{ label: "History access", free: true, pro: true }],
+        rows: [
+          { label: "History access", free: true, pro: true },
+          { label: "Purchase Check", free: true, pro: true },
+        ],
       },
       {
         category: "Export",
@@ -292,7 +295,10 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
       },
       {
         category: "Praćenje",
-        rows: [{ label: "Pristup povijesti", free: true, pro: true }],
+        rows: [
+          { label: "Pristup povijesti", free: true, pro: true },
+          { label: "Provjera kupnje", free: true, pro: true },
+        ],
       },
       {
         category: "Izvoz",
@@ -573,7 +579,10 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
       },
       {
         category: "Verlauf",
-        rows: [{ label: "Verlaufszugriff", free: true, pro: true }],
+        rows: [
+          { label: "Verlaufszugriff", free: true, pro: true },
+          { label: "Kaufprüfung", free: true, pro: true },
+        ],
       },
       {
         category: "Export",
@@ -854,7 +863,10 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
       },
       {
         category: "Historial",
-        rows: [{ label: "Acceso al historial", free: true, pro: true }],
+        rows: [
+          { label: "Acceso al historial", free: true, pro: true },
+          { label: "Verificación de compra", free: true, pro: true },
+        ],
       },
       {
         category: "Exportar",
