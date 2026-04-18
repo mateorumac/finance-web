@@ -15,6 +15,7 @@ export interface BlogTranslation {
   categoryCalculators: string;
   categoryFreelancing: string;
   categoryComparisons: string;
+  categoryDecisionMaking: string;
   // Post list
   readMore: string;
   minRead: string;
@@ -63,6 +64,7 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     categoryCalculators: "Calculators & Tools",
     categoryFreelancing: "Freelancing",
     categoryComparisons: "Comparisons",
+    categoryDecisionMaking: "Spending Decisions",
     readMore: "Read more",
     minRead: "min read",
     postsFound: "articles",
@@ -101,6 +103,7 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     categoryCalculators: "Kalkulatori i alati",
     categoryFreelancing: "Freelancing",
     categoryComparisons: "Usporedbe",
+    categoryDecisionMaking: "Odluke o potrošnji",
     readMore: "Pročitaj više",
     minRead: "min čitanja",
     postsFound: "članaka",
@@ -139,6 +142,7 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     categoryCalculators: "Rechner und Tools",
     categoryFreelancing: "Freiberuflichkeit",
     categoryComparisons: "Vergleiche",
+    categoryDecisionMaking: "Ausgabeentscheidungen",
     readMore: "Weiterlesen",
     minRead: "Min. Lesezeit",
     postsFound: "Artikel",
@@ -177,6 +181,7 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     categoryCalculators: "Calculadoras y herramientas",
     categoryFreelancing: "Trabajo autónomo",
     categoryComparisons: "Comparativas",
+    categoryDecisionMaking: "Decisiones de gasto",
     readMore: "Leer más",
     minRead: "min de lectura",
     postsFound: "artículos",
@@ -208,6 +213,7 @@ export const BLOG_CATEGORIES = [
   "Calculators & Tools",
   "Freelancing",
   "Comparisons",
+  "Decision-Making",
 ] as const;
 
 export type BlogCategory = (typeof BLOG_CATEGORIES)[number];
@@ -218,6 +224,7 @@ export function getCategoryLabel(cat: string, t: BlogTranslation): string {
     "Calculators & Tools": t.categoryCalculators,
     Freelancing: t.categoryFreelancing,
     Comparisons: t.categoryComparisons,
+    "Decision-Making": t.categoryDecisionMaking,
   };
   return map[cat] ?? cat;
 }
@@ -227,6 +234,7 @@ export const CATEGORY_COLORS: Record<string, string> = {
   "Calculators & Tools": "#a78bfa",
   Freelancing: "#c4b5fd",
   Comparisons: "#b5b2c7",
+  "Decision-Making": "#9d8df5",
 };
 
 export const CATEGORY_BG: Record<string, string> = {
@@ -234,4 +242,5 @@ export const CATEGORY_BG: Record<string, string> = {
   "Calculators & Tools": "rgba(167,139,250,0.10)",
   Freelancing: "rgba(196,181,253,0.09)",
   Comparisons: "rgba(181,178,199,0.08)",
+  "Decision-Making": "rgba(157,141,245,0.10)",
 };

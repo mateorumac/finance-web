@@ -650,6 +650,26 @@ const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Sta
     font-family: ui-monospace, monospace;
   }
 
+  .prose :global(pre) {
+    margin: 1.4em 0;
+    padding: 18px 22px;
+    background: rgba(139,124,247,0.07);
+    border: 1px solid rgba(139,124,247,0.20);
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+  }
+
+  .prose :global(pre code) {
+    font-size: 14px;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    color: var(--color-text);
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    line-height: 1.7;
+    white-space: pre;
+  }
+
   .prose :global(hr) {
     border: none;
     height: 1px;
@@ -665,6 +685,7 @@ const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Sta
     border-radius: var(--radius-lg);
     margin: 1.8em 0;
   }
+
 
   /* ─── Callout box ────────────────────────────────────────────── */
   .prose :global(.post-callout) {
