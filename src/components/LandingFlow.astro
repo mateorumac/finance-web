@@ -10,6 +10,7 @@ import hiwHomeMockup from "../assets/mockups/easeful-home.webp";
 import hiwSnapshotMockup from "../assets/mockups/easeful-snapshot.webp";
 import hiwScenariosMockup from "../assets/mockups/easeful-scenarios.webp";
 import hiwHistoryMockup from "../assets/mockups/easeful-history.webp";
+import checkMockup from "../assets/mockups/easeful-check.webp";
 
 const copies = {
   hr: {
@@ -487,6 +488,36 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
       </div>
     </section>
 
+    <section class="pdSection">
+      <div class="pdGrid" data-reveal-group>
+
+        <div class="pdText">
+          <h2 class="pdHeadline" data-reveal="item" style="--d: 0ms;">Every purchase costs you time.</h2>
+          <p class="pdSubline" data-reveal="item" style="--d: 80ms;">See what anything really costs you before you decide.</p>
+          <div class="pdActions" data-reveal="item" style="--d: 150ms;">
+            <a class="pdBtn" href="https://app.tryeaseful.com">Try it free</a>
+            <p class="pdMicro">No tracking. No categories. Just a clear answer.</p>
+          </div>
+        </div>
+
+        <div class="pdMockupWrap" data-reveal="item" style="--d: 80ms;">
+          <p class="pdMockupCaption">That's time you won't get back.</p>
+          <div class="pdMockupImgWrap">
+            <img
+              class="pdMockupImg"
+              src={checkMockup.src}
+              alt="Easeful Purchase Check screen showing a purchase amount and how many days of work it costs"
+              width={checkMockup.width}
+              height={checkMockup.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <section class="landingFlowChapter landingFlowChapter3" data-flow-chapter="3">
       <header class="landingFlowHead" data-reveal-group>
         <h2 class="landingFlowTitle" data-reveal="item" style="--d: 0ms;">{copy.chapter3Title}</h2>
@@ -823,7 +854,8 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
     }
 
     .landingFlow .landingFlowChapter2,
-    .landingFlow .landingFlowChapter3 {
+    .landingFlow .landingFlowChapter3,
+    .pdSection {
       padding: 10px 0;
     }
 
@@ -1521,6 +1553,198 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
     }
 
     .hiwPanel.isExiting { opacity: 0 !important; }
+  }
+
+  /* ── Purchase Decision Section ─────────────────────────────────────────── */
+  .pdSection {
+    padding: 0;
+  }
+
+  .pdGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px 72px;
+    align-items: center;
+  }
+
+  .pdText {
+    display: grid;
+    gap: 20px;
+    align-content: start;
+  }
+
+  .pdMockupCaption {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
+  .pdHeadline {
+    margin: 0;
+    font-size: clamp(30px, 3.8vw, 48px);
+    font-weight: 650;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+  }
+
+  .pdSubline {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.72;
+    color: var(--color-text-secondary);
+    max-width: 44ch;
+  }
+
+  .pdActions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .pdBtn {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 32px;
+    border-radius: var(--radius-full);
+    font-weight: 650;
+    font-size: 15px;
+    color: var(--color-background);
+    white-space: nowrap;
+    background: linear-gradient(120deg, #7f6df2 0%, #9d8cff 25%, #b39cff 50%, #8c7bfd 75%, #7260ee 100%);
+    background-size: 240% 240%;
+    background-position: 0% 50%;
+    box-shadow:
+      0 12px 30px rgba(139, 124, 247, 0.22),
+      0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    transition: background-position 500ms ease, box-shadow 340ms ease, transform 200ms ease;
+  }
+
+  .pdBtn:hover {
+    background-position: 100% 50%;
+    box-shadow:
+      0 16px 40px rgba(139, 124, 247, 0.35),
+      0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+    transform: translateY(-1px);
+  }
+
+  .pdMicro {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-text-muted);
+  }
+
+  /* Mockup column */
+  .pdMockupWrap {
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .pdMockupImgWrap {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+
+  .pdMockupImg {
+    position: relative;
+    z-index: 1;
+    width: auto;
+    max-width: 100%;
+    max-height: 580px;
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 44px rgba(139, 124, 247, 0.10));
+  }
+
+  /* Chapter 3 heading: center on desktop, more gap above moments grid */
+  .landingFlow .landingFlowChapter3 {
+    gap: 56px;
+  }
+
+  .landingFlow .landingFlowChapter3 .landingFlowHead {
+    text-align: center;
+    margin: 0 auto;
+  }
+
+  /* Responsive */
+  @media (max-width: 1080px) {
+    .pdGrid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .pdMockupWrap {
+      max-width: 260px;
+      margin: 0 auto;
+    }
+
+    .pdMockupImgWrap {
+      overflow: hidden;
+      height: 520px;
+      align-items: start;
+      border-radius: var(--radius-lg);
+    }
+
+    .pdMockupImg {
+      width: 100%;
+      height: auto;
+      max-height: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .pdMockupWrap {
+      max-width: 260px;
+    }
+
+    .pdMockupImgWrap {
+      height: 480px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .pdText {
+      text-align: center;
+      justify-items: center;
+    }
+
+    .pdSubline {
+      max-width: none;
+    }
+
+    .pdActions {
+      align-items: center;
+    }
+
+    .pdMockupWrap {
+      max-width: 230px;
+    }
+
+    .pdMockupImgWrap {
+      height: 440px;
+    }
+
+    /* Move caption below mockup on mobile */
+    .pdMockupCaption {
+      order: 2;
+      margin: 14px 0 0;
+    }
+
+    .pdMockupImgWrap {
+      order: 1;
+    }
   }
 </style>
 

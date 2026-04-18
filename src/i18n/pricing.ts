@@ -380,6 +380,10 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
                 <span class="featureCheck" aria-hidden="true"></span>
                 Pristup povijesti
               </li>
+              <li class="featureItem featureItem--included">
+                <span class="featureCheck" aria-hidden="true"></span>
+                Provjera kupnje
+              </li>
               <li class="featureItem featureItem--excluded">
                 <span class="featureX" aria-hidden="true"></span>
                 PDF izvoz
@@ -431,6 +435,10 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
               <li class="featureItem featureItem--included">
                 <span class="featureCheck" aria-hidden="true"></span>
                 Pristup povijesti
+              </li>
+              <li class="featureItem featureItem--included">
+                <span class="featureCheck" aria-hidden="true"></span>
+                Provjera kupnje
               </li>
               <li class="featureItem featureItem--included">
                 <span class="featureCheck" aria-hidden="true"></span>
@@ -653,6 +661,10 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
                 <span class="featureCheck" aria-hidden="true"></span>
                 Verlaufszugriff
               </li>
+              <li class="featureItem featureItem--included">
+                <span class="featureCheck" aria-hidden="true"></span>
+                Kaufprüfung
+              </li>
               <li class="featureItem featureItem--excluded">
                 <span class="featureX" aria-hidden="true"></span>
                 PDF-Export
@@ -704,6 +716,10 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
               <li class="featureItem featureItem--included">
                 <span class="featureCheck" aria-hidden="true"></span>
                 Verlaufszugriff
+              </li>
+              <li class="featureItem featureItem--included">
+                <span class="featureCheck" aria-hidden="true"></span>
+                Kaufprüfung
               </li>
               <li class="featureItem featureItem--included">
                 <span class="featureCheck" aria-hidden="true"></span>
@@ -926,6 +942,10 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
                 <span class="featureCheck" aria-hidden="true"></span>
                 Acceso al historial
               </li>
+              <li class="featureItem featureItem--included">
+                <span class="featureCheck" aria-hidden="true"></span>
+                Verificación de compra
+              </li>
               <li class="featureItem featureItem--excluded">
                 <span class="featureX" aria-hidden="true"></span>
                 Exportar PDF
@@ -977,6 +997,10 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
               <li class="featureItem featureItem--included">
                 <span class="featureCheck" aria-hidden="true"></span>
                 Acceso al historial
+              </li>
+              <li class="featureItem featureItem--included">
+                <span class="featureCheck" aria-hidden="true"></span>
+                Verificación de compra
               </li>
               <li class="featureItem featureItem--included">
                 <span class="featureCheck" aria-hidden="true"></span>
