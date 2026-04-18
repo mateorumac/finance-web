@@ -73,6 +73,55 @@ const otherPosts = allPosts
 const suggestedPosts = [...relatedPosts, ...otherPosts].slice(0, 3);
 
 const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Startseite", es: "Inicio" };
+
+// OG image — use cover image if available, fall back to site default
+const ogImageUrl = post.data.coverImage
+  ? `${siteUrl}${post.data.coverImage.src}`
+  : undefined;
+const ogImageWidth = post.data.coverImage?.width;
+const ogImageHeight = post.data.coverImage?.height;
+
+// Parse FAQ items from raw post body for FAQPage schema
+const faqItems: { q: string; a: string }[] = [];
+const faqRe = /<p class="faq-q">([\s\S]*?)<\/p><p class="faq-a">([\s\S]*?)<\/p>/g;
+let faqMatch;
+while ((faqMatch = faqRe.exec(post.body)) !== null) {
+  faqItems.push({ q: faqMatch[1].trim(), a: faqMatch[2].trim() });
+}
+
+// BlogPosting structured data
+const blogPostingSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  dateModified: (post.data.updatedDate ?? post.data.date).toISOString(),
+  author: { "@type": "Organization", name: "Easeful", url: siteUrl },
+  publisher: { "@type": "Organization", name: "Easeful", url: siteUrl },
+  ...(ogImageUrl ? { image: ogImageUrl } : {}),
+  url: postFullUrl,
+  inLanguage: locale,
+  breadcrumb: {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: homeLabel[locale], item: `${siteUrl}/${locale}/` },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${siteUrl}/${locale}/blog/` },
+      { "@type": "ListItem", position: 3, name: post.data.title, item: postFullUrl },
+    ],
+  },
+};
+
+// FAQPage structured data (only when the post has a FAQ section)
+const faqPageSchema = faqItems.length > 0 ? {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+} : null;
 ---
 
 <Layout
@@ -82,7 +131,14 @@ const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Sta
   canonicalPath={canonicalPath}
   hreflangUrls={langUrls}
   hideCookieBtn={false}
+  ogImage={ogImageUrl}
+  ogImageWidth={ogImageWidth}
+  ogImageHeight={ogImageHeight}
 >
+  <Fragment slot="head-extra">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(blogPostingSchema)}></script>
+    {faqPageSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(faqPageSchema)}></script>}
+  </Fragment>
   <SiteHeader lang={locale} activePage="blog" showLangSwitcher langUrls={langUrls} t={{ headerCta: landingTranslations[locale].headerCta }} />
 
   <main
@@ -116,6 +172,7 @@ const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Sta
         </span>
         <h1 class="postTitle">{post.data.title}</h1>
         <p class="postExcerpt">{post.data.description}</p>
+        <p class="postByLine">{t.byLine}</p>
         <div class="postMeta">
           <span class="postMetaItem">
             <svg class="postMetaIcon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -466,6 +523,12 @@ const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Sta
     line-height: 1.65;
     color: var(--color-text-secondary);
     max-width: 640px;
+  }
+
+  .postByLine {
+    margin: 0;
+    font-size: 13px;
+    color: var(--color-text-muted);
   }
 
   .postMeta {

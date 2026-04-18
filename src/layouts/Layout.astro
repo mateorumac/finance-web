@@ -10,6 +10,9 @@ type Props = {
   noindex?: boolean;
   showFaqSchema?: boolean;
   hideCookieBtn?: boolean;
+  ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
 };
 
 const {
@@ -21,6 +24,9 @@ const {
   noindex = false,
   showFaqSchema = false,
   hideCookieBtn = false,
+  ogImage: ogImageOverride,
+  ogImageWidth,
+  ogImageHeight,
 } = Astro.props;
 
 const site = Astro.site;
@@ -47,9 +53,8 @@ const altEs = hreflangUrls?.es
 
 const ogLocale = lang === "hr" ? "hr_HR" : lang === "de" ? "de_DE" : lang === "es" ? "es_ES" : "en_US";
 
-const ogImage = site
-  ? new URL("/og-image.png", site).toString()
-  : "/og-image.png";
+const ogImage = ogImageOverride
+  ?? (site ? new URL("/og-image.png", site).toString() : "/og-image.png");
 
 const faqEn = [
   {
@@ -212,8 +217,8 @@ const faqJsonLd = {
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content={String(ogImageWidth ?? 1200)} />
+    <meta property="og:image:height" content={String(ogImageHeight ?? 630)} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -221,6 +226,15 @@ const faqJsonLd = {
     <meta name="twitter:image" content={ogImage} />
 
     {showFaqSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)}></script>}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Easeful",
+      "url": "https://tryeaseful.com",
+      "logo": "https://tryeaseful.com/og-image.png",
+      "knowsAbout": ["personal finance", "financial planning", "financial runway", "career transition", "burn rate"],
+      "sameAs": []
+    })}></script>
     <slot name="head-extra" />
 
     <!-- Premium cross-page hash navigation: jump instantly to position, then fade in -->

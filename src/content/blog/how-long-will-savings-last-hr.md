@@ -1,6 +1,6 @@
 ---
-title: "Koliko dugo će mi trajati ušteđevina? Besplatni kalkulator financijske piste (2026)"
-description: "Izračunajte točno koliko dugo će vam trajati ušteđevina. Vodič korak-po-korak s primjerima, formulama i besplatnim kalkulatorom financijske piste."
+title: "Koliko dugo će mi trajati ušteđevina? Vodič za 2026."
+description: "Podijelite ušteđevinu s burn rateom i dobivate financijsku pistu — ali većina griješi pri izračunu. Evo točnog postupka s primjerima."
 date: 2026-03-16
 category: "Calculators & Tools"
 readingTime: 7

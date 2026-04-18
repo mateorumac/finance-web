@@ -1,6 +1,6 @@
 ---
-title: "Kann ich es mir leisten, zu kündigen? 5 Finanz-Checks zuvor (2026)"
-description: "Bevor Sie Ihre Kündigung einreichen, führen Sie diese fünf finanziellen Prüfungen durch. Ein praktisches Rahmenwerk, um genau zu wissen, wann Sie finanziell bereit für den Schritt sind."
+title: "Kann ich es mir leisten zu kündigen? 5 Finanz-Checks"
+description: "Die meisten unterschätzen ihre monatlichen Kosten vor der Kündigung um €300–600. Diese 5 Checks zeigen Ihnen genau, wann Sie finanziell bereit sind."
 date: 2026-03-27
 category: "Career Transition"
 readingTime: 10

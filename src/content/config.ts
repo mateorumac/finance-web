@@ -14,6 +14,7 @@ const blog = defineCollection({
     urlSlug: z.string().optional(),
     translationKey: z.string().optional(),
     coverImage: image().optional(),
+    updatedDate: z.date().optional(),
   }),
 });
 

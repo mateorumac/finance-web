@@ -1,6 +1,6 @@
 ---
-title: "¿Puedo permitirme dejar mi trabajo? 5 comprobaciones financieras antes de renunciar (2026)"
-description: "Antes de presentar tu renuncia, realiza estas cinco comprobaciones financieras. Un marco práctico para saber exactamente cuándo estás preparado económicamente para dar el salto."
+title: "¿Puedo dejar mi trabajo? 5 comprobaciones financieras"
+description: "La mayoría subestima sus costes mensuales en €300–600 antes de renunciar. Estas 5 comprobaciones te dicen exactamente cuándo estás preparado para dar el salto."
 date: 2026-03-27
 category: "Career Transition"
 readingTime: 10

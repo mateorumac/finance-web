@@ -1,6 +1,6 @@
 ---
-title: "How Much Should I Have Saved Before Quitting My Job? (2026 Guide)"
-description: "The 3x, 6x, and 12x savings benchmarks explained, and why the right number depends entirely on your situation. Includes a framework to calculate your personal target."
+title: "How Much to Save Before Quitting Your Job? (2026 Guide)"
+description: "The '6 months of expenses' rule is almost always wrong for your situation. Here's how to calculate your actual quit number — broken down by transition type."
 date: 2026-04-05
 category: "Career Transition"
 readingTime: 7

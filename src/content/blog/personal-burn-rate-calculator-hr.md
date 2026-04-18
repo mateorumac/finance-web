@@ -1,6 +1,6 @@
 ---
-title: "Kalkulator osobnog burn ratea: Znaj svoj mjesečni broj preživljavanja"
-description: "Burn rate je najvažniji broj pri planiranju promjene karijere. Nauči kako ga točno izračunati, izbjegni troškove koje većina previđa i donosi bolje financijske odluke."
+title: "Kalkulator osobnog burn ratea: Kako ga izračunati"
+description: "Većina potcijeni svoj burn rate za €300–600. Evo točne metode — uključujući 6 troškova koje gotovo svi previđaju pri izračunu."
 date: 2026-03-26
 category: "Calculators & Tools"
 readingTime: 8

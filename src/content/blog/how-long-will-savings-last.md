@@ -1,6 +1,6 @@
 ---
-title: "How Long Will My Savings Last? Free Financial Runway Calculator (2026)"
-description: "Calculate exactly how long your savings will last before they run out. Step-by-step guide with real examples, formulas, and a free runway calculator."
+title: "How Long Will My Savings Last? Financial Runway Guide"
+description: "Divide your savings by your monthly burn rate to find your runway — but most people get the burn rate wrong. Here's how to calculate it accurately, with worked examples."
 date: 2026-03-16
 category: "Calculators & Tools"
 readingTime: 7

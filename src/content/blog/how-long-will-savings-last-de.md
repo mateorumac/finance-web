@@ -1,6 +1,6 @@
 ---
-title: "Wie lange reichen meine Ersparnisse? Kostenloser Finanzpolster-Rechner (2026)"
-description: "Berechnen Sie genau, wie lange Ihre Ersparnisse reichen. Schritt-für-Schritt-Anleitung mit echten Beispielen, Formeln und einem kostenlosen Rechner."
+title: "Wie lange reichen meine Ersparnisse? Leitfaden 2026"
+description: "Teilen Sie Ihre Ersparnisse durch die Burn Rate — doch die meisten berechnen sie falsch. Hier ist die genaue Methode mit Beispielen aus der Praxis."
 date: 2026-03-16
 category: "Calculators & Tools"
 readingTime: 7

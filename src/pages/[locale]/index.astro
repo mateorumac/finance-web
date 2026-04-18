@@ -1,4 +1,5 @@
 ---
+import { getCollection } from "astro:content";
 import { getStaticLocalePaths, assertLocale } from "../../lib/i18n";
 import { landingTranslations, landingMeta } from "../../i18n/landing";
 import Layout from "../../layouts/Layout.astro";
@@ -11,6 +12,20 @@ export function getStaticPaths() {
 const locale = assertLocale(Astro.params.locale);
 const t = landingTranslations[locale];
 const meta = landingMeta[locale];
+
+const allPosts = await getCollection("blog", (p) => !p.data.hidden && (p.data.locale ?? "en") === locale);
+const featuredKeys = ["how-long-will-savings-last", "personal-burn-rate-calculator", "can-i-afford-to-quit-my-job"];
+const featuredPosts = featuredKeys
+  .map((key) => allPosts.find((p) => p.data.translationKey === key))
+  .filter((p) => p !== undefined)
+  .map((p) => ({
+    title: p.data.title,
+    description: p.data.description,
+    slug: `/${locale}/blog/${p.data.urlSlug ?? p.id.replace(/\.md$/, "")}/`,
+    category: p.data.category,
+    readingTime: p.data.readingTime,
+    coverImageSrc: p.data.coverImage?.src,
+  }));
 
 const appDesc = {
   en: "Financial runway calculator for life decisions — understand if you can afford to quit your job, move cities, or start a side business.",
@@ -54,5 +69,5 @@ const softwareSchema = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(websiteSchema)}></script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(softwareSchema)}></script>
   </Fragment>
-  <Landing lang={locale} t={t} />
+  <Landing lang={locale} t={t} featuredPosts={featuredPosts} />
 </Layout>

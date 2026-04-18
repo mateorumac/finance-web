@@ -1,6 +1,16 @@
 ---
+type FeaturedPost = {
+  title: string;
+  description: string;
+  slug: string;
+  category: string;
+  readingTime: number;
+  coverImageSrc?: string;
+};
+
 type Props = {
   lang: "en" | "hr" | "de" | "es";
+  featuredPosts?: FeaturedPost[];
   t: {
     brand: string;
     headline: string;
@@ -36,10 +46,25 @@ type Props = {
     metricMonths: string;
     metricRunway: string;
     metricPerMonth: string;
+    blogSectionTitle: string;
+    blogSectionCta: string;
   };
 };
 
-const { lang, t } = Astro.props;
+const { lang, t, featuredPosts = [] } = Astro.props;
+
+const q1GuideSlug: Record<string, string> = {
+  en: "can-i-afford-to-quit-my-job",
+  hr: "mogu-li-si-priustiti-dati-otkaz",
+  de: "kann-ich-mir-leisten-zu-kuendigen",
+  es: "puedo-permitirme-dejar-mi-trabajo",
+};
+const q3GuideSlug: Record<string, string> = {
+  en: "going-freelance-financial-checklist",
+  hr: "prelazak-na-freelancing-financijski-kontrolni-popis",
+  de: "freiberuflich-werden-finanz-checkliste",
+  es: "lista-financiera-freelance",
+};
 const appUrl = "https://app.tryeaseful.com";
 import LandingFlow from "./LandingFlow.astro";
 import SiteHeader from "./SiteHeader.astro";
@@ -196,7 +221,7 @@ const faq = faqItems[lang];
 
       <!-- Floating scenario cards -->
       <aside class="heroCardsField" aria-label="Questions">
-        <article class="qaCard heroCard qaPos1">
+        <a class="qaCard heroCard qaPos1 qaCardLink" href={`/${lang}/blog/${q1GuideSlug[lang]}/`} aria-label={t.q1Title}>
           <div class="cardVisual" aria-hidden="true">
             <svg viewBox="0 0 92 56" fill="none" class="cvChart">
               <defs>
@@ -223,7 +248,7 @@ const faq = faqItems[lang];
           </div>
           <h3 class="qaTitle">{t.q1Title}</h3>
           <p class="qaBody">{t.q1Body}</p>
-        </article>
+        </a>
 
         <article class="qaCard heroCard qaPos2">
           <div class="cardVisual" aria-hidden="true">
@@ -247,7 +272,7 @@ const faq = faqItems[lang];
           <p class="qaBody">{t.q2Body}</p>
         </article>
 
-        <article class="qaCard heroCard qaPos3">
+        <a class="qaCard heroCard qaPos3 qaCardLink" href={`/${lang}/blog/${q3GuideSlug[lang]}/`} aria-label={t.q3Title}>
           <div class="cardVisual" aria-hidden="true">
             <svg viewBox="0 0 92 56" fill="none" class="cvChart">
               <line x1="3" y1="51" x2="89" y2="51" stroke="rgba(255,255,255,0.08)" stroke-width="1"></line>
@@ -268,7 +293,7 @@ const faq = faqItems[lang];
           </div>
           <h3 class="qaTitle">{t.q3Title}</h3>
           <p class="qaBody">{t.q3Body}</p>
-        </article>
+        </a>
       </aside>
 
       <!-- Centered main content -->
@@ -419,6 +444,34 @@ const faq = faqItems[lang];
       </div>
     </div>
   </section>
+
+  <!-- ── From the blog ── -->
+  {featuredPosts.length > 0 && (
+    <section class="lpBlog" aria-label="From the blog">
+      <div class="lpBlogInner">
+        <div class="lpBlogHeader" data-sr-group>
+          <h2 class="lpBlogTitle" data-sr="item" style="--d: 0ms;">{t.blogSectionTitle}</h2>
+          <a class="lpBlogCta btn-arrow" href={`/${lang}/blog/`} data-sr="item" style="--d: 80ms;">{t.blogSectionCta}</a>
+        </div>
+        <div class="lpBlogGrid" data-sr-group>
+          {featuredPosts.map((post, i) => (
+            <a class="lpBlogCard" href={post.slug} data-sr="item" style={`--d: ${i * 80}ms;`}>
+              {post.coverImageSrc && (
+                <div class="lpBlogCardMedia">
+                  <img src={post.coverImageSrc} alt="" class="lpBlogCardImg" loading="lazy" decoding="async" />
+                </div>
+              )}
+              <div class="lpBlogCardBody">
+                <span class="lpBlogCardCat">{post.category}</span>
+                <p class="lpBlogCardTitle">{post.title}</p>
+                <span class="lpBlogCardRead">{post.readingTime} min read →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <SiteFooter
     lang={lang}
@@ -1039,6 +1092,12 @@ const faq = faqItems[lang];
     color: var(--color-text-muted);
   }
 
+  .qaCardLink {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
   .cardMetric {
     display: inline-flex;
     align-items: baseline;
@@ -1463,6 +1522,109 @@ const faq = faqItems[lang];
 
   .landingPricingMore:hover {
     color: var(--color-accent);
+  }
+
+  /* ── From the blog ── */
+  .lpBlog {
+    padding: 80px 20px 120px;
+  }
+  .lpBlogInner {
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  .lpBlogHeader {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 32px;
+    padding: 0 4px;
+  }
+  .lpBlogTitle {
+    margin: 0;
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 600;
+    color: var(--color-text);
+  }
+  .lpBlogCta {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-primary);
+    text-decoration: none;
+    white-space: nowrap;
+    opacity: 0.85;
+    transition: opacity 200ms;
+  }
+  .lpBlogCta:hover { opacity: 1; }
+  .lpBlogGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .lpBlogCard {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid rgba(139, 124, 247, 0.12);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    text-decoration: none;
+    transition: border-color 240ms, background 240ms;
+  }
+  .lpBlogCard:hover {
+    border-color: rgba(139, 124, 247, 0.30);
+    background: var(--color-surface-elevated);
+  }
+  .lpBlogCardMedia {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .lpBlogCardImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 400ms ease;
+  }
+  .lpBlogCard:hover .lpBlogCardImg {
+    transform: scale(1.04);
+  }
+  .lpBlogCardBody {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 22px 22px;
+    flex: 1;
+  }
+  .lpBlogCardCat {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    opacity: 0.8;
+  }
+  .lpBlogCardTitle {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-text);
+  }
+  .lpBlogCardRead {
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: 12px;
+    color: var(--color-text-muted);
+  }
+  @media (max-width: 768px) {
+    .lpBlog { padding: 60px 20px 80px; }
+    .lpBlogGrid { grid-template-columns: 1fr; }
+  }
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .lpBlogGrid { grid-template-columns: repeat(2, 1fr); }
   }
 
   /* ── Product FAQ ── */

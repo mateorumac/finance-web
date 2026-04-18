@@ -1,6 +1,6 @@
 ---
-title: "Personal Burn Rate Calculator: Know Your Monthly Survival Number"
-description: "Your burn rate is the single most important number when planning a career change. Learn how to calculate it accurately, avoid the costs most people miss, and use it to make cleaner decisions."
+title: "Personal Burn Rate Calculator – How to Calculate Yours"
+description: "Most people underestimate their monthly burn rate by €300–600. Here's the accurate method — including the 6 costs almost everyone misses when calculating theirs."
 date: 2026-03-26
 category: "Calculators & Tools"
 readingTime: 8

@@ -1,6 +1,6 @@
 ---
-title: "Can I Afford to Quit My Job? 5 Financial Checks to Run First (2026)"
-description: "Before you hand in your resignation, run these five financial checks. A practical framework for knowing exactly when you're financially ready to make the leap."
+title: "Can I Afford to Quit My Job? 5 Checks to Run First"
+description: "Most people underestimate their monthly costs by €300–600 before quitting. These 5 checks tell you exactly when you're financially ready to resign."
 date: 2026-03-27
 category: "Career Transition"
 readingTime: 10

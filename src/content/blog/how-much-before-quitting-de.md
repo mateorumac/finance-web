@@ -1,6 +1,6 @@
 ---
 title: "Wie viel gespart vor der Kündigung? (Leitfaden 2026)"
-description: "Die 3x-, 6x- und 12x-Richtwerte erklärt – und warum die richtige Zahl vollständig von Ihrer Situation abhängt. Mit einem Rahmenwerk zur Berechnung Ihres persönlichen Ziels."
+description: "Die 6-Monate-Regel ist fast immer falsch für Ihre Situation. So berechnen Sie Ihre persönliche Zielzahl — aufgeschlüsselt nach Übergangstyp."
 date: 2026-04-05
 category: "Career Transition"
 readingTime: 7

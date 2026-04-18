@@ -1,6 +1,6 @@
 ---
-title: "Vor dem Kauf: Wie du jeden Preis in Arbeitstage umrechnest"
-description: "Fragst du dich, ob sich ein Kauf lohnt? Lerne, jeden Preis in Arbeitstage umzurechnen — ein einfacher, ehrlicher Weg, Ausgabenentscheidungen zu treffen, ohne zu budgetieren."
+title: "Vor dem Kauf: Jeden Preis in Arbeitstage umrechnen"
+description: "€500 bedeutet allein nichts. Rechne es in Arbeitstage um und die Entscheidung wird klar. Hier ist die einfache Formel — und wann du sie anwenden solltest."
 date: 2026-04-18
 category: "Decision-Making"
 readingTime: 6

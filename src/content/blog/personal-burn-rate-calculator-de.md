@@ -1,6 +1,6 @@
 ---
-title: "Persönlicher Burn Rate Rechner: Kenne deine monatliche Ausgabenzahl"
-description: "Deine Burn Rate ist die wichtigste Zahl bei der Planung eines Karrierewechsels. Lerne, sie genau zu berechnen, vermeide übersehene Kosten und triff klarere Entscheidungen."
+title: "Persönlicher Burn Rate Rechner: Wie du ihn berechnest"
+description: "Die meisten unterschätzen ihre Burn Rate um €300–600. Hier ist die genaue Methode — einschließlich der 6 Kosten, die fast alle beim Berechnen übersehen."
 date: 2026-03-26
 category: "Calculators & Tools"
 readingTime: 8

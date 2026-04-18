@@ -1,6 +1,6 @@
 ---
-title: "Calculadora de tasa de gasto personal: conoce tu número de supervivencia mensual"
-description: "Tu tasa de gasto es el número más importante al planificar un cambio de carrera. Aprende a calcularlo con precisión, evita los costes que la mayoría pasa por alto y úsalo para tomar decisiones más claras."
+title: "Calculadora de tasa de gasto personal: cómo calcularla"
+description: "La mayoría subestima su tasa de gasto en €300–600. Aquí está el método preciso — incluyendo los 6 costes que casi todos pasan por alto al calcularlo."
 date: 2026-03-26
 category: "Calculators & Tools"
 readingTime: 8

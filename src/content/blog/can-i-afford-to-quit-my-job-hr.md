@@ -1,6 +1,6 @@
 ---
-title: "Mogu li si priuštiti dati otkaz? 5 financijskih provjera koje trebate obaviti (2026)"
-description: "Prije nego što predate otkaz, obavite ovih pet financijskih provjera. Praktičan okvir koji vam pomaže točno utvrditi kada ste financijski spremni za taj korak."
+title: "Mogu li si priuštiti dati otkaz? 5 financijskih provjera"
+description: "Većina ljudi potcijeni svoje troškove za €300–600 prije otkaza. Ovih 5 provjera govori vam točno kada ste financijski spremni za taj korak."
 date: 2026-03-27
 category: "Career Transition"
 readingTime: 10

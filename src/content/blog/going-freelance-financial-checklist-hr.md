@@ -1,6 +1,6 @@
 ---
-title: "Prelazak na freelancing: Financijski kontrolni popis koji svaki Europljanin mora ispuniti (2026)"
-description: "Potpuni financijski kontrolni popis prije prelaska na freelancing u Europi. Koliko ušteđevine zapravo trebate, koji su stvarni troškovi i kako izračunati jaz u prihodima koji većina freelancera propušta."
+title: "Prelazak na freelancing: Financijski popis za pripremu (2026)"
+description: "Prelazite na freelancing u Europi? Većina popisa propušta izračun jaza u prihodima. Evo što vam stvarno treba — ciljevi ušteđevine, pravi troškovi i minimalni honorar."
 date: 2026-03-24
 category: "Career Transition"
 readingTime: 11

@@ -1,6 +1,6 @@
 ---
-title: "Before You Buy: How to Convert Any Price Into Work Days"
-description: "Wondering if a purchase is worth it? Learn how to convert any price into work days — a simple, honest way to think about spending decisions without budgeting."
+title: "Before You Buy: Convert Any Price Into Work Days"
+description: "€500 means nothing on its own. Convert it into work days and the decision becomes obvious. Here's the simple formula — and when to use it."
 date: 2026-04-18
 category: "Decision-Making"
 readingTime: 6
@@ -111,11 +111,3 @@ Converting prices to work days will not make decisions for you. But it replaces 
 
 That tends to be enough.
 
----
-
-**Primary keyword:** is this purchase worth it
-
-**Long-tail keyword variations:**
-- how many days of work is €500
-- convert price to work days calculator
-- is €300 too much to spend

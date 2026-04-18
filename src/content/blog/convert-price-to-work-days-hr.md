@@ -1,6 +1,6 @@
 ---
-title: "Prije kupnje: Kako svaku cijenu pretvoriti u radne dane"
-description: "Pitaš se isplati li se kupnja? Nauči kako bilo koju cijenu pretvoriti u radne dane — jednostavan i iskren način razmišljanja o potrošnji bez vođenja proračuna."
+title: "Prije kupnje: Pretvori svaku cijenu u radne dane"
+description: "€500 samo po sebi ne znači ništa. Pretvorite u radne dane i odluka postaje jasna. Evo jednostavne formule — i kada je koristiti."
 date: 2026-04-18
 category: "Decision-Making"
 readingTime: 6

@@ -1,6 +1,6 @@
 ---
-title: "Going Freelance: The Financial Checklist Every European Should Complete First (2026)"
-description: "The complete financial checklist before going freelance in Europe. How much savings you actually need, what the real costs are, and how to calculate the revenue gap most freelancers miss."
+title: "Going Freelance: The Financial Checklist for Europeans (2026)"
+description: "Going freelance in Europe? Most checklists miss the income gap calculation. Here's what you actually need — savings targets, real costs, and the minimum rate to charge."
 date: 2026-03-24
 category: "Career Transition"
 readingTime: 11

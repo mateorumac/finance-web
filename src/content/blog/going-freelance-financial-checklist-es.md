@@ -1,6 +1,6 @@
 ---
-title: "Hacerse autónomo: la lista financiera completa para europeos (2026)"
-description: "La lista financiera completa antes de hacerte autónomo en Europa. Cuántos ahorros necesitas realmente, cuáles son los costes reales y cómo calcular la brecha de ingresos que la mayoría de los autónomos pasan por alto."
+title: "Hacerse autónomo: lista financiera para europeos (2026)"
+description: "¿Quieres ser autónomo en Europa? La mayoría de las listas ignora el cálculo de la brecha de ingresos. Aquí está lo que realmente necesitas — ahorro objetivo, costes reales y tarifa mínima."
 date: 2026-03-24
 category: "Career Transition"
 readingTime: 11

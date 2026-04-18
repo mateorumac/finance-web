@@ -1,6 +1,6 @@
 ---
 title: "Koliko treba uštedjeti prije otkaza? (Vodič za 2026.)"
-description: "Objašnjeni referentni iznosi od 3x, 6x i 12x vaše potrošnje, te zašto pravi broj ovisi isključivo o situaciji. Uključuje okvir za izračun vašeg osobnog cilja."
+description: "Pravilo '6 mjeseci troškova' gotovo uvijek nije pravo za vašu situaciju. Evo kako izračunati vaš osobni broj — prema vrsti tranzicije."
 date: 2026-04-05
 category: "Career Transition"
 readingTime: 7

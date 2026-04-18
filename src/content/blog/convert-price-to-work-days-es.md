@@ -1,6 +1,6 @@
 ---
-title: "Antes de comprar: cómo convertir cualquier precio en días de trabajo"
-description: "¿Te preguntas si vale la pena una compra? Aprende a convertir cualquier precio en días de trabajo: una forma sencilla y honesta de tomar decisiones de gasto sin presupuestos."
+title: "Antes de comprar: convierte el precio en días de trabajo"
+description: "€500 no significa nada por sí solo. Conviértelo en días de trabajo y la decisión se vuelve obvia. Aquí está la fórmula simple — y cuándo usarla."
 date: 2026-04-18
 category: "Decision-Making"
 readingTime: 6

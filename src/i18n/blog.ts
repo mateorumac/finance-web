@@ -47,6 +47,8 @@ export interface BlogTranslation {
   copiedLabel: string;
   tooltipCopyLink: string;
   tooltipLinkCopied: string;
+  // Author
+  byLine: string;
 }
 
 export const blogTranslations: Record<Locale, BlogTranslation> = {
@@ -88,6 +90,7 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     copiedLabel: "Copied!",
     tooltipCopyLink: "Copy link",
     tooltipLinkCopied: "Link copied",
+    byLine: "By the Easeful team",
   },
   hr: {
     title: "Blog o financijskom planiranju | Easeful",
@@ -127,6 +130,7 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     copiedLabel: "Kopirano!",
     tooltipCopyLink: "Kopiraj link",
     tooltipLinkCopied: "Link kopiran",
+    byLine: "Napisao tim Easeful",
   },
   de: {
     title: "Finanzplanungs-Blog | Easeful",
@@ -166,6 +170,7 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     copiedLabel: "Kopiert!",
     tooltipCopyLink: "Link kopieren",
     tooltipLinkCopied: "Link kopiert",
+    byLine: "Vom Easeful-Team",
   },
   es: {
     title: "Blog de planificación financiera | Easeful",
@@ -205,6 +210,7 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     copiedLabel: "¡Copiado!",
     tooltipCopyLink: "Copiar enlace",
     tooltipLinkCopied: "Enlace copiado",
+    byLine: "Por el equipo de Easeful",
   },
 };
 

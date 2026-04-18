@@ -1,6 +1,6 @@
 ---
-title: "¿Cuánto tiempo durarán mis ahorros? Calculadora de margen financiero gratuita (2026)"
-description: "Calcula exactamente cuánto tiempo durarán tus ahorros antes de agotarse. Guía paso a paso con ejemplos reales, fórmulas y una calculadora de margen financiero gratuita."
+title: "¿Cuánto tiempo durarán mis ahorros? Guía 2026"
+description: "Divide tus ahorros por tu tasa de gasto mensual para obtener tu margen — pero la mayoría calcula mal la tasa. Aquí está el método correcto, con ejemplos reales."
 date: 2026-03-16
 category: "Calculators & Tools"
 readingTime: 7

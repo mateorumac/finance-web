@@ -1,6 +1,6 @@
 ---
-title: "¿Cuánto debo tener ahorrado antes de dejar mi trabajo? (Guía 2026)"
-description: "Los objetivos de ahorro de 3x, 6x y 12x explicados, y por qué el número correcto depende totalmente de tu situación. Incluye un marco para calcular tu objetivo personal."
+title: "¿Cuánto ahorrar antes de dejar el trabajo? (Guía 2026)"
+description: "La regla de los '6 meses de gastos' casi siempre está mal para tu situación. Así calculas tu número real — desglosado por tipo de transición."
 date: 2026-04-05
 category: "Career Transition"
 readingTime: 7

@@ -1,6 +1,6 @@
 ---
-title: "Freiberuflich werden: Die Finanz-Checkliste, die jeder Europäer zuerst ausfüllen sollte (2026)"
-description: "Die vollständige Finanz-Checkliste vor dem Wechsel in die Freiberuflichkeit in Europa. Wie viel Erspartes Sie wirklich brauchen, was die echten Kosten sind und wie Sie die Einkommenslücke berechnen, die die meisten Freelancer übersehen."
+title: "Freiberuflich werden: Finanz-Checkliste für Europäer (2026)"
+description: "Wechsel in die Freiberuflichkeit in Europa? Die meisten Checklisten ignorieren die Einkommenslücke. Hier erfahren Sie, was Sie wirklich brauchen — Sparzielbetrag, echte Kosten und Mindeststundensatz."
 date: 2026-03-24
 category: "Career Transition"
 readingTime: 11

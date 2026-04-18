@@ -31,6 +31,8 @@ export type LandingT = {
   metricMonths: string;
   metricRunway: string;
   metricPerMonth: string;
+  blogSectionTitle: string;
+  blogSectionCta: string;
 };
 
 export type LandingMeta = {
@@ -72,6 +74,8 @@ export const landingTranslations: Record<Locale, LandingT> = {
     metricMonths: "mo",
     metricRunway: "runway",
     metricPerMonth: "/mo",
+    blogSectionTitle: "From the blog",
+    blogSectionCta: "All articles",
   },
   hr: {
     brand: "Easeful",
@@ -106,6 +110,8 @@ export const landingTranslations: Record<Locale, LandingT> = {
     metricMonths: "mj",
     metricRunway: "rezerva",
     metricPerMonth: "/mj",
+    blogSectionTitle: "Iz bloga",
+    blogSectionCta: "Svi članci",
   },
   de: {
     brand: "Easeful",
@@ -140,6 +146,8 @@ export const landingTranslations: Record<Locale, LandingT> = {
     metricMonths: "Mo.",
     metricRunway: "Reserve",
     metricPerMonth: "/Mo.",
+    blogSectionTitle: "Aus dem Blog",
+    blogSectionCta: "Alle Artikel",
   },
   es: {
     brand: "Easeful",
@@ -174,32 +182,34 @@ export const landingTranslations: Record<Locale, LandingT> = {
     metricMonths: "mes",
     metricRunway: "margen",
     metricPerMonth: "/mes",
+    blogSectionTitle: "Del blog",
+    blogSectionCta: "Todos los artículos",
   },
 };
 
 export const landingMeta: Record<Locale, LandingMeta> = {
   en: {
     title:
-      "Can I Afford to Quit My Job? Financial Runway Calculator – Easeful",
+      "Financial Runway Calculator – Plan Your Next Big Decision | Easeful",
     description:
-      "Free financial scenario planner. Understand your runway and cash flow before quitting a job, moving, or starting a business. No bank connection needed.",
+      "See how long your money lasts before quitting, relocating, or going freelance. Free financial runway calculator — model best, realistic, and worst-case scenarios. No bank connection needed.",
   },
   hr: {
     title:
-      "Mogu li dati otkaz ili se preseliti? Financijska jasnoća za životne odluke - Easeful",
+      "Kalkulator financijske piste – Planiraj svoju sljedeću veliku odluku | Easeful",
     description:
-      "Besplatni alat za financijske scenarije. Razumij svoju sigurnost i novčani tok prije davanja otkaza, selidbe ili pokretanja posla. Bez banke.",
+      "Saznaj koliko dugo ti traju novci prije otkaza, selidbe ili freelancinga. Besplatni kalkulator financijske piste — modeliraj optimistične, realne i pesimistične scenarije. Bez banke.",
   },
   de: {
     title:
-      "Kann ich mir eine Kündigung leisten? Finanzieller Runway-Rechner – Easeful",
+      "Finanzieller Runway-Rechner – Plane deine nächste große Entscheidung | Easeful",
     description:
-      "Kostenloser Finanz-Szenarioplaner. Verstehe Runway und Cashflow vor Kündigung, Umzug oder dem Start eines Nebenbusiness. Keine Bankverbindung nötig.",
+      "Sieh, wie lange dein Geld vor Kündigung, Umzug oder dem Start als Freelancer reicht. Kostenloser Runway-Rechner — modelliere Best-, Realistic- und Worst-Case-Szenarien. Keine Bankverbindung nötig.",
   },
   es: {
     title:
-      "¿Puedo permitirme dejar mi trabajo? Calculadora de margen financiero – Easeful",
+      "Calculadora de margen financiero – Planifica tu próxima gran decisión | Easeful",
     description:
-      "Planificador de escenarios financieros gratuito. Comprende tu margen y flujo de caja antes de renunciar, mudarte o iniciar un negocio. Sin conexión bancaria.",
+      "Descubre cuánto tiempo dura tu dinero antes de renunciar, mudarte o hacerte autónomo. Calculadora de margen financiero gratuita — modela escenarios optimistas, realistas y pesimistas. Sin conexión bancaria.",
   },
 };
