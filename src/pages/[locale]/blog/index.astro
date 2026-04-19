@@ -636,7 +636,7 @@ const canonicalPath = `/${locale}/blog/`;
     gap: 8px;
     margin-top: 48px;
     padding-top: 32px;
-    border-top: 1px solid rgba(255,255,255,0.06);
+    border-top: 1px solid rgba(139,124,247,0.12);
   }
 
   .pagination[aria-hidden="true"] {
@@ -648,14 +648,14 @@ const canonicalPath = `/${locale}/blog/`;
     align-items: center;
     gap: 6px;
     padding: 9px 16px;
-    border: 1px solid rgba(255,255,255,0.1);
+    border: 1px solid rgba(139,124,247,0.2);
     border-radius: var(--radius-md);
-    background: transparent;
+    background: rgba(139,124,247,0.06);
     color: var(--color-text-secondary);
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
-    transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+    transition: background 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
   }
 
   .pageBtn svg {
@@ -665,13 +665,14 @@ const canonicalPath = `/${locale}/blog/`;
   }
 
   .pageBtn:hover:not(:disabled) {
-    background: rgba(139,124,247,0.1);
-    border-color: rgba(139,124,247,0.3);
-    color: var(--color-text);
+    background: rgba(139,124,247,0.14);
+    border-color: rgba(139,124,247,0.4);
+    color: var(--color-accent);
+    box-shadow: 0 0 12px rgba(139,124,247,0.12);
   }
 
   .pageBtn:disabled {
-    opacity: 0.35;
+    opacity: 0.3;
     cursor: not-allowed;
   }
 
@@ -681,32 +682,34 @@ const canonicalPath = `/${locale}/blog/`;
     gap: 4px;
   }
 
-  .pageNum {
+  :global(.pageNum) {
     width: 36px;
     height: 36px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid transparent;
+    border: 1px solid rgba(139,124,247,0.12);
     border-radius: var(--radius-md);
-    background: transparent;
-    color: var(--color-text-secondary);
+    background: rgba(139,124,247,0.04);
+    color: var(--color-text-muted);
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
     transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
   }
 
-  .pageNum:hover {
-    background: rgba(139,124,247,0.1);
+  :global(.pageNum:hover) {
+    background: rgba(139,124,247,0.12);
+    border-color: rgba(139,124,247,0.3);
     color: var(--color-text);
   }
 
-  .pageNum--active {
+  :global(.pageNum--active) {
     background: var(--color-primary);
     border-color: var(--color-primary);
     color: var(--color-background);
     font-weight: 650;
+    box-shadow: 0 0 14px rgba(139,124,247,0.35);
   }
 
   /* ─── 900px: collapse to single column, sidebar → filter strip ── */

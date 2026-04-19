@@ -172,8 +172,15 @@ const faqPageSchema = faqItems.length > 0 ? {
         </span>
         <h1 class="postTitle">{post.data.title}</h1>
         <p class="postExcerpt">{post.data.description}</p>
-        <p class="postByLine">{t.byLine}</p>
         <div class="postMeta">
+          <span class="postMetaItem postMetaAuthor">
+            <svg class="postMetaIcon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <circle cx="8" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M2.5 14c0-3.038 2.462-5.5 5.5-5.5s5.5 2.462 5.5 5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            {t.byLine}
+          </span>
+          <span class="postMetaDot postMetaDot--author" aria-hidden="true">·</span>
           <span class="postMetaItem">
             <svg class="postMetaIcon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <rect x="2" y="3" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.3"/>
@@ -523,12 +530,6 @@ const faqPageSchema = faqItems.length > 0 ? {
     line-height: 1.65;
     color: var(--color-text-secondary);
     max-width: 640px;
-  }
-
-  .postByLine {
-    margin: 0;
-    font-size: 13px;
-    color: var(--color-text-muted);
   }
 
   .postMeta {
@@ -1434,6 +1435,14 @@ const faqPageSchema = faqItems.length > 0 ? {
 
     .postExcerpt {
       font-size: 14.5px;
+    }
+
+    .postMetaAuthor {
+      flex-basis: 100%;
+    }
+
+    .postMetaDot--author {
+      display: none;
     }
 
     .postCtaBlock {

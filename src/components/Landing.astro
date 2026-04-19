@@ -464,6 +464,7 @@ const faq = faqItems[lang];
               <div class="lpBlogCardBody">
                 <span class="lpBlogCardCat">{post.category}</span>
                 <p class="lpBlogCardTitle">{post.title}</p>
+                <p class="lpBlogCardDesc">{post.description}</p>
                 <span class="lpBlogCardRead">{post.readingTime} min read →</span>
               </div>
             </a>
@@ -1563,6 +1564,16 @@ const faq = faqItems[lang];
     font-weight: 600;
     line-height: 1.4;
     color: var(--color-text);
+  }
+  .lpBlogCardDesc {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .lpBlogCardRead {
     margin-top: auto;
