@@ -1,0 +1,643 @@
+---
+import { Image } from "astro:assets";
+import { getStaticLocalePaths, assertLocale } from "../../../lib/i18n";
+import { toolsRunwayTranslations, toolsRelatedPosts } from "../../../i18n/tools";
+import { blogTranslations, getCategoryLabel } from "../../../i18n/blog";
+import Layout from "../../../layouts/Layout.astro";
+import SiteHeader from "../../../components/SiteHeader.astro";
+import SiteFooter from "../../../components/SiteFooter.astro";
+import RunwayWidget from "../../../components/RunwayWidget.astro";
+import quitJobCover from "../../../assets/blog/blog-4-hero.webp";
+import burnRateCover from "../../../assets/blog/blog-3-hero.webp";
+
+export function getStaticPaths() {
+  return getStaticLocalePaths();
+}
+
+const locale = assertLocale(Astro.params.locale);
+const canonicalPath = `/${locale}/tools/runway-calculator/`;
+
+// Same URL suffix across all locales, unlike blog posts — no per-locale slugs to look up.
+const langUrls = {
+  en: "/en/tools/runway-calculator/",
+  hr: "/hr/tools/runway-calculator/",
+  de: "/de/tools/runway-calculator/",
+  es: "/es/tools/runway-calculator/",
+};
+
+const t = toolsRunwayTranslations[locale];
+const blogT = blogTranslations[locale];
+const related = toolsRelatedPosts[locale];
+
+const relatedPosts = [
+  {
+    href: `/${locale}/blog/${related.quitSlug}/`,
+    category: getCategoryLabel("Career Transition", blogT),
+    title: related.quitTitle,
+    blurb: t.relatedQuitBlurb,
+    readingTime: 10,
+    cover: quitJobCover,
+  },
+  {
+    href: `/${locale}/blog/${related.burnSlug}/`,
+    category: getCategoryLabel("Calculators & Tools", blogT),
+    title: related.burnTitle,
+    blurb: t.relatedBurnBlurb,
+    readingTime: 8,
+    cover: burnRateCover,
+  },
+];
+
+const faqPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: t.faqItems.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+};
+---
+
+<Layout
+  lang={locale}
+  title={t.metaTitle}
+  description={t.metaDescription}
+  canonicalPath={canonicalPath}
+  hideCookieBtn={false}
+>
+  <Fragment slot="head-extra">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqPageSchema)}></script>
+  </Fragment>
+
+  <SiteHeader lang={locale} activePage="tools" showLangSwitcher langUrls={langUrls} />
+
+  <main class="toolMain" id="toolMain" data-locale={locale}>
+    <section class="toolHero">
+      <div class="toolHeroGrid">
+        <div class="toolHeroText" data-sr-group>
+          <span class="toolEyebrow" data-sr="item" style="--d: 0ms;">{t.eyebrow}</span>
+          <h1 class="toolTitle" data-sr="item" style="--d: 60ms;">{t.h1}</h1>
+          <p class="toolSub" data-sr="item" style="--d: 120ms;">{t.sub}</p>
+          <ul class="toolTrustList" data-sr="item" style="--d: 180ms;">
+            {t.trustItems.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="toolHeroWidget" data-sr-group>
+          <div data-sr="item" style="--d: 100ms;">
+            <RunwayWidget locale={locale} mode="burn" variant="hero" source="tools_page" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolFaq" aria-label="Frequently asked questions">
+      <div class="toolFaqInner">
+        <div class="toolFaqHeader" data-sr-group>
+          <h2 class="toolFaqTitle" data-sr="item" style="--d: 0ms;">{t.faqTitle}</h2>
+          <p class="toolFaqSub" data-sr="item" style="--d: 80ms;">{t.faqSub}</p>
+        </div>
+        <div class="toolFaqGrid" data-sr-group>
+          {t.faqItems.map(({ q, a }, i) => (
+            <details class="toolFaqItem" data-sr="item" style={`--d: ${i * 65}ms;`}>
+              <summary class="toolFaqQ">{q}</summary>
+              <div class="toolFaqBody">
+                <p class="toolFaqA">{a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="toolRelated" aria-label="Related guides">
+      <div class="toolRelatedInner">
+        <h2 class="toolRelatedTitle" data-sr-group data-sr="item">{t.relatedTitle}</h2>
+        <div class="toolRelatedGrid" data-sr-group>
+          {relatedPosts.map((post, i) => (
+            <a class="toolRelatedCard" href={post.href} data-sr="item" style={`--d: ${i * 80}ms;`}>
+              <div class="toolRelatedMedia">
+                <Image src={post.cover} alt="" class="toolRelatedImg" width={640} height={360} loading="lazy" />
+              </div>
+              <div class="toolRelatedBody">
+                <span class="toolRelatedCat">{post.category}</span>
+                <p class="toolRelatedCardTitle">{post.title}</p>
+                <p class="toolRelatedBlurb">{post.blurb}</p>
+                <span class="toolRelatedMeta">{post.readingTime} {blogT.minRead} →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter lang={locale} />
+</Layout>
+
+<script>
+  declare var gtag: (...args: unknown[]) => void;
+  const _locale = document.getElementById("toolMain")?.dataset.locale ?? "en";
+  if (typeof gtag === "function") {
+    gtag("event", "tool_page_view", { page: "runway_calculator", language: _locale });
+  }
+
+  // ── FAQ accordion — animated height + fade, same pattern as the homepage FAQ ──
+  {
+    const FAQ_DURATION = "320ms";
+    const FAQ_EASING = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+
+    document.querySelectorAll(".toolFaqItem").forEach((details) => {
+      const summary = details.querySelector("summary");
+      const body = details.querySelector(".toolFaqBody");
+      if (!summary || !(body instanceof HTMLElement)) return;
+
+      summary.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        if (details.hasAttribute("open")) {
+          details.setAttribute("data-closing", "");
+          const startH = body.scrollHeight;
+          body.style.height = startH + "px";
+          body.getBoundingClientRect();
+          body.style.transition = `height ${FAQ_DURATION} ${FAQ_EASING}, opacity ${FAQ_DURATION} ease`;
+          body.style.height = "0px";
+          body.style.opacity = "0";
+          body.addEventListener(
+            "transitionend",
+            () => {
+              body.style.cssText = "";
+              details.removeAttribute("open");
+              details.removeAttribute("data-closing");
+            },
+            { once: true },
+          );
+        } else {
+          details.setAttribute("open", "");
+          const targetH = body.scrollHeight;
+          body.style.height = "0px";
+          body.style.opacity = "0";
+          body.getBoundingClientRect();
+          body.style.transition = `height ${FAQ_DURATION} ${FAQ_EASING}, opacity ${FAQ_DURATION} ease`;
+          body.style.height = targetH + "px";
+          body.style.opacity = "1";
+          body.addEventListener(
+            "transitionend",
+            () => {
+              body.style.cssText = "";
+            },
+            { once: true },
+          );
+        }
+      });
+    });
+  }
+
+  // ── Scroll reveal — same IntersectionObserver pattern as the homepage ──
+  {
+    const srGroups = Array.from(document.querySelectorAll("[data-sr-group]"));
+    if (srGroups.length > 0) {
+      const srObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            if (entry.target instanceof HTMLElement) entry.target.classList.add("srInView");
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.14, rootMargin: "0px 0px -6% 0px" },
+      );
+      srGroups.forEach((g) => srObserver.observe(g));
+    }
+  }
+</script>
+
+<style>
+  .toolMain {
+    position: relative;
+  }
+
+  .toolMain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(720px 420px at 50% 0%, rgba(139, 124, 247, 0.12) 0%, transparent 70%);
+  }
+
+  /* ── Hero: text left, widget right — fills the viewport (including the fixed
+       navbar overlaid on top), same technique as the homepage hero. The
+       outer section itself carries no side padding, same as .hero on the
+       homepage — the inner grid below has its own small padding instead,
+       so content never touches the viewport edge. ── */
+  .toolHero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 100px 0 48px;
+    box-sizing: border-box;
+  }
+
+  .toolHeroGrid {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 1fr 480px;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .toolHeroText {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 720px;
+  }
+
+  .toolEyebrow {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(139, 124, 247, 0.1);
+    border: 1px solid rgba(139, 124, 247, 0.22);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .toolTitle {
+    margin: 0;
+    font-size: clamp(40px, 4.8vw, 68px);
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--color-text);
+  }
+
+  .toolSub {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+    max-width: 54ch;
+  }
+
+  .toolTrustList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+  }
+
+  .toolTrustList li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+
+  .toolTrustList li::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--color-primary);
+    opacity: 0.75;
+  }
+
+  .toolHeroWidget {
+    width: 100%;
+  }
+
+  /* Cancel the widget's own hero-variant centering — the grid column defines its width here */
+  .toolHeroWidget :global(.runwayWidget--hero) {
+    max-width: none;
+    margin: 0;
+  }
+
+  /* ── FAQ ── */
+  .toolFaq {
+    position: relative;
+    z-index: 1;
+    padding: 48px 24px 64px;
+  }
+
+  .toolFaqInner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .toolFaqHeader {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .toolFaqTitle {
+    margin: 0 0 10px;
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+  }
+
+  .toolFaqSub {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+  }
+
+  .toolFaqGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 16px;
+    align-items: start;
+  }
+
+  .toolFaqItem {
+    background: var(--color-surface);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .toolFaqItem[open] {
+    border-color: rgba(139, 124, 247, 0.22);
+    box-shadow: 0 0 0 1px rgba(139, 124, 247, 0.06) inset;
+  }
+
+  .toolFaqQ {
+    list-style: none;
+    padding: 18px 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    line-height: 1.4;
+    transition: color 200ms ease;
+    user-select: none;
+  }
+
+  .toolFaqQ::-webkit-details-marker {
+    display: none;
+  }
+
+  .toolFaqQ::after {
+    content: "";
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='rgba(139,124,247,0.5)' stroke-width='2' stroke-linecap='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: transform 300ms ease;
+  }
+
+  .toolFaqItem[open] .toolFaqQ {
+    color: var(--color-text);
+  }
+
+  .toolFaqItem[open] .toolFaqQ::after {
+    transform: rotate(45deg);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='rgba(139,124,247,0.85)' stroke-width='2' stroke-linecap='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+  }
+
+  .toolFaqItem[data-closing] .toolFaqQ::after {
+    transform: none;
+  }
+
+  .toolFaqBody {
+    overflow: hidden;
+  }
+
+  .toolFaqA {
+    padding: 0 20px 18px;
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  /* ── Related guides ── */
+  .toolRelated {
+    position: relative;
+    z-index: 1;
+    padding: 0 24px 88px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .toolRelatedInner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding-top: 56px;
+  }
+
+  .toolRelatedTitle {
+    margin: 0 0 24px;
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+  }
+
+  .toolRelatedGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .toolRelatedCard {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid rgba(139, 124, 247, 0.12);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    text-decoration: none;
+    transition: border-color 240ms ease, background 240ms ease, transform 240ms ease;
+  }
+
+  .toolRelatedCard:hover {
+    border-color: rgba(139, 124, 247, 0.3);
+    background: var(--color-surface-elevated);
+    transform: translate3d(0, -3px, 0);
+  }
+
+  .toolRelatedMedia {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .toolRelatedImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 480ms ease;
+  }
+
+  .toolRelatedCard:hover .toolRelatedImg {
+    transform: scale(1.04);
+  }
+
+  .toolRelatedBody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 24px 24px;
+    flex: 1;
+  }
+
+  .toolRelatedCat {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    opacity: 0.85;
+  }
+
+  .toolRelatedCardTitle {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    color: var(--color-text);
+  }
+
+  .toolRelatedBlurb {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .toolRelatedMeta {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 12px;
+    color: var(--color-text-muted);
+  }
+
+  /* ── Scroll reveal ── */
+  [data-sr="item"] {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    filter: blur(2px);
+    transition:
+      opacity 620ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 620ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      filter 620ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: var(--d, 0ms);
+  }
+
+  .srInView[data-sr="item"],
+  .srInView [data-sr="item"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-sr="item"] {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* ── Responsive ── */
+  /* Collapses to one column at 960px rather than lower: below that the fixed
+     480px widget column leaves the text column too narrow (~300px at 900px,
+     an official sitewide breakpoint) to stay comfortable in two columns. */
+  @media (max-width: 960px) {
+    .toolHeroGrid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .toolHeroText {
+      text-align: center;
+      align-items: center;
+    }
+
+    .toolEyebrow {
+      align-self: center;
+    }
+
+    .toolSub {
+      max-width: 52ch;
+    }
+
+    .toolTrustList {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .toolFaqGrid {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .toolHero {
+      /* Top padding must clear the fixed mobile navbar (~72px) — this used to
+         drop to 40px here, tucking content under the navbar on phones. */
+      padding: 96px 0 32px;
+    }
+
+    .toolHeroGrid {
+      padding: 0 16px;
+    }
+
+    .toolTitle {
+      font-size: 34px;
+    }
+
+    .toolSub {
+      font-size: 16px;
+    }
+
+    .toolFaq {
+      padding: 32px 16px 48px;
+    }
+
+    .toolRelated {
+      padding: 0 16px 56px;
+    }
+
+    .toolRelatedGrid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

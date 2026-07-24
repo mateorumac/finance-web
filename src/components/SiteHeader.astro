@@ -40,6 +40,9 @@ const pricingLabel =
 
 const blogLabel = "Blog";
 
+const calculatorLabel =
+  lang === "hr" ? "Kalkulator" : lang === "de" ? "Rechner" : lang === "es" ? "Calculadora" : "Calculator";
+
 const featuresLabel =
   lang === "hr" ? "Mogućnosti" : lang === "de" ? "Funktionen" : lang === "es" ? "Funciones" : "Features";
 const featuresHref = `/${lang}/#features`;
@@ -81,6 +84,13 @@ const signupHref = "https://app.tryeaseful.com";
           { "headerNavLink--active": activePage === "blog" },
         ]}
         href={`/${lang}/blog`}>{blogLabel}</a
+      >
+      <a
+        class:list={[
+          "headerNavLink",
+          { "headerNavLink--active": activePage === "tools" },
+        ]}
+        href={`/${lang}/tools/runway-calculator`}>{calculatorLabel}</a
       >
     </nav>
 
@@ -305,6 +315,29 @@ const signupHref = "https://app.tryeaseful.com";
               stroke-linejoin="round"></path>
           </svg>
         </a>
+        <a
+          class:list={[
+            "drawerNavLink",
+            { "drawerNavLink--active": activePage === "tools" },
+          ]}
+          href={`/${lang}/tools/runway-calculator`}
+          id="mobileNavCalculator"
+        >
+          <span class="drawerNavLinkText">{calculatorLabel}</span>
+          <svg
+            class="drawerNavArrow"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 4l4 4-4 4"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </a>
       </nav>
       <a class="drawerActionLink" href={signupHref}>{signupLabel}</a>
     </div>
@@ -455,7 +488,7 @@ const signupHref = "https://app.tryeaseful.com";
     margin: 0 auto;
     display: flex;
     align-items: center;
-    padding: 20px 0;
+    padding: 14px 0;
     animation: headerFadeIn 400ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
   }
 
@@ -768,8 +801,8 @@ const signupHref = "https://app.tryeaseful.com";
   /* ── Mobile hamburger button ────────────────────────────────────────────── */
   .mobileMenuBtn {
     display: none; /* enabled via media query */
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -1165,7 +1198,7 @@ const signupHref = "https://app.tryeaseful.com";
     }
 
     .siteHeader {
-      padding: 16px 0;
+      padding: 12px 0;
     }
 
     .headerRight,
@@ -1189,7 +1222,7 @@ const signupHref = "https://app.tryeaseful.com";
 
   @media (max-width: 400px) {
     .siteHeader {
-      padding: 14px 0;
+      padding: 10px 0;
     }
 
     .brandIcon {
@@ -1207,8 +1240,8 @@ const signupHref = "https://app.tryeaseful.com";
     }
 
     .mobileMenuBtn {
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
     }
 
     .hLine {
@@ -1468,5 +1501,36 @@ const signupHref = "https://app.tryeaseful.com";
       },
       { passive: true },
     );
+
+    // ── Hover-reveal: bring the hidden navbar back when the mouse nears the
+    //    top edge, so desktop users don't have to scroll up just to see it. ──
+    const hasHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (hasHover) {
+      const REVEAL_ZONE = 24; // px from the top edge that triggers a reveal
+      let hoverRevealed = false;
+
+      window.addEventListener(
+        "mousemove",
+        (e) => {
+          const isHidden = wrap!.classList.contains("siteHeaderWrap--hidden");
+          if (isHidden && e.clientY <= REVEAL_ZONE) {
+            wrap!.classList.remove("siteHeaderWrap--hidden");
+            // Also apply the scrolled background — without it the bar reveals
+            // fully transparent whenever the page was scrolled straight down
+            // (that class otherwise only gets added on an upward scroll delta).
+            wrap!.classList.add("siteHeaderWrap--scrolled");
+            hoverRevealed = true;
+          } else if (hoverRevealed && e.clientY > wrap!.offsetHeight) {
+            // Mouse moved past the (now visible) header — re-hide only if
+            // still scrolled down; a real scroll-up already handles reveal.
+            if (window.scrollY > 80) {
+              wrap!.classList.add("siteHeaderWrap--hidden");
+            }
+            hoverRevealed = false;
+          }
+        },
+        { passive: true },
+      );
+    }
   }
 </script>

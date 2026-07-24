@@ -10,6 +10,7 @@ locale: hr
 urlSlug: mogu-li-si-priustiti-dati-otkaz
 translationKey: can-i-afford-to-quit-my-job
 coverImage: ../../assets/blog/blog-4-hero.webp
+embedTool: quit
 ---
 
 "Uštedite šest mjeseci troškova prije nego što date otkaz" najčešći je savjet vezan uz promjenu karijere. I ujedno najmanje koristan. Šest mjeseci u odnosu na kakvu mjesečnu stopu potrošnje? Šest mjeseci prije kakve vrste tranzicije? Šest mjeseci uz koje skrivene troškove koji se pojavljuju tek nakon što prestanete biti zaposleni?

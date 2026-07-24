@@ -10,6 +10,7 @@ locale: hr
 urlSlug: kalkulator-osobnog-burn-ratea
 translationKey: personal-burn-rate-calculator
 coverImage: ../../assets/blog/blog-3-hero.webp
+embedTool: burn
 ---
 
 Većina ljudi koji planiraju promjenu karijere misli da zna koliko troši svaki mjesec. Kad izvuku tromjesečne izvode s računa, stvarni iznos je tipično €300 do €600 viši od njihove procjene.

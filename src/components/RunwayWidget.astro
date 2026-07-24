@@ -1,0 +1,511 @@
+---
+import type { Locale } from "../lib/i18n";
+import { widgetTranslations } from "../i18n/widget";
+
+type Props = {
+  locale: Locale;
+  mode: "quit" | "burn";
+  variant?: "embed" | "hero";
+  source: string; // page slug / identifier for analytics
+};
+
+const { locale, mode, variant = "embed", source } = Astro.props;
+const t = widgetTranslations[locale] ?? widgetTranslations.en;
+
+const headline = mode === "quit" ? t.quitHeadline : t.burnHeadline;
+const sub = mode === "quit" ? t.quitSub : t.burnSub;
+const appUrl = "https://app.tryeaseful.com";
+---
+
+<div
+  class:list={["runwayWidget", { "runwayWidget--hero": variant === "hero" }]}
+  data-runway-widget
+  data-mode={mode}
+  data-locale={locale}
+  data-source={source}
+>
+  <div class="rwGlow" aria-hidden="true"></div>
+
+  <div class="rwHeader">
+    <h3 class="rwHeadline">{headline}</h3>
+    <p class="rwSub">{sub}</p>
+  </div>
+
+  <div class="rwInputs">
+    <label class="rwField">
+      <span class="rwFieldLabel">{t.incomeLabel}</span>
+      <div class="rwInputWrap">
+        <span class="rwCurrency" aria-hidden="true">€</span>
+        <input class="rwInput" type="number" inputmode="decimal" min="0" step="10" data-field="income" placeholder={t.incomePlaceholder} />
+      </div>
+    </label>
+    <label class="rwField">
+      <span class="rwFieldLabel">{t.expensesLabel}</span>
+      <div class="rwInputWrap">
+        <span class="rwCurrency" aria-hidden="true">€</span>
+        <input class="rwInput" type="number" inputmode="decimal" min="0" step="10" data-field="expenses" placeholder={t.expensesPlaceholder} />
+      </div>
+    </label>
+    <label class="rwField rwField--full">
+      <span class="rwFieldLabel">{t.savingsLabel}</span>
+      <div class="rwInputWrap">
+        <span class="rwCurrency" aria-hidden="true">€</span>
+        <input class="rwInput" type="number" inputmode="decimal" min="0" step="100" data-field="savings" placeholder={t.savingsPlaceholder} />
+      </div>
+    </label>
+  </div>
+
+  <div class="rwResult">
+    <p class="rwEmptyState" data-rw-empty>{t.emptyState}</p>
+    <div class="rwResultBody" data-rw-result-body hidden>
+      <div class="rwResultTop">
+        <div class="rwRunwayBlock">
+          <span class="rwRunwayLabel">{t.runwayLabel}</span>
+          <span class="rwRunwayValue" data-rw-runway>—</span>
+        </div>
+        <span class="rwZonePill" data-rw-zone-pill>—</span>
+      </div>
+      <p class="rwZoneText" data-rw-zone-text></p>
+      <p class="rwCashFlow" data-rw-cashflow></p>
+    </div>
+  </div>
+
+  <div class="rwCta">
+    <p class="rwCtaTitle">{t.ctaTitle}</p>
+    <p class="rwCtaText">{t.ctaText}</p>
+    <a class="rwCtaBtn" data-rw-cta-btn href={appUrl}>
+      {t.ctaLabel}
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </a>
+    <p class="rwNoSignup">{t.noSignupNote}</p>
+  </div>
+
+  <div
+    class="rwData"
+    data-rw-strings
+    data-runway-indefinite={t.runwayIndefinite}
+    data-runway-suffix={t.runwayMonthsSuffix}
+    data-cashflow-label={t.cashFlowLabel}
+    data-cashflow-pos={t.cashFlowPositivePrefix}
+    data-cashflow-neg={t.cashFlowNegativePrefix}
+    data-zone-safe-label={t.zoneSafeLabel}
+    data-zone-safe-text={t.zoneSafeText}
+    data-zone-caution-label={t.zoneCautionLabel}
+    data-zone-caution-text={t.zoneCautionText}
+    data-zone-stress-label={t.zoneStressLabel}
+    data-zone-stress-text={t.zoneStressText}
+    data-zone-critical-label={t.zoneCriticalLabel}
+    data-zone-critical-text={t.zoneCriticalText}
+    hidden
+  ></div>
+</div>
+
+<style>
+  .runwayWidget {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 28px;
+    background: var(--color-surface-elevated);
+    border: 1px solid rgba(139, 124, 247, 0.2);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(139, 124, 247, 0.04) inset;
+  }
+
+  .runwayWidget--hero {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .rwGlow {
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(139, 124, 247, 0.16), transparent 70%);
+    pointer-events: none;
+  }
+
+  .rwHeader {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .rwHeadline {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--color-text);
+  }
+
+  .runwayWidget--hero .rwHeadline {
+    font-size: 25px;
+  }
+
+  .rwSub {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+  }
+
+  .rwInputs {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .rwField {
+    /* min-width: 0 stops grid blowout — without it, the input's intrinsic
+       width forces the track wider than the card, pushing fields off screen. */
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .rwField--full {
+    grid-column: 1 / -1;
+  }
+
+  .rwFieldLabel {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+  }
+
+  .rwInputWrap {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: var(--color-surface-elevated);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    transition: border-color 160ms ease;
+  }
+
+  .rwInputWrap:focus-within {
+    border-color: rgba(139, 124, 247, 0.45);
+  }
+
+  .rwCurrency {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+
+  .rwInput {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: none;
+    outline: none;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-text);
+    font-family: var(--font-sans);
+  }
+
+  .rwInput::placeholder {
+    color: var(--color-text-muted);
+    font-weight: 500;
+    opacity: 0.6;
+  }
+
+  /* Hide native number spinners for a cleaner look */
+  .rwInput::-webkit-outer-spin-button,
+  .rwInput::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .rwInput[type="number"] {
+    -moz-appearance: textfield;
+  }
+
+  .rwResult {
+    position: relative;
+    z-index: 1;
+    min-height: 34px;
+  }
+
+  .rwEmptyState {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+  }
+
+  .rwResultBody {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: rgba(139, 124, 247, 0.05);
+    border: 1px solid rgba(139, 124, 247, 0.14);
+    border-radius: var(--radius-lg);
+  }
+
+  .rwResultTop {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .rwRunwayBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .rwRunwayLabel {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .rwRunwayValue {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+  }
+
+  .rwZonePill {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .rwZonePill[data-zone="safe"] {
+    color: #6ee7b7;
+    background: rgba(110, 231, 183, 0.12);
+    border: 1px solid rgba(110, 231, 183, 0.25);
+  }
+  .rwZonePill[data-zone="caution"] {
+    color: #fcd34d;
+    background: rgba(252, 211, 77, 0.1);
+    border: 1px solid rgba(252, 211, 77, 0.2);
+  }
+  .rwZonePill[data-zone="stress"] {
+    color: #fdba74;
+    background: rgba(253, 186, 116, 0.1);
+    border: 1px solid rgba(253, 186, 116, 0.2);
+  }
+  .rwZonePill[data-zone="critical"] {
+    color: #fca5a5;
+    background: rgba(252, 165, 165, 0.1);
+    border: 1px solid rgba(252, 165, 165, 0.2);
+  }
+
+  .rwZoneText {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--color-text-secondary);
+  }
+
+  .rwCashFlow {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--color-text-muted);
+  }
+
+  .rwCta {
+    position: relative;
+    z-index: 1;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .rwCtaTitle {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 650;
+    color: var(--color-text);
+  }
+
+  .rwCtaText {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+  }
+
+  .rwCtaBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: var(--color-primary);
+    color: var(--color-background);
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: filter 200ms ease, box-shadow 200ms ease;
+  }
+
+  .rwCtaBtn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .rwCtaBtn:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 16px rgba(139, 124, 247, 0.25);
+  }
+
+  .rwNoSignup {
+    margin: 8px 0 0;
+    font-size: 11px;
+    color: var(--color-text-muted);
+    opacity: 0.75;
+  }
+
+  /* Narrow phones: two currency fields side by side get too cramped to read
+     comfortably even once they fit — stack to one column instead. */
+  @media (max-width: 420px) {
+    .rwInputs {
+      grid-template-columns: 1fr;
+    }
+
+    .rwField--full {
+      grid-column: auto;
+    }
+  }
+</style>
+
+<script>
+  declare var gtag: (...args: unknown[]) => void;
+  function track(event: string, params: Record<string, unknown>) {
+    if (typeof gtag === "function") gtag("event", event, params);
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-runway-widget]").forEach((widget) => {
+    const mode = widget.dataset.mode ?? "burn";
+    const locale = widget.dataset.locale ?? "en";
+    const source = widget.dataset.source ?? "unknown";
+
+    const strings = widget.querySelector<HTMLElement>("[data-rw-strings]");
+    if (!strings) return;
+    const S = strings.dataset;
+
+    const incomeEl = widget.querySelector<HTMLInputElement>('[data-field="income"]');
+    const expensesEl = widget.querySelector<HTMLInputElement>('[data-field="expenses"]');
+    const savingsEl = widget.querySelector<HTMLInputElement>('[data-field="savings"]');
+
+    const emptyEl = widget.querySelector<HTMLElement>("[data-rw-empty]");
+    const resultBody = widget.querySelector<HTMLElement>("[data-rw-result-body]");
+    const runwayValueEl = widget.querySelector<HTMLElement>("[data-rw-runway]");
+    const zonePillEl = widget.querySelector<HTMLElement>("[data-rw-zone-pill]");
+    const zoneTextEl = widget.querySelector<HTMLElement>("[data-rw-zone-text]");
+    const cashflowEl = widget.querySelector<HTMLElement>("[data-rw-cashflow]");
+    const ctaBtn = widget.querySelector<HTMLAnchorElement>("[data-rw-cta-btn]");
+
+    if (!incomeEl || !expensesEl || !savingsEl || !emptyEl || !resultBody || !runwayValueEl || !zonePillEl || !zoneTextEl || !cashflowEl) return;
+
+    const currencyFmt = new Intl.NumberFormat("en-IE", {
+      style: "currency",
+      currency: "EUR",
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    });
+
+    let viewTracked = false;
+    let calculateTracked = false;
+    let debounceTimer: ReturnType<typeof setTimeout> | undefined;
+
+    function trackViewOnce() {
+      if (viewTracked) return;
+      viewTracked = true;
+      track("widget_view", { mode, source, language: locale });
+    }
+
+    function zoneFor(months: number): "safe" | "caution" | "stress" | "critical" {
+      if (months === Infinity || months >= 12) return "safe";
+      if (months >= 6) return "caution";
+      if (months >= 3) return "stress";
+      return "critical";
+    }
+
+    function render() {
+      const income = parseFloat(incomeEl!.value);
+      const expenses = parseFloat(expensesEl!.value);
+      const savingsRaw = parseFloat(savingsEl!.value);
+      const savings = isNaN(savingsRaw) ? 0 : savingsRaw;
+
+      if (isNaN(income) || isNaN(expenses)) {
+        emptyEl!.hidden = false;
+        resultBody!.hidden = true;
+        return;
+      }
+
+      const cashFlow = income - expenses;
+      const runway = cashFlow >= 0 ? Infinity : savings / Math.abs(cashFlow);
+      const zone = zoneFor(runway);
+
+      emptyEl!.hidden = true;
+      resultBody!.hidden = false;
+
+      const Sd = S as Record<string, string>;
+      const zoneCap = zone.charAt(0).toUpperCase() + zone.slice(1);
+
+      runwayValueEl!.textContent =
+        runway === Infinity ? Sd.runwayIndefinite ?? "" : `${Math.max(0, Math.round(runway))} ${Sd.runwaySuffix ?? ""}`;
+
+      zonePillEl!.dataset.zone = zone;
+      zonePillEl!.textContent = Sd[`zone${zoneCap}Label`] ?? zone;
+      zoneTextEl!.textContent = Sd[`zone${zoneCap}Text`] ?? "";
+
+      const cfPrefix = cashFlow >= 0 ? Sd.cashflowPos ?? "+" : Sd.cashflowNeg ?? "−";
+      cashflowEl!.textContent = `${Sd.cashflowLabel ?? ""}: ${cfPrefix}${currencyFmt.format(Math.abs(cashFlow))}`;
+
+      if (!calculateTracked) {
+        calculateTracked = true;
+        track("widget_calculate", {
+          mode,
+          source,
+          language: locale,
+          zone,
+          runway_months: runway === Infinity ? "indefinite" : Math.round(runway),
+        });
+      }
+    }
+
+    [incomeEl, expensesEl, savingsEl].forEach((el) => {
+      el.addEventListener("focus", trackViewOnce, { once: true });
+      el.addEventListener("input", () => {
+        if (debounceTimer) clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(render, 200);
+      });
+    });
+
+    ctaBtn?.addEventListener("click", () => {
+      track("widget_cta_click", { mode, source, language: locale });
+    });
+  });
+</script>

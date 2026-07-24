@@ -10,6 +10,7 @@ locale: en
 urlSlug: can-i-afford-to-quit-my-job
 translationKey: can-i-afford-to-quit-my-job
 coverImage: ../../assets/blog/blog-4-hero.webp
+embedTool: quit
 ---
 
 "Save six months of expenses before quitting" is the most common piece of advice for career transitions. It is also the least useful. Six months relative to what monthly burn rate? Six months before what kind of transition? Six months accounting for what hidden costs that only appear after you stop being an employee?

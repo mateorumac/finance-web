@@ -10,6 +10,7 @@ locale: es
 urlSlug: puedo-permitirme-dejar-mi-trabajo
 translationKey: can-i-afford-to-quit-my-job
 coverImage: ../../assets/blog/blog-4-hero.webp
+embedTool: quit
 ---
 
 "Ahorra seis meses de gastos antes de renunciar" es el consejo más habitual para las transiciones profesionales. También es el menos útil. ¿Seis meses respecto a qué tasa de gasto mensual? ¿Seis meses antes de qué tipo de transición? ¿Seis meses teniendo en cuenta qué costes ocultos que solo aparecen cuando dejas de ser empleado?

@@ -6,6 +6,7 @@ export type LandingT = {
   subheadline: string;
   headerCta: string;
   heroCta: string;
+  heroSecondaryCta: string;
   footerCta: string;
   pill1: string;
   pill2: string;
@@ -48,6 +49,7 @@ export const landingTranslations: Record<Locale, LandingT> = {
       "See how your financial choices play out before you make them.\nCompare scenarios and understand how each decision affects your financial runway.",
     headerCta: "Try for free",
     heroCta: "Start planning for free",
+    heroSecondaryCta: "Try the calculator",
     footerCta: "Try for free",
     pill1: "No bank connections",
     pill2: "No personal documents",
@@ -84,6 +86,7 @@ export const landingTranslations: Record<Locale, LandingT> = {
       "Pogledaj kako će se tvoje financijske odluke razvijati prije nego što ih doneseš.\nUsporedi scenarije i razumij kako svaka odluka utječe na tvoju financijsku sigurnost.",
     headerCta: "Isprobaj besplatno",
     heroCta: "Počni planirati besplatno",
+    heroSecondaryCta: "Isprobaj kalkulator",
     footerCta: "Isprobaj besplatno",
     pill1: "Bez povezivanja s bankom",
     pill2: "Bez osobnih dokumenata",
@@ -120,6 +123,7 @@ export const landingTranslations: Record<Locale, LandingT> = {
       "Sieh, wie sich deine finanziellen Entscheidungen entwickeln, bevor du sie triffst.\nVergleiche Szenarien und verstehe, wie sich jede Entscheidung auf deinen finanziellen Runway auswirkt.",
     headerCta: "Kostenlos testen",
     heroCta: "Kostenlos planen starten",
+    heroSecondaryCta: "Rechner ausprobieren",
     footerCta: "Kostenlos testen",
     pill1: "Keine Bankverbindungen",
     pill2: "Keine persönlichen Dokumente",
@@ -156,6 +160,7 @@ export const landingTranslations: Record<Locale, LandingT> = {
       "Descubre cómo se desarrollarán tus decisiones financieras antes de tomarlas.\nCompara escenarios y entiende cómo cada decisión afecta tu margen financiero.",
     headerCta: "Pruébalo gratis",
     heroCta: "Empieza a planificar gratis",
+    heroSecondaryCta: "Probar la calculadora",
     footerCta: "Pruébalo gratis",
     pill1: "Sin conexión bancaria",
     pill2: "Sin documentos personales",

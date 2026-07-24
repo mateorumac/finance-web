@@ -10,6 +10,7 @@ locale: en
 urlSlug: personal-burn-rate-calculator
 translationKey: personal-burn-rate-calculator
 coverImage: ../../assets/blog/blog-3-hero.webp
+embedTool: burn
 ---
 
 Most people planning a career transition think they know how much they spend per month. When they pull three months of real bank statements, the actual figure is typically €300 to €600 higher than their estimate.

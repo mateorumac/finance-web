@@ -3,6 +3,11 @@ import sitemap from "@astrojs/sitemap";
 
 export default defineConfig({
   site: "https://tryeaseful.com",
+  vite: {
+    optimizeDeps: {
+      include: ["@supabase/supabase-js"],
+    },
+  },
   integrations: [
     sitemap({
       filter: (page) => !page.includes("/billing/"),

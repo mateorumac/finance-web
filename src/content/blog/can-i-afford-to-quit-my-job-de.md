@@ -10,6 +10,7 @@ locale: de
 urlSlug: kann-ich-mir-leisten-zu-kuendigen
 translationKey: can-i-afford-to-quit-my-job
 coverImage: ../../assets/blog/blog-4-hero.webp
+embedTool: quit
 ---
 
 „Sparen Sie sechs Monate Ausgaben, bevor Sie kündigen" ist der häufigste Ratschlag für Karrierewechsel. Und gleichzeitig der am wenigsten nützliche. Sechs Monate bezogen auf welche monatliche Burn Rate? Sechs Monate vor welcher Art von Übergang? Sechs Monate unter Berücksichtigung welcher versteckten Kosten, die erst auftauchen, wenn Sie aufgehört haben, Angestellter zu sein?

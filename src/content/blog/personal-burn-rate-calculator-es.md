@@ -10,6 +10,7 @@ locale: es
 urlSlug: calculadora-tasa-gasto-mensual
 translationKey: personal-burn-rate-calculator
 coverImage: ../../assets/blog/blog-3-hero.webp
+embedTool: burn
 ---
 
 La mayoría de las personas que planean una transición profesional creen que saben cuánto gastan al mes. Cuando extraen tres meses de extractos bancarios reales, la cifra real suele ser entre 300 y 600 euros más alta que su estimación.

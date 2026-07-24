@@ -10,6 +10,7 @@ locale: de
 urlSlug: persoenlicher-burn-rate-rechner
 translationKey: personal-burn-rate-calculator
 coverImage: ../../assets/blog/blog-3-hero.webp
+embedTool: burn
 ---
 
 Die meisten Menschen, die einen Karrierewechsel planen, glauben zu wissen, wie viel sie pro Monat ausgeben. Wenn sie dann drei Monate echte Kontoauszüge durchsehen, liegt der tatsächliche Betrag typischerweise €300 bis €600 über ihrer Schätzung.

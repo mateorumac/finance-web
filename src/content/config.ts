@@ -15,6 +15,7 @@ const blog = defineCollection({
     translationKey: z.string().optional(),
     coverImage: image().optional(),
     updatedDate: z.date().optional(),
+    embedTool: z.enum(["quit", "burn"]).optional(),
   }),
 });
 

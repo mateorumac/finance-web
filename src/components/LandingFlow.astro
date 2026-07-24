@@ -874,9 +874,12 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
     }
 
     .landingFlow .landingFlowChapter2,
-    .landingFlow .landingFlowChapter3,
-    .pdSection {
+    .landingFlow .landingFlowChapter3 {
       padding: 10px 0;
+    }
+
+    .pdSection {
+      padding: 48px 0;
     }
 
     .landingFlow .landingFlowOutcomeGrid {
@@ -1583,7 +1586,7 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
   .pdGrid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 32px 72px;
+    gap: 32px 48px;
     align-items: center;
   }
 
@@ -1591,6 +1594,8 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
     display: grid;
     gap: 20px;
     align-content: start;
+    max-width: 540px;
+    margin-left: auto;
   }
 
   .pdMockupCaption {
@@ -1685,7 +1690,6 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
     max-height: 580px;
     display: block;
     object-fit: contain;
-    filter: drop-shadow(0 12px 44px rgba(139, 124, 247, 0.10));
   }
 
   /* Chapter 3 heading: center on desktop, more gap above moments grid */
@@ -1703,6 +1707,12 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
     .pdGrid {
       grid-template-columns: 1fr;
       gap: 40px;
+    }
+
+    /* Below the two-column layout, text no longer needs to hug the mockup side */
+    .pdText {
+      max-width: none;
+      margin-left: 0;
     }
 
     .pdMockupWrap {
