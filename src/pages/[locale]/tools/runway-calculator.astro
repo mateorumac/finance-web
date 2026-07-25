@@ -57,6 +57,30 @@ const faqPageSchema = {
     acceptedAnswer: { "@type": "Answer", text: a },
   })),
 };
+
+const siteUrl = "https://tryeaseful.com";
+const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Startseite", es: "Inicio" };
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: homeLabel[locale], item: `${siteUrl}/${locale}/` },
+    { "@type": "ListItem", position: 2, name: t.metaTitle, item: `${siteUrl}${canonicalPath}` },
+  ],
+};
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: t.metaTitle,
+  url: `${siteUrl}${canonicalPath}`,
+  applicationCategory: "FinanceApplication",
+  operatingSystem: "Any",
+  description: t.metaDescription,
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  inLanguage: locale,
+};
 ---
 
 <Layout
@@ -68,6 +92,8 @@ const faqPageSchema = {
 >
   <Fragment slot="head-extra">
     <script is:inline type="application/ld+json" set:html={JSON.stringify(faqPageSchema)}></script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(webAppSchema)}></script>
   </Fragment>
 
   <SiteHeader lang={locale} activePage="tools" showLangSwitcher langUrls={langUrls} />

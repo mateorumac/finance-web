@@ -28,6 +28,33 @@ function formatDate(date: Date, loc: string): string {
 }
 
 const canonicalPath = `/${locale}/blog/`;
+const siteUrl = "https://tryeaseful.com";
+const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Startseite", es: "Inicio" };
+
+const blogSchema = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: t.title,
+  description: t.description,
+  url: `${siteUrl}${canonicalPath}`,
+  inLanguage: locale,
+  publisher: { "@type": "Organization", name: "Easeful", url: siteUrl },
+  blogPost: posts.slice(0, 20).map((p) => ({
+    "@type": "BlogPosting",
+    headline: p.data.title,
+    url: `${siteUrl}/${locale}/blog/${p.data.urlSlug ?? p.id.replace(/\.md$/, "")}/`,
+    datePublished: p.data.date.toISOString(),
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: homeLabel[locale], item: `${siteUrl}/${locale}/` },
+    { "@type": "ListItem", position: 2, name: "Blog", item: `${siteUrl}${canonicalPath}` },
+  ],
+};
 ---
 
 <Layout
@@ -37,6 +64,10 @@ const canonicalPath = `/${locale}/blog/`;
   canonicalPath={canonicalPath}
   hideCookieBtn={false}
 >
+  <Fragment slot="head-extra">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(blogSchema)}></script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
+  </Fragment>
   <SiteHeader lang={locale} activePage="blog" showLangSwitcher t={{ headerCta: landingTranslations[locale].headerCta }} />
 
   <main class="blogMain" data-locale={locale}>

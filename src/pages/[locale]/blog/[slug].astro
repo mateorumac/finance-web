@@ -100,10 +100,17 @@ const blogPostingSchema = {
   datePublished: post.data.date.toISOString(),
   dateModified: (post.data.updatedDate ?? post.data.date).toISOString(),
   author: { "@type": "Organization", name: "Easeful", url: siteUrl },
-  publisher: { "@type": "Organization", name: "Easeful", url: siteUrl },
+  publisher: {
+    "@type": "Organization",
+    name: "Easeful",
+    url: siteUrl,
+    logo: { "@type": "ImageObject", url: `${siteUrl}/og-image.png` },
+  },
   ...(ogImageUrl ? { image: ogImageUrl } : {}),
   url: postFullUrl,
+  mainEntityOfPage: { "@type": "WebPage", "@id": postFullUrl },
   inLanguage: locale,
+  ...(post.data.category ? { keywords: post.data.category } : {}),
   breadcrumb: {
     "@type": "BreadcrumbList",
     itemListElement: [
