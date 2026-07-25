@@ -1481,11 +1481,13 @@ const signupHref = "https://app.tryeaseful.com";
           "siteHeaderWrap--hidden",
           "siteHeaderWrap--scrolled",
         );
-      } else if (delta > 8 && y > 80) {
-        wrap!.classList.add("siteHeaderWrap--hidden");
-      } else if (delta < -4) {
-        wrap!.classList.remove("siteHeaderWrap--hidden");
+      } else {
         wrap!.classList.add("siteHeaderWrap--scrolled");
+        if (delta > 8 && y > 80) {
+          wrap!.classList.add("siteHeaderWrap--hidden");
+        } else if (delta < -4) {
+          wrap!.classList.remove("siteHeaderWrap--hidden");
+        }
       }
       prevY = y;
       ticking = false;
