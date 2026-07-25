@@ -197,24 +197,24 @@ export const landingMeta: Record<Locale, LandingMeta> = {
     title:
       "Financial Runway Calculator – Plan Your Next Big Decision | Easeful",
     description:
-      "See how long your money lasts before quitting, relocating, or going freelance. Free financial runway calculator — model best, realistic, and worst-case scenarios. No bank connection needed.",
+      "See how long your money lasts before quitting, relocating, or going freelance. Free runway calculator — no bank connection needed.",
   },
   hr: {
     title:
       "Kalkulator financijske piste – Planiraj svoju sljedeću veliku odluku | Easeful",
     description:
-      "Saznaj koliko dugo ti traju novci prije otkaza, selidbe ili freelancinga. Besplatni kalkulator financijske piste — modeliraj optimistične, realne i pesimistične scenarije. Bez banke.",
+      "Saznaj koliko dugo ti traju novci prije otkaza, selidbe ili freelancinga. Besplatni kalkulator — bez povezivanja s bankom.",
   },
   de: {
     title:
       "Finanzieller Runway-Rechner – Plane deine nächste große Entscheidung | Easeful",
     description:
-      "Sieh, wie lange dein Geld vor Kündigung, Umzug oder dem Start als Freelancer reicht. Kostenloser Runway-Rechner — modelliere Best-, Realistic- und Worst-Case-Szenarien. Keine Bankverbindung nötig.",
+      "Sieh, wie lange dein Geld vor Kündigung, Umzug oder dem Start als Freelancer reicht. Kostenloser Rechner — keine Bankverbindung nötig.",
   },
   es: {
     title:
       "Calculadora de margen financiero – Planifica tu próxima gran decisión | Easeful",
     description:
-      "Descubre cuánto tiempo dura tu dinero antes de renunciar, mudarte o hacerte autónomo. Calculadora de margen financiero gratuita — modela escenarios optimistas, realistas y pesimistas. Sin conexión bancaria.",
+      "Descubre cuánto dura tu dinero antes de renunciar, mudarte o hacerte autónomo. Calculadora gratuita — sin conexión bancaria.",
   },
 };
