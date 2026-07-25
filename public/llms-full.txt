@@ -1,0 +1,732 @@
+# Easeful
+
+> Easeful is a financial planning decision tool — not a budget or expense-tracking app. It helps people answer specific life decisions (quitting a job, relocating, freelancing, buying something big) by turning their finances into a runway, a burn rate, and a daily rate they can compare against real choices. Free tier available; Pro is €5.99/month. Available in English, Croatian, German, and Spanish. This file contains the full content of the site's primary English-language pages for LLM consumption. See /llms.txt for a shorter link index, and the /hr/, /de/, /es/ path prefixes for other languages.
+
+---
+
+## Product Pages
+
+### Home — https://tryeaseful.com/en/
+Easeful helps you see your financial runway, cash flow, and risk zone before you make a big life decision — quitting a job, relocating, freelancing, or a major purchase. Free to start; Pro plan €5.99/month unlocks scenario comparison and history.
+
+### Pricing — https://tryeaseful.com/en/pricing/
+Free plan: core snapshot and runway calculation, no cost.
+Pro plan: €5.99/month — scenario modeling, comparison, and saved history.
+
+### Free Runway Calculator (tool) — https://tryeaseful.com/en/tools/runway-calculator/
+A standalone free calculator: enter savings and monthly burn rate to see how many months your money will last, with best/realistic/worst-case framing. No signup required to use it.
+
+---
+
+## Blog Posts (English)
+
+### Can I Afford to Quit My Job? 5 Checks to Run First — https://tryeaseful.com/en/blog/can-i-afford-to-quit-my-job/
+
+"Save six months of expenses before quitting" is the most common piece of advice for career transitions. It is also the least useful. Six months relative to what monthly burn rate? Six months before what kind of transition? Six months accounting for what hidden costs that only appear after you stop being an employee?
+The real question is not how many months of savings you need in the abstract. It is how many months of *your specific* spending you need, and how that figure interacts with your transition type, your debt, your income prospects, and your social insurance position in Europe. Most people find their actual monthly outflow is €300 to €600 higher than their first estimate — enough to erase two or three months of runway from a nine-month search before a single interview has been scheduled. This is a framework for calculating that number precisely.
+Before running these checks, you need one number: your monthly burn rate. If you have not calculated it from real bank data yet, the personal burn rate guide covers the most accurate method. Without it, the runway figures below are guesswork.
+## Your Quit Number: The Formula
+Your quit number is the minimum savings balance you need before it is financially sound to leave. The formula:
+> **Quit Number = Monthly Net Burn Rate × Months of Runway Required**
+Required runway depends on your transition type:
+| Transition type | Minimum runway | Comfortable runway |
+|---|---|---|
+| Job already lined up | 3 months | 5 months |
+| Active job search | 6 months | 9 months |
+| Career change or new field | 9 months | 12 months |
+| Freelance or business launch | 12 months | 18 months |
+A developer in Munich with a €2,800 monthly net burn rate who wants to freelance needs a minimum of €33,600 (€2,800 × 12) before it is financially sound to leave, and €50,400 for genuinely comfortable runway at 18 months. The same calculation applies to any transition — plug in your real burn rate and your transition type.
+## The Five Financial Checks
+### Check 1: The Runway Test
+Divide your total liquid savings by your monthly net burn rate. That is your [financial runway](/en/blog/how-long-will-savings-last/) in months. Where you land on this scale changes what options are actually available to you.
+Under 3 months
+Not yet
+Do not quit. Even with another job confirmed, a gap before the start date or a delayed offer puts you under immediate pressure. Build more first.
+3 to 6 months
+Caution
+Viable only if another role is confirmed. For an open job search, this is too tight. One unexpected expense or a three-month search already creates real pressure.
+6 to 12 months
+Good
+Real options exist here. You can be selective about roles, say no to offers that are not right, and absorb one moderate unexpected cost without panic.
+12+ months
+Strong
+Strategic moves become possible. A deliberate retraining period, a freelance ramp-up, or a career pivot into a new field can all be done without desperation driving the timeline.
+### Check 2: The Debt Serviceability Test
+Monthly debt obligations affect your readiness in two ways: they inflate your burn rate, and variable-rate debt can raise that number unexpectedly at the worst possible time.
+**Before quitting, answer these questions:**
+- What are your total minimum monthly debt payments?
+- Do you carry variable-rate loans or mortgages that could increase if rates move?
+- Can you continue servicing your debts on significantly reduced income?
+If debt payments represent more than 35% of your expected post-job income (unemployment benefits plus any freelance work or savings drawdown), you are in a structurally difficult position. High-interest consumer debt in particular shortens your effective runway every month you carry it.
+**Before quitting:** pay down credit card balances aggressively. Every euro carrying 20 to 25% annual interest is a euro actively eroding the runway you are trying to build.
+### Check 3: The Social Insurance Test
+Leaving employment in Europe changes your social and health insurance costs in ways that consistently catch people off guard. As an employee, your employer co-funds health insurance, pension, and accident cover contributions before your payslip is calculated. Once you leave, that employer share disappears from your balance.
+**Depending on your country and situation, the main paths are:**
+- **Unemployment registration:** In most EU countries, registering for unemployment benefits preserves health insurance coverage during the benefit period. If you are eligible, this is typically the lowest-cost route and should be the first option you research.
+- **Voluntary continuation of statutory health insurance:** Once benefits end or if you are not eligible, statutory coverage can usually be continued voluntarily at roughly €150 to €350 per month, depending on the country.
+- **Partner or family plan:** If a partner's employer plan covers dependents, this is often the cleanest and lowest-cost solution.
+- **Professional association group plans:** Some fields and freelancer cooperatives offer group insurance at better rates than individual cover.
+Check your national rules before your last day of work, not after. Many EU countries have short application windows for voluntary continuation of statutory coverage. Missing them means either a gap or a more expensive private alternative. This is the paperwork worth handling in advance.
+### Check 4: The Income Floor Test
+What is the minimum monthly income you would need to stop depleting savings? What are realistic ways to generate it?
+**Income floor checklist:**
+- Unemployment benefit eligibility and estimated net monthly amount
+- Freelance or consulting capacity in your field
+- Part-time work options that fit alongside an active search
+- Partner's contribution to shared household expenses
+- Passive income (rentals, dividends, investment distributions)
+The impact of even a partial income floor is significant. Consider two people with identical savings and spending:
+| Gross burn rate | Continuing income | Net burn rate | Runway on €40,000 |
+|---|---|---|---|
+| €3,500/month | none | €3,500/month | 11.4 months |
+| €3,500/month | €1,400/month (benefits) | €2,100/month | 19 months |
+Same savings, same lifestyle. Accounting for unemployment benefits adds nearly eight months of runway. Most people calculate only the top row.
+### Check 5: The Catastrophe Test
+This is the test most optimistic people skip. Model this scenario explicitly: your search takes twice as long as expected, and an unexpected expense (medical, car repair, appliance) of €3,000 to €5,000 lands in month four. Does your runway survive both at the same time?
+If yes, you are genuinely prepared. If no, that is your real quit number, not the comfortable estimate.
+## What the Numbers Look Like: Two EU Scenarios
+### Mia, Product Manager, Berlin — Dual-income household
+Mia earns €74,000 and wants to leave her corporate role to build a freelance content strategy practice. Her partner earns €58,000 and will keep working. They have one child in nursery.
+**Monthly numbers:**
+- Household expenses: €5,100 (rent €1,900, childcare €980, groceries €600, insurance €320, transport €380, everything else €920)
+- Partner take-home: €3,200/month
+- Mia's net burn rate: €5,100 − €3,200 = **€1,900/month**
+- Savings: €34,000
+**Runway at net burn rate:** €34,000 ÷ €1,900 = **17.9 months**
+Mia's dual-income setup dramatically lowers her personal burn rate. Her quit number for 12 months of comfortable runway is €22,800. She has cleared it with room to spare. The key risk: childcare is a fixed cost that does not flex if freelance income takes longer to ramp than planned. She should model month six with zero freelance income and confirm she is still comfortable before resigning.
+### Luca, Developer, Amsterdam — Career change to UX
+Luca earns €67,000 and plans to move from backend development into UX design. He intends to study for six months, then job search in the new field. He has a student loan at €380/month and rents alone in Amsterdam.
+**Monthly numbers:**
+- Monthly expenses: €3,800 (rent €1,450, loan €380, groceries €420, health insurance €180, transport €240, subscriptions and everything else €1,130)
+- Unemployment eligibility: approximately €1,600/month net for 12 months
+- Net burn rate: €3,800 − €1,600 = **€2,200/month**
+- Savings: €26,000
+**Runway at net burn rate:** €26,000 ÷ €2,200 = **11.8 months**
+Luca passes the runway check, but only just. Six months of study plus a four-to-six month UX job search in a new field takes him close to the edge, and that assumes unemployment benefits run cleanly for the full period. His catastrophe test fails: a €4,000 unexpected expense in month four leaves him with under two months of buffer when he starts the job search. He should build €8,000 to €10,000 more in savings before leaving, or explore part-time study options that let him continue working longer.
+These two scenarios show why the same question "can I afford to quit?" produces completely different answers depending on household structure, continuing income, and what the transition actually requires.
+## How to Build Your Runway Faster
+If your current savings fall short of your quit number, the question is how quickly you can close the gap. Here is what different monthly savings rates look like against common target balances:
+| Monthly savings | To reach €10,000 | To reach €20,000 | To reach €35,000 |
+|---|---|---|---|
+| €500/month | 20 months | 3.3 years | 5.8 years |
+| €1,000/month | 10 months | 20 months | 35 months |
+| €1,500/month | 6.7 months | 13.3 months | 23 months |
+| €2,000/month | 5 months | 10 months | 17.5 months |
+Combining moderate spending cuts with a deliberate savings target gets most people to their quit number faster than they assumed. The most common mistake is vague intent without a specific date.
+1
+Set a date, not a goal
+Work backwards from your quit number. If you need €30,000 and have €18,000, at €2,000/month in savings you are six months away. That date becomes your anchor. Notice period planning, benefit research, and side income setup all organise around a concrete date far better than around a vague intention.
+2
+Start side income before you resign
+If you plan to freelance, start while you still have a salary. Even €500 to €1,000 per month in consulting or freelance work, running before your last day, does two things: it accelerates savings and creates revenue that continues after you leave. Starting from zero post-resignation is harder than continuing something already established.
+3
+Focus cuts on the large categories
+Housing and transport represent 40 to 60% of most people's monthly outflow. Cancelling subscriptions saves €15 to €30 per month. Reducing rent or eliminating a car payment saves €400 to €1,000. If the runway is genuinely too short, the honest question is whether either of those large categories can move, even temporarily.
+## The Emotional Case for Knowing Your Number
+Here is something the calculation itself cannot show: knowing your quit number reduces anxiety significantly, even when you are nowhere near ready to resign.
+When "can I afford to quit?" lives as a vague feeling, it creates background pressure that cannot be resolved. You cannot make progress on a feeling. The moment it becomes a specific number, the relationship with it changes. You can track how close you are. You can see you are 68% there. You can calculate that you are seven months away. You can make a decision rather than cycling through the same uncertainty every few weeks.
+The anxiety around this question usually comes not from the actual financial situation but from the absence of a clear answer. A specific number, even an uncomfortable one, is more manageable than a fog. Most people who work through these five checks find that the real situation is less frightening than the version they had been imagining.
+[Easeful](https://app.tryeaseful.com) lets you model all three scenarios in minutes. Enter your savings and burn rate once, and see optimistic, realistic, and pessimistic outcomes side by side — instead of calculating each one separately at 2 AM.
+## When Can I Afford to Quit My Job?
+You can afford to quit when:
+- Your runway covers your realistic worst-case timeline plus a buffer
+- Social and health insurance is researched and budgeted before you resign
+- Debt is not creating a structural trap that tightens exactly when you need flexibility
+- You have modelled the pessimistic scenario and your savings survive it
+If you cannot check all four yet, you have a specific preparation list and a calculable date. That is the answer to the question.
+## Frequently Asked Questions
+How much savings do I need before quitting my job?
+Multiply your monthly net burn rate by the number of months your transition type requires. For a job search in a familiar field, six to nine months. For a career change, nine to twelve. For freelancing, twelve to eighteen. Most people underestimate their burn rate by €300 to €600 per month, so calculate it from real bank data before using it in the formula.
+Can I afford to quit my job if I have savings?
+Savings alone do not answer the question. What matters is how long those savings will last at your actual monthly spending rate, minus any income that continues. €40,000 means nearly 20 months at a €2,100 net burn rate and under 8 months at €5,000. Run the five checks in this article to understand whether your specific combination of savings, spending, and income sources makes the transition viable.
+What is the biggest financial risk when quitting a job?
+The most common financial failure in career transitions is underestimating the combination of a longer-than-expected search and a significant unexpected expense hitting at the same time. Model both together before you resign. If your savings survive a scenario where the search takes twice as long as planned plus a €4,000 unexpected cost, you are genuinely prepared.
+What happens to my health insurance when I quit in Europe?
+It depends on your country and unemployment benefit eligibility. In most EU countries, registering for unemployment benefits preserves health insurance during the benefit period. After that, voluntary continuation of statutory coverage typically costs €150 to €350 per month. Check the rules for your specific country before your last day, not after, since application windows are often short.
+How do I calculate my personal quit number?
+Determine your monthly net burn rate (total expenses minus any continuing income such as unemployment benefits or a partner's contribution). Decide what your transition type requires in terms of runway months. Multiply the two. For example: €2,500 net burn rate for a nine-month job search target gives a quit number of €22,500. If the number feels uncomfortably large, work backwards from it to find out how many months of saving at your current rate it actually takes.
+
+---
+
+### Before You Buy: Convert Any Price Into Work Days — https://tryeaseful.com/en/blog/convert-price-to-work-days/
+
+Most spending decisions happen fast. You see something, you want it, you check the price, and if you can technically afford it, you buy it.
+The problem is not the money. It is that a number like €500 does not mean anything on its own.
+Is €500 a lot? It depends entirely on your income. But even monthly income is an abstraction. You do not feel income. You feel time.
+The most honest way to think about any purchase is not in euros. It is in days of work.
+## Why Prices Feel Meaningless in Isolation
+When you see a price tag, your brain has no automatic frame of reference. €400 for a weekend trip. €800 for a new phone. €120 for a jacket. These numbers exist in a vacuum.
+Now try this framing instead:
+> "This phone costs me 12 working days."
+That lands differently. Suddenly you are weighing a purchase against something real: your time, your effort, the mornings and afternoons you traded to earn that money.
+This is not a new idea. Economists call it the time cost of money. But it is rarely applied in practical, everyday decisions. Most people think in prices when they should be thinking in days.
+## The Formula
+You need two numbers: your net daily income and the price of what you are considering.
+### Step 1. Find Your Net Daily Rate
+Take your monthly net income (after taxes) and divide it by 22, the standard number of working days in a month.
+```
+Daily rate = Monthly net income / 22
+```
+Using €1,400 net per month as a realistic EU baseline:
+```
+€1,400 / 22 = €63.60 per day
+```
+All examples in this post use this same daily rate.
+### Step 2. Divide the Price
+```
+Work days = Price / Daily rate
+```
+That is the whole calculation. Apply it to any purchase in about five seconds.
+## Real Examples at €1,400 Net Monthly Income
+1
+A €300 Jacket &rarr; 4.7 days of work
+€300 / €63.60 = 4.7 days. Nearly five full working days. Would you work a full week specifically to own this jacket? If yes, buy it. If that framing gives you pause, that pause is useful information.
+2
+A €500 Weekend Trip &rarr; 7.9 days of work
+€500 / €63.60 = 7.9 days. Almost two working weeks. For some people, that is an obvious yes. For others, knowing it represents the entire first two weeks of their month changes the calculation.
+3
+A €1,200 Laptop &rarr; 18.9 days of work
+€1,200 / €63.60 = 18.9 days. Nearly a full month of income. If you need it for work, it is probably still worth it. But comparing it to a €700 alternative (11 days) gives you a concrete way to weigh the difference.
+4
+A €60 Restaurant Dinner &rarr; 0.9 days of work
+€60 / €63.60 = 0.9 days. Less than a full day. For most people, this is a completely fine trade. The point is not to make every expense feel heavy. It is to give larger purchases a proportional sense of weight.
+## When This Changes the Decision
+This framework is most useful in the middle range: purchases between €150 and €2,000 that feel somewhat affordable but represent a real trade-off.
+Common examples where converting to work days tends to produce a clearer answer:
+- New tech (phone, headphones, camera, laptop)
+- Clothing above a certain threshold
+- Weekend trips or flights
+- Furniture or home items
+- Annual subscriptions billed upfront
+The question is not "can I afford this?" That question is too easy to answer yes to. The better question is: "Is this worth X days of my life?" That one is harder to dismiss.
+## When It Does Not Apply
+Some purchases do not fit this framework, and that is fine.
+**Experiences.** A flight to see someone important, a concert you have waited years to attend. These do not reduce neatly to time-cost. Spend what feels right.
+**Urgent needs.** A broken appliance, a car repair, a necessary medical expense. You need it, you buy it. The framework is not relevant here.
+**Gifts.** The cost-to-days ratio for a gift carries different weight than a personal purchase. Context matters.
+The formula is a tool for discretionary spending where the decision is not already obvious.
+## A Faster Way to Do This
+If you want to skip the mental math, [Easeful](https://app.tryeaseful.com) does this in a few seconds. You enter the price and your monthly income, and it converts the purchase into work days, percentage of monthly income, and impact on your financial safety buffer. No spreadsheet, no setup, no budget tracking required.
+It is designed for exactly this kind of moment: you are about to buy something and want a fast, honest number before you decide. One input. One answer.
+## Key Takeaway
+At €1,400 net per month, your working day is worth €63.60. That single number is enough to run a quick sanity check on almost any purchase.
+Converting prices to work days will not make decisions for you. But it replaces the vague feeling of "is this too much?" with something you can actually reason about.
+That tends to be enough.
+
+---
+
+### Going Freelance: The Financial Checklist for Europeans (2026) — https://tryeaseful.com/en/blog/going-freelance-financial-checklist/
+
+Going freelance is one of the most financially complex moves you can make. Taking a new job mostly changes which employer pays you. Going freelance means becoming a business. The financial preparation required is fundamentally different.
+Most people underestimate what that actually means until the first invoice is 45 days late and quarterly tax payments come due in the same week.
+This guide covers what to have in place before you hand in your notice, including one calculation that almost no freelance checklist addresses: the revenue gap between what you earned as an employee and what you actually need to invoice to match it.
+## The Calculation Most Freelancers Get Wrong First
+Before the checklist, the most important concept to understand: your freelance rate does not need to match your salary. It needs to substantially exceed it.
+As an employee, a significant portion of your total compensation is invisible. Your employer pays social contributions on your behalf, funds your pension, covers your health insurance contribution, and absorbs the cost of your paid holiday and sick days. As a freelancer, all of those costs become yours.
+A person earning €40,000 as an employee typically needs to invoice €56,000 to €65,000 as a freelancer to take home the same net amount. That is a revenue multiplier of 1.4 to 1.6x salary, not 1.0x. Most people planning a freelance transition start with the wrong number.
+Here is where the gap comes from for a typical European salaried employee at €40,000:
+| What your employer currently covers | Approximate annual value |
+|---|---|
+| Employer's social contribution (health + pension, ~15% of salary) | €6,000 |
+| Employer pension contribution (avg 4 to 6%) | €1,600 to €2,400 |
+| 25 days paid holiday (at €153/day on €40k salary) | €3,830 |
+| Average sick pay (5 to 8 days/year) | €765 to €1,220 |
+| Professional liability insurance | €800 to €1,500 |
+| Business tools and software | €1,500 to €3,000 |
+| Accounting and tax administration | €800 to €2,000 |
+| **Total hidden annual cost** | **€15,300 to €23,000** |
+That gap is not optional. It does not disappear because you budget carefully. It is the structural cost of operating as a freelance business rather than receiving a salary, and it needs to be priced in before you quote a single client.
+## The 12-Item Pre-Freelance Checklist
+### 1. Calculate Your Real Monthly Burn Rate
+Not your ideal budget. Your actual spending. Pull three months of bank and card statements, add everything up, divide by three.
+This is the single input that drives every other number in this checklist. Without it, the emergency fund target is a guess, the rate calculation is wrong, and the runway estimate is fiction.
+Most people underestimate their real burn rate by 15 to 25 percent. Irregular costs like annual insurance premiums, car maintenance, medical bills, home repairs, and subscriptions billed yearly appear infrequently enough to get excluded from a monthly estimate. They still happen every year. Spread across 12 months, they typically add €200 to €500 to what felt like a known number.
+Your burn rate is also the foundation of the financial model you should build before making any transition decisions. If you want to see exactly how long your current savings last at your real burn rate, and what changes when partial freelance income starts coming in, [Easeful's scenario tool](https://app.tryeaseful.com) builds that picture in a few minutes.
+### 2. Build a Freelance-Sized Emergency Fund
+Standard personal finance advice says three to six months of expenses. For freelancers, the right target is considerably higher, for structural reasons rather than psychological ones.
+3 to 6 months
+Employee standard
+Appropriate when income is predictable and monthly. Not sufficient for the income volatility, payment delays, and project gaps that define early freelance careers.
+12 to 18 months
+Freelance target
+Accounts for irregular income, 30 to 60 day client payment cycles, dry months between projects, and the 6 to 12 months it typically takes to build a stable, paying client base from scratch.
+**Formula: monthly burn rate x 15 = your freelance emergency fund target.**
+A large emergency fund is not pessimism. It is the structural buffer that lets you make good business decisions: turning down underpaying clients, holding out for better work, investing in skills, without financial pressure forcing your hand.
+### 3. Register for Health and Social Insurance as Self-Employed
+In most European countries, when you leave employment you must actively register as self-employed with your national health and social insurance systems. This is not automatic and it is not optional.
+The mechanics vary by country, but the key differences from employment are consistent across Europe:
+- You pay both halves of social contributions (employer and employee share combined)
+- Health insurance minimum contributions are typically €200 to €500 per month regardless of income in the early months
+- Pension contributions become your sole responsibility to fund and track
+- Most countries require registration within 30 to 60 days of starting self-employed activity
+**Do this before or immediately after leaving employment.** Coverage gaps are expensive and slow to resolve. Check your country's social insurance authority for the exact registration process and timeline before your last day at work.
+### 4. Understand Your Real Tax Obligation
+Income tax rates for self-employed individuals in Europe range from 20 to 45 percent depending on your country, income level, and legal structure. On top of income tax, social contributions add another 15 to 30 percent for self-employed workers.
+Working rule: Set aside 35 to 40 percent of every payment you receive, immediately. Open a dedicated account labeled "Tax reserve" and transfer that amount the same day payment arrives. Do not touch it. Most European countries require quarterly or monthly estimated payments. Missing them triggers penalties and creates a large catch-up bill at year end that new freelancers are rarely prepared for.
+VAT registration is a separate consideration. Most EU countries require it once annual revenue crosses a threshold, typically €35,000 to €85,000 depending on the country. Check the requirement for your specific country before your first invoice, not after. If you work with clients outside your home country, the rules differ further.
+### 5. Choose Your Business Structure
+The right legal structure depends on your country, your income level, and your risk profile. Most people start as sole traders: minimal paperwork, no separate legal entity, straightforward tax filing. As income grows and the business takes on more liability, a limited company structure adds protection and can provide tax advantages at higher income levels.
+A one-hour consultation with a local accountant before your first full year of freelance income is worth more than any generic advice on this topic. Tax efficiency differences between structures can represent thousands of euros per year, and the rules vary significantly by country.
+### 6. Open a Dedicated Business Account
+Keep business and personal finances completely separate from day one, even as a sole trader.
+1
+Tax preparation becomes straightforward
+Every business transaction lives in one place with a clear paper trail. VAT returns and annual filings stop being reconstruction exercises.
+2
+Credibility with clients and vendors
+Payments to a business account signal that you operate professionally. Larger clients and agencies often require it before signing a contract.
+3
+Legal separation when it matters
+Clean boundaries between business and personal finances are important if any dispute, audit, or liability claim ever arises.
+Open it before your first client payment arrives, not after.
+### 7. Calculate Your Minimum Viable Rate
+Taking the revenue multiplier into account, here is how the rate calculation works at a €40,000 salary equivalent:
+| Input | Example figures |
+|---|---|
+| Annual personal expenses (burn rate x 12, ~€2,200/month) | €26,400 |
+| Self-employed social contributions (~30% on top) | €7,920 |
+| Business expenses (insurance, software, accounting) | €4,000 |
+| Total annual revenue required | €38,320 |
+| Realistic billable hours in year one (800 to 1,000 hrs) | 900 hours |
+| **Minimum viable hourly rate** | **€43/hour** |
+Compare that to the instinctive calculation: €40,000 salary divided by 2,000 working hours equals €20 per hour. The minimum viable rate is more than double. That gap is not negotiable. It is the cost of running a business rather than being employed.
+If the rate your market will pay sits below your minimum viable rate, the economics need to change before you quit. A more specific niche, a higher-value service offering, or a different client segment.
+You can model what your specific numbers look like using [Easeful](https://app.tryeaseful.com): set your actual burn rate, enter your expected freelance income, and see exactly how long your emergency fund covers the gap while you build toward your target rate.
+### 8. Build Three Months of Confirmed Pipeline First
+The single most common freelance mistake is quitting before confirmed work exists. And the most important thing to understand about where that first work comes from: research consistently shows that 60 to 70 percent of first freelance clients are former employers, colleagues, or people who have worked directly with you before.
+Cold outreach and job boards are slow, uncertain, and competitive. Your network of people who already know the quality of your work is the fastest path to a paying client. Before quitting, build a specific warm list of 20 to 30 people who have seen your work firsthand and could either hire you or refer you to someone who would.
+Pipeline means confirmed projects, not warm introductions. Aim for:
+- One or two projects confirmed and scoped, with a start date agreed
+- Three to five active conversations with contacts who have a real need and a realistic budget
+- A clear plan for where the next wave of work comes from after those initial projects close
+Keep in mind that even a willing client takes two to six weeks from first conversation to signed contract, longer for corporate procurement processes. If you do not have the pipeline built yet, spend two to three months building it while still employed. Side projects have a second purpose beyond income: they test whether clients will pay your minimum viable rate before you depend on it.
+### 9. Set Up Invoicing and Payment Infrastructure
+Get this in place before onboarding your first client.
+- **Invoicing tool:** Several European-friendly options exist at low or no cost (Debitoor, Billomat, Lexoffice for the German market, or Wave and FreshBooks internationally)
+- **Payment terms:** Net 15 or Net 30 stated explicitly in every contract and on every invoice
+- **Late payment clause:** The EU Late Payment Directive gives you the legal right to charge statutory interest on overdue B2B invoices. State your late payment terms in writing.
+- **E-invoice compliance:** Several EU countries are moving toward mandatory e-invoicing for B2B transactions. Check whether this requirement applies in your country and from when.
+On payment timing: Even Net 30 clients pay on day 30, or later. Your first client payment will likely arrive 45 to 60 days after you start work. This is completely normal. It is also precisely why the emergency fund target is 15 months rather than 3.
+### 10. Get Professional Liability Insurance
+Called Professional Indemnity or Errors and Omissions insurance depending on your market. If a client claims your work caused them financial loss, this protects your personal assets from the claim.
+Cost: €500 to €1,500 per year depending on your field and coverage level. Many larger corporate clients require proof of insurance before they will sign a contract. Several European freelance associations, including IPSE in the UK, the Freelancers association in Germany, and Smart in Belgium, offer group coverage at reduced rates for members.
+### 11. Price What You Are Actually Giving Up
+The table at the top of this post applies here directly. Your base salary understates your total compensation by 30 to 50 percent once benefits are included. Every line in that table is a cost you will now absorb personally.
+The items that surprise people most are the employer's social contribution, which you never saw as an employee because it was paid before your payslip was calculated, and the value of paid time off. Twenty-five days of holiday represents roughly 10 percent of your annual working time. That 10 percent is simply not billable as a freelancer, which means your effective annual income-generating capacity is 10 percent smaller than your working hours suggest. Most freelancers do not account for this when setting their initial rate.
+### 12. Have a Return Plan Ready
+If freelancing does not work out within 18 months, what is your fallback?
+Having a clear answer makes the initial decision stronger. When plan B exists, plan A becomes a deliberate choice rather than a bet. The best financial decisions are made by people who have already worked through the downside scenario, because that clarity makes moving forward feel considered rather than reckless.
+Your return plan does not need to be elaborate. "I would return to in-house work in my current field within three months" is sufficient. The point is that you have thought about it and it is a real option rather than an admission of failure before you have even started.
+## The Ongoing Calculation
+This checklist is not a one-time exercise. Your burn rate changes. Your client pipeline changes. Your savings balance decreases each month you are building the business.
+The freelancers who manage their finances well treat their runway as a live number: recalculated monthly, tracked against their income projections, adjusted when circumstances shift. A model you built six months ago is not your current financial picture. Running the numbers regularly, and modeling what happens if the next project takes three weeks longer to start than expected, is what separates a managed transition from a stressful one.
+## Frequently Asked Questions
+How much savings do I need before going freelance in Europe?
+Multiply your monthly expenses by 15. That is the freelance emergency fund target that accounts for income volatility, slow client payment cycles, and the 6 to 12 months it typically takes to build a stable client base. The standard advice of 3 to 6 months applies to employees with predictable income, not to freelancers with irregular project work.
+Why do freelancers need to charge so much more than their salaried equivalent?
+Because your employer was covering significant costs that never appeared on your payslip: their share of social contributions, your paid holiday and sick days, liability insurance, and equipment. Combined, these typically represent 30 to 50 percent of your base salary. Your freelance rate needs to cover all of it on top of your personal living expenses and tax obligations.
+Do I need a limited company to go freelance in Europe?
+No. Most people start as sole traders, which requires minimal setup in most EU countries. A company structure becomes worth considering once income is consistent and you want liability protection, or when the tax advantages at your income level justify the administrative overhead. Talk to a local accountant before your first full year of significant freelance income.
+How do I calculate my minimum freelance hourly rate?
+Add your annual personal expenses, then add self-employed social contributions (approximately 30 percent in most EU countries), then add estimated business costs, then divide by your realistic annual billable hours, which is typically 800 to 1,000 in year one. The result is your minimum viable rate before any profit margin. It is almost always significantly higher than your instinctive calculation.
+When is the right time to quit and go freelance?
+When you have a 12 to 18 month emergency fund in place, your social and health insurance registration arranged, your tax obligations understood, a dedicated business account open, and at least one confirmed client project lined up with a start date. Most of these steps take two to three months to arrange properly. Begin the preparation well before you plan to quit, not in the final weeks of employment.
+
+---
+
+### How Long Will My Savings Last? Financial Runway Guide — https://tryeaseful.com/en/blog/how-long-will-savings-last/
+
+If you're planning to quit your job, change careers, or start freelancing, the first question is always the same: how long can my savings actually last?
+That number has a name. It's called your financial runway, and it is the single most important input in any major career decision. Not your salary history, not your CV, not your savings balance in isolation. The runway is what determines what options are actually available to you. How much time you really have.
+Most people have a rough sense of it. Few have calculated it precisely. The gap between those two things is where bad decisions get made.
+## The Formula Is Simple. The Inputs Are Not.
+At its core:
+> **Financial Runway = Total Available Cash / Monthly Burn Rate**
+| Available cash | Monthly burn rate | Runway |
+|----------------|-------------------|--------|
+| €30,000 | €3,000/month | **10 months** |
+| €30,000 | €5,000/month | **6 months** |
+| €50,000 | €3,000/month | **16 months** |
+Two numbers. One answer. The problem is that both inputs are harder to get right than they appear.
+Most people overcount their available cash, including money they cannot access without penalty or delay. And most people undercount their monthly burn rate, forgetting about irregular costs that do not appear every month. The combined result is a runway that looks longer on paper than it actually is.
+This is not a small rounding error — it is typically a 2–4 month difference, which in a job search or career transition is the difference between a comfortable transition and a desperate one.
+## What Actually Counts as Available Cash
+The test is practical: if income stopped tomorrow, what could you spend within 30 days without penalties or major consequences?
+That includes your current accounts, savings accounts, and your emergency fund. It includes any severance you have received, calculated after tax. If a tax refund is coming in the next few months, include a conservative estimate.
+What it does not include: pension accounts, long-term investment accounts, or any savings vehicle with early exit penalties. On paper these are assets. In a runway calculation, they are not liquid. Penalties and tax treatment on early withdrawals can reduce the accessible amount by 20 to 40 percent depending on your country and account type. Treat them as a last resort, not a first resource.
+## Why Your Burn Rate Is Probably Wrong
+The instinct is to add up known bills (rent, car, subscriptions) and call it your burn rate. The problem is that spending does not work that way.
+The more accurate method: pull three months of actual bank and card statements. Add up everything that left your accounts. Divide by three.
+This catches what people forget to budget for: the annual car service, the quarterly insurance premium, the dentist, the home repair that appears once and will appear again. These costs are irregular but not optional. Spread across 12 months, they often add 200 to 500 euros per month to what felt like a known number.
+If any income is still coming in (a partner's salary, freelance work, social benefits, rental income), subtract the after-tax amount from your gross monthly spending. That gives you your net burn rate, which is the number that actually determines your runway.
+One common mistake: people include benefit payments at the gross figure. Use the net amount you actually receive. The difference matters for the calculation.
+## What the Number Tells You
+Once you have a runway number, the question is how to read it.
+Context matters more than benchmarks. A software developer with strong recent experience and an active network reads a six-month runway differently than someone making a mid-career shift into an unfamiliar field. The same number carries different weight depending on the situation.
+That said, some patterns hold broadly.
+Under 3 months
+Urgent
+Income needs to be the immediate focus — not the longer-term job search. Consulting, part-time work, contract arrangements. Anything that slows the burn while the search continues.
+3–6 months
+Caution
+Workable but not comfortable. The search needs to start now, and discretionary spending should be reviewed soon.
+6–12 months
+Good
+Real choices exist here. You can be selective about the type of role, the company, the offer. You can say no to something that is not right.
+12+ months
+Strong
+Strategic moves become possible: a deliberate retraining period, a calculated bet on something new. This is the range where a planned transition becomes genuinely low-risk.
+## The Scenario You Are Not Modeling
+Most people calculate one runway number at current spending, assuming no income. That is a starting point, not a plan.
+The more useful question is what happens when the inputs shift. What does your runway look like if the search takes two months longer than expected? What if you bring in part-time income that covers a third of your expenses? What if you accept a role at 85 percent of your current salary?
+Each of these changes the endpoint by weeks or months. Modeling them side by side is what separates a financial plan from a financial estimate.
+The scenario that catches people most often: the realistic case looks fine, so the pessimistic one never gets modeled. Then the pessimistic case happens and there is no plan for it. Running the downside scenario in advance is not pessimism. It is preparation.
+## Three Adjustments That Move the Number
+If your runway is shorter than you need, there are three ways to change it. They work best used together.
+1
+Slow the burn
+Housing and transportation represent 50–60% of most household budgets. Cuts elsewhere have limited effect by comparison. If the runway is genuinely tight, the honest question is whether those two categories can be reduced, even temporarily.
+2
+Extend the cash
+Review what you own that you do not need. A home equity arrangement can serve as a backstop in some situations, though it should be treated as a floor for genuine emergencies, not a way to fund regular spending.
+3
+Add partial income
+At a €3,000 monthly burn rate, adding €1,000 per month in part-time income does not extend the runway by a third. It cuts the monthly drawdown by a third, which compounds over time. Even modest continuing income changes the picture significantly.
+## The Calculation Is Only Half of It
+Knowing your runway number is step one. The more useful habit is revisiting it regularly.
+Your runway changes every month as savings decrease and circumstances shift. A calculation from three months ago is not your current runway. For anyone in an active transition, recalculating monthly takes about ten minutes and keeps the picture accurate.
+The goal is not to obsess over the number. It is to make it a known, stable input in your decisions rather than a background anxiety.
+## Frequently Asked Questions
+How do I calculate my financial runway?
+Divide your total liquid savings by your net monthly burn rate. Net burn rate is your total monthly expenses minus any continuing income (social benefits, freelance work, a partner's salary). The result is the number of months your savings will last at your current spending level.
+What is a good financial runway before quitting a job?
+It depends on what you are transitioning into. For a job search in a familiar field, six to nine months is workable and twelve months is comfortable. For a career change into a new area, twelve months is a reasonable minimum. For moving into freelancing, where income takes time to stabilize, most advisors suggest twelve to eighteen months.
+Does social or unemployment benefit income count when calculating runway?
+Yes. Subtract your net benefit amount from your monthly expenses to get your real burn rate. Use the after-tax figure you actually receive, not the gross amount, for an accurate calculation.
+What expenses should I include in my burn rate?
+Everything. Fixed monthly costs like rent, car, and insurance. Variable costs like groceries and utilities. And irregular costs like annual subscriptions, car maintenance, and medical expenses, divided by 12 to get a monthly equivalent. The point is your real spending pattern, not an optimistic budget.
+Should I include pension or retirement savings in my available cash?
+Generally no. Early exit penalties and tax treatment on long-term savings accounts vary by country and account type, but the accessible value after penalties is often significantly lower than the headline balance. Treat these accounts as a last resort. Check the specific rules for your account type before including any of it in your runway calculation.
+
+---
+
+### How Much to Save Before Quitting Your Job? (2026 Guide) — https://tryeaseful.com/en/blog/how-much-before-quitting/
+
+"You need 6 months of expenses saved." You've heard this advice. It's reasonable generic advice, but rarely the right advice for your specific situation.
+The real answer to "how much should I have saved before quitting my job?" is: it depends on what you're quitting to do. Here's how to calculate the right number for your situation.
+## Why the Standard "6 Months" Rule Falls Short
+The 6-month emergency fund rule was designed for a specific scenario: unexpected job loss. It's the buffer for "I got laid off out of nowhere."
+But that's a different situation than a planned career transition, launching a freelance practice, starting a company, or taking a sabbatical. Each of these has different risk profiles, different income ramp timelines, and different optimal savings targets.
+Applying a one-size-fits-all benchmark to fundamentally different decisions leads people to either:
+- **Quit too early:** running out of money mid-transition and accepting the first available job out of desperation
+- **Wait too long:** accumulating far more savings than needed, delaying a transition for years unnecessarily
+The right number is specific. Let's calculate it.
+Before running these scenarios, you need one number: your monthly burn rate. If you haven't calculated it from real bank data yet, the personal burn rate guide covers the most accurate method. Without it, the targets below are guesswork.
+Here's a quick reference for each transition type before we go through them:
+| Transition type | Minimum target | Comfortable target |
+|---|---|---|
+| Job already lined up | 2 months | 4 months |
+| Active job search | Realistic timeline + 3 months | Realistic timeline + 5 months |
+| Career change / new field | 9 months | 12 months |
+| Going freelance | 12 months | 18 months |
+| Starting a business | 18 months + business capital | 24 months + business capital |
+| Sabbatical or career break | Break length + 4 months | Break length + 6 months |
+## Scenario 1: Quitting to Take Another Job
+**Target: 2–4 months of expenses**
+This is the lowest-risk scenario. You have a signed offer in hand. The risk is primarily the gap between your last paycheck and your first paycheck at the new employer (typically 2–6 weeks), plus a small buffer for unexpected friction.
+What to calculate:
+- Weeks between last paycheck and first new paycheck
+- Any waiting periods for benefits to kick in
+- One-time transition costs (moving if required, professional attire, etc.)
+- A 1-month safety buffer
+Most people in this scenario need €3,000–10,000 depending on their burn rate and whether relocation is involved.
+## Scenario 2: Quitting to Job Search
+**Target: Your realistic search timeline + 3 months**
+The critical variable is how long a realistic job search takes in your field and at your career level.
+| Role | Typical search timeline |
+|---|---|
+| Entry / mid-level individual contributor | 2–4 months |
+| Senior individual contributor | 3–6 months |
+| Manager / Director | 4–8 months |
+| VP / C-suite | 6–18 months |
+| Career changers (new field) | 9–18 months |
+Add 3 months to your estimated timeline as a buffer, then multiply by your monthly net [burn rate](/en/blog/personal-burn-rate-calculator/).
+**Example:** Senior software engineer, realistic search 4 months. Target: 7 months of expenses. At €3,000/month burn rate = **€21,000 minimum** before quitting.
+Note: In most EU countries, unemployment benefits are only available if you are made redundant, not if you resign voluntarily. If you're resigning, you won't have that income to offset your burn rate. Adjust your target accordingly.
+## Scenario 3: Quitting to Freelance
+**Target: 12–18 months of expenses**
+Freelancing has a ramp period that most aspiring freelancers significantly underestimate. Building a client pipeline, establishing rates, dealing with slow-paying clients, and navigating income volatility all take time.
+The realistic timeline to reach **reliable, sufficient** freelance income:
+- With a strong existing network: 4–8 months
+- Building from scratch in a competitive field: 8–15 months
+- Specialised or niche work with longer sales cycles: 12–18 months
+You need savings to cover the full ramp period, plus a 3–6 month buffer for when clients cancel, projects stall, or income dips.
+Additional freelance-specific costs to budget in Europe:
+- Social contributions (health, pension, accident insurance): previously co-funded by your employer, now fully your responsibility
+- Voluntary health insurance continuation, typically €150–350/month depending on your country
+- VAT registration obligations if your turnover exceeds national thresholds
+- Equipment, software, and professional tools
+- Business insurance if applicable
+As a salaried employee, your employer co-funds a significant share of your social contributions. Once you go freelance, that employer share shifts to you entirely. The exact amount varies by country, but it commonly adds 20–30% on top of your effective income tax rate. Research your country's freelancer contribution rules before setting your rates and before calculating how much runway you need. The going freelance financial checklist covers this in detail.
+**Target for most freelancers:** 15 months of expenses before quitting.
+## Scenario 4: Starting a Business
+**Target: 18–24 months of personal expenses + business capital**
+Starting a business is the scenario requiring the most financial cushion. Not only do you need personal runway while the business isn't profitable, you also need capital for the business itself.
+Personal runway calculation is the same as freelancing, but longer. Businesses typically take 12–24 months to reach sustainable profitability, and many take longer.
+Business capital is separate from personal runway. It covers marketing, product development, equipment, legal setup, and operational costs. Don't fund business operations from your personal emergency fund.
+## Scenario 5: Sabbatical or Career Break
+**Target: Sabbatical length + 6 months job search**
+Calculate the cost of your planned break based on your actual spend during the period: travel, experiences, accommodation. This may be meaningfully different from your normal monthly burn rate.
+Then add the job search buffer for when you're ready to return to work.
+**Example:** 6-month sabbatical at €2,000/month (lower than normal burn due to travel flexibility) + 4-month job search at normal €3,000 burn = **€12,000 + €12,000 = €24,000 minimum**.
+## The Location Adjustment
+Burn rates vary dramatically by city. Someone in Amsterdam, Munich, or Zurich is working with a very different cost baseline than someone in Lisbon, Warsaw, or a smaller regional city.
+If you're in a high-cost European capital, your target figure may need to be 20–40% higher than a national average estimate suggests. If you're open to relocating temporarily (or already planning to during a sabbatical), a lower-cost city can extend the same savings by months.
+The [financial runway calculator](/en/blog/how-long-will-savings-last/) shows exactly how different burn rates change your timeline.
+## Building Toward Your Number
+Once you know your target, you can back into a savings plan.
+**Example:** You need €30,000 saved to make your career move. You have €12,000 today. You can save €1,500/month after expenses. You'll hit your target in 12 months.
+Set that date on your calendar. That's your quit date, contingent on hitting the savings target. You're no longer vaguely planning "someday". You have a specific milestone.
+Here's what different monthly savings rates look like against common target balances:
+| Monthly savings | To reach €15,000 | To reach €25,000 | To reach €40,000 |
+|---|---|---|---|
+| €500/month | 30 months | 50 months | 6.7 years |
+| €1,000/month | 15 months | 25 months | 40 months |
+| €1,500/month | 10 months | 16.7 months | 26.7 months |
+| €2,000/month | 7.5 months | 12.5 months | 20 months |
+1
+Calculate your real burn rate first
+Most people underestimate their monthly spending by €300–600. Pull three months of real bank statements before setting a savings target. An inaccurate burn rate makes every downstream calculation wrong, typically in the direction that makes you think you're more ready than you are.
+2
+Set a date, not a vague goal
+Work backwards from your quit number to find a specific date. If you need €30,000 and have €12,000, at €1,500/month in savings you are 12 months away. That date becomes your anchor: notice period planning, benefit research, and side income setup all organise around a concrete date far better than around a vague intention.
+3
+Start side income before you resign
+If you plan to freelance, start while you still have a salary. Even €500–1,000 per month in consulting or freelance work before your last day does two things: it accelerates savings and creates revenue that continues after you leave. Starting from zero post-resignation is harder than continuing something already established.
+## The Bottom Line
+The right savings target before quitting depends on:
+1. What you're quitting to do (new job, search, freelance, business, sabbatical)
+2. Your realistic timeline for each scenario
+3. Your actual [burn rate](/en/blog/personal-burn-rate-calculator/), not your optimistic budget
+4. Whether you'll have any income during the transition
+Calculate your number. Build a timeline to hit it. Then quit on schedule, not out of impulse.
+[Easeful](https://app.tryeaseful.com) lets you model your transition scenarios in minutes. Enter your savings and burn rate once, and see how different timelines and income assumptions change your runway.
+## Frequently Asked Questions
+How much should I have saved before quitting my job in Europe?
+Multiply your monthly net burn rate by the number of months your transition type requires. For a job search in a familiar field, six to nine months. For a career change into a new area, nine to twelve. For going freelance, twelve to eighteen. In Europe, voluntary resignation typically disqualifies you from unemployment benefits, so your savings need to cover the full period without that income offset.
+Is the 6-month rule enough before quitting?
+It depends entirely on what you're quitting to do. For a job-to-job transition with an offer already in hand, six months is more than enough. For a career change into a new field, six months is likely too short. For going freelance, most people need twelve to eighteen months because the ramp-up period before reliable income can take that long. The rule is a starting point, not an answer.
+What changes financially when I quit my job in Europe?
+Several things shift at once. Social contributions your employer was co-funding (health insurance, pension, accident cover) become fully your responsibility. In most EU countries, voluntary resignation disqualifies you from unemployment benefits. If you're going freelance, VAT registration may apply above certain revenue thresholds. Research the specific rules in your country before your last day, since some application windows, particularly for voluntary health insurance continuation, are time-sensitive.
+How do I calculate my personal quit number?
+Start with your monthly net burn rate: total spending minus any income that will continue after you leave. Multiply by the number of months your transition type requires, then add a 2–3 month buffer. That's your quit number. Most people find their real burn rate is €300–600 higher than their first estimate, so calculate it from actual bank data before using it.
+Can I afford to quit if I'm planning to go freelance?
+The honest minimum for most European freelancers is 12–15 months of expenses saved before resigning. Building a reliable client pipeline typically takes 6–12 months, and you need a buffer beyond that for income volatility. The biggest mistake is planning as if freelance income starts on day one. It rarely does. Run the full scenario including a ramp period, increased social contribution costs, and a 3-month buffer before deciding you're ready.
+
+---
+
+### How to Know If a Salary Offer Is Actually Enough — https://tryeaseful.com/en/blog/is-this-salary-offer-enough/
+
+You get an offer. The recruiter says the base is €60,000 gross per year. It sounds decent. Maybe even good. But you genuinely do not know if you can say yes.
+That uncertainty is almost always a data problem, not a gut-feeling problem. Most people evaluate salary offers with the wrong number: they compare gross annual to gross annual, or they compare to what they were making before. Neither tells you the thing that actually matters: whether this salary covers your life.
+## The Right Question to Ask
+"Is this offer good?" is the wrong question. It compares your offer to some abstract notion of what is normal for your industry or experience level.
+The right question is: **"Does this offer give me enough runway to cover my life and still make progress?"**
+That question has a concrete answer. It starts with converting the salary into the one number that makes comparison meaningful: your daily rate.
+Every number in this post works on a simple principle: salary only means something when compared to what your life actually costs. If you have not calculated your real monthly burn rate yet, do that first. The personal burn rate guide covers the most accurate method using real bank data. Without that number, any salary comparison is guesswork.
+## Step 1: Convert the Offer to Monthly Net
+A gross annual salary is the hardest format to reason about. You never touch that number. Taxes, social contributions, and employer costs sit between it and your actual take-home pay.
+Start by converting to monthly net, meaning what actually lands in your account after tax. Here are approximate net monthly figures for common gross annual salaries across EU countries:
+| Gross annual | Approximate net monthly |
+|---|---|
+| €30,000 | €1,700 – €2,000 |
+| €45,000 | €2,300 – €2,700 |
+| €60,000 | €2,900 – €3,400 |
+| €80,000 | €3,600 – €4,200 |
+| €100,000 | €4,200 – €5,000 |
+These ranges are approximate. Tax rates vary significantly by country, so use a salary calculator specific to yours for a precise figure. For the examples in this post, we will use €60,000 gross with approximately €3,100 net monthly.
+## Step 2: Find Your Daily Rate
+Divide your monthly net income by 22, the standard number of working days in a month:
+```
+Daily rate = Monthly net income ÷ 22
+```
+At €3,100 net monthly:
+```
+€3,100 ÷ 22 = €141 per working day
+```
+This is what you actually earn for each day you show up to work. It is the number that makes offers comparable to each other and to what your life costs.
+## Step 3: Compare to Your Daily Burn Rate
+Your [burn rate](/en/blog/personal-burn-rate-calculator/) is how much you spend per day to live your life. Find it by dividing your monthly expenses by 30:
+```
+Daily burn rate = Monthly expenses ÷ 30
+```
+If your monthly expenses are €2,400:
+```
+€2,400 ÷ 30 = €80 per day
+```
+Now you have two numbers. The gap between them is what the offer actually gives you:
+```
+Daily surplus = Daily rate − Daily burn rate
+```
+In this example: **€141 − €80 = €61 per day surplus**
+That €61 is the real answer to "is this offer enough?" It is what accumulates as savings, what covers unexpected costs, and what gives you the freedom to make decisions without financial pressure.
+The daily surplus is the number most people never calculate. It is not how much you earn. It is how much your life has left over after costs are covered. Two people receiving the same salary offer with different burn rates have fundamentally different financial realities. One of them may not be able to afford to accept.
+## Reading the Surplus: What the Numbers Mean
+Negative or under €10/day
+Not enough
+The offer does not cover your current life. You would be drawing down savings or accumulating debt. Unless the role comes with significant non-cash compensation or you plan to deliberately cut expenses, this offer probably does not work, regardless of how exciting the role sounds.
+€10 – €30/day
+Tight
+You can cover your life, but there is very little buffer. A car repair, a medical bill, or one expensive month wipes out weeks of surplus. This can work as a deliberate short-term investment (a career pivot, a learning opportunity), but not as an indefinite operating model.
+€30 – €60/day
+Comfortable
+Your life is covered, you are building savings, and unexpected costs do not trigger a crisis. This is the range where most people feel stable. A solid offer for most situations and career stages.
+€60+/day
+Strong
+Meaningful savings accumulation. At this rate, you are building financial runway, the kind that gives you choices later. This is the range where long-term financial security becomes possible and career decisions stop being driven by pressure.
+## The Three Adjustments Nobody Mentions
+The headline number on an offer never tells the whole story. Three factors regularly change the real value of a salary in Europe:
+**Location delta**
+If the role is in a different city, or the offer is benchmarked against a global salary survey, adjust your burn rate to reflect where you will actually live. Amsterdam, Munich, and Zurich have burn rates 40–80% higher than smaller EU cities. A €70,000 salary in Amsterdam and a €70,000 salary in Warsaw are not the same financial reality.
+**Employee vs. freelance total cost**
+If you are moving from self-employed or freelance work, gross figures are not comparable. As an employee, your employer covers 20–30% on top of your gross in social contributions. As a freelancer, you were paying those yourself. A €55,000 employment offer is economically worth 20–30% more than the same €55,000 as a freelance contract: someone else is now paying the employer half of your social contributions.
+**Benefits**
+Pension contributions above the statutory minimum, private health insurance, equity, remote work allowances, and home-office budgets have real monetary value that does not appear in the base salary line. A €55,000 offer with a 5% pension match is meaningfully different from a €55,000 offer with none. That difference compounds to tens of thousands of euros over a decade.
+Run the numbers on all three adjustments before deciding. The difference between the stated salary and the real economic value of an offer is often €5,000–€15,000 per year once location, contributions, and benefits are accounted for. That gap is large enough to change the decision.
+## Comparing Two Offers Side by Side
+When you have multiple offers, converting everything to daily surplus gives you a clean comparison, one that accounts for tax, spending, and what the money actually does for your life:
+| | Offer A | Offer B |
+|---|---|---|
+| Gross annual | €58,000 | €65,000 |
+| Estimated monthly net | €2,900 | €3,250 |
+| Daily rate (÷ 22) | €132 | €148 |
+| Daily burn rate (÷ 30) | €80 | €80 |
+| **Daily surplus** | **€52** | **€68** |
+| Monthly savings potential | ~€500 | ~€850 |
+The real difference is not the €7,000 gross gap. It is the €16 daily surplus difference, roughly €350 more in monthly savings. That may or may not change your decision, but at least the decision is based on an actual number rather than a gut feeling about which gross annual sounds better.
+## Before You Accept or Decline
+1
+Know your floor before the negotiation
+Before any salary conversation with a recruiter, calculate the daily rate your burn rate requires you to hit. This is your floor: the number below which the role genuinely does not work for your life, regardless of how attractive it looks on paper. Negotiating without knowing your floor means you are negotiating based on feelings, and the recruiter is not.
+2
+The salary line is not the whole offer
+Most people accept or decline without asking about pension matching, equity, review cycles, or remote work policies. In Europe, the difference between a role with strong pension contributions and one with none can be €2,000–€5,000 in annual economic value. Ask about the full compensation picture before running your numbers. Then run your numbers on the complete package, not just the headline.
+3
+Model the trajectory, not just year one
+A €50,000 role with clear progression and regular reviews may be a stronger decision than a €60,000 role with no path forward. Ask what compensation typically looks like for someone in this role after two to three years. If they cannot give you a concrete answer, that is information too, about how seriously the company thinks about this question.
+4
+A lower salary can have a higher surplus
+If the new role is fully remote, eliminates a commute, or includes benefits that replace expenses you currently pay out of pocket, your burn rate may drop. A €55,000 offer that removes €300/month in commute and lunch costs and adds private health insurance may produce a higher daily surplus than a €60,000 offer that does not. Run the full calculation, income and expenses both, before assuming the higher number wins.
+## The Bottom Line
+A salary offer is not just a number. It is the answer to a question: does this give you enough to cover your life and still build something?
+To answer that honestly:
+1. Convert gross annual to monthly net (what actually lands in your account)
+2. Divide by 22 to get your daily rate
+3. Compare to your daily burn rate (monthly expenses ÷ 30)
+4. Evaluate the surplus, not the headline number
+If the surplus is in the comfortable range, the offer is probably enough. If it is tight or negative, no amount of excitement about the role changes the underlying math. Knowing which situation you are actually in is the whole point.
+[Easeful](https://app.tryeaseful.com) does this calculation in under two minutes. Enter the offer, your monthly expenses, and see the daily surplus, monthly savings potential, and how the offer affects your financial runway, before you decide.
+## Frequently Asked Questions
+How do I know if a salary offer is actually enough?
+Convert the offer to a monthly net figure and divide by 22 to find your daily rate. Then compare it to your daily burn rate (your monthly expenses divided by 30). The gap between those two numbers is your daily surplus. If the surplus is positive and gives you a meaningful savings buffer, the offer is enough. If it is close to zero or negative, the offer does not cover your life regardless of how the gross number sounds.
+What is the daily rate and why use it to evaluate salary?
+Your daily rate is your net monthly income divided by 22 working days. It matters because annual or monthly gross figures are abstractions, far removed from what you actually receive. Comparing your daily rate to your daily spending gives you a direct measure of how much the offer leaves over after your life is covered. It also makes comparing multiple offers straightforward, since you are comparing real take-home against real costs.
+Is it worth accepting a lower salary for a better role or company?
+Only if the daily surplus on the lower offer remains workable — that is, your expenses are covered with enough buffer for savings and unexpected costs. If the lower offer still produces a comfortable surplus, and the role has strong progression, genuine learning, or strategic career value, the trade-off is often worth it. If the lower offer leaves you with a near-zero or negative surplus, the financial pressure will compound stress regardless of how much you value the role itself.
+How do I compare two salary offers side by side?
+Convert both offers to daily rate (monthly net divided by 22) and subtract your daily burn rate from each. The resulting daily surplus is the clearest comparison point. Then account for differences in benefits, pension matching, remote work allowances, and any location cost-of-living differences if the roles are in different cities. The offer with the higher daily surplus after all adjustments is the stronger financial decision, separate from non-financial considerations like role quality or team.
+How much salary do I need to build savings in Europe?
+Calculate your monthly expenses from real bank data. Multiply by 1.3 to add a 30% savings buffer on top of costs. That is the minimum monthly net income you need to build modest savings consistently. Work backwards to a gross figure using a salary calculator for your country. In most EU countries, a single adult covering typical living costs needs a net monthly income of at least €1,800–€2,400 to save at a meaningful rate. Cities like Amsterdam, Munich, or Zurich push that floor significantly higher.
+
+---
+
+### Personal Burn Rate Calculator – How to Calculate Yours — https://tryeaseful.com/en/blog/personal-burn-rate-calculator/
+
+Most people planning a career transition think they know how much they spend per month. When they pull three months of real bank statements, the actual figure is typically €300 to €600 higher than their estimate.
+On €35,000 in savings, that difference is three to five fewer months of runway than they expected. It is often what separates a controlled transition from one where you accept the first offer that arrives because time and money have both run out.
+Your **personal burn rate** is how much money you spend each month, net of any income coming in. It determines exactly how long your savings will last without a full salary, and it is almost always wrong until you calculate it from real data.
+## Why Burn Rate Matters More Than Your Savings Balance
+Most people think about their finances in terms of their bank balance. "I have €40,000 saved." But that number tells you almost nothing without context. The same savings mean entirely different things depending on what you spend each month.
+| Savings | Monthly burn rate | Runway |
+|---------|-------------------|--------|
+| €40,000 | €2,000/month | 20 months |
+| €40,000 | €5,000/month | 8 months |
+| €40,000 | €8,000/month | 5 months |
+Same savings, completely different situations. The burn rate is what changes everything. It is also the number you divide your savings by to calculate your [financial runway](/en/blog/how-long-will-savings-last/), the single most important figure in any major career decision.
+## How to Calculate Your Personal Burn Rate
+### Method 1: The Bank Statement Method (Most Accurate)
+Pull your last three months of bank and card statements. Add up every euro that left your accounts. Divide by three. That is your burn rate.
+This method captures everything: the subscriptions you forgot about, the annual insurance premium, the quarterly car service. Costs that do not appear every month are still part of your real spending pattern.
+The bank statement method is not just more accurate. It is more honest. Most people, when they estimate their spending from memory, produce something closer to their intentions than their actual behaviour. Real bank data has no optimism bias.
+### Method 2: The Budget Method (Faster, Less Reliable)
+Build a monthly total from expense categories. Think of it as a personal monthly expenses calculator, where the goal is a complete, honest total rather than an aspirational budget:
+**Housing:** Rent or mortgage + utilities + home insurance
+**Food:** Groceries + restaurants + coffee + lunches you used to eat at the office
+**Transport:** Car payment or lease + insurance + fuel + maintenance + parking + public transport
+**Debt:** Loan repayments, credit card balances
+**Insurance:** Health, life, liability and anything else you pay directly
+**Subscriptions:** Streaming, software, gym, memberships, everything recurring
+**Personal:** Clothing, personal care, haircuts
+**Entertainment:** Activities, hobbies, events
+**Irregular costs (monthly allocation):** Annual expenses ÷ 12
+The weakness of Method 2 is that people consistently underestimate the irregular category. Car repairs, dentist bills, travel, gifts, home repairs. These feel like exceptions but they happen every year, reliably. Add at least 20 percent to whatever total you reach as a buffer.
+To make this concrete: someone estimates their monthly spending at €2,800, a number they have tracked loosely for months. When they run the bank statement method, the real average comes out at €3,350. The difference is a car service in month one, an annual insurance renewal in month two, and a dentist appointment in month three. None appeared in their estimate. All happen every year.
+| | Estimated | Actual |
+|---|---|---|
+| Monthly spend | €2,800 | €3,350 |
+| Runway on €38,000 | 13.6 months | 11.3 months |
+Over two months of runway gone before the search has even started. At a level where job searches routinely take five to eight months, that margin matters.
+## The Costs You Are Probably Missing
+When you leave employment in Europe, several cost categories shift in ways that are easy to overlook until the bill arrives.
+**Social and health insurance contributions.** As an employee, your employer was covering a substantial share of your social contributions (health insurance, pension, accident and disability cover) before your payslip was even calculated. Once employment ends, what you pay depends on your country and whether you qualify for unemployment benefits. In many EU countries, voluntary continuation of health coverage or the transition to self-employed contributions changes your monthly outgoings by €200 to €400. Check your national system before your last day of work, not after.
+**Increased daily spending.** Working from home during a job search typically increases grocery and food delivery costs by 20 to 30 percent. The subsidised canteen and the lunch you skipped because you were busy are gone.
+**Active job search costs.** Professional development, LinkedIn Premium, interview travel, relevant courses or certifications. Budget €100 to €300 per month for an active search, more if your field involves portfolio work or retraining.
+**Tax on any income you receive.** If you take on freelance or consulting work during a transition, advance tax payments will apply in most European countries. Set aside 30 to 35 percent of any freelance income from the moment it arrives. Most EU countries require quarterly estimated payments, and missing them creates a catch-up bill at year end that early-stage transitions are rarely prepared for. If you are heading fully into freelancing, the [European freelance financial checklist](/en/blog/going-freelance-financial-checklist/) covers this in detail.
+## Net Burn Rate vs. Gross Burn Rate
+These two numbers tell different stories and it is important to use the right one.
+**Gross burn rate** = total monthly outflow, before any income is accounted for
+**Net burn rate** = gross burn rate minus any income still coming in
+If you are receiving unemployment or social benefits, doing part-time work, taking on occasional consulting, or a partner contributes to shared household expenses, your net burn rate is what actually determines how fast your savings decrease.
+A gross burn rate of €5,200/month with €1,800/month in social benefits gives you a net burn rate of €3,400/month. On €40,000 of savings, that is the difference between a 7-month runway and nearly 12 months. The distinction is not minor.
+Use the net figure for your runway calculation. Most people who rely on the gross number are surprised by how much longer their savings actually hold when income sources are properly accounted for.
+## Reducing Your Burn Rate
+Every euro cut from your monthly outflow directly extends your runway. The areas with the highest impact are consistent across most situations:
+1
+Housing
+Rent or mortgage typically represents 30 to 40 percent of monthly outflow. Downsizing temporarily, taking in a flatmate, or moving to a lower-cost area are uncomfortable options, but they are the moves that shift your runway by hundreds of euros per month rather than tens. No other category has the same leverage.
+2
+Subscriptions
+Do the audit from bank statements, not from memory. Most people find €100 to €250 per month in subscriptions they had forgotten about or no longer use. These are easy cancellations with no real lifestyle impact. The savings compound across months immediately.
+3
+Transport
+Without a daily commute, the calculus changes. Insurance class, parking, fuel: some costs reduce naturally. If you have a car you could do without temporarily, eliminating the payment, insurance, and running costs often saves €400 to €800 per month. Worth modelling before dismissing.
+4
+Food and delivery
+Cooking at home rather than ordering reduces this category by €200 to €500 per month for most urban professionals. It is a behavioural change rather than a structural one, which means it rarely happens automatically, but it is one of the more reversible cuts once income returns.
+## Burn Rate as a Decision Tool
+The real value of knowing your burn rate precisely is not the number itself. It is what it gives your personal finance planning: clear answers to decisions that most people make on gut feel.
+**Should I accept a lower-paying offer?** Compare the monthly shortfall to your burn rate. At €3,200/month burn with a role paying €300/month less than your target, the financial pressure is modest. At €5,500/month burn with the same gap, it is real and worth negotiating.
+**Is taking on freelance work worth it?** At a €4,000/month net burn rate, adding €1,000/month in part-time or freelance income extends a 6-month runway to 8 months. Those two extra months are the difference between searching with options and searching under pressure.
+**Should I make a large purchase right now?** Express it in months of runway. A €4,500 purchase at a €4,500/month burn rate costs one full month of options. That framing makes the decision cleaner than weighing it against a savings balance.
+**When do I actually need income by?** Divide your savings by your net burn rate. That is your hard deadline. Work back from it to understand how soon a search needs to produce results, and whether that timeline is realistic for your field and level.
+If you want to see these scenarios side by side rather than calculating them separately, Easeful is built for exactly that. Set your real burn rate, enter your savings, and model what changes when income shifts, spending is cut, or the search takes longer than planned. The numbers become a picture rather than individual estimates.
+## The Bottom Line
+Your personal burn rate is the most honest number in your financial life. It does not reflect what you planned to spend. It reflects what you actually spent.
+Calculate it from real bank data. Separate gross from net. Use it to put a date on your decisions rather than a vague sense of urgency. And revisit it monthly when you are in an active transition. It is not a static number, and decisions made on a figure from three months ago are decisions made on fiction.
+It takes about twenty minutes to calculate properly. The clarity it provides lasts considerably longer than that.
+## Frequently Asked Questions
+How much do I actually spend per month?
+Most people do not know the real answer until they check. The most reliable method is to pull three months of actual bank and card statements, add up every outgoing transaction, and divide by three. That number is your real monthly spend. It is almost always higher than any figure you would arrive at from memory or a budget, because irregular costs like annual renewals, car services, and medical bills rarely make it into a mental estimate. Calculating your personal burn rate is how you find out the real number.
+What is a personal burn rate?
+Your personal burn rate is the amount of money you spend each month, net of any income. It is the rate at which your savings decrease when you are not earning a full salary. Subtract any continuing income (social benefits, part-time work, a partner's contribution to shared expenses) from your total monthly outflow to get your net burn rate.
+How do I calculate my burn rate accurately?
+Pull three months of bank and card statements. Add up everything that left your accounts each month. Divide the total by three. This method captures irregular costs like annual premiums, car services, and medical bills that a budget estimate typically misses. It is more accurate than building a list of known expenses from memory.
+What is the difference between gross and net burn rate?
+Gross burn rate is your total monthly outflow before accounting for any income. Net burn rate subtracts any continuing income from your total spending. Net burn rate is what determines how fast your savings are actually decreasing, and it is the figure to use for any runway calculation. Using the gross figure overstates how fast your money runs out.
+How does burn rate connect to financial runway?
+Financial runway is your total liquid savings divided by your net monthly burn rate. If you have €30,000 saved and a net burn rate of €3,000/month, your runway is 10 months. Burn rate has more leverage on runway length than savings balance does. Reducing it by €500/month on €30,000 in savings adds nearly two extra months of runway.
+How does leaving employment affect my monthly costs in Europe?
+The biggest shift is usually social and health insurance. As an employee, your employer covered a portion of these contributions. What changes when you leave depends on your country and situation, but in most EU countries the transition affects monthly costs by €200 to €400 for health insurance alone. Check your national system before your last day of work, not after.
+
+---
+
