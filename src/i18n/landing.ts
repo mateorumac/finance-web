@@ -2,6 +2,7 @@ import type { Locale } from '../lib/i18n';
 
 export type LandingT = {
   brand: string;
+  heroBadge?: string;
   headline: string;
   subheadline: string;
   headerCta: string;
@@ -44,9 +45,10 @@ export type LandingMeta = {
 export const landingTranslations: Record<Locale, LandingT> = {
   en: {
     brand: "Easeful",
-    headline: "Can you afford life's <span class=\"hAccent\">big decisions</span>?",
+    heroBadge: "Plan. Compare. Decide with confidence.",
+    headline: "Make smarter<br />financial decisions.<br /><span class=\"hAccent\">Live your way.</span>",
     subheadline:
-      "See how your financial choices play out before you make them.\nCompare scenarios and understand how each decision affects your financial runway.",
+      "Model different life scenarios, compare outcomes, and understand the long-term impact of every financial choice.",
     headerCta: "Try for free",
     heroCta: "Start planning for free",
     heroSecondaryCta: "Try the calculator",
