@@ -102,7 +102,7 @@ const copies = {
       },
     ],
     pdEyebrow: "Pregled značajke",
-    pdHeadline: "Svaka kupnja košta tvoje <span class=\"pdHeadlineHighlight\">vrijeme.</span>",
+    pdHeadline: "Svaka kupnja košta<br class=\"pdTitleBreak\" /> tvoje <span class=\"pdHeadlineHighlight\">vrijeme.</span>",
     pdSubline: "Vidi što te stvari stvarno koštaju prije nego odlučiš.",
     pdBtn: "Isprobaj besplatno",
     pdMicroItems: ["Bez praćenja", "Bez kategorija", "Samo jasan odgovor"],
@@ -197,7 +197,7 @@ const copies = {
       },
     ],
     pdEyebrow: "Funktionsvorschau",
-    pdHeadline: "Jeder Kauf kostet dich <span class=\"pdHeadlineHighlight\">Zeit.</span>",
+    pdHeadline: "Jeder Kauf kostet<br class=\"pdTitleBreak\" /> dich <span class=\"pdHeadlineHighlight\">Zeit.</span>",
     pdSubline: "Sieh, was dich etwas wirklich kostet, bevor du entscheidest.",
     pdBtn: "Kostenlos ausprobieren",
     pdMicroItems: ["Kein Tracking", "Keine Kategorien", "Nur eine klare Antwort"],
@@ -292,7 +292,7 @@ const copies = {
       },
     ],
     pdEyebrow: "Vista previa de función",
-    pdHeadline: "Cada compra te cuesta <span class=\"pdHeadlineHighlight\">tiempo.</span>",
+    pdHeadline: "Cada compra te cuesta<br class=\"pdTitleBreak\" /> <span class=\"pdHeadlineHighlight\">tiempo.</span>",
     pdSubline: "Mira cuánto te cuesta realmente algo antes de decidir.",
     pdBtn: "Pruébalo gratis",
     pdMicroItems: ["Sin seguimiento", "Sin categorías", "Solo una respuesta clara"],
@@ -387,7 +387,7 @@ const copies = {
       },
     ],
     pdEyebrow: "Feature preview",
-    pdHeadline: "Every purchase costs you <span class=\"pdHeadlineHighlight\">time.</span>",
+    pdHeadline: "Every purchase costs<br class=\"pdTitleBreak\" /> you <span class=\"pdHeadlineHighlight\">time.</span>",
     pdSubline: "See what anything really costs you before you decide.",
     pdBtn: "Try it free",
     pdMicroItems: ["No tracking", "No categories", "Just a clear answer"],
@@ -565,7 +565,9 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
         <div class="pdMockupWrap">
           <div class="pdMockupAnnotation">
             <p class="pdMockupCaption" data-reveal="item" style="--d: 500ms;">{copy.pdCaption}</p>
-            <span class="pdMockupArrow" data-reveal="item" style={`--d: 780ms; --arrow-icon: url(${arrowIcon.src})`} aria-hidden="true"></span>
+            <span class="pdMockupArrowWrap" data-reveal="item" style="--d: 780ms;" aria-hidden="true">
+              <span class="pdMockupArrow" style={`--arrow-icon: url(${arrowIcon.src})`}></span>
+            </span>
           </div>
           <div class="pdMockupImgWrap" data-reveal="item" style="--d: 80ms;">
             <img
@@ -906,7 +908,7 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
     }
 
     .pdSection {
-      padding: 48px 0;
+      padding: 10px 0;
     }
   }
 
@@ -1649,10 +1651,14 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
     text-align: right;
   }
 
-  .pdMockupArrow {
-    position: relative;
-    top: 10px;
+  .pdMockupArrowWrap {
+    display: inline-flex;
     flex-shrink: 0;
+  }
+
+  .pdMockupArrow {
+    display: block;
+    transform: translateY(10px);
     width: 26px;
     height: 26px;
     background-color: var(--color-primary);
@@ -1677,6 +1683,10 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
 
   :global(.pdHeadlineHighlight) {
     color: var(--color-primary);
+  }
+
+  :global(.pdTitleBreak) {
+    display: none;
   }
 
   .pdSubline {
@@ -1861,13 +1871,29 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
   }
 
   @media (max-width: 600px) {
+    .pdSection {
+      padding-bottom: 40px;
+    }
+
     .pdText {
       text-align: center;
       justify-items: center;
     }
 
+    .pdEyebrow {
+      justify-self: center;
+    }
+
+    .pdHeadline {
+      max-width: 23ch;
+    }
+
+    :global(.pdTitleBreak) {
+      display: inline;
+    }
+
     .pdSubline {
-      max-width: none;
+      max-width: 32ch;
     }
 
     .pdActions {
@@ -1883,10 +1909,23 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
     }
 
     .pdMetaRow {
+      flex-wrap: nowrap;
       justify-content: center;
+      gap: 6px 12px;
     }
 
-    /* Move caption below mockup on mobile; the pointing arrow only makes sense above the phone */
+    .pdMetaItem {
+      gap: 4px;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+
+    .pdMetaCheck {
+      width: 12px;
+      height: 12px;
+    }
+
+    /* Move caption below mockup on mobile; flip the arrow so it still points toward the phone above */
     .pdMockupAnnotation {
       order: 2;
       align-items: center;
@@ -1898,11 +1937,21 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
     }
 
     .pdMockupArrow {
-      display: none;
+      transform: translateY(-10px) scaleY(-1);
     }
 
     .pdMockupImgWrap {
       order: 1;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .pdMetaRow {
+      gap: 5px 8px;
+    }
+
+    .pdMetaItem {
+      font-size: 10.5px;
     }
   }
 </style>
