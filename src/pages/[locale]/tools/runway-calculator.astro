@@ -269,6 +269,10 @@ const webAppSchema = {
     align-items: center;
     padding: 100px 0 48px;
     box-sizing: border-box;
+    background-image: url("../../../assets/calc-hero.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
   }
 
   .toolHeroGrid {
@@ -605,6 +609,13 @@ const webAppSchema = {
      480px widget column leaves the text column too narrow (~300px at 900px,
      an official sitewide breakpoint) to stay comfortable in two columns. */
   @media (max-width: 960px) {
+    .toolHero {
+      background-image: url("../../../assets/calc-hero-mob.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+    }
+
     .toolHeroGrid {
       grid-template-columns: 1fr;
       gap: 36px;
@@ -652,6 +663,17 @@ const webAppSchema = {
 
     .toolSub {
       font-size: 16px;
+    }
+
+    .toolTrustList {
+      flex-wrap: nowrap;
+      justify-content: center;
+      gap: 6px 14px;
+    }
+
+    .toolTrustList li {
+      font-size: 12px;
+      white-space: nowrap;
     }
 
     .toolFaq {

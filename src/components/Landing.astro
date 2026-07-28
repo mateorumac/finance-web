@@ -852,6 +852,15 @@ const faq = faqItems[lang];
     background-size: auto 100%;
   }
 
+  /* ── 1025px–1800px: smaller desktops get a purpose-cropped bg image ── */
+  @media (max-width: 1800px) and (min-width: 1025px) {
+    .heroNew {
+      background-image: url("../assets/hero-bg-s.png");
+      background-position: center;
+      background-size: cover;
+    }
+  }
+
   .heroBgLayer {
     display: none;
   }
@@ -894,7 +903,7 @@ const faq = faqItems[lang];
   .heroContent .subheadline {
     margin: 0;
     text-align: left;
-    max-width: 52ch;
+    max-width: clamp(360px, 34vw, 52ch);
   }
 
   .heroContent .ctaRow {
@@ -1856,10 +1865,30 @@ const faq = faqItems[lang];
     }
   }
 
+  /* ── 601px–768px only: tablets-in-portrait (e.g. iPad Mini) — bring content down, reveal more mockup ── */
+  @media (min-width: 601px) and (max-width: 768px) {
+    .heroNew .heroInnerNew {
+      padding-top: 130px;
+    }
+
+    .heroBgLayer {
+      height: 100%;
+      background-position: center -220px;
+    }
+
+    .heroContent .ctaButtonSecondary {
+      display: inline-flex;
+    }
+  }
+
   /* ── ≤ 600px: standard phone ── */
   @media (max-width: 600px) {
     .hero {
       padding: 0 20px;
+    }
+
+    .heroNew .heroInnerNew {
+      padding-top: 110px;
     }
 
     .headline {
@@ -1898,6 +1927,10 @@ const faq = faqItems[lang];
   @media (max-width: 400px) {
     .hero {
       padding: 0 16px;
+    }
+
+    .heroNew .heroInnerNew {
+      padding-top: 88px;
     }
 
     .headline {
