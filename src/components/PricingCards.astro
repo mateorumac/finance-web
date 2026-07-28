@@ -723,6 +723,21 @@ const s = pc[lang as keyof typeof pc] ?? pc.en;
     requestAnimationFrame(() => { slider.style.transition = ""; });
   }
 
+  // Inter loads with `&display=swap`, so the toggle text can render in the
+  // fallback font first, then swap to Inter and shift the button widths —
+  // leaving the pill sized against the old (fallback) measurement until the
+  // user clicks. Re-measure once webfonts are actually ready to fix that.
+  if (typeof document !== "undefined" && document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      const active = toggleBtns.find((b) => b.getAttribute("aria-pressed") === "true");
+      if (!active || !slider) return;
+      const prevTransition = slider.style.transition;
+      slider.style.transition = "none";
+      moveSlider(active);
+      requestAnimationFrame(() => { slider.style.transition = prevTransition; });
+    });
+  }
+
   const DUR = 220;
   const wrap = section?.querySelector<HTMLElement>(".priceBlockWrap");
 

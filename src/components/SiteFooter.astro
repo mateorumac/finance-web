@@ -19,7 +19,7 @@ const footerI18n = {
   en: {
     pill1: "No bank connections",
     pill2: "No personal documents",
-    pill3: "No ID photos",
+    pill3: "No ID<br class=\"footerPillBreak\" /> photos",
     footerTrustLabel: "Trust promises",
     footerCtaTitle: "Ready to plan with clarity?",
     footerCtaText: "Start modeling your financial scenarios free. No bank connection needed.",
@@ -113,7 +113,7 @@ const termsLabel = overrides.termsLabel ?? d.termsLabel;
             <path class="siteFooterSlash" d="M3.5 20.5L20.5 3.5"></path>
           </svg>
         </span>
-        <span>{pill3}</span>
+        <span set:html={pill3} />
       </li>
     </ul>
 
@@ -197,6 +197,10 @@ const termsLabel = overrides.termsLabel ?? d.termsLabel;
     width: 18px;
     height: 18px;
     display: block;
+  }
+
+  :global(.footerPillBreak) {
+    display: none;
   }
 
   .siteFooterSlash {
@@ -379,6 +383,10 @@ const termsLabel = overrides.termsLabel ?? d.termsLabel;
       gap: 6px;
       text-align: center;
       justify-self: center;
+    }
+
+    :global(.footerPillBreak) {
+      display: inline;
     }
 
     .siteFooterTrustItem span:not(.siteFooterIcon) {

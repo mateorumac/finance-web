@@ -55,21 +55,30 @@ const signupHref = "https://app.tryeaseful.com";
 <!-- Fixed navbar bar — always above the drawer (z-index 310) -->
 <div class="siteHeaderWrap">
   <header class="siteHeader">
-    <a class="brand" href={homeHref} aria-label={brandName}>
-      <img
-        class="brandIcon"
-        src={logo.src}
-        alt={brandName}
-        width="36"
-        height="36"
-      />
-      <span class="brandText">{brandName}</span>
-    </a>
+    <div class="brandSlot">
+      <a class="brand" href={homeHref} aria-label={brandName}>
+        <img
+          class="brandIcon"
+          src={logo.src}
+          alt={brandName}
+          width="36"
+          height="36"
+        />
+        <span class="brandText">{brandName}</span>
+      </a>
+    </div>
 
     <!-- Desktop center: nav links -->
     <nav class="headerNav" aria-label="Site navigation">
       <a class="headerNavLink" href={featuresHref} data-scroll-to="features"
         >{featuresLabel}</a
+      >
+      <a
+        class:list={[
+          "headerNavLink",
+          { "headerNavLink--active": activePage === "tools" },
+        ]}
+        href={`/${lang}/tools/runway-calculator`}>{calculatorLabel}</a
       >
       <a
         class:list={[
@@ -84,13 +93,6 @@ const signupHref = "https://app.tryeaseful.com";
           { "headerNavLink--active": activePage === "blog" },
         ]}
         href={`/${lang}/blog`}>{blogLabel}</a
-      >
-      <a
-        class:list={[
-          "headerNavLink",
-          { "headerNavLink--active": activePage === "tools" },
-        ]}
-        href={`/${lang}/tools/runway-calculator`}>{calculatorLabel}</a
       >
     </nav>
 
@@ -272,6 +274,29 @@ const signupHref = "https://app.tryeaseful.com";
         <a
           class:list={[
             "drawerNavLink",
+            { "drawerNavLink--active": activePage === "tools" },
+          ]}
+          href={`/${lang}/tools/runway-calculator`}
+          id="mobileNavCalculator"
+        >
+          <span class="drawerNavLinkText">{calculatorLabel}</span>
+          <svg
+            class="drawerNavArrow"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 4l4 4-4 4"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </a>
+        <a
+          class:list={[
+            "drawerNavLink",
             { "drawerNavLink--active": activePage === "pricing" },
           ]}
           href={`/${lang}/pricing`}
@@ -301,29 +326,6 @@ const signupHref = "https://app.tryeaseful.com";
           id="mobileNavBlog"
         >
           <span class="drawerNavLinkText">{blogLabel}</span>
-          <svg
-            class="drawerNavArrow"
-            viewBox="0 0 16 16"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M6 4l4 4-4 4"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"></path>
-          </svg>
-        </a>
-        <a
-          class:list={[
-            "drawerNavLink",
-            { "drawerNavLink--active": activePage === "tools" },
-          ]}
-          href={`/${lang}/tools/runway-calculator`}
-          id="mobileNavCalculator"
-        >
-          <span class="drawerNavLinkText">{calculatorLabel}</span>
           <svg
             class="drawerNavArrow"
             viewBox="0 0 16 16"
@@ -502,8 +504,13 @@ const signupHref = "https://app.tryeaseful.com";
   }
 
   /* ── Brand ─────────────────────────────────────────────────────────────── */
-  .brand {
+  .brandSlot {
     flex: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .brand {
     display: inline-flex;
     align-items: center;
     gap: 12px;

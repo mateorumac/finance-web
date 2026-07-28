@@ -101,7 +101,12 @@ const faqSchema = {
         <div class="heroBgGlow heroBgGlow--3"></div>
       </div>
       <div class="heroContent">
-        <div class="heroBadge">{t.heroBadge}</div>
+        <div class="heroBadge">
+          <svg class="heroBadgeIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3L13.4 9.2L19.5 10.5L13.4 11.8L12 18L10.6 11.8L4.5 10.5L10.6 9.2L12 3Z" fill="currentColor"></path>
+          </svg>
+          {t.heroBadge}
+        </div>
         <h1 class="heroHeadline" set:html={t.heroHeadline} />
         <p class="heroSub">{t.heroSub}</p>
         <span class="btn btn--primary heroCtaGhost" aria-hidden="true" tabindex="-1">{t.heroCtaGhostLabel}</span>
@@ -119,7 +124,12 @@ const faqSchema = {
     <!-- ── Why people upgrade ── -->
     <section class="whyUpgrade" aria-label="Why upgrade">
       <div class="sectionInner">
-        <p class="whyUpgradeEyebrow reveal" style="--d: 0ms;">{t.whyUpgradeEyebrow}</p>
+        <p class="whyUpgradeEyebrow reveal" style="--d: 0ms;">
+          <svg class="whyUpgradeEyebrowIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3L13.4 9.2L19.5 10.5L13.4 11.8L12 18L10.6 11.8L4.5 10.5L10.6 9.2L12 3Z" fill="currentColor"></path>
+          </svg>
+          {t.whyUpgradeEyebrow}
+        </p>
         <div class="whyUpgradeGrid">
           {t.upgradeReasons.map((reason, i) => (
             <div class="whyUpgradeItem reveal" style={`--d: ${80 + i * 110}ms;`}>
@@ -261,7 +271,12 @@ const faqSchema = {
           <!-- Block 1: Compare scenarios — text left, mockup right -->
           <div class="previewBlock previewBlock--narrow">
             <div class="previewBlockText">
-              <p class="previewEyebrow reveal" style="--d: 0ms;">{t.previewEyebrow}</p>
+              <p class="previewEyebrow reveal" style="--d: 0ms;">
+                <svg class="previewEyebrowIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3L13.4 9.2L19.5 10.5L13.4 11.8L12 18L10.6 11.8L4.5 10.5L10.6 9.2L12 3Z" fill="currentColor"></path>
+                </svg>
+                {t.previewEyebrow}
+              </p>
               <h2 class="previewBlockTitle reveal" style="--d: 90ms;">{t.previewBlock1Title}</h2>
               <p class="previewBlockSub reveal" style="--d: 180ms;">{t.previewBlock1Sub}</p>
             </div>
@@ -281,7 +296,12 @@ const faqSchema = {
           <!-- Block 2: PDF export — image left, text right (alternating) -->
           <div class="previewBlock previewBlock--reverse">
             <div class="previewBlockText">
-              <p class="previewEyebrow reveal" style="--d: 0ms;">{t.previewBlock2Eyebrow}</p>
+              <p class="previewEyebrow reveal" style="--d: 0ms;">
+                <svg class="previewEyebrowIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3L13.4 9.2L19.5 10.5L13.4 11.8L12 18L10.6 11.8L4.5 10.5L10.6 9.2L12 3Z" fill="currentColor"></path>
+                </svg>
+                {t.previewBlock2Eyebrow}
+              </p>
               <h2 class="previewBlockTitle reveal" style="--d: 90ms;">{t.previewBlock2Title}</h2>
               <p class="previewBlockSub reveal" style="--d: 180ms;">{t.previewBlock2Sub}</p>
             </div>
@@ -436,18 +456,24 @@ const faqSchema = {
   }
 
   .heroBadge {
-    display: inline-block;
-    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--color-accent);
-    background: rgba(139, 124, 247, 0.12);
-    border: 1px solid rgba(139, 124, 247, 0.28);
-    border-radius: var(--radius-full);
-    padding: 4px 14px;
+    background: rgba(139, 124, 247, 0.1);
+    border: 1px solid rgba(139, 124, 247, 0.22);
+    border-radius: 999px;
+    padding: 7px 16px;
     margin-bottom: 24px;
     animation: heroIn 560ms cubic-bezier(0.2, 0.8, 0.2, 1) 60ms both;
+  }
+
+  .heroBadgeIcon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
   }
 
   .heroHeadline {
@@ -570,14 +596,24 @@ const faqSchema = {
   }
 
   .whyUpgradeEyebrow {
-    text-align: center;
-    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 0 auto 28px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(139, 124, 247, 0.1);
+    border: 1px solid rgba(139, 124, 247, 0.22);
+    font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--color-accent);
-    opacity: 0.8;
-    margin: 0 0 28px;
+  }
+
+  .whyUpgradeEyebrowIcon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
   }
 
   .whyUpgradeGrid {
@@ -1054,13 +1090,25 @@ const faqSchema = {
   }
 
   .previewEyebrow {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-    opacity: 0.8;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    width: fit-content;
     margin: 0 0 16px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(139, 124, 247, 0.1);
+    border: 1px solid rgba(139, 124, 247, 0.22);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .previewEyebrowIcon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
   }
 
   .previewBlockTitle {
@@ -1223,6 +1271,9 @@ const faqSchema = {
     .previewBlockText {
       text-align: center;
       align-items: center;
+    }
+    .previewEyebrow {
+      align-self: center;
     }
     .previewBlock--reverse .previewBlockText {
       max-width: none;

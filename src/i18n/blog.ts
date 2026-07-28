@@ -6,6 +6,7 @@ export interface BlogTranslation {
   description: string;
   // Hub page
   hubEyebrow: string;
+  hubEyebrowShort: string;
   hubHeadline: string;
   hubSub: string;
   // Categories
@@ -57,6 +58,7 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     description:
       "Expert guides on financial runway, burn rate, career transitions, and making confident money decisions.",
     hubEyebrow: "Guides for your next financial decision",
+    hubEyebrowShort: "Decision guides",
     hubHeadline: "Financial Planning Guides",
     hubSub:
       "Expert guides to help you calculate your runway, understand your burn rate, and make confident career moves.",
@@ -97,6 +99,7 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     description:
       "Stručni vodiči o financijskoj pisti, stopi potrošnje, promjeni karijere i donošenju sigurnih financijskih odluka.",
     hubEyebrow: "Vodiči za tvoju sljedeću financijsku odluku",
+    hubEyebrowShort: "Vodiči za odluke",
     hubHeadline: "Vodiči za financijsko planiranje",
     hubSub:
       "Stručni vodiči koji vam pomažu izračunati financijsku pistu, razumjeti stopu potrošnje i donositi sigurne karijerne odluke.",
@@ -137,6 +140,7 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     description:
       "Expertenratgeber zu finanzieller Startbahn, Burn Rate, Karrierewechsel und sicheren Finanzentscheidungen.",
     hubEyebrow: "Ratgeber für deine nächste Finanzentscheidung",
+    hubEyebrowShort: "Entscheidungsratgeber",
     hubHeadline: "Finanzplanungsratgeber",
     hubSub:
       "Expertenratgeber, die Ihnen helfen, Ihre Startbahn zu berechnen, Ihre Burn Rate zu verstehen und sichere Karriereentscheidungen zu treffen.",
@@ -177,6 +181,7 @@ export const blogTranslations: Record<Locale, BlogTranslation> = {
     description:
       "Guías expertas sobre margen financiero, tasa de gasto, transiciones profesionales y decisiones financieras con confianza.",
     hubEyebrow: "Guías para tu próxima decisión financiera",
+    hubEyebrowShort: "Guías de decisión",
     hubHeadline: "Guías de planificación financiera",
     hubSub:
       "Guías expertas para ayudarte a calcular tu margen financiero, entender tu tasa de gasto y tomar decisiones profesionales con confianza.",

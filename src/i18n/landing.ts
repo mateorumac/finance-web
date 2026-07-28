@@ -55,7 +55,7 @@ export const landingTranslations: Record<Locale, LandingT> = {
     footerCta: "Try for free",
     pill1: "No bank connections",
     pill2: "No personal documents",
-    pill3: "No ID photos",
+    pill3: "No ID<br class=\"footerPillBreak\" /> photos",
     q1Title: "Can I afford to quit my job?",
     q1Body: "See how long your savings hold before they run out.",
     q2Title: "What if I move cities?",

@@ -79,7 +79,8 @@ const breadcrumbSchema = {
           <svg class="blogEyebrowIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M12 3L13.4 9.2L19.5 10.5L13.4 11.8L12 18L10.6 11.8L4.5 10.5L10.6 9.2L12 3Z" fill="currentColor"></path>
           </svg>
-          {t.hubEyebrow}
+          <span class="blogEyebrowFull">{t.hubEyebrow}</span>
+          <span class="blogEyebrowShort">{t.hubEyebrowShort}</span>
         </span>
         <h1 class="blogHeadline">{t.hubHeadline}</h1>
         <p class="blogSub">{t.hubSub}</p>
@@ -284,6 +285,10 @@ const breadcrumbSchema = {
     width: 20px;
     height: 20px;
     flex: 0 0 auto;
+  }
+
+  .blogEyebrowShort {
+    display: none;
   }
 
   .blogHeadline {
@@ -839,14 +844,15 @@ const breadcrumbSchema = {
     }
 
     .blogEyebrow {
-      font-size: 10px;
-      padding: 3px 10px;
       margin-bottom: 14px;
     }
 
-    .blogEyebrowIcon {
-      width: 14px;
-      height: 14px;
+    .blogEyebrowFull {
+      display: none;
+    }
+
+    .blogEyebrowShort {
+      display: inline;
     }
 
     .blogHeadline {
