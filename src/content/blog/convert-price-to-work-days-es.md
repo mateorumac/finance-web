@@ -40,7 +40,7 @@ Necesitas dos números: tu ingreso diario neto y el precio de lo que estás cons
 
 ### Paso 1. Calcula tu tarifa diaria neta
 
-Toma tu ingreso mensual neto (después de impuestos) y divídelo entre 22, el número estándar de días laborables al mes.
+Toma tu ingreso mensual neto (después de impuestos) y divídelo entre 22, el número estándar de días laborables al mes. Esa misma tarifa diaria se usa para juzgar si una [oferta salarial](/es/blog/como-saber-si-una-oferta-salarial-es-suficiente/) es realmente suficiente, solo que aplicada al gasto en lugar de al ingreso.
 
 ```
 Tarifa diaria = Ingresos mensuales netos / 22
@@ -96,6 +96,8 @@ Algunas compras no encajan bien en este marco, y eso está bien.
 **Regalos.** La relación precio-días tiene un significado diferente para un regalo que para una compra personal. El contexto importa.
 
 La fórmula es una herramienta para el gasto discrecional, donde la decisión ya no es obvia.
+
+Si todavía no conoces tu ingreso diario neto real, la [guía de tasa de gasto personal](/es/blog/calculadora-tasa-gasto-mensual/) explica cómo calcular el importe mensual con precisión a partir de datos bancarios reales, en lugar de una estimación.
 
 ## Una forma más rápida de hacerlo
 

@@ -2,6 +2,7 @@
 title: "¿Cuánto tiempo durarán mis ahorros? Guía 2026"
 description: "Divide tus ahorros por tu tasa de gasto mensual para obtener tu margen — pero la mayoría calcula mal la tasa. Aquí está el método correcto, con ejemplos reales."
 date: 2026-03-16
+updatedDate: 2026-07-29
 category: "Calculators & Tools"
 readingTime: 7
 featured: true
@@ -41,7 +42,7 @@ La mayoría de las personas sobreestiman su efectivo disponible, incluyendo dine
 
 La prueba es práctica: si los ingresos se detuvieran mañana, ¿qué podrías gastar en 30 días sin penalizaciones ni consecuencias graves?
 
-Eso incluye tus cuentas corrientes, cuentas de ahorro y tu fondo de emergencia. Incluye cualquier indemnización recibida, calculada después de impuestos. Si esperas una devolución de impuestos en los próximos meses, incluye una estimación conservadora.
+Eso incluye tus cuentas corrientes, cuentas de ahorro y tu [fondo de emergencia](/es/blog/cuanto-fondo-de-emergencia-necesito/) (un fondo separado con su propio objetivo, que conviene dimensionar correctamente en vez de mezclarlo sin más en este número). Incluye cualquier indemnización recibida, calculada después de impuestos. Si esperas una devolución de impuestos en los próximos meses, incluye una estimación conservadora.
 
 Lo que no incluye: planes de pensiones, cuentas de inversión a largo plazo o cualquier vehículo de ahorro con penalizaciones por retirada anticipada. Sobre el papel son activos. En un cálculo de margen financiero, no son líquidos. Las penalizaciones y el tratamiento fiscal de las retiradas anticipadas pueden reducir el importe accesible entre un 20 y un 40 por ciento dependiendo del país y el tipo de cuenta. Trátelos como último recurso, no como primer recurso.
 
@@ -49,7 +50,7 @@ Lo que no incluye: planes de pensiones, cuentas de inversión a largo plazo o cu
 
 El instinto es sumar las facturas conocidas (alquiler, coche, suscripciones) y llamarlo tasa de gasto. El problema es que el gasto no funciona así.
 
-El método más preciso: extrae tres meses de extractos bancarios y de tarjeta reales. Suma todo lo que salió de tus cuentas. Divide entre tres.
+El método más preciso: extrae tres meses de extractos bancarios y de tarjeta reales. Suma todo lo que salió de tus cuentas. Divide entre tres. La [guía de tasa de gasto personal](/es/blog/calculadora-tasa-gasto-mensual/) explica este cálculo con más detalle, incluyendo los costes que la gente pasa por alto con más frecuencia.
 
 Esto capta lo que la gente olvida presupuestar: la revisión anual del coche, la prima trimestral del seguro, el dentista, la reparación del hogar que apareció una vez y volverá a aparecer. Estos costes son irregulares pero no opcionales. Distribuidos en 12 meses, con frecuencia añaden 200 a 500 euros al mes a lo que parecía un número conocido.
 
@@ -92,6 +93,14 @@ Si tu margen es más corto de lo que necesitas, hay tres formas de modificarlo. 
 <div class="adjustment-item"><div class="adjustment-num">3</div><div class="adjustment-body"><p class="adjustment-title">Añade ingresos parciales</p><p class="adjustment-text">Con una tasa de gasto mensual de 3.000 €, añadir 1.000 € al mes en ingresos a tiempo parcial no amplía el margen en un tercio. Reduce el consumo mensual de ahorros en un tercio, lo que se acumula con el tiempo. Incluso ingresos modestos continuos cambian el panorama significativamente.</p></div></div>
 </div>
 
+## Lo que te cuesta que un margen largo se quede quieto
+
+Si tu margen sale a doce meses o más, vale la pena hacerse una segunda pregunta: ¿dónde está realmente ese dinero?
+
+El dinero en una cuenta corriente normal no rinde casi nada, y la inflación reduce en silencio su poder adquisitivo cada mes que permanece ahí. Con un margen tan largo, eso no es un error de redondeo. Un colchón de 40.000 € al 0% de interés, con precios subiendo un 2 a 3% anual, pierde aproximadamente entre 800 y 1.200 € de poder adquisitivo real al año, sin que gastes ni un céntimo.
+
+La solución no es invertir tu margen. El dinero que podrías necesitar a corto plazo no tiene nada que hacer en algo volátil. La solución es una cuenta de ahorro que realmente pague intereses, de acceso fácil y sin sobresaltos, que al menos compense parcialmente esa pérdida mientras el dinero sigue disponible en uno o dos días. Para la parte del fondo que sabes con certeza que no tocarás durante la propia transición, algunas personas la dividen: una parte más pequeña de acceso inmediato para los primeros meses de margen, y una cuenta algo menos líquida pero con mejor rendimiento para los meses más lejanos. Esa división es una decisión de riesgo personal, no una regla, pero dejar un margen grande en una cuenta sin intereses durante un año o más está cerca de ser el único error de todo este cálculo que no tiene absolutamente ninguna ventaja.
+
 ## El cálculo es solo la mitad
 
 Conocer tu margen financiero es el paso uno. El hábito más útil es revisarlo con regularidad.
@@ -99,6 +108,8 @@ Conocer tu margen financiero es el paso uno. El hábito más útil es revisarlo 
 Tu margen cambia cada mes a medida que los ahorros disminuyen y las circunstancias cambian. Un cálculo de hace tres meses no es tu margen actual. Para cualquiera en una transición activa, recalcularlo mensualmente lleva unos diez minutos y mantiene la imagen precisa.
 
 El objetivo no es obsesionarse con el número. Es convertirlo en un dato conocido y estable en tus decisiones, en lugar de una ansiedad de fondo.
+
+Una vez que conoces tu margen, la siguiente pregunta suele ser cuánto necesitas antes de un paso concreto: dejar el trabajo, pasar a ser autónomo, tomarte un descanso profesional. La [guía sobre cuánto ahorrar antes de renunciar](/es/blog/cuanto-ahorrar-antes-de-renunciar/) lo desglosa según el tipo de transición. Si prefieres no hacer los cálculos a mano, la [calculadora de margen financiero](/es/tools/runway-calculator/) gratuita hace la división por ti.
 
 ---
 

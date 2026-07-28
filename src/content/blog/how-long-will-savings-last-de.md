@@ -2,6 +2,7 @@
 title: "Wie lange reichen meine Ersparnisse? Leitfaden 2026"
 description: "Teilen Sie Ihre Ersparnisse durch die Burn Rate — doch die meisten berechnen sie falsch. Hier ist die genaue Methode mit Beispielen aus der Praxis."
 date: 2026-03-16
+updatedDate: 2026-07-29
 category: "Calculators & Tools"
 readingTime: 7
 featured: true
@@ -41,7 +42,7 @@ Die meisten Menschen überschätzen ihr verfügbares Kapital und beziehen Geld e
 
 Der Test ist praktisch: Wenn morgen das Einkommen stoppt — was könnten Sie innerhalb von 30 Tagen ohne Strafen oder größere Konsequenzen ausgeben?
 
-Dazu gehören Ihre Giro- und Sparkonten sowie Ihr Notfallfonds. Es umfasst jede erhaltene Abfindung, nach Steuerabzug berechnet. Wenn in den nächsten Monaten eine Steuererstattung zu erwarten ist, nehmen Sie eine konservative Schätzung auf.
+Dazu gehören Ihre Giro- und Sparkonten sowie Ihr [Notfallfonds](/de/blog/wie-viel-notgroschen-brauche-ich/) (ein separater Topf mit eigenem Zielwert, den Sie besser korrekt bemessen als blind in diese Zahl einzurechnen). Es umfasst jede erhaltene Abfindung, nach Steuerabzug berechnet. Wenn in den nächsten Monaten eine Steuererstattung zu erwarten ist, nehmen Sie eine konservative Schätzung auf.
 
 Was nicht dazu gehört: Rentenkonten, langfristige Anlagekonten oder Sparinstrumente mit Vorfälligkeitsentschädigungen. Auf dem Papier sind das Vermögenswerte. In einer Startbahnberechnung sind sie nicht liquide. Strafen und steuerliche Behandlung bei vorzeitigen Entnahmen können den zugänglichen Betrag je nach Land und Kontotyp um 20 bis 40 Prozent reduzieren. Behandeln Sie sie als letzten Ausweg, nicht als erste Ressource.
 
@@ -49,7 +50,7 @@ Was nicht dazu gehört: Rentenkonten, langfristige Anlagekonten oder Sparinstrum
 
 Der Instinkt ist, bekannte Rechnungen (Miete, Auto, Abonnements) zu addieren und das als Burn Rate zu bezeichnen. Das Problem ist, dass Ausgaben nicht so funktionieren.
 
-Die genauere Methode: Ziehen Sie drei Monate Ihrer tatsächlichen Kontoauszüge und Kartenabrechungen heran. Addieren Sie alles, was Ihre Konten verlassen hat. Teilen Sie durch drei.
+Die genauere Methode: Ziehen Sie drei Monate Ihrer tatsächlichen Kontoauszüge und Kartenabrechnungen heran. Addieren Sie alles, was Ihre Konten verlassen hat. Teilen Sie durch drei. Der [Leitfaden zur persönlichen Burn Rate](/de/blog/persoenlicher-burn-rate-rechner/) geht diese Berechnung genauer durch, samt der Kosten, die am häufigsten übersehen werden.
 
 Das erfasst, was Menschen vergessen einzukalkulieren: den jährlichen Fahrzeugservice, die vierteljährliche Versicherungsprämie, den Zahnarzt, die Hausreparatur, die einmal auftauchte und wieder auftauchen wird. Diese Kosten sind unregelmäßig, aber nicht optional. Auf 12 Monate verteilt, addieren sie oft 200 bis 500 Euro monatlich zu dem, was sich wie eine bekannte Zahl anfühlte.
 
@@ -92,13 +93,23 @@ Wenn Ihre Startbahn kürzer ist als nötig, gibt es drei Wege, das zu ändern. S
 <div class="adjustment-item"><div class="adjustment-num">3</div><div class="adjustment-body"><p class="adjustment-title">Teileinkommen hinzufügen</p><p class="adjustment-text">Bei monatlichen Ausgaben von 3.000 € verlängert ein Teileinkommen von 1.000 € pro Monat die Startbahn nicht um ein Drittel. Es reduziert die monatliche Entnahme um ein Drittel, was sich über die Zeit kumuliert. Selbst bescheidenes laufendes Einkommen verändert das Bild erheblich.</p></div></div>
 </div>
 
+## Was eine lange Startbahn kostet, wenn sie einfach liegen bleibt
+
+Wenn Ihre Startbahn zwölf Monate oder mehr ergibt, lohnt sich eine zweite Frage: Wo liegt dieses Geld eigentlich?
+
+Geld auf einem gewöhnlichen Girokonto bringt fast nichts, und die Inflation mindert leise dessen Kaufkraft, jeden Monat, den es dort liegt. Bei einer so langen Startbahn ist das kein Rundungsfehler. Ein Polster von 40.000 € bei 0 % Zinsen verliert bei 2 bis 3 % Preissteigerung pro Jahr etwa 800 bis 1.200 € an realer Kaufkraft jährlich, ohne dass Sie einen Cent ausgegeben haben.
+
+Die Lösung ist nicht, die Startbahn zu investieren. Geld, das Sie kurzfristig brauchen könnten, hat in etwas Volatilem nichts verloren. Die Lösung ist ein Tagesgeld- oder Sparkonto, das tatsächlich Zinsen zahlt, unspektakulär und jederzeit zugänglich, das den Kaufkraftverlust wenigstens teilweise ausgleicht und das Geld trotzdem innerhalb von ein bis zwei Tagen verfügbar hält. Für den Teil des Polsters, bei dem Sie sicher sind, ihn während des Übergangs selbst nicht anzurühren, teilen manche Menschen auf: ein kleinerer, sofort verfügbarer Teil für die ersten Monate der Startbahn und ein etwas weniger liquides, aber höher verzinstes Konto für die weiter entfernten Monate. Diese Aufteilung ist eine persönliche Risikoentscheidung, keine Regel, aber eine große Startbahn ein Jahr oder länger auf einem zinslosen Konto liegen zu lassen, kommt dem einen Fehler in dieser ganzen Rechnung am nächsten, der wirklich keinerlei Vorteil bringt.
+
 ## Die Berechnung ist nur die halbe Arbeit
 
 Die Startbahn-Zahl zu kennen ist der erste Schritt. Die nützlichere Gewohnheit ist, sie regelmäßig zu überprüfen.
 
 Ihre Startbahn verändert sich jeden Monat, wenn die Ersparnisse schrumpfen und sich die Umstände ändern. Eine Berechnung von vor drei Monaten ist nicht Ihre aktuelle Startbahn. Für jeden in einem aktiven Karrierewechsel dauert die monatliche Neuberechnung etwa zehn Minuten und hält das Bild aktuell.
 
-Das Ziel ist nicht, die Zahl obsessiv zu verfolgen. Es ist, sie zu einem bekannten, stabilen Anhaltspunkt in Ihren Entscheidungen zu machen — anstatt einer Hintergrundangst.
+Das Ziel ist nicht, die Zahl obsessiv zu verfolgen. Es ist, sie zu einem bekannten, stabilen Anhaltspunkt in Ihren Entscheidungen zu machen, anstatt einer Hintergrundangst.
+
+Sobald Sie Ihre Startbahn kennen, stellt sich meist die nächste Frage: wie viel davon Sie für einen konkreten Schritt brauchen, sei es Kündigung, Freiberuflichkeit oder eine Karrierepause. Der [Leitfaden zum Kündigungsbetrag](/de/blog/wie-viel-gespart-vor-der-kuendigung/) schlüsselt das nach Übergangsart auf. Wer die Rechnung nicht selbst machen möchte: der kostenlose [Startbahn-Rechner](/de/tools/runway-calculator/) übernimmt die Division.
 
 ---
 

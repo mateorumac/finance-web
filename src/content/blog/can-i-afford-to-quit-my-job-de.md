@@ -177,6 +177,8 @@ Sie können es sich leisten zu kündigen, wenn:
 
 Wenn Sie noch nicht alle vier Punkte abhaken können, haben Sie eine konkrete Vorbereitungsliste und ein berechenbares Datum. Das ist die Antwort auf die Frage.
 
+Zwei verwandte Zahlen lohnt es sich neben Ihrem Kündigungsbetrag zu berechnen: wie viel Startbahn Sie für den Übergang selbst brauchen (oben behandelt) und wie viel unangetasteten [Notfallfonds](/de/blog/wie-viel-notgroschen-brauche-ich/) Sie zusätzlich vorhalten, für Dinge, die unabhängig von der Kündigung schiefgehen. Falls sich der Zeitplan verschieben soll, schlüsselt der [Leitfaden zum Kündigungsbetrag](/de/blog/wie-viel-gespart-vor-der-kuendigung/) genau auf, wie viel je nach Übergangsart zu sparen ist.
+
 ---
 
 ## Häufig gestellte Fragen

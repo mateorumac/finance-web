@@ -47,7 +47,7 @@ Taj jaz nije opcionalan. Ne nestaje jer pažljivo budžirate. To je strukturni t
 
 ### 1. Izračunajte svoju stvarnu mjesečnu stopu potrošnje
 
-Ne idealni proračun. Stvarnu potrošnju. Pregledajte izvatke bankovnog računa i kartice za posljednja tri mjeseca, zbrojite sve i podijelite s tri.
+Ne idealni proračun. Stvarnu potrošnju. Pregledajte izvatke bankovnog računa i kartice za posljednja tri mjeseca, zbrojite sve i podijelite s tri. [Vodič o osobnom burn rateu](/hr/blog/kalkulator-osobnog-burn-ratea/) detaljno objašnjava ovu metodu, uključujući troškove koje budući freelanceri najčešće previde.
 
 To je jedini ulazni podatak koji pokreće sve ostale brojeve u ovom kontrolnom popisu. Bez njega, cilj hitnog fonda je nagađanje, izračun cijene je pogrešan, a procjena piste je fikcija.
 
@@ -66,7 +66,7 @@ Standardni savjet o osobnim financijama kaže tri do šest mjeseci troškova. Za
 
 **Formula: mjesečna stopa potrošnje x 15 = vaš ciljani freelance hitni fond.**
 
-Veliki hitni fond nije pesimizam. To je strukturni tampon koji vam omogućuje donošenje dobrih poslovnih odluka: odbijanje slabo plaćenih klijenata, čekanje boljeg posla, ulaganje u vještine, bez financijskog pritiska koji vam diktira ruku.
+Veliki hitni fond nije pesimizam. To je strukturni tampon koji vam omogućuje donošenje dobrih poslovnih odluka: odbijanje slabo plaćenih klijenata, čekanje boljeg posla, ulaganje u vještine, bez financijskog pritiska koji vam diktira ruku. Ako želite potpunu metodu za ispravno određivanje ovog cilja umjesto oslanjanja na fiksni množitelj, [vodič o hitnom fondu](/hr/blog/koliko-hitnog-fonda-trebam/) razrađuje to na temelju vašeg stvarnog profila rizika.
 
 ### 3. Registrirajte se za zdravstveno i socijalno osiguranje kao samozaposlena osoba
 

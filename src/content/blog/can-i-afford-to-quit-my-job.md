@@ -177,6 +177,8 @@ You can afford to quit when:
 
 If you cannot check all four yet, you have a specific preparation list and a calculable date. That is the answer to the question.
 
+Two related numbers worth calculating alongside your quit number: how much runway you need for the transition itself (covered above), and how much untouched [emergency fund](/en/blog/emergency-fund-how-much/) you keep on top of it for the things that go wrong regardless of whether you quit. If you decide the timeline needs to move, the [savings target guide](/en/blog/how-much-before-quitting/) breaks down exactly how much to save by transition type.
+
 ---
 
 ## Frequently Asked Questions

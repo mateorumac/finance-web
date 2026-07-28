@@ -2,6 +2,7 @@
 title: "Wie viel gespart vor der Kündigung? (Leitfaden 2026)"
 description: "Die 6-Monate-Regel ist fast immer falsch für Ihre Situation. So berechnen Sie Ihre persönliche Zielzahl — aufgeschlüsselt nach Übergangstyp."
 date: 2026-04-05
+updatedDate: 2026-07-29
 category: "Career Transition"
 readingTime: 7
 featured: false
@@ -128,6 +129,16 @@ Burn Rates variieren erheblich von Stadt zu Stadt. Jemand in Amsterdam, München
 In einer teuren europäischen Großstadt kann Ihr Zielwert 20–40 % höher liegen als nationale Durchschnittsschätzungen vermuten lassen. Wer bereit ist, vorübergehend umzuziehen (oder es im Rahmen eines Sabbaticals ohnehin plant), kann mit denselben Ersparnissen in einer günstigeren Stadt mehrere Monate länger überbrücken.
 
 Der [Finanzpolster-Rechner](/de/blog/wie-lange-reichen-meine-ersparnisse/) zeigt genau, wie unterschiedliche Burn Rates Ihren Zeithorizont verändern.
+
+## Die Kündigungsfrist-Anpassung
+
+Die meisten der obigen Zielwerte gehen davon aus, dass Ihr Einkommen an dem Tag endet, an dem Sie sich zur Kündigung entschließen. Für die meisten Angestellten in Europa ist das nicht der Fall.
+
+Gesetzliche und vertragliche Kündigungsfristen betragen häufig vier bis zwölf Wochen, in manchen Ländern und bei höheren Positionen deutlich länger. Während dieser Zeit werden Sie weiterhin bezahlt, was bedeutet, dass die tatsächliche Lücke, die Sie mit Ersparnissen überbrücken müssen, später beginnt und kürzer ausfällt, als der rohe Zielwert vermuten lässt.
+
+Ein Rechenbeispiel: Ihr Zielwert für einen Karrierewechsel liegt bei zwölf Monatsausgaben. Ihre Kündigungsfrist beträgt acht Wochen, voll bezahlt. Sie brauchen nicht zwölf Monatsausgaben auf dem Konto, bevor Sie kündigen. Sie brauchen genug, um rund zehn Monate ab dem Tag abzudecken, an dem Ihr letztes Gehalt tatsächlich eintrifft, denn die ersten beiden Monate finanziert bereits Ihr Arbeitgeber.
+
+Das ist besonders relevant für alle, die die Kündigung hinauszögern, weil der Gesamtzielwert unerreichbar wirkt. Prüfen Sie Ihre tatsächliche Kündigungsfrist und vertragliche Ansprüche (Auszahlung von Resturlaub, etwaige vertragliche Abfindung), bevor Sie annehmen, dass Sie den vollen Zielbetrag angespart haben müssen. Allein diese Anpassung verschiebt das Kündigungsdatum häufig um ein bis zwei Monate nach vorne.
 
 ## Den eigenen Zielbetrag aufbauen
 

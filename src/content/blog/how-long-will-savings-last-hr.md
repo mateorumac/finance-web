@@ -2,6 +2,7 @@
 title: "Koliko dugo će mi trajati ušteđevina? Vodič za 2026."
 description: "Podijelite ušteđevinu s burn rateom i dobivate financijsku pistu — ali većina griješi pri izračunu. Evo točnog postupka s primjerima."
 date: 2026-03-16
+updatedDate: 2026-07-29
 category: "Calculators & Tools"
 readingTime: 7
 featured: true
@@ -41,7 +42,7 @@ Većina ljudi precijeni dostupnu gotovinu, uključujući novac kojemu ne mogu pr
 
 Test je praktičan: ako bi prihodi sutra stali, što biste mogli potrošiti unutar 30 dana bez kazni ili većih posljedica?
 
-To uključuje vaše tekuće račune, štedne račune i nuždinsku rezervu. Uključuje svaku otpremninu koju ste primili, izračunatu nakon poreza. Ako u sljedećim mjesecima očekujete povrat poreza, uključite konzervativnu procjenu.
+To uključuje vaše tekuće račune, štedne račune i [nuždinsku rezervu](/hr/blog/koliko-hitnog-fonda-trebam/) (zaseban fond sa svojim ciljem, kojeg vrijedi ispravno odrediti umjesto slijepo uračunati u ovaj broj). Uključuje svaku otpremninu koju ste primili, izračunatu nakon poreza. Ako u sljedećim mjesecima očekujete povrat poreza, uključite konzervativnu procjenu.
 
 Što ne uključuje: mirovinski računi, dugoročni investicijski računi ili bilo koji štedni instrument s kaznama za prijevremeni izlaz. Na papiru su to imovina. U izračunu piste, nisu likvidni. Kazne i porezni tretman prijevremenih isplata mogu smanjiti dostupni iznos za 20 do 40 posto, ovisno o vašoj zemlji i vrsti računa. Tretirajte ih kao posljednje sredstvo, ne kao prvi resurs.
 
@@ -49,7 +50,7 @@ To uključuje vaše tekuće račune, štedne račune i nuždinsku rezervu. Uklju
 
 Instinkt je zbrojiti poznate račune (stanarina, auto, pretplate) i nazvati to stopom potrošnje. Problem je što potrošnja ne funkcionira na taj način.
 
-Točnija metoda: pregledajte izvatke bankovnog računa i kartice za posljednja tri mjeseca. Zbrojite sve što je izašlo s vaših računa. Podijelite s tri.
+Točnija metoda: pregledajte izvatke bankovnog računa i kartice za posljednja tri mjeseca. Zbrojite sve što je izašlo s vaših računa. Podijelite s tri. [Vodič o osobnom burn rateu](/hr/blog/kalkulator-osobnog-burn-ratea/) detaljnije objašnjava ovaj izračun, uključujući troškove koje ljudi najčešće previde.
 
 Ovo hvata ono što ljudi zaborave uračunati: godišnji servis automobila, kvartalna premija osiguranja, zubar, popravak u domu koji se jednom pojavio i pojavit će se opet. Ovi troškovi su nepravilni, ali nisu opcionalni. Raspodijeljeni na 12 mjeseci, često dodaju 200 do 500 eura mjesečno onome što se činio poznatim brojem.
 
@@ -92,6 +93,14 @@ Ako je vaša pista kraća nego što trebate, postoje tri načina da je promijeni
 <div class="adjustment-item"><div class="adjustment-num">3</div><div class="adjustment-body"><p class="adjustment-title">Dodajte djelomičan prihod</p><p class="adjustment-text">Pri stopi potrošnje od 3.000 € mjesečno, dodavanje 1.000 € mjesečno prihoda s pola radnog vremena ne produžuje pistu za trećinu. Smanjuje mjesečno trošenje za trećinu, što se kumulira kroz vrijeme. Čak i skromni kontinuirani prihod značajno mijenja sliku.</p></div></div>
 </div>
 
+## Što vas košta ako duga pista samo stoji na računu
+
+Ako vam pista izađe na dvanaest mjeseci ili više, vrijedi postaviti drugo pitanje: gdje se ta gotovina zapravo nalazi?
+
+Novac na običnom tekućem računu ne donosi gotovo ništa, a inflacija tiho smanjuje njegovu kupovnu moć svaki mjesec dok tamo stoji. Kod tako duge piste to nije zanemarivo. Rezerva od 40.000 € uz 0% kamate, dok cijene rastu 2 do 3% godišnje, gubi otprilike 800 do 1.200 € stvarne kupovne moći godišnje, a da niste potrošili ni cent.
+
+Rješenje nije uložiti pistu. Novac koji vam možda zatreba na kratak rok nema mjesta u bilo čemu volatilnom. Rješenje je štedni račun koji stvarno nosi kamatu, jednostavno dostupan i bez rizika, koji barem djelomično nadoknađuje taj gubitak dok novac ostaje dostupan unutar dan-dva. Za dio rezerve za koji ste sigurni da ga nećete dirati tijekom same tranzicije, neki ljudi dijele: manji lako dostupan dio za prvih nekoliko mjeseci piste, i nešto manje likvidan, ali bolje ukamaćen račun za daljnje mjesece. Ta podjela je osobna procjena rizika, ne pravilo, ali ostaviti veliku pistu na računu bez kamata godinu dana ili dulje blizu je jedine greške u cijelom ovom izračunu koja doista nema nikakvu prednost.
+
 ## Izračun je samo pola posla
 
 Poznavanje broja piste je prvi korak. Korisnija navika je redovito ga ažurirati.
@@ -99,6 +108,8 @@ Poznavanje broja piste je prvi korak. Korisnija navika je redovito ga ažurirati
 Vaša pista se mijenja svaki mjesec kako se ušteđevina smanjuje i okolnosti mijenjaju. Izračun od prije tri mjeseca nije vaša trenutna pista. Za svakoga u aktivnoj tranziciji, ponovni izračun svaki mjesec traje oko deset minuta i održava sliku točnom.
 
 Cilj nije opsjedati se brojem. Cilj je učiniti ga poznatom, stabilnom veličinom u vašim odlukama, umjesto pozadinske tjeskobe.
+
+Kada znate svoju pistu, sljedeće pitanje obično je koliko vam je potrebno prije određenog poteza: otkaza, prelaska na freelancing, pauze u karijeri. [Vodič o iznosu za otkaz](/hr/blog/koliko-novca-trebam-ustediti-prije-otkaza/) razrađuje to po vrsti tranzicije. Ako ne želite raditi izračun ručno, besplatni [kalkulator financijske piste](/hr/tools/runway-calculator/) odradi dijeljenje umjesto vas.
 
 ---
 

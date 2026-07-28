@@ -125,6 +125,8 @@ Your personal burn rate is the most honest number in your financial life. It doe
 
 Calculate it from real bank data. Separate gross from net. Use it to put a date on your decisions rather than a vague sense of urgency. And revisit it monthly when you are in an active transition. It is not a static number, and decisions made on a figure from three months ago are decisions made on fiction.
 
+Once you have it, two numbers follow directly: your [financial runway](/en/blog/how-long-will-savings-last/) if you stopped earning tomorrow, and the [emergency fund](/en/blog/emergency-fund-how-much/) you should keep separate from that runway for the things you did not plan for.
+
 It takes about twenty minutes to calculate properly. The clarity it provides lasts considerably longer than that.
 
 ---

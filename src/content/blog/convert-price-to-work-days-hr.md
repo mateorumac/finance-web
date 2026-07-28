@@ -40,7 +40,7 @@ Trebaju ti dva broja: tvoji neto dnevni prihodi i cijena onoga što razmatraš k
 
 ### Korak 1. Izračunaj dnevnu neto stopu
 
-Uzmi svoje mjesečne neto prihode (nakon poreza) i podijeli s 22 — standardnim brojem radnih dana u mjesecu.
+Uzmi svoje mjesečne neto prihode (nakon poreza) i podijeli s 22 — standardnim brojem radnih dana u mjesecu. Ista dnevna stopa koristi se za procjenu je li [ponuda za posao](/hr/blog/je-li-ponuda-za-posao-zaista-dovoljna/) zaista dovoljna, samo primijenjena na potrošnju umjesto na prihod.
 
 ```
 Dnevna stopa = Mjesečni neto prihodi / 22
@@ -96,6 +96,8 @@ Neke kupnje se ne uklapaju u ovaj okvir, i to je u redu.
 **Pokloni.** Omjer cijene i dana za poklon nosi drugačije značenje nego za osobnu kupnju. Kontekst je bitan.
 
 Formula je alat za diskrecijsku potrošnju, tamo gdje odluka već nije očita.
+
+Ako još ne znaš svoju stvarnu neto dnevnu stopu, [vodič o osobnom burn rateu](/hr/blog/kalkulator-osobnog-burn-ratea/) objašnjava kako precizno izračunati mjesečni iznos iz stvarnih bankovnih podataka, a ne procjene.
 
 ## Brži način za ovo
 

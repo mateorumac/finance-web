@@ -177,6 +177,8 @@ Možete si priuštiti otkaz kada:
 
 Ako još ne možete potvrditi sve četiri točke, imate konkretan popis priprema i izračunljiv datum. To je odgovor na pitanje.
 
+Dva srodna broja vrijedna izračuna uz vaš iznos za otkaz: koliko piste vam treba za samu tranziciju (obrađeno gore) i koliko netaknutog [hitnog fonda](/hr/blog/koliko-hitnog-fonda-trebam/) držite uz to za stvari koje krenu po zlu neovisno o otkazu. Ako zaključite da se rok treba pomaknuti, [vodič o iznosu za otkaz](/hr/blog/koliko-novca-trebam-ustediti-prije-otkaza/) razrađuje točno koliko uštedjeti prema vrsti tranzicije.
+
 ---
 
 ## Često postavljana pitanja

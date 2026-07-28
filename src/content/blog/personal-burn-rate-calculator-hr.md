@@ -125,6 +125,8 @@ Tvoj osobni burn rate je najiskreniji broj u tvom financijskom životu. Ne odra�
 
 Izračunaj ga iz stvarnih podataka s računa. Razlikuj bruto od neto. Koristi ga da postaviš datum na svoje odluke umjesto nejasnog osjećaja hitnosti. I pregledavaj ga mjesečno dok si u aktivnom prijelazu. To nije statičan broj, a odluke donesene na temelju podataka starog tri mjeseca su odluke donesene na temelju fikcije.
 
+Kada ga imaš, slijede izravno dva broja: tvoja [financijska pista](/hr/blog/koliko-dugo-ce-mi-trajati-ustedjevina/) ako bi sutra prestao zarađivati, i [hitni fond](/hr/blog/koliko-hitnog-fonda-trebam/) koji bi trebao držati odvojeno od te piste za stvari koje nisi planirao.
+
 Za pravilno izračunavanje treba oko dvadeset minuta. Jasnoća koju pruža traje znatno duže.
 
 ---

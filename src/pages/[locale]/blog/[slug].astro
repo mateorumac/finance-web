@@ -143,6 +143,9 @@ const faqPageSchema = faqItems.length > 0 ? {
   ogImage={ogImageUrl}
   ogImageWidth={ogImageWidth}
   ogImageHeight={ogImageHeight}
+  ogType="article"
+  articlePublishedTime={post.data.date.toISOString()}
+  articleModifiedTime={(post.data.updatedDate ?? post.data.date).toISOString()}
 >
   <Fragment slot="head-extra">
     <script is:inline type="application/ld+json" set:html={JSON.stringify(blogPostingSchema)}></script>

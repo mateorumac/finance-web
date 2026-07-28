@@ -58,7 +58,7 @@ Pri €3.100 neto mjesečno:
 €3.100 ÷ 22 = €141 po radnom danu
 ```
 
-To je vaša dnevna stopa — iznos koji zaradite za svaki dan koji odradite na poslu. To je broj koji čini ponude usporedivima — međusobno i u odnosu na to što vaš život košta.
+To je vaša dnevna stopa: iznos koji zaradite za svaki dan koji odradite na poslu. To je broj koji čini ponude usporedivima, međusobno i u odnosu na to što vaš život košta. Ista logika dnevne stope funkcionira i obrnuto za odluke o potrošnji: [okvir radnih dana](/hr/blog/pretvori-cijenu-u-radne-dane/) pretvara bilo koju cijenu u broj dana koje vas košta.
 
 ## Korak 3: Usporedite s vašom dnevnom stopom potrošnje
 

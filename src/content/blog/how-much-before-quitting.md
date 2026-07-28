@@ -2,6 +2,7 @@
 title: "How Much to Save Before Quitting Your Job? (2026 Guide)"
 description: "The '6 months of expenses' rule is almost always wrong for your situation. Here's how to calculate your actual quit number — broken down by transition type."
 date: 2026-04-05
+updatedDate: 2026-07-29
 category: "Career Transition"
 readingTime: 7
 featured: false
@@ -128,6 +129,16 @@ Burn rates vary dramatically by city. Someone in Amsterdam, Munich, or Zurich is
 If you're in a high-cost European capital, your target figure may need to be 20–40% higher than a national average estimate suggests. If you're open to relocating temporarily (or already planning to during a sabbatical), a lower-cost city can extend the same savings by months.
 
 The [financial runway calculator](/en/blog/how-long-will-savings-last/) shows exactly how different burn rates change your timeline.
+
+## The Notice Period Adjustment
+
+Most of the targets above assume your income stops the day you decide to leave. For most employees in Europe, it does not.
+
+Statutory and contractual notice periods commonly run four to twelve weeks, and in some countries and seniority levels considerably longer. During that period, you are still being paid, which means the real gap you need to bridge with savings starts later and lasts less time than the raw target suggests.
+
+A worked example: your target for a career-change transition is twelve months of expenses. Your notice period is eight weeks, fully paid. You do not need twelve months of savings sitting in your account before you resign. You need enough to cover roughly ten months from the day your final paycheck actually arrives, because the first two are already funded by your employer.
+
+This matters most for people who delay resigning because the total target number feels out of reach. Check your actual notice period and contractual entitlements (unused holiday payout, any contractual severance) before assuming you need the full target banked. It is common for this adjustment alone to move a resignation date forward by one or two months.
 
 ## Building Toward Your Number
 

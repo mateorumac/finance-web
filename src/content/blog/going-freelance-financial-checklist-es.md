@@ -47,7 +47,7 @@ Esa brecha no es opcional. No desaparece porque presupuestes con cuidado. Es el 
 
 ### 1. Calcula tu tasa de gasto mensual real
 
-No tu presupuesto ideal. Tu gasto real. Extrae tres meses de extractos bancarios y de tarjeta, suma todo, divide entre tres.
+No tu presupuesto ideal. Tu gasto real. Extrae tres meses de extractos bancarios y de tarjeta, suma todo, divide entre tres. La [guía de tasa de gasto personal](/es/blog/calculadora-tasa-gasto-mensual/) explica este método con detalle, incluyendo los costes que los futuros autónomos pasan por alto con más frecuencia.
 
 Este es el único dato que impulsa todos los demás números de esta lista de comprobación. Sin él, el objetivo del fondo de emergencia es una suposición, el cálculo de la tarifa está equivocado y la estimación del margen es pura ficción.
 
@@ -66,7 +66,7 @@ El consejo estándar de finanzas personales dice de tres a seis meses de gastos.
 
 **Fórmula: tasa de gasto mensual × 15 = tu objetivo para el fondo de emergencia como autónomo.**
 
-Un fondo de emergencia grande no es pesimismo. Es el colchón estructural que te permite tomar buenas decisiones de negocio: rechazar clientes que pagan poco, esperar trabajo mejor, invertir en habilidades, sin que la presión financiera te obligue a actuar.
+Un fondo de emergencia grande no es pesimismo. Es el colchón estructural que te permite tomar buenas decisiones de negocio: rechazar clientes que pagan poco, esperar trabajo mejor, invertir en habilidades, sin que la presión financiera te obligue a actuar. Si quieres el método completo para dimensionar este objetivo según tu perfil de riesgo real en lugar de un múltiplo fijo, la [guía del fondo de emergencia](/es/blog/cuanto-fondo-de-emergencia-necesito/) lo desarrolla en detalle.
 
 ### 3. Regístrate en el seguro médico y social como autónomo
 

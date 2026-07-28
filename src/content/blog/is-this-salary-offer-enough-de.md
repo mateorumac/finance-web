@@ -58,7 +58,7 @@ Bei €3.100 Netto monatlich:
 €3.100 ÷ 22 = €141 pro Arbeitstag
 ```
 
-Das ist Ihre Tagesrate — der Betrag, den Sie für jeden Tag verdienen, an dem Sie arbeiten.
+Das ist Ihre Tagesrate: der Betrag, den Sie für jeden Tag verdienen, an dem Sie arbeiten. Dieselbe Logik funktioniert auch umgekehrt für Ausgabenentscheidungen: Der [Arbeitstage-Rechner](/de/blog/preis-in-arbeitstage-umrechnen/) rechnet jeden Preis in die Anzahl der Tage um, die er Sie kostet.
 
 ## Schritt 3: Tagesrate mit Ihrer täglichen Burn Rate vergleichen
 

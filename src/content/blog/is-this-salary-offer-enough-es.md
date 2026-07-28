@@ -58,7 +58,7 @@ Con €3.100 netos al mes:
 €3.100 ÷ 22 = €141 por día laborable
 ```
 
-Esa es tu tasa diaria: lo que ganas por cada día que vas a trabajar.
+Esa es tu tasa diaria: lo que ganas por cada día que vas a trabajar. La misma lógica de tasa diaria funciona a la inversa para decisiones de gasto: el [marco de días de trabajo](/es/blog/convertir-precio-en-dias-de-trabajo/) convierte cualquier precio en el número de días que te cuesta.
 
 ## Paso 3: Compárala con tu tasa de gasto diario
 

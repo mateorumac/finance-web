@@ -10,6 +10,10 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      i18n: {
+        defaultLocale: "en",
+        locales: { en: "en", hr: "hr", de: "de", es: "es" },
+      },
       filter: (page) => !page.includes("/billing/"),
       serialize(item) {
         const url = item.url;

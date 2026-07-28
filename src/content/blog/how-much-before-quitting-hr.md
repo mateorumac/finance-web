@@ -2,6 +2,7 @@
 title: "Koliko treba uštedjeti prije otkaza? (Vodič za 2026.)"
 description: "Pravilo '6 mjeseci troškova' gotovo uvijek nije pravo za vašu situaciju. Evo kako izračunati vaš osobni broj — prema vrsti tranzicije."
 date: 2026-04-05
+updatedDate: 2026-07-29
 category: "Career Transition"
 readingTime: 7
 featured: false
@@ -128,6 +129,16 @@ Stope potrošnje dramatično se razlikuju od grada do grada. Netko u Amsterdamu,
 U skupom europskom gradu ciljni iznos može biti 20–40% viši od procjena temeljenih na nacionalnim prosjecima. Ako ste otvoreni za privremeno preseljenje, jeftiniji grad može produljiti iste uštedjevine za nekoliko mjeseci.
 
 [Kalkulator financijske piste](/hr/blog/koliko-dugo-ce-mi-trajati-ustedjevina/) pokazuje točno kako različite stope potrošnje mijenjaju vremenski horizont.
+
+## Prilagodba za otkazni rok
+
+Većina gornjih ciljeva pretpostavlja da vam prihod prestaje na dan kad odlučite dati otkaz. Za većinu zaposlenika u Europi to nije slučaj.
+
+Zakonski i ugovorni otkazni rokovi obično traju od četiri do dvanaest tjedana, a kod nekih zemalja i viših pozicija znatno dulje. Tijekom tog razdoblja i dalje primate plaću, što znači da stvarna praznina koju trebate premostiti ušteđevinom počinje kasnije i traje kraće nego što sirovi ciljni broj sugerira.
+
+Primjer: vaš cilj za tranziciju u novu karijeru je dvanaest mjeseci troškova. Vaš otkazni rok je osam tjedana, u potpunosti plaćen. Ne trebate imati dvanaest mjeseci ušteđevine na računu prije davanja otkaza. Trebate dovoljno da pokrijete otprilike deset mjeseci od dana kad stvarno stigne vaša posljednja plaća, jer prva dva mjeseca već pokriva vaš poslodavac.
+
+Ovo je najvažnije za ljude koji odgađaju otkaz jer im ukupni ciljni broj djeluje nedostižno. Provjerite svoj stvarni otkazni rok i ugovorna prava (isplata neiskorištenog godišnjeg odmora, eventualna ugovorna otpremnina) prije nego pretpostavite da vam treba puni ciljni iznos na računu. Nije neuobičajeno da sama ova prilagodba pomakne datum otkaza za mjesec ili dva ranije.
 
 ## Gradnja prema vašem broju
 

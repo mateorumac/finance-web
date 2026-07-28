@@ -177,6 +177,8 @@ Puedes permitirte renunciar cuando:
 
 Si todavía no puedes marcar los cuatro, tienes una lista de preparación específica y una fecha calculable. Esa es la respuesta a la pregunta.
 
+Dos cifras relacionadas que vale la pena calcular junto a tu cifra para dejar el trabajo: cuánto margen necesitas para la transición en sí (visto arriba) y cuánto [fondo de emergencia](/es/blog/cuanto-fondo-de-emergencia-necesito/) intacto mantienes aparte para lo que salga mal independientemente de que dejes el trabajo o no. Si decides que el plazo necesita moverse, la [guía sobre cuánto ahorrar](/es/blog/cuanto-ahorrar-antes-de-renunciar/) desglosa exactamente cuánto ahorrar según el tipo de transición.
+
 ---
 
 ## Preguntas frecuentes

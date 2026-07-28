@@ -40,7 +40,7 @@ You need two numbers: your net daily income and the price of what you are consid
 
 ### Step 1. Find Your Net Daily Rate
 
-Take your monthly net income (after taxes) and divide it by 22, the standard number of working days in a month.
+Take your monthly net income (after taxes) and divide it by 22, the standard number of working days in a month. This is the same daily rate used to judge whether a [salary offer](/en/blog/is-this-salary-offer-enough/) is actually enough, just pointed at spending instead of income.
 
 ```
 Daily rate = Monthly net income / 22
@@ -96,6 +96,8 @@ Some purchases do not fit this framework, and that is fine.
 **Gifts.** The cost-to-days ratio for a gift carries different weight than a personal purchase. Context matters.
 
 The formula is a tool for discretionary spending where the decision is not already obvious.
+
+If you do not already know your real net daily income, the [personal burn rate guide](/en/blog/personal-burn-rate-calculator/) covers how to calculate the monthly number accurately from actual bank data rather than a guess.
 
 ## A Faster Way to Do This
 

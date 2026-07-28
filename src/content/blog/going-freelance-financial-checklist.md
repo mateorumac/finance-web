@@ -47,7 +47,7 @@ That gap is not optional. It does not disappear because you budget carefully. It
 
 ### 1. Calculate Your Real Monthly Burn Rate
 
-Not your ideal budget. Your actual spending. Pull three months of bank and card statements, add everything up, divide by three.
+Not your ideal budget. Your actual spending. Pull three months of bank and card statements, add everything up, divide by three. The [personal burn rate guide](/en/blog/personal-burn-rate-calculator/) covers this method in full, including the costs freelancers-to-be miss most often.
 
 This is the single input that drives every other number in this checklist. Without it, the emergency fund target is a guess, the rate calculation is wrong, and the runway estimate is fiction.
 
@@ -66,7 +66,7 @@ Standard personal finance advice says three to six months of expenses. For freel
 
 **Formula: monthly burn rate x 15 = your freelance emergency fund target.**
 
-A large emergency fund is not pessimism. It is the structural buffer that lets you make good business decisions: turning down underpaying clients, holding out for better work, investing in skills, without financial pressure forcing your hand.
+A large emergency fund is not pessimism. It is the structural buffer that lets you make good business decisions: turning down underpaying clients, holding out for better work, investing in skills, without financial pressure forcing your hand. If you want the full method for sizing this correctly rather than defaulting to a flat multiple, the [emergency fund guide](/en/blog/emergency-fund-how-much/) walks through it based on your actual risk profile.
 
 ### 3. Register for Health and Social Insurance as Self-Employed
 

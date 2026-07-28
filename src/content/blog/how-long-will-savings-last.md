@@ -2,6 +2,7 @@
 title: "How Long Will My Savings Last? Financial Runway Guide"
 description: "Divide your savings by your monthly burn rate to find your runway — but most people get the burn rate wrong. Here's how to calculate it accurately, with worked examples."
 date: 2026-03-16
+updatedDate: 2026-07-29
 category: "Calculators & Tools"
 readingTime: 7
 featured: true
@@ -41,7 +42,7 @@ Most people overcount their available cash, including money they cannot access w
 
 The test is practical: if income stopped tomorrow, what could you spend within 30 days without penalties or major consequences?
 
-That includes your current accounts, savings accounts, and your emergency fund. It includes any severance you have received, calculated after tax. If a tax refund is coming in the next few months, include a conservative estimate.
+That includes your current accounts, savings accounts, and your [emergency fund](/en/blog/emergency-fund-how-much/) (a separate pool with its own target, worth sizing correctly rather than folding blindly into this number). It includes any severance you have received, calculated after tax. If a tax refund is coming in the next few months, include a conservative estimate.
 
 What it does not include: pension accounts, long-term investment accounts, or any savings vehicle with early exit penalties. On paper these are assets. In a runway calculation, they are not liquid. Penalties and tax treatment on early withdrawals can reduce the accessible amount by 20 to 40 percent depending on your country and account type. Treat them as a last resort, not a first resource.
 
@@ -49,7 +50,7 @@ What it does not include: pension accounts, long-term investment accounts, or an
 
 The instinct is to add up known bills (rent, car, subscriptions) and call it your burn rate. The problem is that spending does not work that way.
 
-The more accurate method: pull three months of actual bank and card statements. Add up everything that left your accounts. Divide by three.
+The more accurate method: pull three months of actual bank and card statements. Add up everything that left your accounts. Divide by three. The [personal burn rate guide](/en/blog/personal-burn-rate-calculator/) walks through this calculation in more detail, including the costs people miss most often.
 
 This catches what people forget to budget for: the annual car service, the quarterly insurance premium, the dentist, the home repair that appears once and will appear again. These costs are irregular but not optional. Spread across 12 months, they often add 200 to 500 euros per month to what felt like a known number.
 
@@ -92,6 +93,14 @@ If your runway is shorter than you need, there are three ways to change it. They
 <div class="adjustment-item"><div class="adjustment-num">3</div><div class="adjustment-body"><p class="adjustment-title">Add partial income</p><p class="adjustment-text">At a €3,000 monthly burn rate, adding €1,000 per month in part-time income does not extend the runway by a third. It cuts the monthly drawdown by a third, which compounds over time. Even modest continuing income changes the picture significantly.</p></div></div>
 </div>
 
+## What a Long Runway Costs You If It Just Sits There
+
+If your runway comes out to twelve months or more, a second question is worth asking: where is that cash actually sitting?
+
+Money parked in a standard current account earns close to nothing, and inflation quietly reduces what it can buy every month it sits there. On a runway that long, that is not a rounding error. A €40,000 buffer earning 0% while prices rise 2 to 3% a year loses roughly €800 to €1,200 of real purchasing power annually, without you spending a cent of it.
+
+The fix is not to invest your runway. Money you might need on short notice has no business in anything volatile. The fix is a savings account that actually pays interest, easy-access and boring, which at least partially offsets the drag while keeping the cash reachable within a day or two. For the portion of a fund you are confident you will not touch for the transition itself, some people split it: a smaller easy-access tranche for the first few months of runway, and a slightly less liquid but higher-yield account for the months further out. That split is a personal risk call, not a rule, but leaving a large runway in a zero-interest account for a year or more is close to the one mistake in this whole calculation that has no upside at all.
+
 ## The Calculation Is Only Half of It
 
 Knowing your runway number is step one. The more useful habit is revisiting it regularly.
@@ -99,6 +108,8 @@ Knowing your runway number is step one. The more useful habit is revisiting it r
 Your runway changes every month as savings decrease and circumstances shift. A calculation from three months ago is not your current runway. For anyone in an active transition, recalculating monthly takes about ten minutes and keeps the picture accurate.
 
 The goal is not to obsess over the number. It is to make it a known, stable input in your decisions rather than a background anxiety.
+
+Once you know your runway, the next question is usually how much of it you need before a specific move: quitting, going freelance, taking a break. The [quit number guide](/en/blog/how-much-before-quitting/) breaks that down by transition type. If you would rather skip the manual math, the free [runway calculator](/en/tools/runway-calculator/) does the division for you.
 
 ---
 

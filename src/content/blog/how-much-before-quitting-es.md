@@ -2,6 +2,7 @@
 title: "¿Cuánto ahorrar antes de dejar el trabajo? (Guía 2026)"
 description: "La regla de los '6 meses de gastos' casi siempre está mal para tu situación. Así calculas tu número real — desglosado por tipo de transición."
 date: 2026-04-05
+updatedDate: 2026-07-29
 category: "Career Transition"
 readingTime: 7
 featured: false
@@ -128,6 +129,16 @@ Las tasas de gasto varían drásticamente por ciudad. Alguien en Madrid, Barcelo
 Si estás en una capital europea de alto coste, tu cifra objetivo puede necesitar ser un 20-40% más alta que lo que sugiere una estimación media nacional. Si estás abierto a reubicarte temporalmente (o ya lo planeas durante un sabático), una ciudad de menor coste puede ampliar los mismos ahorros en meses.
 
 La [calculadora de margen financiero](/es/blog/cuanto-duraran-mis-ahorros/) muestra exactamente cómo distintas tasas de gasto cambian tu plazo.
+
+## El ajuste por preaviso
+
+La mayoría de los objetivos anteriores asumen que tus ingresos se detienen el día en que decides dejar el trabajo. Para la mayoría de los empleados en Europa, no es así.
+
+Los periodos de preaviso legales y contractuales suelen ir de cuatro a doce semanas, y en algunos países y niveles de responsabilidad son considerablemente más largos. Durante ese periodo sigues cobrando, lo que significa que el hueco real que necesitas cubrir con ahorros empieza más tarde y dura menos de lo que sugiere la cifra objetivo en bruto.
+
+Un ejemplo práctico: tu objetivo para un cambio de carrera es de doce meses de gastos. Tu preaviso es de ocho semanas, totalmente pagadas. No necesitas doce meses de ahorros en la cuenta antes de renunciar. Necesitas lo suficiente para cubrir unos diez meses desde el día en que llegue tu última nómina, porque los dos primeros ya los financia tu empresa.
+
+Esto importa sobre todo para quienes retrasan la renuncia porque la cifra objetivo total les parece inalcanzable. Comprueba tu preaviso real y tus derechos contractuales (pago de vacaciones no disfrutadas, cualquier indemnización contractual) antes de asumir que necesitas tener ahorrada la cifra completa. No es raro que este único ajuste adelante la fecha de renuncia uno o dos meses.
 
 ## Construir hacia tu número
 

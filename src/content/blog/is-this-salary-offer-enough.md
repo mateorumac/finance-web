@@ -58,7 +58,7 @@ At €3,100 net monthly:
 €3,100 ÷ 22 = €141 per working day
 ```
 
-This is what you actually earn for each day you show up to work. It is the number that makes offers comparable to each other and to what your life costs.
+This is what you actually earn for each day you show up to work. It is the number that makes offers comparable to each other and to what your life costs. The same daily-rate logic works in reverse for spending decisions too: the [work-days framework](/en/blog/convert-price-to-work-days/) converts any price into the number of days it costs you.
 
 ## Step 3: Compare to Your Daily Burn Rate
 

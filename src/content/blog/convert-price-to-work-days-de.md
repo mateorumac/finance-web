@@ -40,7 +40,7 @@ Du brauchst zwei Zahlen: dein tägliches Nettoeinkommen und den Preis dessen, wa
 
 ### Schritt 1. Deinen täglichen Nettosatz berechnen
 
-Nimm dein monatliches Nettoeinkommen (nach Steuern) und teile es durch 22, die Standardanzahl der Arbeitstage pro Monat.
+Nimm dein monatliches Nettoeinkommen (nach Steuern) und teile es durch 22, die Standardanzahl der Arbeitstage pro Monat. Derselbe Tagessatz wird verwendet, um zu beurteilen, ob ein [Gehaltsangebot](/de/blog/ist-das-gehaltsangebot-wirklich-ausreichend/) tatsächlich ausreicht, nur eben auf die Ausgabenseite statt auf das Einkommen angewendet.
 
 ```
 Tagessatz = Monatliches Nettoeinkommen / 22
@@ -96,6 +96,8 @@ Manche Käufe lassen sich in diesem Rahmen nicht gut beurteilen, und das ist in 
 **Geschenke.** Das Verhältnis von Preis zu Arbeitstagen hat bei einem Geschenk eine andere Bedeutung als bei einem persönlichen Kauf. Der Kontext zählt.
 
 Die Formel ist ein Werkzeug für Ermessensausgaben, bei denen die Entscheidung noch nicht offensichtlich ist.
+
+Falls du dein tatsächliches tägliches Nettoeinkommen noch nicht kennst: Der [Leitfaden zur persönlichen Burn Rate](/de/blog/persoenlicher-burn-rate-rechner/) zeigt, wie du den monatlichen Betrag anhand echter Kontodaten statt einer Schätzung genau berechnest.
 
 ## Ein schnellerer Weg
 

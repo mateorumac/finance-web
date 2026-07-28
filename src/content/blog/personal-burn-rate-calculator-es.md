@@ -123,7 +123,9 @@ El valor real de conocer tu tasa de gasto con precisión no es el número en sí
 
 Tu tasa de gasto personal es el número más honesto de tu vida financiera. No refleja lo que planeabas gastar. Refleja lo que realmente gastaste.
 
-Calcúlala a partir de datos bancarios reales. Separa bruto de neto. Úsala para poner una fecha a tus decisiones en lugar de una vaga sensación de urgencia. Y revisítala mensualmente cuando estés en una transición activa. No es un número estático, y las decisiones tomadas sobre una cifra de hace tres meses son decisiones tomadas sobre ficción.
+Calcúlala a partir de datos bancarios reales. Separa bruto de neto. Úsala para poner una fecha a tus decisiones en lugar de una vaga sensación de urgencia. Y revísala mensualmente cuando estés en una transición activa. No es un número estático, y las decisiones tomadas sobre una cifra de hace tres meses son decisiones tomadas sobre ficción.
+
+Una vez que la tienes, se derivan directamente dos cifras más: tu [margen financiero](/es/blog/cuanto-duraran-mis-ahorros/) si dejaras de ganar dinero mañana mismo, y el [fondo de emergencia](/es/blog/cuanto-fondo-de-emergencia-necesito/) que deberías mantener separado de ese margen para lo que no planeaste.
 
 Llevar unos veinte minutos calcularlo correctamente. La claridad que proporciona dura considerablemente más que eso.
 

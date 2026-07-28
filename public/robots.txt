@@ -3,5 +3,6 @@ Allow: /
 Disallow: /en/billing/
 Disallow: /hr/billing/
 Disallow: /de/billing/
+Disallow: /es/billing/
 
 Sitemap: https://tryeaseful.com/sitemap-index.xml

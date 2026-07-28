@@ -47,7 +47,7 @@ Diese Lücke ist nicht optional. Sie verschwindet nicht, weil Sie sorgfältig bu
 
 ### 1. Berechnen Sie Ihre tatsächliche monatliche Burn Rate
 
-Nicht Ihr ideales Budget. Ihre tatsächlichen Ausgaben. Ziehen Sie drei Monate Kontoauszüge und Kartenabrechungen heran, addieren Sie alles und teilen Sie durch drei.
+Nicht Ihr ideales Budget. Ihre tatsächlichen Ausgaben. Ziehen Sie drei Monate Kontoauszüge und Kartenabrechnungen heran, addieren Sie alles und teilen Sie durch drei. Der [Leitfaden zur persönlichen Burn Rate](/de/blog/persoenlicher-burn-rate-rechner/) erklärt diese Methode ausführlich, samt der Kosten, die angehende Freiberufler am häufigsten übersehen.
 
 Dies ist der einzige Eingabewert, der alle anderen Zahlen in dieser Checkliste bestimmt. Ohne ihn ist das Notfallfondziel eine Schätzung, die Preiskalkulation ist falsch, und die Startbahnschätzung ist Fiktion.
 
@@ -66,7 +66,7 @@ Der Standardratschlag der Privatfinanzen empfiehlt drei bis sechs Monatsausgaben
 
 **Formel: monatliche Burn Rate x 15 = Ihr Freelancer-Notfallfondziel.**
 
-Ein großer Notfallfonds ist kein Pessimismus. Es ist der strukturelle Puffer, der es Ihnen ermöglicht, gute Geschäftsentscheidungen zu treffen: schlechtbezahlte Kunden abzulehnen, auf bessere Arbeit zu warten, in Fähigkeiten zu investieren, ohne dass finanzieller Druck Ihre Entscheidungen diktiert.
+Ein großer Notfallfonds ist kein Pessimismus. Es ist der strukturelle Puffer, der es Ihnen ermöglicht, gute Geschäftsentscheidungen zu treffen: schlechtbezahlte Kunden abzulehnen, auf bessere Arbeit zu warten, in Fähigkeiten zu investieren, ohne dass finanzieller Druck Ihre Entscheidungen diktiert. Wenn Sie dieses Ziel anhand Ihres tatsächlichen Risikoprofils statt eines pauschalen Multiplikators bestimmen möchten, führt Sie der [Leitfaden zum Notfallfonds](/de/blog/wie-viel-notgroschen-brauche-ich/) durch die vollständige Methode.
 
 ### 3. Melden Sie sich als Selbstständiger bei der Kranken- und Sozialversicherung an
 

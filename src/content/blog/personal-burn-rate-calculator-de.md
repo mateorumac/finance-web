@@ -125,6 +125,8 @@ Deine persönliche Burn Rate ist die ehrlichste Zahl in deinem Finanziellen Lebe
 
 Berechne sie aus echten Kontodaten. Unterscheide Brutto von Netto. Nutze sie, um deinen Entscheidungen ein Datum zu geben, statt einem vagen Gefühl von Dringlichkeit. Und überprüfe sie monatlich, wenn du dich in einer aktiven Transition befindest. Sie ist keine statische Zahl, und Entscheidungen, die auf einer drei Monate alten Zahl basieren, sind Entscheidungen auf Basis von Fiktion.
 
+Sobald du sie hast, ergeben sich zwei weitere Zahlen direkt daraus: deine [finanzielle Startbahn](/de/blog/wie-lange-reichen-meine-ersparnisse/), falls du morgen aufhören würdest zu verdienen, und der [Notfallfonds](/de/blog/wie-viel-notgroschen-brauche-ich/), den du getrennt von dieser Startbahn für Ungeplantes vorhalten solltest.
+
 Für eine ordentliche Berechnung braucht man etwa zwanzig Minuten. Die Klarheit, die sie bietet, hält deutlich länger an.
 
 ---
