@@ -5,16 +5,16 @@ type Props = {
 };
 
 const { lang } = Astro.props;
-import scenarioMockup from "../assets/mockups/easeful-landing.webp";
 import hiwHomeMockup from "../assets/mockups/easeful-home.webp";
 import hiwSnapshotMockup from "../assets/mockups/easeful-snapshot.webp";
 import hiwScenariosMockup from "../assets/mockups/easeful-scenarios.webp";
 import hiwHistoryMockup from "../assets/mockups/easeful-history.webp";
 import checkMockup from "../assets/mockups/easeful-check.webp";
+import arrowIcon from "../assets/icons/arrow.png";
 
 const copies = {
   hr: {
-    chapter2Title: "Nije budžet aplikacija. Alat za donošenje odluka.",
+    chapter2Title: "Nije budžet aplikacija.<br />Alat za donošenje <span class=\"landingFlowTitleHighlight\">odluka</span>.",
     chapter2Sub:
       "Pogledaj kako se tvoje odluke razvijaju kroz vrijeme, prije nego što oblikuju tvoj život.",
     outcomes: [
@@ -27,12 +27,20 @@ const copies = {
         body: "Pogledaj kako svaka odluka kroz vrijeme mijenja tvoj mjesečni saldo.",
       },
       {
+        title: "Scenario Compare",
+        body: "Usporedi različite putove jedan uz drugi prije nego što se odlučiš za jedan.",
+      },
+      {
+        title: "Odluke o kupnji",
+        body: "Pogledaj što nešto stvarno košta prije nego što odlučiš kupiti.",
+      },
+      {
         title: "Risk Zone",
         body: "Jasni pokazatelji koji pokazuju kada tvoj plan prelazi iz sigurnog u rizičan.",
       },
       {
-        title: "Scenario Compare",
-        body: "Usporedi različite putove jedan uz drugi prije nego što se odlučiš za jedan.",
+        title: "Povijest i snimke",
+        body: "Svaki prošli plan je spremljen, pa mu se možeš vratiti kad god želiš.",
       },
     ],
     proofTitle: "Visual Proof",
@@ -93,14 +101,15 @@ const copies = {
         bullets: ["Promijeni aktivnu snimku u bilo koje vrijeme", "Preimenuj ili obriši snimke i scenarije", "Otvori bilo koji prošli rezultat odmah"],
       },
     ],
-    pdHeadline: "Svaka kupnja košta tvoje vrijeme.",
+    pdEyebrow: "Pregled značajke",
+    pdHeadline: "Svaka kupnja košta tvoje <span class=\"pdHeadlineHighlight\">vrijeme.</span>",
     pdSubline: "Vidi što te stvari stvarno koštaju prije nego odlučiš.",
     pdBtn: "Isprobaj besplatno",
-    pdMicro: "Bez praćenja. Bez kategorija. Samo jasan odgovor.",
+    pdMicroItems: ["Bez praćenja", "Bez kategorija", "Samo jasan odgovor"],
     pdCaption: "To je vrijeme koje nećeš dobiti natrag.",
   },
   de: {
-    chapter2Title: "Keine Budget-App. Ein Tool für klare Entscheidungen.",
+    chapter2Title: "Keine Budget-App.<br />Ein Tool für klare <span class=\"landingFlowTitleHighlight\">Entscheidungen</span>.",
     chapter2Sub:
       "Sieh, wie sich deine Entscheidungen im Laufe der Zeit entwickeln, bevor sie dein Leben prägen.",
     outcomes: [
@@ -113,12 +122,20 @@ const copies = {
         body: "Sieh, wie jede Entscheidung deinen monatlichen Saldo im Laufe der Zeit verändert.",
       },
       {
+        title: "Scenario Compare",
+        body: "Vergleiche verschiedene Wege nebeneinander, bevor du dich für einen entscheidest.",
+      },
+      {
+        title: "Kaufentscheidungen",
+        body: "Sieh, was etwas wirklich kostet, bevor du dich zum Kauf entscheidest.",
+      },
+      {
         title: "Risk Zone",
         body: "Klare Signale, die zeigen, wann dein Plan von sicher zu riskant wird.",
       },
       {
-        title: "Scenario Compare",
-        body: "Vergleiche verschiedene Wege nebeneinander, bevor du dich für einen entscheidest.",
+        title: "Verlauf & Snapshots",
+        body: "Jeder frühere Plan wird gespeichert, sodass du jederzeit dorthin zurückkehren kannst.",
       },
     ],
     proofTitle: "Visual Proof",
@@ -179,14 +196,15 @@ const copies = {
         bullets: ["Aktiven Snapshot jederzeit wechseln", "Snapshots und Szenarien umbenennen oder löschen", "Jedes frühere Ergebnis sofort wieder öffnen"],
       },
     ],
-    pdHeadline: "Jeder Kauf kostet dich Zeit.",
+    pdEyebrow: "Funktionsvorschau",
+    pdHeadline: "Jeder Kauf kostet dich <span class=\"pdHeadlineHighlight\">Zeit.</span>",
     pdSubline: "Sieh, was dich etwas wirklich kostet, bevor du entscheidest.",
     pdBtn: "Kostenlos ausprobieren",
-    pdMicro: "Kein Tracking. Keine Kategorien. Nur eine klare Antwort.",
+    pdMicroItems: ["Kein Tracking", "Keine Kategorien", "Nur eine klare Antwort"],
     pdCaption: "Diese Zeit bekommst du nicht zurück.",
   },
   es: {
-    chapter2Title: "No es una app de presupuestos. Es una herramienta de decisiones.",
+    chapter2Title: "No es una app de presupuestos.<br />Es una herramienta de <span class=\"landingFlowTitleHighlight\">decisiones</span>.",
     chapter2Sub:
       "Ve cómo se desarrollan tus elecciones a lo largo del tiempo, antes de que marquen tu vida.",
     outcomes: [
@@ -199,12 +217,20 @@ const copies = {
         body: "Ve cómo cada decisión cambia tu saldo mensual con el tiempo.",
       },
       {
+        title: "Scenario Compare",
+        body: "Compara diferentes caminos uno al lado del otro antes de decidirte por uno.",
+      },
+      {
+        title: "Decisiones de compra",
+        body: "Ve cuánto cuesta realmente algo antes de decidir comprarlo.",
+      },
+      {
         title: "Risk Zone",
         body: "Señales claras que indican cuándo tu plan pasa de seguro a arriesgado.",
       },
       {
-        title: "Scenario Compare",
-        body: "Compara diferentes caminos uno al lado del otro antes de decidirte por uno.",
+        title: "Historial e instantáneas",
+        body: "Cada plan anterior se guarda, así que puedes volver a él cuando quieras.",
       },
     ],
     proofTitle: "Visual Proof",
@@ -265,14 +291,15 @@ const copies = {
         bullets: ["Cambia la instantánea activa en cualquier momento", "Renombra o elimina instantáneas y escenarios", "Vuelve a abrir cualquier resultado anterior al instante"],
       },
     ],
-    pdHeadline: "Cada compra te cuesta tiempo.",
+    pdEyebrow: "Vista previa de función",
+    pdHeadline: "Cada compra te cuesta <span class=\"pdHeadlineHighlight\">tiempo.</span>",
     pdSubline: "Mira cuánto te cuesta realmente algo antes de decidir.",
     pdBtn: "Pruébalo gratis",
-    pdMicro: "Sin seguimiento. Sin categorías. Solo una respuesta clara.",
+    pdMicroItems: ["Sin seguimiento", "Sin categorías", "Solo una respuesta clara"],
     pdCaption: "Es tiempo que no recuperarás.",
   },
   en: {
-    chapter2Title: "Not a budget app. A decision tool.",
+    chapter2Title: "Not a budget app.<br />A <span class=\"landingFlowTitleHighlight\">decision</span> tool.",
     chapter2Sub:
       "See how your choices unfold over time, before they shape your life.",
     outcomes: [
@@ -285,12 +312,20 @@ const copies = {
         body: "See how each decision shifts your monthly balance over time.",
       },
       {
+        title: "Scenario Compare",
+        body: "Compare different paths side by side before committing to one.",
+      },
+      {
+        title: "Purchase Decisions",
+        body: "See what anything really costs before you decide to buy it.",
+      },
+      {
         title: "Risk Zone",
         body: "Clear signals showing when your plan moves from safe to risky.",
       },
       {
-        title: "Scenario Compare",
-        body: "Compare different paths side by side before committing to one.",
+        title: "History & Snapshots",
+        body: "Every past plan is saved, so you can come back to it anytime.",
       },
     ],
     proofTitle: "Visual Proof",
@@ -351,10 +386,11 @@ const copies = {
         bullets: ["Switch the active snapshot at any time", "Rename or delete snapshots and scenarios", "Reopen any past result instantly"],
       },
     ],
-    pdHeadline: "Every purchase costs you time.",
+    pdEyebrow: "Feature preview",
+    pdHeadline: "Every purchase costs you <span class=\"pdHeadlineHighlight\">time.</span>",
     pdSubline: "See what anything really costs you before you decide.",
     pdBtn: "Try it free",
-    pdMicro: "No tracking. No categories. Just a clear answer.",
+    pdMicroItems: ["No tracking", "No categories", "Just a clear answer"],
     pdCaption: "That's time you won't get back.",
   },
 };
@@ -365,63 +401,53 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
 <section class="landingFlow" aria-label="Post-hero landing flow">
   <div class="landingFlowInner">
     <section id="features" class="landingFlowChapter landingFlowChapter2" data-flow-chapter="2">
-      <div class="landingFlowChapter2Grid">
-        <div class="landingFlowChapter2Left">
-          <header class="landingFlowHead" data-reveal-group>
-            <h2 class="landingFlowTitle" data-reveal="item" style="--d: 0ms;">
-              {copy.chapter2Title}
-            </h2>
-            <p class="landingFlowSub" data-reveal="item" style="--d: 90ms;">{copy.chapter2Sub}</p>
-          </header>
+      <header class="landingFlowHead" data-reveal-group>
+        <h2 class="landingFlowTitle" data-reveal="item" style="--d: 0ms;" set:html={copy.chapter2Title} />
+        <p class="landingFlowSub" data-reveal="item" style="--d: 90ms;">{copy.chapter2Sub}</p>
+      </header>
 
-          <div class="landingFlowOutcomeGrid" data-reveal-group>
-          {copy.outcomes.map((outcome, idx) => (
-            <article class="landingFlowOutcomeCard" data-reveal="item" style={`--d: ${idx * 90}ms;`}>
-              <div class="landingFlowIcon" aria-hidden="true">
-                {
-                  idx === 0 ? (
-                    <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                      <path d="M4.5 18H19.5M6.5 15.5L10 11.5L13 13.4L18 7.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <circle cx="18" cy="7.8" r="1.4" fill="currentColor" opacity="0.58"></circle>
-                    </svg>
-                  ) : idx === 1 ? (
-                    <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                      <path d="M4.5 8H10.5V19.5H4.5V8ZM13.5 4.5H19.5V19.5H13.5V4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
-                      <path d="M7.5 15V19.5M16.5 10V19.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.55"></path>
-                    </svg>
-                  ) : idx === 2 ? (
-                    <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                      <path d="M12 4L19 7V11.5C19 15.7 16 19 12 20.5C8 19 5 15.7 5 11.5V7L12 4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
-                      <path d="M9.3 12.4L11.1 14.2L14.8 10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.58"></path>
-                    </svg>
-                  ) : (
-                    <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                      <path d="M5 6H10V11H5V6ZM14 6H19V11H14V6ZM5 14H10V19H5V14ZM14 14H19V19H14V14Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
-                      <path d="M10 8.5H14M10 16.5H14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.55"></path>
-                    </svg>
-                  )
-                }
-              </div>
-              <h3 class="landingFlowCardTitle">{outcome.title}</h3>
-              <p class="landingFlowCardText">{outcome.body}</p>
-            </article>
-          ))}
+      <div class="landingFlowOutcomeGrid" data-reveal-group>
+      {copy.outcomes.map((outcome, idx) => (
+        <article class="landingFlowOutcomeCard" data-reveal="item" style={`--d: ${idx * 90}ms;`}>
+          <div class="landingFlowIcon" aria-hidden="true">
+            {
+              idx === 0 ? (
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                  <path d="M4.5 18H19.5M6.5 15.5L10 11.5L13 13.4L18 7.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <circle cx="18" cy="7.8" r="1.4" fill="currentColor" opacity="0.58"></circle>
+                </svg>
+              ) : idx === 1 ? (
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                  <path d="M4.5 8H10.5V19.5H4.5V8ZM13.5 4.5H19.5V19.5H13.5V4.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+                  <path d="M7.5 15V19.5M16.5 10V19.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.55"></path>
+                </svg>
+              ) : idx === 2 ? (
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                  <path d="M5 6H10V11H5V6ZM14 6H19V11H14V6ZM5 14H10V19H5V14ZM14 14H19V19H14V14Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+                  <path d="M10 8.5H14M10 16.5H14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.55"></path>
+                </svg>
+              ) : idx === 3 ? (
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                  <path d="M13 4H19a1 1 0 0 1 1 1v6a1 1 0 0 1-.29.71l-7.5 7.5a1 1 0 0 1-1.42 0l-5.5-5.5a1 1 0 0 1 0-1.42l7.5-7.5A1 1 0 0 1 13 4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+                  <circle cx="16.3" cy="7.7" r="1.3" fill="currentColor" opacity="0.58"></circle>
+                </svg>
+              ) : idx === 4 ? (
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                  <path d="M12 4L19 7V11.5C19 15.7 16 19 12 20.5C8 19 5 15.7 5 11.5V7L12 4Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
+                  <path d="M9.3 12.4L11.1 14.2L14.8 10.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity="0.58"></path>
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                  <circle cx="12" cy="12.5" r="7.5" stroke="currentColor" stroke-width="1.7"></circle>
+                  <path d="M12 8.2V12.5L15 14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              )
+            }
           </div>
-        </div>
-
-        <div class="landingFlowMockupWrap" data-reveal-group>
-          <img
-            class="landingFlowMockupImg"
-            src={scenarioMockup.src}
-            alt="Easeful scenario results mockup"
-            width={scenarioMockup.width}
-            height={scenarioMockup.height}
-            loading="lazy"
-            decoding="async"
-            data-reveal="item"
-            style="--d: 60ms;"
-          />
-        </div>
+          <h3 class="landingFlowCardTitle">{outcome.title}</h3>
+          <p class="landingFlowCardText">{outcome.body}</p>
+        </article>
+      ))}
       </div>
     </section>
 
@@ -477,6 +503,7 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
               <span class="hiwDot" data-hiw-dot="0"></span>
               <span class="hiwDot" data-hiw-dot="1"></span>
               <span class="hiwDot" data-hiw-dot="2"></span>
+              <span class="hiwDot" data-hiw-dot="3"></span>
             </div>
           </div>
 
@@ -512,17 +539,35 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
       <div class="pdGrid" data-reveal-group>
 
         <div class="pdText">
-          <h2 class="pdHeadline" data-reveal="item" style="--d: 0ms;">{copy.pdHeadline}</h2>
-          <p class="pdSubline" data-reveal="item" style="--d: 80ms;">{copy.pdSubline}</p>
-          <div class="pdActions" data-reveal="item" style="--d: 150ms;">
+          <span class="pdEyebrow" data-reveal="item" style="--d: 0ms;">
+            <svg class="pdEyebrowIcon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L13.4 9.2L19.5 10.5L13.4 11.8L12 18L10.6 11.8L4.5 10.5L10.6 9.2L12 3Z" fill="currentColor"></path>
+            </svg>
+            {copy.pdEyebrow}
+          </span>
+          <h2 class="pdHeadline" data-reveal="item" style="--d: 60ms;" set:html={copy.pdHeadline} />
+          <p class="pdSubline" data-reveal="item" style="--d: 130ms;">{copy.pdSubline}</p>
+          <div class="pdActions" data-reveal="item" style="--d: 200ms;">
             <a class="pdBtn" href="https://app.tryeaseful.com">{copy.pdBtn}</a>
-            <p class="pdMicro">{copy.pdMicro}</p>
+            <ul class="pdMetaRow">
+              {copy.pdMicroItems.map((item) => (
+                <li class="pdMetaItem">
+                  <svg class="pdMetaCheck" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 13L9.5 17.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        <div class="pdMockupWrap" data-reveal="item" style="--d: 80ms;">
-          <p class="pdMockupCaption">{copy.pdCaption}</p>
-          <div class="pdMockupImgWrap">
+        <div class="pdMockupWrap">
+          <div class="pdMockupAnnotation">
+            <p class="pdMockupCaption" data-reveal="item" style="--d: 500ms;">{copy.pdCaption}</p>
+            <span class="pdMockupArrow" data-reveal="item" style={`--d: 780ms; --arrow-icon: url(${arrowIcon.src})`} aria-hidden="true"></span>
+          </div>
+          <div class="pdMockupImgWrap" data-reveal="item" style="--d: 80ms;">
             <img
               class="pdMockupImg"
               src={checkMockup.src}
@@ -620,7 +665,7 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
   }
 
   .landingFlow .landingFlowChapter2 {
-    padding: 72px 0 0;
+    padding: 100px 0 0;
     scroll-margin-top: 90px;
   }
 
@@ -649,96 +694,80 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
     color: var(--color-text-secondary);
   }
 
-  .landingFlow .landingFlowChapter2Grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 32px;
-    align-items: center;
-  }
-
-  .landingFlow .landingFlowChapter2Left {
-    display: grid;
-    gap: 22px;
+  .landingFlow :global(.landingFlowTitleHighlight) {
+    color: #ffffff;
+    text-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
   }
 
   .landingFlow .landingFlowOutcomeGrid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
   }
 
   .landingFlow .landingFlowOutcomeCard {
-    border-radius: 18px;
-    padding: 20px 18px 18px;
-    border: 1px solid transparent;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 100%),
-      rgba(22, 23, 35, 0.6);
     display: grid;
-    gap: 12px;
+    gap: 8px;
+    padding: 28px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    border-right: 1px solid rgba(255, 255, 255, 0.04);
     transition:
-      border-color 340ms ease,
       background 340ms ease,
-      box-shadow 340ms ease,
       transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
   }
 
-  .landingFlow .landingFlowOutcomeCard:hover {
-    border-color: rgba(139, 124, 247, 0.28);
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 100%),
-      rgba(24, 25, 40, 0.82);
-    box-shadow: 0 0 18px rgba(139, 124, 247, 0.08);
-    transform: translateY(-3px);
+  .landingFlow .landingFlowOutcomeCard:nth-child(3n) {
+    border-right: none;
   }
 
-  .landingFlow .landingFlowOutcomeCard:hover .landingFlowIcon {
-    color: var(--color-primary);
+  .landingFlow .landingFlowOutcomeCard:nth-child(n+4) {
+    border-bottom: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .landingFlow .landingFlowOutcomeCard:hover {
+      background: rgba(255, 255, 255, 0.015);
+      transform: translateY(-1px);
+    }
+
+    .landingFlow .landingFlowOutcomeCard:hover .landingFlowIcon {
+      color: var(--color-primary);
+    }
+
+    .landingFlow .landingFlowOutcomeCard:hover .landingFlowCardTitle {
+      color: rgba(242, 244, 250, 1);
+    }
   }
 
   .landingFlow .landingFlowIcon {
-    width: 22px;
-    height: 22px;
-    color: rgba(229, 231, 241, 0.86);
+    width: 24px;
+    height: 24px;
+    color: rgba(229, 231, 241, 0.5);
     transition: color 340ms ease;
   }
 
   .landingFlow .landingFlowIcon svg {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
     display: block;
   }
 
   .landingFlow .landingFlowCardTitle {
     margin: 0;
-    font-size: 19px;
-    line-height: 1.24;
-    font-weight: 630;
+    font-size: 18px;
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    font-weight: 620;
     color: var(--color-text);
+    transition: color 340ms ease;
   }
 
   .landingFlow .landingFlowCardText {
     margin: 0;
     font-size: 14px;
-    line-height: 1.66;
-    color: rgba(229, 231, 241, 0.78);
-  }
-
-  .landingFlow .landingFlowMockupWrap {
-    align-self: center;
-    overflow: hidden;
-    max-height: 620px;
-    display: grid;
-    place-items: center;
-  }
-
-  .landingFlow .landingFlowMockupImg {
-    width: auto;
-    max-width: 100%;
-    max-height: 620px;
-    display: block;
-    object-fit: contain;
+    line-height: 1.64;
+    color: rgba(229, 231, 241, 0.62);
+    max-width: 38ch;
   }
 
   .landingFlow .landingFlowMoments {
@@ -830,35 +859,33 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
   }
 
   @media (max-width: 1080px) {
-    .landingFlow .landingFlowChapter2Grid {
-      grid-template-columns: 1fr;
-    }
-
-    .landingFlow .landingFlowMockupWrap {
-      max-width: 380px;
-    }
-
+    .landingFlow .landingFlowOutcomeGrid,
     .landingFlow .landingFlowMoments {
       grid-template-columns: repeat(2, 1fr);
     }
 
+    .landingFlow .landingFlowOutcomeCard,
     .landingFlow .landingFlowMoment {
       border-right: 1px solid rgba(255, 255, 255, 0.04);
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
     }
 
+    .landingFlow .landingFlowOutcomeCard:nth-child(3n),
     .landingFlow .landingFlowMoment:nth-child(3n) {
       border-right: 1px solid rgba(255, 255, 255, 0.04);
     }
 
+    .landingFlow .landingFlowOutcomeCard:nth-child(n+4),
     .landingFlow .landingFlowMoment:nth-child(n+4) {
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
     }
 
+    .landingFlow .landingFlowOutcomeCard:nth-child(2n),
     .landingFlow .landingFlowMoment:nth-child(2n) {
       border-right: none;
     }
 
+    .landingFlow .landingFlowOutcomeCard:nth-child(n+5),
     .landingFlow .landingFlowMoment:nth-child(n+5) {
       border-bottom: none;
     }
@@ -881,18 +908,6 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
     .pdSection {
       padding: 48px 0;
     }
-
-    .landingFlow .landingFlowOutcomeGrid {
-      grid-template-columns: 1fr;
-    }
-
-    /* Match LandingFlow phone mockup to HIW phone scale */
-    .landingFlow .landingFlowMockupWrap {
-      max-width: 260px;
-      max-height: none;
-      margin: 0 auto;
-    }
-
   }
 
   @media (max-width: 768px) {
@@ -902,10 +917,16 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
       padding-bottom: 0;
     }
 
+    .landingFlow .landingFlowOutcomeGrid,
     .landingFlow .landingFlowMoments {
       grid-template-columns: 1fr;
     }
 
+    .landingFlow .landingFlowOutcomeCard,
+    .landingFlow .landingFlowOutcomeCard:nth-child(2n),
+    .landingFlow .landingFlowOutcomeCard:nth-child(3n),
+    .landingFlow .landingFlowOutcomeCard:nth-child(n+4),
+    .landingFlow .landingFlowOutcomeCard:nth-child(n+5),
     .landingFlow .landingFlowMoment,
     .landingFlow .landingFlowMoment:nth-child(2n),
     .landingFlow .landingFlowMoment:nth-child(3n),
@@ -915,6 +936,7 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
     }
 
+    .landingFlow .landingFlowOutcomeCard:last-child,
     .landingFlow .landingFlowMoment:last-child {
       border-bottom: none;
     }
@@ -927,26 +949,18 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
       margin: 0 auto;
     }
 
-    /* Shrink LandingFlow phone further at 600px, pull in the baked-in image whitespace */
-    .landingFlow .landingFlowMockupWrap {
-      max-width: 230px;
-      max-height: 520px;
-      margin-top: -2.5rem;
-      margin-bottom: -2rem;
-    }
-
     /* Chapter 2 — outcome cards: center icon + text */
-    .landingFlow .landingFlowOutcomeGrid {
-      max-width: 440px;
-      margin: 0 auto;
-    }
-
     .landingFlow .landingFlowOutcomeCard {
       text-align: center;
+      justify-items: center;
     }
 
     .landingFlow .landingFlowIcon {
       margin: 0 auto;
+    }
+
+    .landingFlow .landingFlowCardText {
+      max-width: none;
     }
 
     /* Chapter 3 — moments: center icon + text */
@@ -966,6 +980,7 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
 
   @media (prefers-reduced-motion: reduce) {
     .landingFlow [data-reveal="item"],
+    .landingFlow .landingFlowOutcomeCard,
     .landingFlow .landingFlowMoment {
       transition: none !important;
       transform: none !important;
@@ -1519,13 +1534,6 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
   }
 
   @media (max-width: 400px) {
-    .landingFlow .landingFlowMockupWrap {
-      max-width: 200px;
-      max-height: 500px;
-      margin-top: -6rem;
-      margin-bottom: -3rem;
-    }
-
     .hiwSticky { padding-top: 56px; padding-bottom: 12px; }
     .hiwStepTitle { font-size: clamp(20px, 5vw, 28px); }
     .hiwGrid { gap: 24px 0; }
@@ -1598,23 +1606,77 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
     margin-left: auto;
   }
 
+  .pdEyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: start;
+    width: fit-content;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(139, 124, 247, 0.1);
+    border: 1px solid rgba(139, 124, 247, 0.22);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .pdEyebrowIcon {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+  }
+
+  .pdMockupAnnotation {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    align-self: center;
+    width: 100%;
+    max-width: 260px;
+    margin-bottom: -8px;
+  }
+
   .pdMockupCaption {
     position: relative;
     z-index: 1;
-    margin: 0 0 14px;
+    margin: 0;
     font-size: 13px;
     line-height: 1.5;
-    color: var(--color-text-muted);
-    text-align: center;
+    color: var(--color-text-secondary);
+    text-align: right;
+  }
+
+  .pdMockupArrow {
+    position: relative;
+    top: 10px;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    background-color: var(--color-primary);
+    -webkit-mask-image: var(--arrow-icon);
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-image: var(--arrow-icon);
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
   }
 
   .pdHeadline {
     margin: 0;
-    font-size: clamp(30px, 3.8vw, 48px);
+    font-size: clamp(32px, 4.1vw, 52px);
     font-weight: 650;
     line-height: 1.08;
     letter-spacing: -0.03em;
     color: var(--color-text);
+  }
+
+  :global(.pdHeadlineHighlight) {
+    color: var(--color-primary);
   }
 
   .pdSubline {
@@ -1629,7 +1691,7 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 14px;
+    gap: 26px;
     margin-top: 8px;
   }
 
@@ -1638,6 +1700,7 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
     padding: 16px 32px;
     border-radius: var(--radius-full);
     font-weight: 650;
@@ -1661,10 +1724,61 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
     transform: translateY(-1px);
   }
 
-  .pdMicro {
+  .pdBtn::after {
+    content: "";
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    align-self: center;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    background: currentColor;
+    /* Lucide arrow-up-right: M7 7h10v10 / M7 17 17 7 */
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E");
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E");
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    transition: transform 220ms ease;
+  }
+
+  .pdBtn:hover::after {
+    transform: translate(2px, -2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pdBtn::after {
+      transition: none;
+    }
+  }
+
+  .pdMetaRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 22px;
     margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pdMetaItem {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     font-size: 13px;
-    color: var(--color-text-muted);
+    color: var(--color-text-secondary);
+  }
+
+  .pdMetaCheck {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    color: var(--color-accent);
   }
 
   /* Mockup column */
@@ -1692,11 +1806,13 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
     object-fit: contain;
   }
 
-  /* Chapter 3 heading: center on desktop, more gap above moments grid */
+  /* Chapter 2 & 3 heading: center on desktop, more gap above the grid */
+  .landingFlow .landingFlowChapter2,
   .landingFlow .landingFlowChapter3 {
     gap: 56px;
   }
 
+  .landingFlow .landingFlowChapter2 .landingFlowHead,
   .landingFlow .landingFlowChapter3 .landingFlowHead {
     text-align: center;
     margin: 0 auto;
@@ -1766,10 +1882,23 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
       height: 440px;
     }
 
-    /* Move caption below mockup on mobile */
-    .pdMockupCaption {
+    .pdMetaRow {
+      justify-content: center;
+    }
+
+    /* Move caption below mockup on mobile; the pointing arrow only makes sense above the phone */
+    .pdMockupAnnotation {
       order: 2;
+      align-items: center;
       margin: 14px 0 0;
+    }
+
+    .pdMockupCaption {
+      text-align: center;
+    }
+
+    .pdMockupArrow {
+      display: none;
     }
 
     .pdMockupImgWrap {
@@ -1854,7 +1983,7 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
 
     // panel 0 = intro → screen 0; 1 → screen 1; 2 → screen 2; 3 → screen 3
     var SCREEN_FOR_PANEL = [0, 1, 2, 3];
-    var DOT_FOR_PANEL    = [-1, 0, 1, 2];
+    var DOT_FOR_PANEL    = [0, 1, 2, 3];
     var PANEL_COUNT      = panels.length; // 4
 
     var current       = 0;
