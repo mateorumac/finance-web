@@ -65,7 +65,7 @@ Deno.serve(async (req: Request) => {
     .maybeSingle();
 
   if (activeSub) {
-    return json({ error: "already_subscribed", redirectTo: `/${lang}/billing/manage` }, 409);
+    return json({ error: "already_subscribed", redirectTo: `/${lang}/billing/manage/` }, 409);
   }
 
   const stripeSecretKey = Deno.env.get("STRIPE_SECRET_KEY") ?? "";
@@ -102,8 +102,8 @@ Deno.serve(async (req: Request) => {
     mode: "subscription",
     customer: customerId,
     line_items: [{ price: priceId, quantity: 1 }],
-    success_url: `${baseUrl}/${lang}/billing/success?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${baseUrl}/${lang}/billing/cancel`,
+    success_url: `${baseUrl}/${lang}/billing/success/?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${baseUrl}/${lang}/billing/cancel/`,
     allow_promotion_codes: true,
     // Metadata on the subscription so webhooks can resolve the user
     subscription_data: {

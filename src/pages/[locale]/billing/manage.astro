@@ -223,9 +223,9 @@ const t = manageTranslations[locale];
   }
 
   // Set locale-aware hrefs
-  (document.getElementById("link-checkout") as HTMLAnchorElement).href = `/${locale}/billing/checkout`;
-  (document.getElementById("link-pricing") as HTMLAnchorElement).href = `/${locale}/pricing`;
-  (document.getElementById("link-pricing-err") as HTMLAnchorElement).href = `/${locale}/pricing`;
+  (document.getElementById("link-checkout") as HTMLAnchorElement).href = `/${locale}/billing/checkout/`;
+  (document.getElementById("link-pricing") as HTMLAnchorElement).href = `/${locale}/pricing/`;
+  (document.getElementById("link-pricing-err") as HTMLAnchorElement).href = `/${locale}/pricing/`;
 
   // ── Open portal: session → portal request → redirect ─────────────────────────
   async function openPortal() {
@@ -233,7 +233,7 @@ const t = manageTranslations[locale];
 
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) {
-      window.location.href = `/${locale}/billing/auth`;
+      window.location.href = `/${locale}/billing/auth/`;
       return;
     }
 

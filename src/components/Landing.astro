@@ -490,7 +490,17 @@ const faq = faqItems[lang];
 
       <!-- Centered main content -->
       <div class="heroCenter">
-        <h1 class="headline reveal" style="--d: 140ms;" set:html={t.headline} />
+        {/* Visual duplicate of the desktop hero headline. Kept as a non-heading
+            element so hr/de/es pages ship exactly one semantic <h1>; the ARIA
+            role preserves the level-1 heading for assistive tech on mobile,
+            where the desktop hero is display:none. */}
+        <div
+          class="headline reveal"
+          role="heading"
+          aria-level="1"
+          style="--d: 140ms;"
+          set:html={t.headline}
+        />
         <p class="subheadline reveal" style="--d: 210ms;">{t.subheadline}</p>
         <div class="ctaRow reveal" style="--d: 350ms;">
           <div class="ctaActions">
@@ -588,7 +598,7 @@ const faq = faqItems[lang];
         {t.landingPricingDesc}
       </p>
       <PricingCards lang={lang} />
-      <a class="landingPricingMore btn-arrow" href={`/${lang}/pricing`}
+      <a class="landingPricingMore btn-arrow" href={`/${lang}/pricing/`}
         >{t.landingPricingMore}</a
       >
     </div>
@@ -669,11 +679,10 @@ const faq = faqItems[lang];
     </section>
   )}
 
+  {/* Trust pills are not passed through: SiteFooter's own per-locale copy is
+      identical but carries a footer-only <br> for its narrow pill layout. */}
   <SiteFooter
     lang={lang}
-    pill1={t.pill1}
-    pill2={t.pill2}
-    pill3={t.pill3}
     footerTrustLabel={t.footerTrustLabel}
     footerCtaTitle={t.footerCtaTitle}
     footerCtaText={t.footerCtaText}

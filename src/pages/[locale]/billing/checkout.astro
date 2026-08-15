@@ -488,8 +488,8 @@ const YEARLY_SAVE_PCT = "30";
   }
 
   // Set locale-aware hrefs (can't use Astro template literals inside <a> driven by script)
-  (document.getElementById("link-manage") as HTMLAnchorElement | null)!.href = `/${locale}/billing/manage`;
-  (document.getElementById("link-pricing") as HTMLAnchorElement | null)!.href = `/${locale}/pricing`;
+  (document.getElementById("link-manage") as HTMLAnchorElement | null)!.href = `/${locale}/billing/manage/`;
+  (document.getElementById("link-pricing") as HTMLAnchorElement | null)!.href = `/${locale}/pricing/`;
 
   // ── Cycle selection ───────────────────────────────────────────────────────────
   let selectedCycle = "yearly";
@@ -519,13 +519,13 @@ const YEARLY_SAVE_PCT = "30";
 
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) {
-      window.location.href = `/${locale}/billing/auth`;
+      window.location.href = `/${locale}/billing/auth/`;
       return;
     }
 
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) {
-      window.location.href = `/${locale}/billing/auth`;
+      window.location.href = `/${locale}/billing/auth/`;
       return;
     }
 
@@ -552,7 +552,7 @@ const YEARLY_SAVE_PCT = "30";
 
     const { data: { session } } = await supabase.auth.getSession();
     if (!session) {
-      window.location.href = `/${locale}/billing/auth`;
+      window.location.href = `/${locale}/billing/auth/`;
       return;
     }
 
@@ -564,7 +564,7 @@ const YEARLY_SAVE_PCT = "30";
       if (error instanceof FunctionsHttpError) {
         if (error.context.status === 409) {
           const body = await error.context.json().catch(() => ({}));
-          window.location.href = body.redirectTo ?? `/${locale}/billing/manage`;
+          window.location.href = body.redirectTo ?? `/${locale}/billing/manage/`;
           return;
         }
         const body = await error.context.json().catch(() => ({}));

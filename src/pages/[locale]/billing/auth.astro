@@ -309,7 +309,7 @@ const t = authTranslations[locale];
 
   // If already authenticated, skip straight to checkout
   supabase.auth.getSession().then(({ data: { session } }) => {
-    if (session) window.location.href = `/${locale}/billing/checkout`;
+    if (session) window.location.href = `/${locale}/billing/checkout/`;
   });
 
   let lastEmail = "";

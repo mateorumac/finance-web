@@ -64,7 +64,7 @@ Deno.serve(async (req: Request) => {
 
   const portalSession = await stripe.billingPortal.sessions.create({
     customer: sub.stripe_customer_id,
-    return_url: `https://tryeaseful.com/${lang}/billing/manage`,
+    return_url: `https://tryeaseful.com/${lang}/billing/manage/`,
   });
 
   // Track last portal visit

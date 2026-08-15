@@ -37,6 +37,11 @@ function formatDate(date: Date, loc: string): string {
 }
 
 const postSlug = post.data.urlSlug ?? post.id.replace(/\.md$/, "");
+
+// Always trailing-slashed — the host 308s non-slashed URLs, so an un-slashed
+// href costs every card click an extra round trip.
+const postPath = (p: { data: { urlSlug?: string }; id: string }) =>
+  `/${locale}/blog/${p.data.urlSlug ?? p.id.replace(/\.md$/, "")}/`;
 const hasToolWidget = Boolean(post.data.embedTool);
 const canonicalPath = `/${locale}/blog/${postSlug}/`;
 const siteUrl = "https://tryeaseful.com";
@@ -351,7 +356,7 @@ const faqPageSchema = faqItems.length > 0 ? {
               const pb = CATEGORY_BG[p.data.category] ?? "rgba(139,124,247,0.12)";
               const pl = getCategoryLabel(p.data.category, t);
               return (
-                <a class="morePostCard" href={`/${locale}/blog/${p.data.urlSlug ?? p.id.replace(/\.md$/, "")}`}>
+                <a class="morePostCard" href={postPath(p)}>
                   {p.data.coverImage && (
                     <div class="morePostImg">
                       <Image src={p.data.coverImage} alt={p.data.title} width={480} height={240} />

@@ -122,7 +122,7 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
     footerCtaText: "Unlimited scenarios, PDF export, and side-by-side comparison.",
     footerCtaLabel: "Get Pro",
 
-    checkoutPath: "/en/billing/checkout",
+    checkoutPath: "/en/billing/checkout/",
 
     trustItems: [
       { title: "Secure checkout", caption: "Payments processed by Stripe", svg: TRUST_ICON_LOCK },
@@ -255,7 +255,7 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
     footerCtaText: "Neograničeni scenariji, PDF izvoz i usporedba jednim pogledom.",
     footerCtaLabel: "Uzmi Pro",
 
-    checkoutPath: "/hr/billing/checkout",
+    checkoutPath: "/hr/billing/checkout/",
 
     trustItems: [
       { title: "Sigurna naplata", caption: "Plaćanje putem Stripea", svg: TRUST_ICON_LOCK },
@@ -485,7 +485,7 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
               </div>
             </div>
             <div class="cardFooter">
-              <a class="btn btn--primary" href="/hr/billing/checkout">Nadogradi na Pro</a>
+              <a class="btn btn--primary" href="/hr/billing/checkout/">Nadogradi na Pro</a>
               <div class="trustMicro">
                 Otkaži kada hoćeš
               </div>
@@ -539,7 +539,7 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
     footerCtaText: "Unbegrenzte Szenarien, PDF-Export und Nebeneinander-Vergleich.",
     footerCtaLabel: "Pro holen",
 
-    checkoutPath: "/de/billing/checkout",
+    checkoutPath: "/de/billing/checkout/",
 
     trustItems: [
       { title: "Sicherer Checkout", caption: "Zahlungen via Stripe", svg: TRUST_ICON_LOCK },
@@ -769,7 +769,7 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
               </div>
             </div>
             <div class="cardFooter">
-              <a class="btn btn--primary" href="/de/billing/checkout">Auf Pro upgraden</a>
+              <a class="btn btn--primary" href="/de/billing/checkout/">Auf Pro upgraden</a>
               <div class="trustMicro">
                 Jederzeit kündigen
               </div>
@@ -823,7 +823,7 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
     footerCtaText: "Escenarios ilimitados, exportación a PDF y comparación lado a lado.",
     footerCtaLabel: "Obtener Pro",
 
-    checkoutPath: "/es/billing/checkout",
+    checkoutPath: "/es/billing/checkout/",
 
     trustItems: [
       { title: "Pago seguro", caption: "Pagos procesados por Stripe", svg: TRUST_ICON_LOCK },
@@ -1053,7 +1053,7 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
               </div>
             </div>
             <div class="cardFooter">
-              <a class="btn btn--primary" href="/es/billing/checkout">Mejorar a Pro</a>
+              <a class="btn btn--primary" href="/es/billing/checkout/">Mejorar a Pro</a>
               <div class="trustMicro">
                 Cancela cuando quieras
               </div>

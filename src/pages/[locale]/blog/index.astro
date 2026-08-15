@@ -29,6 +29,11 @@ function formatDate(date: Date, loc: string): string {
 
 const canonicalPath = `/${locale}/blog/`;
 const siteUrl = "https://tryeaseful.com";
+
+// Always trailing-slashed — the host 308s non-slashed URLs, so an un-slashed
+// href costs every card click an extra round trip.
+const postPath = (p: { data: { urlSlug?: string }; id: string }) =>
+  `/${locale}/blog/${p.data.urlSlug ?? p.id.replace(/\.md$/, "")}/`;
 const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Startseite", es: "Inicio" };
 
 const blogSchema = {
@@ -42,7 +47,7 @@ const blogSchema = {
   blogPost: posts.slice(0, 20).map((p) => ({
     "@type": "BlogPosting",
     headline: p.data.title,
-    url: `${siteUrl}/${locale}/blog/${p.data.urlSlug ?? p.id.replace(/\.md$/, "")}/`,
+    url: `${siteUrl}${postPath(p)}`,
     datePublished: p.data.date.toISOString(),
   })),
 };
@@ -150,9 +155,9 @@ const breadcrumbSchema = {
                   data-index={i}
                   style={`--reveal-delay:${i * 60}ms`}
                 >
-                  <a class="postCardLink" href={`/${locale}/blog/${post.data.urlSlug ?? post.id.replace(/\.md$/, "")}`} tabindex="-1" aria-hidden="true"></a>
+                  <a class="postCardLink" href={postPath(post)} tabindex="-1" aria-hidden="true"></a>
                   {post.data.coverImage && (
-                    <a class="postCardImg" href={`/${locale}/blog/${post.data.urlSlug ?? post.id.replace(/\.md$/, "")}`} tabindex="-1" aria-hidden="true">
+                    <a class="postCardImg" href={postPath(post)} tabindex="-1" aria-hidden="true">
                       <Image src={post.data.coverImage} alt={post.data.title} width={600} height={400} />
                     </a>
                   )}
@@ -166,7 +171,7 @@ const breadcrumbSchema = {
                       </span>
                     </div>
                     <h2 class="postTitle">
-                      <a class="postTitleLink" href={`/${locale}/blog/${post.data.urlSlug ?? post.id.replace(/\.md$/, "")}`}>
+                      <a class="postTitleLink" href={postPath(post)}>
                         {post.data.title}
                       </a>
                     </h2>
@@ -181,7 +186,7 @@ const breadcrumbSchema = {
                     <div class="postCardFooter">
                       <a
                         class="postReadMore"
-                        href={`/${locale}/blog/${post.data.urlSlug ?? post.id.replace(/\.md$/, "")}`}
+                        href={postPath(post)}
                         data-slug={post.data.urlSlug ?? post.id.replace(/\.md$/, "")}
                         data-title={post.data.title}
                         data-category={post.data.category}
