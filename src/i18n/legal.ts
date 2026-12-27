@@ -13,8 +13,8 @@ export interface LegalMeta {
 export const privacyMeta: Record<Locale, LegalMeta> = {
   en: {
     title: "Privacy Policy - Easeful",
-    description: "How Easeful collects, uses, and protects your personal data. Last updated March 2026.",
-    lastUpdated: "10 March 2026",
+    description: "Easeful has no accounts, cookies or analytics. What you enter stays in your browser.",
+    lastUpdated: "27 December 2026",
     lastUpdatedLabel: "Last updated:",
     eyebrow: "Legal",
     pageHeading: "Privacy Policy",
@@ -22,8 +22,8 @@ export const privacyMeta: Record<Locale, LegalMeta> = {
   },
   hr: {
     title: "Pravila privatnosti - Easeful",
-    description: "Kako Easeful prikuplja, koristi i štiti vaše osobne podatke. Zadnje ažuriranje: ožujak 2026.",
-    lastUpdated: "10. ožujka 2026.",
+    description: "Easeful nema korisničke račune, kolačiće ni analitiku. Ono što uneseš ostaje u tvom pregledniku.",
+    lastUpdated: "27. prosinca 2026.",
     lastUpdatedLabel: "Zadnje ažuriranje:",
     eyebrow: "Pravno",
     pageHeading: "Pravila privatnosti",
@@ -52,8 +52,8 @@ export const privacyMeta: Record<Locale, LegalMeta> = {
 export const termsMeta: Record<Locale, LegalMeta> = {
   en: {
     title: "Terms of Service - Easeful",
-    description: "The terms and conditions that govern your use of Easeful. Last updated March 2026.",
-    lastUpdated: "10 March 2026",
+    description: "The terms and conditions that govern your use of Easeful.",
+    lastUpdated: "27 December 2026",
     lastUpdatedLabel: "Last updated:",
     eyebrow: "Legal",
     pageHeading: "Terms of Service",
@@ -61,8 +61,8 @@ export const termsMeta: Record<Locale, LegalMeta> = {
   },
   hr: {
     title: "Uvjeti korištenja - Easeful",
-    description: "Uvjeti i odredbe koji uređuju korištenje Easefula. Zadnje ažuriranje: ožujak 2026.",
-    lastUpdated: "10. ožujka 2026.",
+    description: "Uvjeti i odredbe koji uređuju korištenje Easefula.",
+    lastUpdated: "27. prosinca 2026.",
     lastUpdatedLabel: "Zadnje ažuriranje:",
     eyebrow: "Pravno",
     pageHeading: "Uvjeti korištenja",
