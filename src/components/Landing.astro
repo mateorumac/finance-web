@@ -1002,13 +1002,9 @@ const faq = faqItems[lang];
     --hero-entrance-offset: 10px;
   }
 
+  /* CSS only: the headline must appear on every hero and without JavaScript. */
   .reveal {
     --d: 0ms;
-    opacity: 0;
-    transform: translateY(var(--hero-entrance-offset));
-  }
-
-  .hero.isLoaded .reveal {
     animation: heroContentIn var(--hero-entrance-duration)
       var(--hero-entrance-ease) var(--d) both;
   }
@@ -1477,12 +1473,7 @@ const faq = faqItems[lang];
   .heroCardsField .heroCard:nth-child(2) { --card-enter-delay: 1060ms; }
   .heroCardsField .heroCard:nth-child(3) { --card-enter-delay: 1340ms; }
 
-  .hero:not(.isLoaded) .heroCard {
-    opacity: 0;
-    transform: rotate(var(--card-tilt)) translateY(18px) scale(0.96);
-  }
-
-  .hero.isLoaded .heroCard {
+  .hero .heroCard {
     animation: heroCardIn 700ms var(--hero-entrance-ease) var(--card-enter-delay) both;
   }
 
@@ -2316,16 +2307,6 @@ const faq = faqItems[lang];
 </style>
 
 <script is:inline type="module">
-  // =========================
-  // Hero entrance
-  // =========================
-  const hero = document.querySelector(".hero");
-  if (hero instanceof HTMLElement) {
-    window.requestAnimationFrame(() => {
-      hero.classList.add("isLoaded");
-    });
-  }
-
   // =========================
   // Product FAQ accordion
   // =========================

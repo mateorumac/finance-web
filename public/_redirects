@@ -1,0 +1,81 @@
+# Cloudflare Pages redirects. The first matching rule wins, so specific rules come first.
+
+/ /en/ 302
+
+# Pricing and billing are switched off.
+/en/pricing /en/ 302
+/en/pricing/ /en/ 302
+/en/billing /en/ 301
+/en/billing/ /en/ 301
+/en/billing/* /en/ 301
+/hr/pricing /hr/ 302
+/hr/pricing/ /hr/ 302
+/hr/billing /hr/ 301
+/hr/billing/ /hr/ 301
+/hr/billing/* /hr/ 301
+
+# German is switched off: each page goes to its English version.
+/de/pricing /en/ 302
+/de/pricing/ /en/ 302
+/de/billing /en/ 301
+/de/billing/ /en/ 301
+/de/billing/* /en/ 301
+/de/privacy /en/privacy/ 302
+/de/privacy/ /en/privacy/ 302
+/de/terms /en/terms/ 302
+/de/terms/ /en/terms/ 302
+/de/blog /en/blog/ 302
+/de/blog/ /en/blog/ 302
+/de/tools/runway-calculator /en/tools/runway-calculator/ 302
+/de/tools/runway-calculator/ /en/tools/runway-calculator/ 302
+/de/blog/freiberuflich-werden-finanz-checkliste /en/blog/going-freelance-financial-checklist/ 302
+/de/blog/freiberuflich-werden-finanz-checkliste/ /en/blog/going-freelance-financial-checklist/ 302
+/de/blog/ist-das-gehaltsangebot-wirklich-ausreichend /en/blog/is-this-salary-offer-enough/ 302
+/de/blog/ist-das-gehaltsangebot-wirklich-ausreichend/ /en/blog/is-this-salary-offer-enough/ 302
+/de/blog/kann-ich-mir-leisten-zu-kuendigen /en/blog/can-i-afford-to-quit-my-job/ 302
+/de/blog/kann-ich-mir-leisten-zu-kuendigen/ /en/blog/can-i-afford-to-quit-my-job/ 302
+/de/blog/persoenlicher-burn-rate-rechner /en/blog/personal-burn-rate-calculator/ 302
+/de/blog/persoenlicher-burn-rate-rechner/ /en/blog/personal-burn-rate-calculator/ 302
+/de/blog/preis-in-arbeitstage-umrechnen /en/blog/convert-price-to-work-days/ 302
+/de/blog/preis-in-arbeitstage-umrechnen/ /en/blog/convert-price-to-work-days/ 302
+/de/blog/wie-lange-reichen-meine-ersparnisse /en/blog/how-long-will-savings-last/ 302
+/de/blog/wie-lange-reichen-meine-ersparnisse/ /en/blog/how-long-will-savings-last/ 302
+/de/blog/wie-viel-gespart-vor-der-kuendigung /en/blog/how-much-before-quitting/ 302
+/de/blog/wie-viel-gespart-vor-der-kuendigung/ /en/blog/how-much-before-quitting/ 302
+/de/blog/wie-viel-notgroschen-brauche-ich /en/blog/emergency-fund-how-much/ 302
+/de/blog/wie-viel-notgroschen-brauche-ich/ /en/blog/emergency-fund-how-much/ 302
+/de /en/ 302
+/de/* /en/ 302
+
+# Spanish is switched off: each page goes to its English version.
+/es/pricing /en/ 302
+/es/pricing/ /en/ 302
+/es/billing /en/ 301
+/es/billing/ /en/ 301
+/es/billing/* /en/ 301
+/es/privacy /en/privacy/ 302
+/es/privacy/ /en/privacy/ 302
+/es/terms /en/terms/ 302
+/es/terms/ /en/terms/ 302
+/es/blog /en/blog/ 302
+/es/blog/ /en/blog/ 302
+/es/tools/runway-calculator /en/tools/runway-calculator/ 302
+/es/tools/runway-calculator/ /en/tools/runway-calculator/ 302
+/es/blog/calculadora-tasa-gasto-mensual /en/blog/personal-burn-rate-calculator/ 302
+/es/blog/calculadora-tasa-gasto-mensual/ /en/blog/personal-burn-rate-calculator/ 302
+/es/blog/como-saber-si-una-oferta-salarial-es-suficiente /en/blog/is-this-salary-offer-enough/ 302
+/es/blog/como-saber-si-una-oferta-salarial-es-suficiente/ /en/blog/is-this-salary-offer-enough/ 302
+/es/blog/convertir-precio-en-dias-de-trabajo /en/blog/convert-price-to-work-days/ 302
+/es/blog/convertir-precio-en-dias-de-trabajo/ /en/blog/convert-price-to-work-days/ 302
+/es/blog/cuanto-ahorrar-antes-de-renunciar /en/blog/how-much-before-quitting/ 302
+/es/blog/cuanto-ahorrar-antes-de-renunciar/ /en/blog/how-much-before-quitting/ 302
+/es/blog/cuanto-duraran-mis-ahorros /en/blog/how-long-will-savings-last/ 302
+/es/blog/cuanto-duraran-mis-ahorros/ /en/blog/how-long-will-savings-last/ 302
+/es/blog/cuanto-fondo-de-emergencia-necesito /en/blog/emergency-fund-how-much/ 302
+/es/blog/cuanto-fondo-de-emergencia-necesito/ /en/blog/emergency-fund-how-much/ 302
+/es/blog/lista-financiera-freelance /en/blog/going-freelance-financial-checklist/ 302
+/es/blog/lista-financiera-freelance/ /en/blog/going-freelance-financial-checklist/ 302
+/es/blog/puedo-permitirme-dejar-mi-trabajo /en/blog/can-i-afford-to-quit-my-job/ 302
+/es/blog/puedo-permitirme-dejar-mi-trabajo/ /en/blog/can-i-afford-to-quit-my-job/ 302
+/es /en/ 302
+/es/* /en/ 302

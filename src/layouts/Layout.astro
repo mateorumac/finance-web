@@ -185,7 +185,7 @@ const faqJsonLd = {
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
-    <!-- Clears what the old cookie banner and Google Analytics left behind. -->
+    {/* Clears what the old cookie banner and Google Analytics left behind. */}
     <script is:inline>
       try {
         localStorage.removeItem('easeful_cookie_consent');
@@ -269,6 +269,29 @@ const faqJsonLd = {
       }
     </script>
 
+    <noscript>
+      <style is:inline>
+        /* Scroll reveals are started by scripts; without them, show everything. */
+        [data-sr="item"], [data-reveal="item"], .footerReveal {
+          opacity: 1 !important;
+          transform: none !important;
+          filter: none !important;
+        }
+        /* The "how it works" slideshow becomes a plain list. */
+        .hiwPanel {
+          opacity: 1 !important;
+          transform: none !important;
+          filter: none !important;
+          position: relative !important;
+          inset: auto !important;
+          margin-bottom: 32px !important;
+        }
+        .hiwPanel { grid-area: auto !important; }
+        .hiwContentCol { display: block !important; }
+        .hiwContentCol, .hiwSticky { position: relative !important; height: auto !important; min-height: 0 !important; }
+        .hiwDots { display: none !important; }
+      </style>
+    </noscript>
   </head>
 
   <body>
