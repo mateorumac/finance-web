@@ -1,6 +1,6 @@
 # Easeful website
 
-The website of Easeful, an app for financial decisions that shows spending as time. It has a runway calculator and a blog, in English, Croatian, German and Spanish.
+The website of Easeful, an app for financial decisions that shows spending as time. It has a runway calculator and a blog, in English and Croatian. Easeful is free and needs no account.
 
 **Open it:** [easeful.mateorumac.com](https://easeful.mateorumac.com/en/)
 
