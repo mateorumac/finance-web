@@ -173,7 +173,7 @@ The right savings target before quitting depends on:
 
 Calculate your number. Build a timeline to hit it. Then quit on schedule, not out of impulse.
 
-[Easeful](https://app.tryeaseful.com) lets you model your transition scenarios in minutes. Enter your savings and burn rate once, and see how different timelines and income assumptions change your runway.
+[Easeful](https://app.easeful.mateorumac.com/?lang=en) lets you model your transition scenarios in minutes. Enter your savings and burn rate once, and see how different timelines and income assumptions change your runway.
 
 ---
 

@@ -165,7 +165,7 @@ Kada "mogu li si priuštiti otkaz?" živi kao nejasan osjećaj, stvara pozadinsk
 
 <div class="post-callout"><p>Anksioznost oko ovog pitanja obično ne dolazi od stvarne financijske situacije, već od odsustva jasnog odgovora. Konkretan broj, čak i neugodan, lakše je podnijeti od magle. Većina ljudi koji prođe kroz ovih pet provjera otkrije da je stvarna situacija manje zastrašujuća od verzije koju su zamišljali.</p></div>
 
-[Easeful](https://app.tryeaseful.com) vam omogućuje modeliranje sva tri scenarija za nekoliko minuta. Unesite uštedjevinu i stopu potrošnje jednom i vidite optimistične, realne i pesimistične ishode jedan uz drugi — umjesto da svaki izračunavate zasebno u 2 ujutro.
+[Easeful](https://app.easeful.mateorumac.com/?lang=hr) vam omogućuje modeliranje sva tri scenarija za nekoliko minuta. Unesite uštedjevinu i stopu potrošnje jednom i vidite optimistične, realne i pesimistične ishode jedan uz drugi — umjesto da svaki izračunavate zasebno u 2 ujutro.
 
 ## Kada si mogu priuštiti dati otkaz?
 

@@ -173,7 +173,7 @@ Pravi ciljni iznos uštedjevine prije otkaza ovisi o:
 
 Izračunajte vaš broj. Izgradite plan za njegovo dostizanje. Zatim dajte otkaz prema planu, a ne impulzivno.
 
-[Easeful](https://app.tryeaseful.com) omogućuje vam modeliranje scenarija tranzicije za nekoliko minuta. Unesite uštedjevinu i stopu potrošnje jednom i vidite kako različiti vremenski okviri i pretpostavke o prihodima mijenjaju vašu financijsku pistu.
+[Easeful](https://app.easeful.mateorumac.com/?lang=hr) omogućuje vam modeliranje scenarija tranzicije za nekoliko minuta. Unesite uštedjevinu i stopu potrošnje jednom i vidite kako različiti vremenski okviri i pretpostavke o prihodima mijenjaju vašu financijsku pistu.
 
 ---
 

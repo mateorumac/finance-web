@@ -1,32 +1,29 @@
 # Easeful
 
-> Easeful is a financial planning decision tool — not a budget or expense-tracking app. It helps people answer specific life decisions (quitting a job, relocating, freelancing, buying something big) by turning their finances into a runway, a burn rate, and a daily rate they can compare against real choices. Free tier available; Pro is €5.99/month. Available in English, Croatian, German, and Spanish.
+> Easeful is a financial planning decision tool — not a budget or expense-tracking app. It helps people answer specific life decisions (quitting a job, relocating, freelancing, buying something big) by turning their finances into a runway, a burn rate, and a daily rate they can compare against real choices. Easeful is free forever and needs no account; the numbers you enter stay in your browser and are not synced between devices. Available in English and Croatian.
 
 ## Product
 
-- [Home (EN)](https://tryeaseful.com/en/): Overview of Easeful — runway, cash flow, and risk-zone modeling for life decisions.
-- [Home (HR)](https://tryeaseful.com/hr/): Croatian version of the homepage.
-- [Home (DE)](https://tryeaseful.com/de/): German version of the homepage.
-- [Home (ES)](https://tryeaseful.com/es/): Spanish version of the homepage.
-- [Pricing](https://tryeaseful.com/en/pricing/): Free vs. Pro (€5.99/month) plan comparison.
-- [Free Runway Calculator](https://tryeaseful.com/en/tools/runway-calculator/): Standalone free tool — calculates how many months your savings will last given your burn rate.
-- [App (sign up / log in)](https://app.tryeaseful.com): The live product.
+- [Home (EN)](https://easeful.mateorumac.com/en/): Overview of Easeful — runway, cash flow, and risk-zone modeling for life decisions.
+- [Home (HR)](https://easeful.mateorumac.com/hr/): Croatian version of the homepage.
+- [Free Runway Calculator](https://easeful.mateorumac.com/en/tools/runway-calculator/): Standalone free tool — calculates how many months your savings will last given your burn rate.
+- [App](https://app.easeful.mateorumac.com/): The product. Opens directly, no sign-up.
 
 ## Blog
 
 Decision-focused personal finance articles, each tied to a real moment (quitting, relocating, freelancing) rather than ongoing budgeting.
 
-- [Can I Afford to Quit My Job? 5 Checks to Run First](https://tryeaseful.com/en/blog/can-i-afford-to-quit-my-job/): Five financial checks to confirm you're actually ready to resign, plus common blind spots in monthly cost estimates.
-- [How to Know If a Salary Offer Is Actually Enough](https://tryeaseful.com/en/blog/is-this-salary-offer-enough/): Converts a salary offer into a daily rate and compares it against burn rate to judge whether an offer is genuinely enough.
-- [How Much to Save Before Quitting Your Job? (2026 Guide)](https://tryeaseful.com/en/blog/how-much-before-quitting/): Why the generic "6 months of expenses" rule is usually wrong, and how to calculate your actual quit number by transition type.
-- [How Long Will My Savings Last? Financial Runway Guide](https://tryeaseful.com/en/blog/how-long-will-savings-last/): How to calculate financial runway (savings ÷ burn rate) accurately, with worked examples.
-- [Personal Burn Rate Calculator – How to Calculate Yours](https://tryeaseful.com/en/blog/personal-burn-rate-calculator/): The accurate method for calculating monthly burn rate, including commonly missed costs.
-- [Going Freelance: The Financial Checklist for Europeans (2026)](https://tryeaseful.com/en/blog/going-freelance-financial-checklist/): Savings targets, real costs, and minimum rate to charge when going freelance in Europe.
-- [Before You Buy: Convert Any Price Into Work Days](https://tryeaseful.com/en/blog/convert-price-to-work-days/): A simple formula for converting any purchase price into the number of work days it costs.
+- [Can I Afford to Quit My Job? 5 Checks to Run First](https://easeful.mateorumac.com/en/blog/can-i-afford-to-quit-my-job/): Five financial checks to confirm you're actually ready to resign, plus common blind spots in monthly cost estimates.
+- [How to Know If a Salary Offer Is Actually Enough](https://easeful.mateorumac.com/en/blog/is-this-salary-offer-enough/): Converts a salary offer into a daily rate and compares it against burn rate to judge whether an offer is genuinely enough.
+- [How Much to Save Before Quitting Your Job? (2026 Guide)](https://easeful.mateorumac.com/en/blog/how-much-before-quitting/): Why the generic "6 months of expenses" rule is usually wrong, and how to calculate your actual quit number by transition type.
+- [How Long Will My Savings Last? Financial Runway Guide](https://easeful.mateorumac.com/en/blog/how-long-will-savings-last/): How to calculate financial runway (savings ÷ burn rate) accurately, with worked examples.
+- [Personal Burn Rate Calculator – How to Calculate Yours](https://easeful.mateorumac.com/en/blog/personal-burn-rate-calculator/): The accurate method for calculating monthly burn rate, including commonly missed costs.
+- [Going Freelance: The Financial Checklist for Europeans (2026)](https://easeful.mateorumac.com/en/blog/going-freelance-financial-checklist/): Savings targets, real costs, and minimum rate to charge when going freelance in Europe.
+- [Before You Buy: Convert Any Price Into Work Days](https://easeful.mateorumac.com/en/blog/convert-price-to-work-days/): A simple formula for converting any purchase price into the number of work days it costs.
 
-Each post above is also published in Croatian, German, and Spanish at the equivalent `/hr/`, `/de/`, `/es/` paths.
+Each post above is also published in Croatian under `/hr/blog/`.
 
 ## Optional
 
-- [Terms of Service](https://tryeaseful.com/en/terms/)
-- [Privacy Policy](https://tryeaseful.com/en/privacy/)
+- [Terms of Service](https://easeful.mateorumac.com/en/terms/)
+- [Privacy Policy](https://easeful.mateorumac.com/en/privacy/)

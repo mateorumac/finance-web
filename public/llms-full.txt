@@ -1,26 +1,22 @@
 # Easeful
 
-> Easeful is a financial planning decision tool — not a budget or expense-tracking app. It helps people answer specific life decisions (quitting a job, relocating, freelancing, buying something big) by turning their finances into a runway, a burn rate, and a daily rate they can compare against real choices. Free tier available; Pro is €5.99/month. Available in English, Croatian, German, and Spanish. This file contains the full content of the site's primary English-language pages for LLM consumption. See /llms.txt for a shorter link index, and the /hr/, /de/, /es/ path prefixes for other languages.
+> Easeful is a financial planning decision tool — not a budget or expense-tracking app. It helps people answer specific life decisions (quitting a job, relocating, freelancing, buying something big) by turning their finances into a runway, a burn rate, and a daily rate they can compare against real choices. Easeful is free forever and needs no account; the numbers you enter stay in your browser and are not synced between devices. Available in English and Croatian. This file contains the full content of the site's primary English-language pages for LLM consumption. See /llms.txt for a shorter link index, and the /hr/ path prefix for Croatian.
 
 ---
 
 ## Product Pages
 
-### Home — https://tryeaseful.com/en/
-Easeful helps you see your financial runway, cash flow, and risk zone before you make a big life decision — quitting a job, relocating, freelancing, or a major purchase. Free to start; Pro plan €5.99/month unlocks scenario comparison and history.
+### Home — https://easeful.mateorumac.com/en/
+Easeful helps you see your financial runway, cash flow, and risk zone before you make a big life decision — quitting a job, relocating, freelancing, or a major purchase. Free forever, with every feature, and no account.
 
-### Pricing — https://tryeaseful.com/en/pricing/
-Free plan: core snapshot and runway calculation, no cost.
-Pro plan: €5.99/month — scenario modeling, comparison, and saved history.
-
-### Free Runway Calculator (tool) — https://tryeaseful.com/en/tools/runway-calculator/
+### Free Runway Calculator (tool) — https://easeful.mateorumac.com/en/tools/runway-calculator/
 A standalone free calculator: enter savings and monthly burn rate to see how many months your money will last, with best/realistic/worst-case framing. No signup required to use it.
 
 ---
 
 ## Blog Posts (English)
 
-### Can I Afford to Quit My Job? 5 Checks to Run First — https://tryeaseful.com/en/blog/can-i-afford-to-quit-my-job/
+### Can I Afford to Quit My Job? 5 Checks to Run First — https://easeful.mateorumac.com/en/blog/can-i-afford-to-quit-my-job/
 
 "Save six months of expenses before quitting" is the most common piece of advice for career transitions. It is also the least useful. Six months relative to what monthly burn rate? Six months before what kind of transition? Six months accounting for what hidden costs that only appear after you stop being an employee?
 The real question is not how many months of savings you need in the abstract. It is how many months of *your specific* spending you need, and how that figure interacts with your transition type, your debt, your income prospects, and your social insurance position in Europe. Most people find their actual monthly outflow is €300 to €600 higher than their first estimate — enough to erase two or three months of runway from a nine-month search before a single interview has been scheduled. This is a framework for calculating that number precisely.
@@ -126,7 +122,7 @@ Housing and transport represent 40 to 60% of most people's monthly outflow. Canc
 Here is something the calculation itself cannot show: knowing your quit number reduces anxiety significantly, even when you are nowhere near ready to resign.
 When "can I afford to quit?" lives as a vague feeling, it creates background pressure that cannot be resolved. You cannot make progress on a feeling. The moment it becomes a specific number, the relationship with it changes. You can track how close you are. You can see you are 68% there. You can calculate that you are seven months away. You can make a decision rather than cycling through the same uncertainty every few weeks.
 The anxiety around this question usually comes not from the actual financial situation but from the absence of a clear answer. A specific number, even an uncomfortable one, is more manageable than a fog. Most people who work through these five checks find that the real situation is less frightening than the version they had been imagining.
-[Easeful](https://app.tryeaseful.com) lets you model all three scenarios in minutes. Enter your savings and burn rate once, and see optimistic, realistic, and pessimistic outcomes side by side — instead of calculating each one separately at 2 AM.
+[Easeful](https://app.easeful.mateorumac.com/?lang=en) lets you model all three scenarios in minutes. Enter your savings and burn rate once, and see optimistic, realistic, and pessimistic outcomes side by side — instead of calculating each one separately at 2 AM.
 ## When Can I Afford to Quit My Job?
 You can afford to quit when:
 - Your runway covers your realistic worst-case timeline plus a buffer
@@ -148,7 +144,7 @@ Determine your monthly net burn rate (total expenses minus any continuing income
 
 ---
 
-### Before You Buy: Convert Any Price Into Work Days — https://tryeaseful.com/en/blog/convert-price-to-work-days/
+### Before You Buy: Convert Any Price Into Work Days — https://easeful.mateorumac.com/en/blog/convert-price-to-work-days/
 
 Most spending decisions happen fast. You see something, you want it, you check the price, and if you can technically afford it, you buy it.
 The problem is not the money. It is that a number like €500 does not mean anything on its own.
@@ -206,7 +202,7 @@ Some purchases do not fit this framework, and that is fine.
 **Gifts.** The cost-to-days ratio for a gift carries different weight than a personal purchase. Context matters.
 The formula is a tool for discretionary spending where the decision is not already obvious.
 ## A Faster Way to Do This
-If you want to skip the mental math, [Easeful](https://app.tryeaseful.com) does this in a few seconds. You enter the price and your monthly income, and it converts the purchase into work days, percentage of monthly income, and impact on your financial safety buffer. No spreadsheet, no setup, no budget tracking required.
+If you want to skip the mental math, [Easeful](https://app.easeful.mateorumac.com/?lang=en) does this in a few seconds. You enter the price and your monthly income, and it converts the purchase into work days, percentage of monthly income, and impact on your financial safety buffer. No spreadsheet, no setup, no budget tracking required.
 It is designed for exactly this kind of moment: you are about to buy something and want a fast, honest number before you decide. One input. One answer.
 ## Key Takeaway
 At €1,400 net per month, your working day is worth €63.60. That single number is enough to run a quick sanity check on almost any purchase.
@@ -215,7 +211,7 @@ That tends to be enough.
 
 ---
 
-### Going Freelance: The Financial Checklist for Europeans (2026) — https://tryeaseful.com/en/blog/going-freelance-financial-checklist/
+### Going Freelance: The Financial Checklist for Europeans (2026) — https://easeful.mateorumac.com/en/blog/going-freelance-financial-checklist/
 
 Going freelance is one of the most financially complex moves you can make. Taking a new job mostly changes which employer pays you. Going freelance means becoming a business. The financial preparation required is fundamentally different.
 Most people underestimate what that actually means until the first invoice is 45 days late and quarterly tax payments come due in the same week.
@@ -241,7 +237,7 @@ That gap is not optional. It does not disappear because you budget carefully. It
 Not your ideal budget. Your actual spending. Pull three months of bank and card statements, add everything up, divide by three.
 This is the single input that drives every other number in this checklist. Without it, the emergency fund target is a guess, the rate calculation is wrong, and the runway estimate is fiction.
 Most people underestimate their real burn rate by 15 to 25 percent. Irregular costs like annual insurance premiums, car maintenance, medical bills, home repairs, and subscriptions billed yearly appear infrequently enough to get excluded from a monthly estimate. They still happen every year. Spread across 12 months, they typically add €200 to €500 to what felt like a known number.
-Your burn rate is also the foundation of the financial model you should build before making any transition decisions. If you want to see exactly how long your current savings last at your real burn rate, and what changes when partial freelance income starts coming in, [Easeful's scenario tool](https://app.tryeaseful.com) builds that picture in a few minutes.
+Your burn rate is also the foundation of the financial model you should build before making any transition decisions. If you want to see exactly how long your current savings last at your real burn rate, and what changes when partial freelance income starts coming in, [Easeful's scenario tool](https://app.easeful.mateorumac.com/?lang=en) builds that picture in a few minutes.
 ### 2. Build a Freelance-Sized Emergency Fund
 Standard personal finance advice says three to six months of expenses. For freelancers, the right target is considerably higher, for structural reasons rather than psychological ones.
 3 to 6 months
@@ -291,7 +287,7 @@ Taking the revenue multiplier into account, here is how the rate calculation wor
 | **Minimum viable hourly rate** | **€43/hour** |
 Compare that to the instinctive calculation: €40,000 salary divided by 2,000 working hours equals €20 per hour. The minimum viable rate is more than double. That gap is not negotiable. It is the cost of running a business rather than being employed.
 If the rate your market will pay sits below your minimum viable rate, the economics need to change before you quit. A more specific niche, a higher-value service offering, or a different client segment.
-You can model what your specific numbers look like using [Easeful](https://app.tryeaseful.com): set your actual burn rate, enter your expected freelance income, and see exactly how long your emergency fund covers the gap while you build toward your target rate.
+You can model what your specific numbers look like using [Easeful](https://app.easeful.mateorumac.com/?lang=en): set your actual burn rate, enter your expected freelance income, and see exactly how long your emergency fund covers the gap while you build toward your target rate.
 ### 8. Build Three Months of Confirmed Pipeline First
 The single most common freelance mistake is quitting before confirmed work exists. And the most important thing to understand about where that first work comes from: research consistently shows that 60 to 70 percent of first freelance clients are former employers, colleagues, or people who have worked directly with you before.
 Cold outreach and job boards are slow, uncertain, and competitive. Your network of people who already know the quality of your work is the fastest path to a paying client. Before quitting, build a specific warm list of 20 to 30 people who have seen your work firsthand and could either hire you or refer you to someone who would.
@@ -334,7 +330,7 @@ When you have a 12 to 18 month emergency fund in place, your social and health i
 
 ---
 
-### How Long Will My Savings Last? Financial Runway Guide — https://tryeaseful.com/en/blog/how-long-will-savings-last/
+### How Long Will My Savings Last? Financial Runway Guide — https://easeful.mateorumac.com/en/blog/how-long-will-savings-last/
 
 If you're planning to quit your job, change careers, or start freelancing, the first question is always the same: how long can my savings actually last?
 That number has a name. It's called your financial runway, and it is the single most important input in any major career decision. Not your salary history, not your CV, not your savings balance in isolation. The runway is what determines what options are actually available to you. How much time you really have.
@@ -410,7 +406,7 @@ Generally no. Early exit penalties and tax treatment on long-term savings accoun
 
 ---
 
-### How Much to Save Before Quitting Your Job? (2026 Guide) — https://tryeaseful.com/en/blog/how-much-before-quitting/
+### How Much to Save Before Quitting Your Job? (2026 Guide) — https://easeful.mateorumac.com/en/blog/how-much-before-quitting/
 
 "You need 6 months of expenses saved." You've heard this advice. It's reasonable generic advice, but rarely the right advice for your specific situation.
 The real answer to "how much should I have saved before quitting my job?" is: it depends on what you're quitting to do. Here's how to calculate the right number for your situation.
@@ -510,7 +506,7 @@ The right savings target before quitting depends on:
 3. Your actual [burn rate](/en/blog/personal-burn-rate-calculator/), not your optimistic budget
 4. Whether you'll have any income during the transition
 Calculate your number. Build a timeline to hit it. Then quit on schedule, not out of impulse.
-[Easeful](https://app.tryeaseful.com) lets you model your transition scenarios in minutes. Enter your savings and burn rate once, and see how different timelines and income assumptions change your runway.
+[Easeful](https://app.easeful.mateorumac.com/?lang=en) lets you model your transition scenarios in minutes. Enter your savings and burn rate once, and see how different timelines and income assumptions change your runway.
 ## Frequently Asked Questions
 How much should I have saved before quitting my job in Europe?
 Multiply your monthly net burn rate by the number of months your transition type requires. For a job search in a familiar field, six to nine months. For a career change into a new area, nine to twelve. For going freelance, twelve to eighteen. In Europe, voluntary resignation typically disqualifies you from unemployment benefits, so your savings need to cover the full period without that income offset.
@@ -525,7 +521,7 @@ The honest minimum for most European freelancers is 12–15 months of expenses s
 
 ---
 
-### How to Know If a Salary Offer Is Actually Enough — https://tryeaseful.com/en/blog/is-this-salary-offer-enough/
+### How to Know If a Salary Offer Is Actually Enough — https://easeful.mateorumac.com/en/blog/is-this-salary-offer-enough/
 
 You get an offer. The recruiter says the base is €60,000 gross per year. It sounds decent. Maybe even good. But you genuinely do not know if you can say yes.
 That uncertainty is almost always a data problem, not a gut-feeling problem. Most people evaluate salary offers with the wrong number: they compare gross annual to gross annual, or they compare to what they were making before. Neither tells you the thing that actually matters: whether this salary covers your life.
@@ -625,7 +621,7 @@ To answer that honestly:
 3. Compare to your daily burn rate (monthly expenses ÷ 30)
 4. Evaluate the surplus, not the headline number
 If the surplus is in the comfortable range, the offer is probably enough. If it is tight or negative, no amount of excitement about the role changes the underlying math. Knowing which situation you are actually in is the whole point.
-[Easeful](https://app.tryeaseful.com) does this calculation in under two minutes. Enter the offer, your monthly expenses, and see the daily surplus, monthly savings potential, and how the offer affects your financial runway, before you decide.
+[Easeful](https://app.easeful.mateorumac.com/?lang=en) does this calculation in under two minutes. Enter the offer, your monthly expenses, and see the daily surplus, monthly savings potential, and how the offer affects your financial runway, before you decide.
 ## Frequently Asked Questions
 How do I know if a salary offer is actually enough?
 Convert the offer to a monthly net figure and divide by 22 to find your daily rate. Then compare it to your daily burn rate (your monthly expenses divided by 30). The gap between those two numbers is your daily surplus. If the surplus is positive and gives you a meaningful savings buffer, the offer is enough. If it is close to zero or negative, the offer does not cover your life regardless of how the gross number sounds.
@@ -640,7 +636,7 @@ Calculate your monthly expenses from real bank data. Multiply by 1.3 to add a 30
 
 ---
 
-### Personal Burn Rate Calculator – How to Calculate Yours — https://tryeaseful.com/en/blog/personal-burn-rate-calculator/
+### Personal Burn Rate Calculator – How to Calculate Yours — https://easeful.mateorumac.com/en/blog/personal-burn-rate-calculator/
 
 Most people planning a career transition think they know how much they spend per month. When they pull three months of real bank statements, the actual figure is typically €300 to €600 higher than their estimate.
 On €35,000 in savings, that difference is three to five fewer months of runway than they expected. It is often what separates a controlled transition from one where you accept the first offer that arrives because time and money have both run out.

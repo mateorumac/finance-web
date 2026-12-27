@@ -101,7 +101,7 @@ Ako još ne znaš svoju stvarnu neto dnevnu stopu, [vodič o osobnom burn rateu]
 
 ## Brži način za ovo
 
-Ako želiš preskočiti računanje u glavi, [Easeful](https://app.tryeaseful.com) to radi za nekoliko sekundi. Unesiš cijenu i mjesečne prihode, a aplikacija pretvara kupnju u radne dane, postotak mjesečnih prihoda i utjecaj na financijsku sigurnosnu rezervu. Bez proračunske tablice, bez postavljanja, bez praćenja troškova.
+Ako želiš preskočiti računanje u glavi, [Easeful](https://app.easeful.mateorumac.com/?lang=hr) to radi za nekoliko sekundi. Unesiš cijenu i mjesečne prihode, a aplikacija pretvara kupnju u radne dane, postotak mjesečnih prihoda i utjecaj na financijsku sigurnosnu rezervu. Bez proračunske tablice, bez postavljanja, bez praćenja troškova.
 
 <div class="post-callout"><p>Dizajniran je točno za ovakve trenutke: spreman si nešto kupiti i želiš brz, iskren odgovor prije nego se odlučiš. Jedan unos. Jedan odgovor.</p></div>
 

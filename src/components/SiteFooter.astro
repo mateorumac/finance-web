@@ -1,4 +1,6 @@
 ---
+import { appUrl } from "../lib/i18n";
+
 type Props = {
   lang?: "en" | "hr" | "de" | "es";
   pill1?: string;
@@ -22,8 +24,8 @@ const footerI18n = {
     pill3: "No ID<br class=\"footerPillBreak\" /> photos",
     footerTrustLabel: "Trust promises",
     footerCtaTitle: "Ready to plan with clarity?",
-    footerCtaText: "Start modeling your financial scenarios free. No bank connection needed.",
-    ctaLabel: "Try for free",
+    footerCtaText: "Free forever, no account and no bank connection.",
+    ctaLabel: "Open the app",
     copyright: "Easeful. Built for thoughtful decisions.",
     privacyLabel: "Privacy Policy",
     termsLabel: "Terms of Service",
@@ -34,8 +36,8 @@ const footerI18n = {
     pill3: "Bez fotografija osobne iskaznice",
     footerTrustLabel: "Povjerenje",
     footerCtaTitle: "Spremni planirati s više jasnoće?",
-    footerCtaText: "Počni modelirati financijske scenarije besplatno. Bez povezivanja s bankom.",
-    ctaLabel: "Isprobaj besplatno",
+    footerCtaText: "Zauvijek besplatno, bez računa i bez povezivanja s bankom.",
+    ctaLabel: "Otvori aplikaciju",
     copyright: "Easeful. Stvoreno za promišljene odluke.",
     privacyLabel: "Pravila privatnosti",
     termsLabel: "Uvjeti korištenja",
@@ -66,7 +68,7 @@ const footerI18n = {
   },
 };
 
-const { lang = "en", showCta = true, ctaHref = "https://app.tryeaseful.com", ...overrides } = Astro.props;
+const { lang = "en", showCta = true, ctaHref, ...overrides } = Astro.props;
 const d = footerI18n[lang];
 
 const pill1 = overrides.pill1 ?? d.pill1;
@@ -126,7 +128,7 @@ const termsLabel = overrides.termsLabel ?? d.termsLabel;
             <p class="siteFooterCtaTitle">{footerCtaTitle}</p>
             <p class="siteFooterCtaText">{footerCtaText}</p>
           </div>
-          <a class="siteFooterCtaButton" href={ctaHref}>{ctaLabel}</a>
+          <a class="siteFooterCtaButton" href={ctaHref ?? appUrl(lang)}>{ctaLabel}</a>
         </div>
       </>
     )}

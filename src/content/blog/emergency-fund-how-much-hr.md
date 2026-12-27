@@ -132,7 +132,7 @@ Tvoj cilj za hitni fond ovisi o:
 
 Ocijeni se iskreno prema tim faktorima, pomnoži, i dobit ćeš broj izgrađen oko tvoje stvarne izloženosti riziku, a ne oko pravila palca napisanog za nečiji tuđi život.
 
-[Easeful](https://app.tryeaseful.com) omogućuje ti da jednom postaviš svoju stvarnu stopu potrošnje i vidiš točno koliko mjeseci sigurnosne zaštite tvoja trenutačna ušteđevina pruža, i kako se to mijenja kako se tvoj prihod ili obveze mijenjaju.
+[Easeful](https://app.easeful.mateorumac.com/?lang=hr) omogućuje ti da jednom postaviš svoju stvarnu stopu potrošnje i vidiš točno koliko mjeseci sigurnosne zaštite tvoja trenutačna ušteđevina pruža, i kako se to mijenja kako se tvoj prihod ili obveze mijenjaju.
 
 ---
 

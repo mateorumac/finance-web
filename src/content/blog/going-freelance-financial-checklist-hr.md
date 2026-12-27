@@ -53,7 +53,7 @@ To je jedini ulazni podatak koji pokreće sve ostale brojeve u ovom kontrolnom p
 
 <div class="post-callout"><p>Većina ljudi podcijeni svoju stvarnu stopu potrošnje za 15 do 25 posto. Neredoviti troškovi poput godišnjih premija osiguranja, održavanja automobila, medicinskih računa, popravaka u domu i pretplata koje se naplaćuju godišnje pojavljuju se dovoljno rijetko da se isključe iz mjesečne procjene. Ipak se događaju svake godine. Raspodijeljeni na 12 mjeseci, tipično dodaju 200 do 500 € onome što se činio poznatim brojem.</p></div>
 
-Vaša stopa potrošnje je temelj financijskog modela koji trebate izgraditi prije donošenja odluka o tranziciji. Ako želite vidjeti točno koliko dugo vam traje ušteđevina pri vašoj stvarnoj stopi potrošnje, i što se mijenja kada počne dolaziti djelomičan freelance prihod, [Easefulov alat za scenarije](https://app.tryeaseful.com) izradi tu sliku za nekoliko minuta.
+Vaša stopa potrošnje je temelj financijskog modela koji trebate izgraditi prije donošenja odluka o tranziciji. Ako želite vidjeti točno koliko dugo vam traje ušteđevina pri vašoj stvarnoj stopi potrošnje, i što se mijenja kada počne dolaziti djelomičan freelance prihod, [Easefulov alat za scenarije](https://app.easeful.mateorumac.com/?lang=hr) izradi tu sliku za nekoliko minuta.
 
 ### 2. Izgradite hitni fond freelance veličine
 
@@ -124,7 +124,7 @@ Usporedite to s intuitivnim izračunom: plaća od 40.000 € podijeljena s 2.000
 
 Ako cijena koju vaše tržište prihvaća leži ispod vaše minimalne isplative cijene, ekonomija se mora promijeniti prije nego što date otkaz. Uža niša, ponuda s višom vrijednošću ili drugačiji segment klijenata.
 
-Možete modelirati kako izgledaju vaši specifični brojevi koristeći [Easeful](https://app.tryeaseful.com): postavite svoju stvarnu stopu potrošnje, unesite očekivani freelance prihod i točno vidite koliko dugo vaš hitni fond pokriva jaz dok gradite prema ciljnoj cijeni.
+Možete modelirati kako izgledaju vaši specifični brojevi koristeći [Easeful](https://app.easeful.mateorumac.com/?lang=hr): postavite svoju stvarnu stopu potrošnje, unesite očekivani freelance prihod i točno vidite koliko dugo vaš hitni fond pokriva jaz dok gradite prema ciljnoj cijeni.
 
 ### 8. Izgradite tri mjeseca potvrđenog posla unaprijed
 

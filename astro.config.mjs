@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { getSitemapLinks } from "./src/lib/sitemap-alternates.mjs";
 
-const SITE = "https://tryeaseful.com";
+const SITE = "https://easeful.mateorumac.com";
 
 export default defineConfig({
   site: SITE,
@@ -23,12 +23,8 @@ export default defineConfig({
         const entry = links ? { ...item, links } : { ...item };
 
         // Homepages
-        if (/\/(en|hr|de|es)\/$/.test(url)) {
+        if (/\/(en|hr)\/$/.test(url)) {
           return { ...entry, priority: 1.0, changefreq: "weekly" };
-        }
-        // Pricing pages
-        if (url.includes("/pricing/")) {
-          return { ...entry, priority: 0.8, changefreq: "monthly" };
         }
         // Blog hub pages
         if (/\/blog\/$/.test(url)) {

@@ -67,11 +67,11 @@ const q3GuideSlug: Record<string, string> = {
   de: "freiberuflich-werden-finanz-checkliste",
   es: "lista-financiera-freelance",
 };
-const appUrl = "https://app.tryeaseful.com";
+const appHref = appUrl(lang);
 const toolUrl = `/${lang}/tools/runway-calculator/`;
+import { appUrl } from "../lib/i18n";
 import LandingFlow from "./LandingFlow.astro";
 import SiteHeader from "./SiteHeader.astro";
-import PricingCards from "./PricingCards.astro";
 import SiteFooter from "./SiteFooter.astro";
 
 const faqItems = {
@@ -105,8 +105,8 @@ const faqItems = {
       a: "Most people can set it up in under five minutes. You only need a rough idea of your income, expenses, and savings.",
     },
     {
-      q: "Can I try Easeful before upgrading?",
-      a: "Yes. The free plan includes one snapshot and up to three scenarios. That is enough to explore how Easeful works before upgrading.",
+      q: "What does it cost?",
+      a: "Nothing. Easeful is free forever, with every feature, and you don't need an account. Your numbers are stored in your browser and don't sync between devices.",
     },
   ],
   hr: [
@@ -139,8 +139,8 @@ const faqItems = {
       a: "Većina korisnika može ga postaviti za manje od pet minuta. Dovoljna je okvirna predodžba o prihodima, rashodima i štednji.",
     },
     {
-      q: "Mogu li isprobati Easeful prije nadogradnje plana?",
-      a: "Da. Besplatni plan uključuje jedan snimak i do tri scenarija. To je dovoljno da istražiš kako Easeful funkcionira prije nego što se odlučiš na nadogradnju.",
+      q: "Koliko košta?",
+      a: "Ništa. Easeful je zauvijek besplatan, sa svim mogućnostima, i ne treba ti korisnički račun. Tvoji brojevi spremaju se u tvom pregledniku i ne sinkroniziraju se među uređajima.",
     },
   ],
   de: [
@@ -236,7 +236,7 @@ const faq = faqItems[lang];
         <p class="subheadline reveal" style="--d: 210ms;">{t.subheadline}</p>
         <div class="ctaRow reveal" style="--d: 350ms;">
           <div class="ctaActions">
-            <a class="ctaButton" href={appUrl}>{t.heroCta}</a>
+            <a class="ctaButton" href={appHref}>{t.heroCta}</a>
             <a class="ctaButtonSecondary" href={toolUrl}>{t.heroSecondaryCta}</a>
           </div>
           <div class="trustLine" aria-label="Trust">
@@ -331,7 +331,7 @@ const faq = faqItems[lang];
         <p class="subheadline reveal" style="--d: 210ms;">{t.subheadline}</p>
         <div class="ctaRow reveal" style="--d: 350ms;">
           <div class="ctaActions">
-            <a class="ctaButton" href={appUrl}>{t.heroCta}</a>
+            <a class="ctaButton" href={appHref}>{t.heroCta}</a>
             <a class="ctaButtonSecondary" href={toolUrl}>{t.heroSecondaryCta}</a>
           </div>
           <div class="trustLine" aria-label="Trust">
@@ -504,7 +504,7 @@ const faq = faqItems[lang];
         <p class="subheadline reveal" style="--d: 210ms;">{t.subheadline}</p>
         <div class="ctaRow reveal" style="--d: 350ms;">
           <div class="ctaActions">
-            <a class="ctaButton" href={appUrl}>{t.heroCta}</a>
+            <a class="ctaButton" href={appHref}>{t.heroCta}</a>
             <a class="ctaButtonSecondary" href={toolUrl}>{t.heroSecondaryCta}</a>
           </div>
           <div class="trustLine" aria-label="Trust">
@@ -589,7 +589,7 @@ const faq = faqItems[lang];
     <LandingFlow lang={lang} />
   </section>
 
-  <section class="landingPricing" aria-label="Pricing">
+  <section class="landingPricing" aria-label={t.landingPricingTitle}>
     <div class="landingPricingInner" data-sr-group>
       <h2 class="landingPricingTitle" data-sr="item" style="--d: 0ms;">
         {t.landingPricingTitle}
@@ -597,10 +597,6 @@ const faq = faqItems[lang];
       <p class="landingPricingDesc" data-sr="item" style="--d: 80ms;">
         {t.landingPricingDesc}
       </p>
-      <PricingCards lang={lang} />
-      <a class="landingPricingMore btn-arrow" href={`/${lang}/pricing/`}
-        >{t.landingPricingMore}</a
-      >
     </div>
   </section>
 
@@ -687,7 +683,7 @@ const faq = faqItems[lang];
     footerCtaTitle={t.footerCtaTitle}
     footerCtaText={t.footerCtaText}
     ctaLabel={t.footerCta}
-    ctaHref={appUrl}
+    ctaHref={appHref}
     copyright={t.footer}
   />
 </main>
@@ -2025,23 +2021,9 @@ const faq = faqItems[lang];
     font-size: 17px;
     line-height: 1.72;
     color: var(--color-text-secondary);
-    margin: 0 0 40px;
+    max-width: 56ch;
+    margin: 0 0 80px;
     text-align: center;
-  }
-
-  .landingPricingMore {
-    margin-top: 8px;
-    margin-bottom: 80px;
-    font-size: 0.875rem;
-    color: var(--color-text-muted);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    transition: color 200ms ease;
-  }
-
-  .landingPricingMore:hover {
-    color: var(--color-accent);
   }
 
   /* ── From the blog ── */
@@ -2288,8 +2270,7 @@ const faq = faqItems[lang];
     .landingPricing {
       padding-top: 56px;
     }
-    /* pricingMore (0) + inner padding (20px) + this = 56px — matches the reference */
-    .landingPricingMore {
+    .landingPricingDesc {
       margin-bottom: 0;
     }
     .lpFaq {

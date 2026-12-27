@@ -149,7 +149,7 @@ Za iskren odgovor:
 
 Ako je višak u ugodnom rasponu, ponuda je vjerojatno dovoljna. Ako je tjesan ili negativan, nikakav entuzijazam prema ulozi ne mijenja temeljnu matematiku. Znati u kojoj ste situaciji — to je cijeli smisao.
 
-[Easeful](https://app.tryeaseful.com) radi ovaj izračun za manje od dvije minute. Unesite ponudu, vaše mjesečne troškove i vidite dnevni višak, potencijalnu mjesečnu štednju i utjecaj na vašu financijsku pistu — prije nego odlučite.
+[Easeful](https://app.easeful.mateorumac.com/?lang=hr) radi ovaj izračun za manje od dvije minute. Unesite ponudu, vaše mjesečne troškove i vidite dnevni višak, potencijalnu mjesečnu štednju i utjecaj na vašu financijsku pistu — prije nego odlučite.
 
 ---
 

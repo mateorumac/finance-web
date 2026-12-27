@@ -3,11 +3,12 @@ import Layout from "../layouts/Layout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { notFoundTranslations } from "../i18n/not-found";
+import { LOCALES } from "../lib/i18n";
 import illustration from "../assets/404illustration.svg";
 
 // Static 404 — rendered once, locale detected client-side.
 // We embed all translations as JSON and swap on load.
-const allT = notFoundTranslations;
+const allT = Object.fromEntries(LOCALES.map((l) => [l, notFoundTranslations[l]]));
 ---
 
 <Layout
@@ -50,9 +51,8 @@ const allT = notFoundTranslations;
 
 <script define:vars={{ allT }}>
   // Detect locale from current path — e.g. /hr/old-page/ → "hr"
-  const LOCALES = ["en", "hr", "de", "es"];
   const pathSegment = window.location.pathname.split("/").filter(Boolean)[0] ?? "";
-  const locale = LOCALES.includes(pathSegment) ? pathSegment : "en";
+  const locale = Object.hasOwn(allT, pathSegment) ? pathSegment : "en";
   const t = allT[locale];
 
   if (locale !== "en") {

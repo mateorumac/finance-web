@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { getStaticLocalePaths, assertLocale } from "../../../lib/i18n";
+import { LOCALES, getStaticLocalePaths, assertLocale } from "../../../lib/i18n";
 import { toolsRunwayTranslations, toolsRelatedPosts } from "../../../i18n/tools";
 import { blogTranslations, getCategoryLabel } from "../../../i18n/blog";
 import Layout from "../../../layouts/Layout.astro";
@@ -18,12 +18,7 @@ const locale = assertLocale(Astro.params.locale);
 const canonicalPath = `/${locale}/tools/runway-calculator/`;
 
 // Same URL suffix across all locales, unlike blog posts — no per-locale slugs to look up.
-const langUrls = {
-  en: "/en/tools/runway-calculator/",
-  hr: "/hr/tools/runway-calculator/",
-  de: "/de/tools/runway-calculator/",
-  es: "/es/tools/runway-calculator/",
-};
+const langUrls = Object.fromEntries(LOCALES.map((l) => [l, `/${l}/tools/runway-calculator/`]));
 
 const t = toolsRunwayTranslations[locale];
 const blogT = blogTranslations[locale];
@@ -58,7 +53,7 @@ const faqPageSchema = {
   })),
 };
 
-const siteUrl = "https://tryeaseful.com";
+const siteUrl = "https://easeful.mateorumac.com";
 const homeLabel: Record<string, string> = { en: "Home", hr: "Početna", de: "Startseite", es: "Inicio" };
 
 const breadcrumbSchema = {

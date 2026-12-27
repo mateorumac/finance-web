@@ -101,7 +101,7 @@ If you do not already know your real net daily income, the [personal burn rate g
 
 ## A Faster Way to Do This
 
-If you want to skip the mental math, [Easeful](https://app.tryeaseful.com) does this in a few seconds. You enter the price and your monthly income, and it converts the purchase into work days, percentage of monthly income, and impact on your financial safety buffer. No spreadsheet, no setup, no budget tracking required.
+If you want to skip the mental math, [Easeful](https://app.easeful.mateorumac.com/?lang=en) does this in a few seconds. You enter the price and your monthly income, and it converts the purchase into work days, percentage of monthly income, and impact on your financial safety buffer. No spreadsheet, no setup, no budget tracking required.
 
 <div class="post-callout"><p>It is designed for exactly this kind of moment: you are about to buy something and want a fast, honest number before you decide. One input. One answer.</p></div>
 

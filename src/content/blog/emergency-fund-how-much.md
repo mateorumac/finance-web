@@ -132,7 +132,7 @@ Your emergency fund target depends on:
 
 Score yourself honestly against those factors, multiply, and you get a number built around your actual exposure instead of a rule of thumb written for someone else's life.
 
-[Easeful](https://app.tryeaseful.com) lets you set your real burn rate once and see exactly how many months of safety buffer your current savings provide, and how that changes as your income or obligations shift.
+[Easeful](https://app.easeful.mateorumac.com/?lang=en) lets you set your real burn rate once and see exactly how many months of safety buffer your current savings provide, and how that changes as your income or obligations shift.
 
 ---
 

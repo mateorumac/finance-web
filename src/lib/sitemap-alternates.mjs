@@ -16,9 +16,7 @@
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-
-export const LOCALES = ["en", "hr", "de", "es"];
-export const DEFAULT_LOCALE = "en";
+import { ACTIVE_LOCALES as LOCALES, DEFAULT_LOCALE } from "./locales.mjs";
 
 const BLOG_DIR = join("src", "content", "blog");
 
@@ -48,9 +46,8 @@ function buildBlogAlternates() {
   for (const name of readdirSync(BLOG_DIR)) {
     if (!name.endsWith(".md")) continue;
     const data = readFrontmatter(join(BLOG_DIR, name));
-    if (data.hidden === "true") continue;
-
     const locale = data.locale || DEFAULT_LOCALE;
+    if (data.hidden === "true" || !LOCALES.includes(locale)) continue;
     const slug = data.urlSlug || name.replace(/\.md$/, "");
     const path = `/${locale}/blog/${slug}/`;
     const key = data.translationKey || path;
@@ -76,7 +73,7 @@ let blogAlternatesCache;
 
 /**
  * Alternates for a site-relative, trailing-slashed pathname.
- * Returns `{ locale: path }` for all four locales, or `null` if the path is not
+ * Returns `{ locale: path }` for every built locale, or `null` if the path is not
  * a localized route.
  */
 export function getAlternatePaths(pathname) {
@@ -85,7 +82,7 @@ export function getAlternatePaths(pathname) {
   const fromBlog = blogAlternatesCache.get(pathname);
   if (fromBlog) return fromBlog;
 
-  const match = pathname.match(/^\/(en|hr|de|es)(\/.*)$/);
+  const match = pathname.match(new RegExp(`^/(${LOCALES.join("|")})(/.*)$`));
   if (!match) return null;
 
   const rest = match[2];

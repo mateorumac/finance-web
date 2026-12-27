@@ -1,4 +1,8 @@
 ---
+// Pricing is switched off: the leading underscore keeps Astro from building this page.
+// To bring it back, rename it to pricing.astro, restore the header and home page
+// links, and remove the pricing lines from public/_redirects. The checkout links
+// lead to billing pages and a Supabase setup that exist only in the `before-free` tag.
 import { getStaticLocalePaths, assertLocale } from "../../lib/i18n";
 import { pricingTranslations } from "../../i18n/pricing";
 import { landingTranslations } from "../../i18n/landing";

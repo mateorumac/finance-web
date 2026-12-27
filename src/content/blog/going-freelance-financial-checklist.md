@@ -53,7 +53,7 @@ This is the single input that drives every other number in this checklist. Witho
 
 <div class="post-callout"><p>Most people underestimate their real burn rate by 15 to 25 percent. Irregular costs like annual insurance premiums, car maintenance, medical bills, home repairs, and subscriptions billed yearly appear infrequently enough to get excluded from a monthly estimate. They still happen every year. Spread across 12 months, they typically add €200 to €500 to what felt like a known number.</p></div>
 
-Your burn rate is also the foundation of the financial model you should build before making any transition decisions. If you want to see exactly how long your current savings last at your real burn rate, and what changes when partial freelance income starts coming in, [Easeful's scenario tool](https://app.tryeaseful.com) builds that picture in a few minutes.
+Your burn rate is also the foundation of the financial model you should build before making any transition decisions. If you want to see exactly how long your current savings last at your real burn rate, and what changes when partial freelance income starts coming in, [Easeful's scenario tool](https://app.easeful.mateorumac.com/?lang=en) builds that picture in a few minutes.
 
 ### 2. Build a Freelance-Sized Emergency Fund
 
@@ -124,7 +124,7 @@ Compare that to the instinctive calculation: €40,000 salary divided by 2,000 w
 
 If the rate your market will pay sits below your minimum viable rate, the economics need to change before you quit. A more specific niche, a higher-value service offering, or a different client segment.
 
-You can model what your specific numbers look like using [Easeful](https://app.tryeaseful.com): set your actual burn rate, enter your expected freelance income, and see exactly how long your emergency fund covers the gap while you build toward your target rate.
+You can model what your specific numbers look like using [Easeful](https://app.easeful.mateorumac.com/?lang=en): set your actual burn rate, enter your expected freelance income, and see exactly how long your emergency fund covers the gap while you build toward your target rate.
 
 ### 8. Build Three Months of Confirmed Pipeline First
 

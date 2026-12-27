@@ -117,7 +117,7 @@ Prava vrijednost preciznog poznavanja burn ratea nije sam broj. To je ono što d
 
 **Kad mi zapravo treba prihod?** Podijeli ušteđevinu s neto burn rateom. To je tvoj čvrsti rok. Vrati se od njega unatrag da razumiješ koliko brzo potraga treba dati rezultate i je li taj vremenski okvir realan za tvoje područje i razinu.
 
-<div class="post-callout"><p>Ako želiš vidjeti ove scenarije jedan uz drugi umjesto da ih računaš zasebno, <a href="https://app.tryeaseful.com">Easeful</a> je napravljen točno za to. Postavi stvarni burn rate, upiši ušteđevinu i modeliraj što se mijenja kad se prihod promijeni, potrošnja smanji ili potraga potraje duže nego što si planirao. Brojevi postaju slika, a ne skup zasebnih procjena.</p></div>
+<div class="post-callout"><p>Ako želiš vidjeti ove scenarije jedan uz drugi umjesto da ih računaš zasebno, <a href="https://app.easeful.mateorumac.com/?lang=hr">Easeful</a> je napravljen točno za to. Postavi stvarni burn rate, upiši ušteđevinu i modeliraj što se mijenja kad se prihod promijeni, potrošnja smanji ili potraga potraje duže nego što si planirao. Brojevi postaju slika, a ne skup zasebnih procjena.</p></div>
 
 ## Zaključak
 

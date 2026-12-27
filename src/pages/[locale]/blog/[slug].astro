@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import { Image } from "astro:assets";
-import { assertLocale } from "../../../lib/i18n";
+import { LOCALES, appUrl, assertLocale, type Locale } from "../../../lib/i18n";
 import { blogTranslations, getCategoryLabel, CATEGORY_COLORS, CATEGORY_BG } from "../../../i18n/blog";
 import { landingTranslations } from "../../../i18n/landing";
 import Layout from "../../../layouts/Layout.astro";
@@ -12,7 +12,7 @@ import RunwayWidget from "../../../components/RunwayWidget.astro";
 export async function getStaticPaths() {
   const posts = await getCollection("blog");
   return posts
-    .filter((post) => !post.data.hidden)
+    .filter((post) => !post.data.hidden && LOCALES.includes(post.data.locale ?? "en"))
     .map((post) => {
       const locale = post.data.locale ?? "en";
       const slug = post.data.urlSlug ?? post.id.replace(/\.md$/, "");
@@ -44,7 +44,7 @@ const postPath = (p: { data: { urlSlug?: string }; id: string }) =>
   `/${locale}/blog/${p.data.urlSlug ?? p.id.replace(/\.md$/, "")}/`;
 const hasToolWidget = Boolean(post.data.embedTool);
 const canonicalPath = `/${locale}/blog/${postSlug}/`;
-const siteUrl = "https://tryeaseful.com";
+const siteUrl = "https://easeful.mateorumac.com";
 const postFullUrl = `${siteUrl}${canonicalPath}`;
 const postUrlEncoded = encodeURIComponent(postFullUrl);
 const postTitleEncoded = encodeURIComponent(post.data.title);
@@ -53,7 +53,7 @@ const allPostsUnfiltered = await getCollection("blog");
 
 // Build per-locale URLs for the language switcher
 const translationKey = post.data.translationKey;
-const langUrls: Partial<Record<"en" | "hr" | "de" | "es", string>> = {};
+const langUrls: Partial<Record<Locale, string>> = {};
 if (translationKey) {
   for (const p of allPostsUnfiltered) {
     if (p.data.translationKey !== translationKey) continue;
@@ -63,7 +63,7 @@ if (translationKey) {
   }
 }
 // Fallback: hub page for any locale without a translation
-for (const loc of ["en", "hr", "de", "es"] as const) {
+for (const loc of LOCALES) {
   if (!langUrls[loc]) langUrls[loc] = `/${loc}/blog/`;
 }
 
@@ -244,7 +244,7 @@ const faqPageSchema = faqItems.length > 0 ? {
           <div class="postCtaGlow" aria-hidden="true"></div>
           <p class="postCtaTitle">{t.ctaTitle}</p>
           <p class="postCtaText">{t.ctaText}</p>
-          <a class="postCtaBtn" id="postCtaBtn" href="https://app.tryeaseful.com">
+          <a class="postCtaBtn" id="postCtaBtn" href={appUrl(locale)}>
             {t.ctaLabel}
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -294,7 +294,7 @@ const faqPageSchema = faqItems.length > 0 ? {
                 <p class="sidebarCtaLabel">{t.freeTool}</p>
                 <p class="sidebarCtaTitle">{t.ctaTitle}</p>
                 <p class="sidebarCtaText">{t.ctaText}</p>
-                <a class="sidebarCtaBtn" id="sidebarCtaBtn" href="https://app.tryeaseful.com">
+                <a class="sidebarCtaBtn" id="sidebarCtaBtn" href={appUrl(locale)}>
                   {t.ctaLabel}
                   <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>

@@ -1,4 +1,5 @@
 ---
+import { appUrl } from "../lib/i18n";
 import type { Locale } from "../lib/i18n";
 import { widgetTranslations } from "../i18n/widget";
 
@@ -14,7 +15,6 @@ const t = widgetTranslations[locale] ?? widgetTranslations.en;
 
 const headline = mode === "quit" ? t.quitHeadline : t.burnHeadline;
 const sub = mode === "quit" ? t.quitSub : t.burnSub;
-const appUrl = "https://app.tryeaseful.com";
 ---
 
 <div
@@ -73,7 +73,7 @@ const appUrl = "https://app.tryeaseful.com";
   <div class="rwCta">
     <p class="rwCtaTitle">{t.ctaTitle}</p>
     <p class="rwCtaText">{t.ctaText}</p>
-    <a class="rwCtaBtn" data-rw-cta-btn href={appUrl}>
+    <a class="rwCtaBtn" data-rw-cta-btn href={appUrl(locale)}>
       {t.ctaLabel}
       <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>

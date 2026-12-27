@@ -20,7 +20,7 @@ export const notFoundTranslations: Record<Locale, NotFoundTranslation> = {
     body: "The page you're looking for doesn't exist or has been moved. Let's get you back on track.",
     ctaPrimary: "Go back home",
     ctaSecondary: "Open the app",
-    ctaSecondaryHref: "https://app.tryeaseful.com",
+    ctaSecondaryHref: "https://app.easeful.mateorumac.com/?lang=en",
   },
   hr: {
     title: "Stranica nije pronađena — Easeful",
@@ -30,7 +30,7 @@ export const notFoundTranslations: Record<Locale, NotFoundTranslation> = {
     body: "Stranica koju tražiš ne postoji ili je premještena. Hajdemo te vratiti na pravi put.",
     ctaPrimary: "Natrag na početnu",
     ctaSecondary: "Otvori aplikaciju",
-    ctaSecondaryHref: "https://app.tryeaseful.com",
+    ctaSecondaryHref: "https://app.easeful.mateorumac.com/?lang=hr",
   },
   de: {
     title: "Seite nicht gefunden — Easeful",
@@ -40,7 +40,7 @@ export const notFoundTranslations: Record<Locale, NotFoundTranslation> = {
     body: "Die gesuchte Seite existiert nicht oder wurde verschoben. Lass uns dich wieder auf den richtigen Weg bringen.",
     ctaPrimary: "Zurück zur Startseite",
     ctaSecondary: "App öffnen",
-    ctaSecondaryHref: "https://app.tryeaseful.com",
+    ctaSecondaryHref: "https://app.easeful.mateorumac.com/?lang=de",
   },
   es: {
     title: "Página no encontrada — Easeful",
@@ -50,6 +50,6 @@ export const notFoundTranslations: Record<Locale, NotFoundTranslation> = {
     body: "La página que buscas no existe o ha sido movida. Volvamos a ponerte en camino.",
     ctaPrimary: "Volver al inicio",
     ctaSecondary: "Abrir la app",
-    ctaSecondaryHref: "https://app.tryeaseful.com",
+    ctaSecondaryHref: "https://app.easeful.mateorumac.com/?lang=es",
   },
 };

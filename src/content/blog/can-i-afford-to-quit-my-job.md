@@ -165,7 +165,7 @@ When "can I afford to quit?" lives as a vague feeling, it creates background pre
 
 <div class="post-callout"><p>The anxiety around this question usually comes not from the actual financial situation but from the absence of a clear answer. A specific number, even an uncomfortable one, is more manageable than a fog. Most people who work through these five checks find that the real situation is less frightening than the version they had been imagining.</p></div>
 
-[Easeful](https://app.tryeaseful.com) lets you model all three scenarios in minutes. Enter your savings and burn rate once, and see optimistic, realistic, and pessimistic outcomes side by side — instead of calculating each one separately at 2 AM.
+[Easeful](https://app.easeful.mateorumac.com/?lang=en) lets you model all three scenarios in minutes. Enter your savings and burn rate once, and see optimistic, realistic, and pessimistic outcomes side by side — instead of calculating each one separately at 2 AM.
 
 ## When Can I Afford to Quit My Job?
 

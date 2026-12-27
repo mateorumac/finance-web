@@ -1,5 +1,7 @@
 ﻿---
 
+import { LOCALES, type Locale } from "../lib/i18n";
+
 type Props = {
   lang?: "en" | "hr" | "de" | "es";
   title?: string;
@@ -36,23 +38,14 @@ const site = Astro.site;
 const canonicalUrl =
   site && canonicalPath ? new URL(canonicalPath, site).toString() : null;
 
-// Derive per-locale alternates. If explicit hreflangUrls are passed (e.g. blog
+// One alternate per built language. If explicit hreflangUrls are passed (e.g. blog
 // posts with locale-specific slugs), use those; otherwise derive from canonicalPath.
-const pathAfterLocale = canonicalPath
-  ? canonicalPath.replace(/^\/(en|hr|de|es)/, "") || "/"
-  : "/";
-const altEn = hreflangUrls?.en
-  ? (site ? new URL(hreflangUrls.en, site).toString() : hreflangUrls.en)
-  : (site ? new URL(`/en${pathAfterLocale}`, site).toString() : `/en${pathAfterLocale}`);
-const altHr = hreflangUrls?.hr
-  ? (site ? new URL(hreflangUrls.hr, site).toString() : hreflangUrls.hr)
-  : (site ? new URL(`/hr${pathAfterLocale}`, site).toString() : `/hr${pathAfterLocale}`);
-const altDe = hreflangUrls?.de
-  ? (site ? new URL(hreflangUrls.de, site).toString() : hreflangUrls.de)
-  : (site ? new URL(`/de${pathAfterLocale}`, site).toString() : `/de${pathAfterLocale}`);
-const altEs = hreflangUrls?.es
-  ? (site ? new URL(hreflangUrls.es, site).toString() : hreflangUrls.es)
-  : (site ? new URL(`/es${pathAfterLocale}`, site).toString() : `/es${pathAfterLocale}`);
+const pathAfterLocale = canonicalPath?.replace(/^\/(en|hr|de|es)/, "") || "/";
+const alternates = LOCALES.map((locale: Locale) => {
+  const path = hreflangUrls?.[locale] ?? `/${locale}${pathAfterLocale}`;
+  return { locale, href: site ? new URL(path, site).toString() : path };
+});
+const xDefault = alternates.find((a) => a.locale === "en")?.href;
 
 const ogLocale = lang === "hr" ? "hr_HR" : lang === "de" ? "de_DE" : lang === "es" ? "es_ES" : "en_US";
 
@@ -227,11 +220,8 @@ const faqJsonLd = {
     <meta name="description" content={description} />
 
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
-    <link rel="alternate" hreflang="en" href={altEn} />
-    <link rel="alternate" hreflang="hr" href={altHr} />
-    <link rel="alternate" hreflang="de" href={altDe} />
-    <link rel="alternate" hreflang="es" href={altEs} />
-    <link rel="alternate" hreflang="x-default" href={altEn} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.locale} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
 
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -258,8 +248,8 @@ const faqJsonLd = {
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": "Easeful",
-      "url": "https://tryeaseful.com",
-      "logo": "https://tryeaseful.com/og-image.png",
+      "url": "https://easeful.mateorumac.com",
+      "logo": "https://easeful.mateorumac.com/og-image.png",
       "knowsAbout": ["personal finance", "financial planning", "financial runway", "career transition", "burn rate"],
       "sameAs": []
     })}></script>

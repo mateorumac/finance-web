@@ -149,7 +149,7 @@ To answer that honestly:
 
 If the surplus is in the comfortable range, the offer is probably enough. If it is tight or negative, no amount of excitement about the role changes the underlying math. Knowing which situation you are actually in is the whole point.
 
-[Easeful](https://app.tryeaseful.com) does this calculation in under two minutes. Enter the offer, your monthly expenses, and see the daily surplus, monthly savings potential, and how the offer affects your financial runway, before you decide.
+[Easeful](https://app.easeful.mateorumac.com/?lang=en) does this calculation in under two minutes. Enter the offer, your monthly expenses, and see the daily surplus, monthly savings potential, and how the offer affects your financial runway, before you decide.
 
 ---
 

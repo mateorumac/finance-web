@@ -1,4 +1,5 @@
 ﻿---
+import { appUrl } from "../lib/i18n";
 type Lang = "en" | "hr" | "de" | "es";
 type Props = {
   lang: Lang;
@@ -548,7 +549,7 @@ const copy = copies[lang as keyof typeof copies] || copies.en;
           <h2 class="pdHeadline" data-reveal="item" style="--d: 60ms;" set:html={copy.pdHeadline} />
           <p class="pdSubline" data-reveal="item" style="--d: 130ms;">{copy.pdSubline}</p>
           <div class="pdActions" data-reveal="item" style="--d: 200ms;">
-            <a class="pdBtn" href="https://app.tryeaseful.com">{copy.pdBtn}</a>
+            <a class="pdBtn" href={appUrl(lang)}>{copy.pdBtn}</a>
             <ul class="pdMetaRow">
               {copy.pdMicroItems.map((item) => (
                 <li class="pdMetaItem">

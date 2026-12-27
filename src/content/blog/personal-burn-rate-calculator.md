@@ -117,7 +117,7 @@ The real value of knowing your burn rate precisely is not the number itself. It 
 
 **When do I actually need income by?** Divide your savings by your net burn rate. That is your hard deadline. Work back from it to understand how soon a search needs to produce results, and whether that timeline is realistic for your field and level.
 
-<div class="post-callout"><p>If you want to see these scenarios side by side rather than calculating them separately, <a href="https://app.tryeaseful.com">Easeful</a> is built for exactly that. Set your real burn rate, enter your savings, and model what changes when income shifts, spending is cut, or the search takes longer than planned. The numbers become a picture rather than individual estimates.</p></div>
+<div class="post-callout"><p>If you want to see these scenarios side by side rather than calculating them separately, <a href="https://app.easeful.mateorumac.com/?lang=en">Easeful</a> is built for exactly that. Set your real burn rate, enter your savings, and model what changes when income shifts, spending is cut, or the search takes longer than planned. The numbers become a picture rather than individual estimates.</p></div>
 
 ## The Bottom Line
 

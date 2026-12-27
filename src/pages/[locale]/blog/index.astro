@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { Image } from "astro:assets";
-import { getStaticLocalePaths, assertLocale } from "../../../lib/i18n";
+import { appUrl, getStaticLocalePaths, assertLocale } from "../../../lib/i18n";
 import { blogTranslations, getCategoryLabel, BLOG_CATEGORIES, CATEGORY_COLORS, CATEGORY_BG } from "../../../i18n/blog";
 import { landingTranslations } from "../../../i18n/landing";
 import Layout from "../../../layouts/Layout.astro";
@@ -28,7 +28,7 @@ function formatDate(date: Date, loc: string): string {
 }
 
 const canonicalPath = `/${locale}/blog/`;
-const siteUrl = "https://tryeaseful.com";
+const siteUrl = "https://easeful.mateorumac.com";
 
 // Always trailing-slashed — the host 308s non-slashed URLs, so an un-slashed
 // href costs every card click an extra round trip.
@@ -133,7 +133,7 @@ const breadcrumbSchema = {
             <div class="sidebarCta">
               <p class="sidebarCtaTitle">{t.sidebarCtaTitle}</p>
               <p class="sidebarCtaText">{t.sidebarCtaText}</p>
-              <a class="sidebarCtaBtn" id="hubSidebarCtaBtn" href="https://app.tryeaseful.com">{t.sidebarCtaLabel}</a>
+              <a class="sidebarCtaBtn" id="hubSidebarCtaBtn" href={appUrl(locale)}>{t.sidebarCtaLabel}</a>
             </div>
           </div>
         </aside>

@@ -34,18 +34,11 @@ const appDesc = {
   es: "Calculadora de margen financiero para decisiones vitales — entiende si puedes permitirte dejar tu trabajo, mudarte o iniciar un negocio paralelo.",
 };
 
-const proOfferLabel = {
-  en: "Unlimited scenarios, side-by-side comparison, PDF export",
-  hr: "Neograničeni scenariji, usporedba, PDF izvoz",
-  de: "Unbegrenzte Szenarien, Vergleich, PDF-Export",
-  es: "Escenarios ilimitados, comparación, exportación PDF",
-};
-
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Easeful",
-  url: "https://tryeaseful.com/",
+  url: "https://easeful.mateorumac.com/",
   inLanguage: [locale],
 };
 
@@ -55,11 +48,8 @@ const softwareSchema = {
   name: "Easeful",
   applicationCategory: "FinanceApplication",
   operatingSystem: "Web Browser",
-  url: "https://app.tryeaseful.com",
-  offers: [
-    { "@type": "Offer", name: "Free", price: "0", priceCurrency: "EUR" },
-    { "@type": "Offer", name: "Pro", price: "5.99", priceCurrency: "EUR", description: proOfferLabel[locale] },
-  ],
+  url: "https://app.easeful.mateorumac.com/",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
   description: appDesc[locale],
 };
 ---
