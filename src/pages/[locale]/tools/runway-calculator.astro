@@ -88,7 +88,6 @@ const webAppSchema = {
   title={t.metaTitle}
   description={t.metaDescription}
   canonicalPath={canonicalPath}
-  hideCookieBtn={false}
 >
   <Fragment slot="head-extra">
     <script is:inline type="application/ld+json" set:html={JSON.stringify(faqPageSchema)}></script>
@@ -165,12 +164,6 @@ const webAppSchema = {
 </Layout>
 
 <script>
-  declare var gtag: (...args: unknown[]) => void;
-  const _locale = document.getElementById("toolMain")?.dataset.locale ?? "en";
-  if (typeof gtag === "function") {
-    gtag("event", "tool_page_view", { page: "runway_calculator", language: _locale });
-  }
-
   // ── FAQ accordion — animated height + fade, same pattern as the homepage FAQ ──
   {
     const FAQ_DURATION = "320ms";

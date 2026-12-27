@@ -1405,10 +1405,6 @@ const signupHref = "https://app.tryeaseful.com";
 
   let drawerOpen = false;
 
-  const cookieWidget = document.getElementById(
-    "cookieSettingsBtn",
-  ) as HTMLElement | null;
-
   function openDrawer() {
     drawerOpen = true;
     mobileMenuBtn?.classList.add("isOpen");
@@ -1419,7 +1415,6 @@ const signupHref = "https://app.tryeaseful.com";
     mobileOverlay?.classList.add("isOpen");
     mobileOverlay?.removeAttribute("aria-hidden");
     document.body.style.overflow = "hidden";
-    if (cookieWidget) cookieWidget.style.visibility = "hidden";
   }
 
   function closeDrawer() {
@@ -1432,7 +1427,6 @@ const signupHref = "https://app.tryeaseful.com";
     mobileOverlay?.classList.remove("isOpen");
     mobileOverlay?.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
-    if (cookieWidget) cookieWidget.style.visibility = "";
   }
 
   mobileMenuBtn?.addEventListener("click", () => {

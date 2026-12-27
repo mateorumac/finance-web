@@ -67,7 +67,6 @@ const breadcrumbSchema = {
   description={t.description}
   lang={locale}
   canonicalPath={canonicalPath}
-  hideCookieBtn={false}
 >
   <Fragment slot="head-extra">
     <script is:inline type="application/ld+json" set:html={JSON.stringify(blogSchema)}></script>
@@ -969,17 +968,6 @@ const breadcrumbSchema = {
 </style>
 
 <script>
-  declare var gtag: Function;
-  function track(event: string, params: Record<string, unknown>) {
-    if (typeof gtag === "function") gtag("event", event, params);
-  }
-
-  // ─── Locale from DOM ─────────────────────────────────────────
-  const _lang = (document.querySelector("[data-locale]") as HTMLElement | null)?.dataset.locale ?? "en";
-
-  // ─── Page view ───────────────────────────────────────────────
-  track("blog_hub_view", { language: _lang });
-
   const POSTS_PER_PAGE = 6;
   const grid = document.getElementById("postsGrid") as HTMLElement;
   const pagination = document.getElementById("pagination") as HTMLElement;
@@ -1047,7 +1035,6 @@ const breadcrumbSchema = {
       currentFilter = btn.dataset.cat ?? "all";
       currentPage = 1;
       render();
-      track("blog_filter_click", { category: currentFilter, language: _lang });
     });
   });
 
@@ -1060,66 +1047,4 @@ const breadcrumbSchema = {
   });
 
   render();
-
-  // ─── Post click tracking ──────────────────────────────────────────
-  document.querySelectorAll<HTMLAnchorElement>(".postReadMore").forEach((link) => {
-    link.addEventListener("click", () => {
-      track("blog_post_click", {
-        post_slug: link.dataset.slug ?? "",
-        post_title: link.dataset.title ?? "",
-        post_category: link.dataset.category ?? "",
-        language: _lang,
-      });
-    });
-  });
-
-  // ─── Sidebar CTA click tracking ───────────────────────────────────
-  document.getElementById("hubSidebarCtaBtn")?.addEventListener("click", () => {
-    track("blog_sidebar_cta_click", { language: _lang });
-  });
-
-  // ─── JS-managed sticky sidebar ───────────────────────────────────
-  // CSS position:sticky can be blocked by overflow:auto on body (Firefox).
-  // This JS implementation works reliably across all browsers.
-  (function () {
-    const BREAKPOINT = 900;
-    const TOP_OFFSET = 100;
-    const sidebarEl = document.getElementById("blogSidebar") as HTMLElement | null;
-    const innerEl = document.getElementById("sidebarInner") as HTMLElement | null;
-    if (!sidebarEl || !innerEl) return;
-
-    const sidebar = sidebarEl;
-    const inner = innerEl;
-
-    function updateSticky() {
-      // Use clientWidth — more reliable than innerWidth on mobile browsers
-      const vw = document.documentElement.clientWidth;
-      if (vw <= BREAKPOINT) {
-        inner.style.cssText = "";
-        return;
-      }
-      const sbRect = sidebar.getBoundingClientRect();
-      const innerH = inner.offsetHeight;
-
-      if (sbRect.top <= TOP_OFFSET) {
-        if (sbRect.bottom <= innerH + TOP_OFFSET) {
-          inner.style.position = "absolute";
-          inner.style.top = Math.max(0, sidebar.offsetHeight - innerH) + "px";
-          inner.style.width = "";
-          inner.style.left = "";
-        } else {
-          inner.style.position = "fixed";
-          inner.style.top = TOP_OFFSET + "px";
-          inner.style.width = sidebar.offsetWidth + "px";
-          inner.style.left = sbRect.left + "px";
-        }
-      } else {
-        inner.style.cssText = "";
-      }
-    }
-
-    window.addEventListener("scroll", updateSticky, { passive: true });
-    window.addEventListener("resize", updateSticky, { passive: true });
-    updateSticky();
-  })();
 </script>

@@ -144,7 +144,6 @@ const faqPageSchema = faqItems.length > 0 ? {
   lang={locale}
   canonicalPath={canonicalPath}
   hreflangUrls={langUrls}
-  hideCookieBtn={false}
   ogImage={ogImageUrl}
   ogImageWidth={ogImageWidth}
   ogImageHeight={ogImageHeight}
@@ -382,50 +381,6 @@ const faqPageSchema = faqItems.length > 0 ? {
 </Layout>
 
 <script>
-  declare var gtag: Function;
-  function track(event: string, params: Record<string, unknown>) {
-    if (typeof gtag === "function") gtag("event", event, params);
-  }
-
-  // ─── Read post metadata from DOM ─────────────────────────────
-  const _main = document.getElementById("postMain") as HTMLElement | null;
-  const _locale = _main?.dataset.locale ?? "en";
-  const _slug   = _main?.dataset.slug ?? "";
-  const _title  = _main?.dataset.title ?? "";
-  const _cat    = _main?.dataset.category ?? "";
-
-  // ─── Page view ───────────────────────────────────────────────
-  track("blog_post_view", { post_slug: _slug, post_title: _title, post_category: _cat, language: _locale });
-
-  // ─── Scroll depth ────────────────────────────────────────────
-  const _depthReached = new Set<number>();
-  window.addEventListener("scroll", () => {
-    const scrolled = window.scrollY + window.innerHeight;
-    const total = document.documentElement.scrollHeight;
-    const pct = Math.round((scrolled / total) * 100);
-    for (const mark of [25, 50, 75, 100]) {
-      if (pct >= mark && !_depthReached.has(mark)) {
-        _depthReached.add(mark);
-        track("blog_scroll_depth", { depth: `${mark}%`, post_slug: _slug, language: _locale });
-      }
-    }
-  }, { passive: true });
-
-  // ─── CTA clicks ──────────────────────────────────────────────
-  document.getElementById("postCtaBtn")?.addEventListener("click", () => {
-    track("blog_post_cta_click", { post_slug: _slug, source: "post_bottom_cta", language: _locale });
-  });
-  document.getElementById("sidebarCtaBtn")?.addEventListener("click", () => {
-    track("blog_post_cta_click", { post_slug: _slug, source: "post_sidebar_cta", language: _locale });
-  });
-
-  // ─── Share clicks ─────────────────────────────────────────────
-  document.querySelectorAll<HTMLElement>(".shareBtn[data-platform]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      track("blog_share_click", { platform: btn.dataset.platform, post_slug: _slug, language: _locale });
-    });
-  });
-
   // ─── Copy link (sidebar + mobile) ────────────────────────────
   function initCopyBtn(id: string) {
     const btn = document.getElementById(id) as HTMLButtonElement | null;
@@ -442,7 +397,6 @@ const faqPageSchema = faqItems.length > 0 ? {
           btn.classList.remove("is-copied");
           if (tooltip) tooltip.textContent = defaultText;
         }, 1800);
-        track("blog_copy_link", { post_slug: _slug, language: _locale });
       }).catch(() => {/* silent – clipboard blocked */});
     });
   }

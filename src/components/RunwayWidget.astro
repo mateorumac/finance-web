@@ -400,15 +400,9 @@ const appUrl = "https://app.tryeaseful.com";
 </style>
 
 <script>
-  declare var gtag: (...args: unknown[]) => void;
-  function track(event: string, params: Record<string, unknown>) {
-    if (typeof gtag === "function") gtag("event", event, params);
-  }
-
   document.querySelectorAll<HTMLElement>("[data-runway-widget]").forEach((widget) => {
     const mode = widget.dataset.mode ?? "burn";
     const locale = widget.dataset.locale ?? "en";
-    const source = widget.dataset.source ?? "unknown";
 
     const strings = widget.querySelector<HTMLElement>("[data-rw-strings]");
     if (!strings) return;
@@ -424,7 +418,6 @@ const appUrl = "https://app.tryeaseful.com";
     const zonePillEl = widget.querySelector<HTMLElement>("[data-rw-zone-pill]");
     const zoneTextEl = widget.querySelector<HTMLElement>("[data-rw-zone-text]");
     const cashflowEl = widget.querySelector<HTMLElement>("[data-rw-cashflow]");
-    const ctaBtn = widget.querySelector<HTMLAnchorElement>("[data-rw-cta-btn]");
 
     if (!incomeEl || !expensesEl || !savingsEl || !emptyEl || !resultBody || !runwayValueEl || !zonePillEl || !zoneTextEl || !cashflowEl) return;
 
@@ -435,15 +428,7 @@ const appUrl = "https://app.tryeaseful.com";
       maximumFractionDigits: 0,
     });
 
-    let viewTracked = false;
-    let calculateTracked = false;
     let debounceTimer: ReturnType<typeof setTimeout> | undefined;
-
-    function trackViewOnce() {
-      if (viewTracked) return;
-      viewTracked = true;
-      track("widget_view", { mode, source, language: locale });
-    }
 
     function zoneFor(months: number): "safe" | "caution" | "stress" | "critical" {
       if (months === Infinity || months >= 12) return "safe";
@@ -483,29 +468,13 @@ const appUrl = "https://app.tryeaseful.com";
 
       const cfPrefix = cashFlow >= 0 ? Sd.cashflowPos ?? "+" : Sd.cashflowNeg ?? "−";
       cashflowEl!.textContent = `${Sd.cashflowLabel ?? ""}: ${cfPrefix}${currencyFmt.format(Math.abs(cashFlow))}`;
-
-      if (!calculateTracked) {
-        calculateTracked = true;
-        track("widget_calculate", {
-          mode,
-          source,
-          language: locale,
-          zone,
-          runway_months: runway === Infinity ? "indefinite" : Math.round(runway),
-        });
-      }
     }
 
     [incomeEl, expensesEl, savingsEl].forEach((el) => {
-      el.addEventListener("focus", trackViewOnce, { once: true });
       el.addEventListener("input", () => {
         if (debounceTimer) clearTimeout(debounceTimer);
         debounceTimer = setTimeout(render, 200);
       });
-    });
-
-    ctaBtn?.addEventListener("click", () => {
-      track("widget_cta_click", { mode, source, language: locale });
     });
   });
 </script>
