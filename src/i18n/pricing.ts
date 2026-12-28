@@ -241,8 +241,8 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
     previewBlock2Eyebrow: "PDF izvoz",
     previewBlock2Title: "Ponesi svoj plan sa sobom",
     previewBlock2Sub:
-      "Izvezi bilo koju snimku kao čist PDF. Podijeli ga s partnerom, savjetnikom ili ga zadrži za referencu kad god ti zatreba.",
-    previewBlock2ImgAlt: "Easeful Pro PDF izvoz, čista financijska snimka spremna za preuzimanje",
+      "Izvezi bilo koje stanje kao čist PDF. Podijeli ga s partnerom, savjetnikom ili ga zadrži za referencu kad god ti zatreba.",
+    previewBlock2ImgAlt: "Easeful Pro PDF izvoz, čist pregled financija spreman za preuzimanje",
 
     finalCtaTitle: "Donesi svoju sljedeću veliku odluku<br />s pravom jasnoćom",
     finalCtaSub:
@@ -288,8 +288,8 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
       {
         category: "Planiranje",
         rows: [
-          { label: "Snimke", free: "1", pro: "Neograničeno" },
-          { label: "Scenariji po snimci", free: "3", pro: "Neograničeno" },
+          { label: "Stanja", free: "1", pro: "Neograničeno" },
+          { label: "Scenariji po stanju", free: "3", pro: "Neograničeno" },
           { label: "Usporedba scenarija", free: false, pro: true },
         ],
       },
@@ -372,11 +372,11 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
             <ul class="featureList" aria-label="Značajke besplatnog plana">
               <li class="featureItem featureItem--included">
                 <span class="featureCheck" aria-hidden="true"></span>
-                1 snimka
+                1 stanje
               </li>
               <li class="featureItem featureItem--included">
                 <span class="featureCheck" aria-hidden="true"></span>
-                Do 3 scenarija po snimci
+                Do 3 scenarija po stanju
               </li>
               <li class="featureItem featureItem--included">
                 <span class="featureCheck" aria-hidden="true"></span>
@@ -432,7 +432,7 @@ export const pricingTranslations: Record<Locale, PricingTranslation> = {
             <ul class="featureList" aria-label="Značajke Pro plana">
               <li class="featureItem featureItem--included">
                 <span class="featureCheck" aria-hidden="true"></span>
-                Neograničene snimke
+                Neograničen broj stanja
               </li>
               <li class="featureItem featureItem--included">
                 <span class="featureCheck" aria-hidden="true"></span>

@@ -73,7 +73,7 @@ export const toolsRunwayTranslations: Record<Locale, ToolsRunwayTranslation> = {
       },
       {
         q: "Sprema li ovaj kalkulator moje podatke?",
-        a: "Ne. Ova stranica ne pohranjuje niti prenosi brojeve koje upišeš. Ako želiš spremiti snimku i istraživati scenarije kroz vrijeme, za to služi besplatni Easeful planer.",
+        a: "Ne. Ova stranica ne pohranjuje niti prenosi brojeve koje upišeš. Ako želiš spremiti stanje i istraživati scenarije kroz vrijeme, za to služi besplatni Easeful planer.",
       },
     ],
     relatedTitle: "Povezani vodiči",
