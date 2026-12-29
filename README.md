@@ -6,11 +6,4 @@ The website of Easeful, an app for financial decisions that shows spending as ti
 
 Built with Astro. The app is in [finance-app](https://github.com/mateorumac/finance-app).
 
-## Run it
-
-```sh
-npm install
-npm run dev
-```
-
 Made by [Mateo Rumac](https://mateorumac.com).
